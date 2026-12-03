@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code Hangar — Practice Bay</title>
+<style>
+  :root {
+    --bg: #0f1419;
+    --panel: #161c23;
+    --panel-2: #1d252e;
+    --line: #2a343f;
+    --text: #e6e9ec;
+    --muted: #8b96a3;
+    --accent: #f2a33a;      /* taxiway amber */
+    --accent-ink: #1a1206;
+    --ok: #4cc38a;
+    --err: #f2685c;
+    --mono: ui-monospace, "Cascadia Code", "Consolas", "SFMono-Regular", Menlo, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 18px;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel);
+  }
+  .brand { display: flex; align-items: baseline; gap: 10px; }
+  .brand h1 { margin: 0; font-size: 18px; letter-spacing: 0.02em; }
+  .brand h1 span { color: var(--accent); }
+  .brand small { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; }
+
+  .controls { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+  select, button {
+    font: inherit;
+    font-size: 14px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: var(--panel-2);
+    color: var(--text);
+    padding: 7px 10px;
+  }
+  select:focus, button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  button { cursor: pointer; }
+  #runBtn {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+    font-weight: 700;
+    padding: 7px 16px;
+  }
+  #runBtn:disabled { opacity: 0.6; cursor: progress; }
+  .hint { color: var(--muted); font-size: 12px; }
+
+  main {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+  .editor-pane { border-right: 1px solid var(--line); min-height: 0; display: flex; flex-direction: column; }
+  #editor { flex: 1; min-height: 300px; }
+
+  .side { display: flex; flex-direction: column; min-height: 0; }
+  .side section { display: flex; flex-direction: column; min-height: 0; }
+  .side section + section { border-top: 1px solid var(--line); }
+  .label {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 14px;
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em;
+    color: var(--muted);
+    background: var(--panel);
+  }
+  #stdin {
+    height: 90px;
+    resize: vertical;
+    border: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 14px;
+    padding: 10px 14px;
+  }
+  .output-section { flex: 1; }
+  #output {
+    flex: 1;
+    margin: 0;
+    padding: 12px 14px;
+    overflow: auto;
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  #output .note { color: var(--muted); }
+  #output .err { color: var(--err); }
+  #status { font-weight: 700; letter-spacing: 0.08em; }
+  #status.ok { color: var(--ok); }
+  #status.err { color: var(--err); }
+
+  @media (max-width: 800px) {
+    main { grid-template-columns: 1fr; grid-template-rows: 60vh auto; }
+    .editor-pane { border-right: 0; border-bottom: 1px solid var(--line); }
+    .hint { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>Code <span>Hangar</span></h1>
+    <small>Practice Bay</small>
+  </div>
+  <div class="controls">
+    <label for="lang" class="hint">Language</label>
+    <select id="lang">
+      <option value="c">C (C17)</option>
+      <option value="cpp">C++ (C++20)</option>
+      <option value="python">Python 3.14</option>
+    </select>
+    <button id="resetBtn" type="button" title="Put the starter code back">Reset</button>
+    <button id="runBtn" type="button">&#9654; Run</button>
+    <span class="hint">Ctrl+Enter</span>
+  </div>
+</header>
+
+<main>
+  <div class="editor-pane">
+    <div id="editor"></div>
+  </div>
+
+  <div class="side">
+    <section>
+      <div class="label"><span>Program input (stdin)</span></div>
+      <textarea id="stdin" spellcheck="false" placeholder="Type anything your program reads with scanf, cin, or input() here."></textarea>
+    </section>
+    <section class="output-section">
+      <div class="label"><span>Output</span><span id="status"></span></div>
+      <pre id="output"><span class="note">Press Run to compile and run your program.</span></pre>
+    </section>
+  </div>
+</main>
+
+<script>
+  // The Cloudflare Worker that compiles and runs code through Compiler Explorer.
+  const RUN_URL = "https://code-hangar-run.caryhann.workers.dev/";
+
+  const STARTERS = {
+    c: `#include <stdio.h>
+
+int main(void) {
+    char name[50];
+
+    printf("What is your name? ");
+    scanf("%49s", name);
+    printf("\\nHello, %s! Welcome to Code Hangar.\\n", name);
+
+    return 0;
+}
+`,
+    cpp: `#include <iostream>
+#include <string>
+
+int main() {
+    std::string name;
+
+    std::cout << "What is your name? ";
+    std::cin >> name;
+    std::cout << "\\nHello, " << name << "! Welcome to Code Hangar." << std::endl;
+
+    return 0;
+}
+`,
+    python: `name = input("What is your name? ")
+print()
+print(f"Hello, {name}! Welcome to Code Hangar.")
+`,
+  };
+
+  const MONACO_LANG = { c: "c", cpp: "cpp", python: "python" };
+
+  const langSelect = document.getElementById("lang");
+  const runBtn = document.getElementById("runBtn");
+  const resetBtn = document.getElementById("resetBtn");
+  const stdinBox = document.getElementById("stdin");
+  const output = document.getElementById("output");
+  const statusEl = document.getElementById("status");
+
+  // Keep each language's code separately, saved in this browser.
+  function savedCode(lang) {
+    try { return localStorage.getItem("ch-code-" + lang); } catch { return null; }
+  }
+  function saveCode(lang, code) {
+    try { localStorage.setItem("ch-code-" + lang, code); } catch { /* storage unavailable */ }
+  }
+  function savedLang() {
+    try { return localStorage.getItem("ch-lang"); } catch { return null; }
+  }
+  function saveLang(lang) {
+    try { localStorage.setItem("ch-lang", lang); } catch { /* storage unavailable */ }
+  }
+
+  stdinBox.value = "Cary";
+
+  let editor;
+  const models = {};
+
+  function setStatus(text, kind) {
+    statusEl.textContent = text;
+    statusEl.className = kind || "";
+  }
+
+  // Compilers add terminal color codes to their messages; remove them for the web page.
+  const stripColors = (t) => t.replace(/\x1b\[[0-9;]*[A-Za-z]/g, "");
+
+  function showOutput(parts) {
+    output.innerHTML = "";
+    for (const [text, cls] of parts) {
+      const span = document.createElement("span");
+      if (cls) span.className = cls;
+      span.textContent = stripColors(text);
+      output.appendChild(span);
+    }
+  }
+
+  async function run() {
+    if (!editor || runBtn.disabled) return; // ignore a second press while running
+    const lang = langSelect.value;
+    runBtn.disabled = true;
+    setStatus("RUNNING…");
+    showOutput([["Compiling and running…", "note"]]);
+
+    try {
+      const res = await fetch(RUN_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          language: lang,
+          source: editor.getValue(),
+          stdin: stdinBox.value,
+        }),
+      });
+      const r = await res.json();
+
+      if (r.error) {
+        setStatus("ERROR", "err");
+        showOutput([[r.error, "err"]]);
+        return;
+      }
+
+      const parts = [];
+      if (!r.compiled) {
+        setStatus("BUILD FAILED", "err");
+        parts.push([r.compilerOutput || "The compiler reported an error.", "err"]);
+      } else {
+        if (r.compilerOutput) parts.push(["Compiler warnings:\n" + r.compilerOutput + "\n\n", "note"]);
+        if (r.stdout) parts.push([r.stdout, ""]);
+        if (r.stderr) parts.push(["\n" + r.stderr, "err"]);
+        if (!r.stdout && !r.stderr) parts.push(["(Your program printed nothing.)", "note"]);
+        parts.push(["\n\n— Program exited with code " + r.exitCode, "note"]);
+        setStatus(r.exitCode === 0 ? "OK" : "EXIT " + r.exitCode, r.exitCode === 0 ? "ok" : "err");
+      }
+      showOutput(parts);
+    } catch (e) {
+      setStatus("ERROR", "err");
+      showOutput([["Could not reach the run service. Check your internet connection and try again.\n\n" + e, "err"]]);
+    } finally {
+      runBtn.disabled = false;
+    }
+  }
+
+  function switchLang(lang) {
+    editor.setModel(models[lang]);
+    saveLang(lang);
+    editor.focus();
+  }
+
+  // Load the Monaco editor (the same editor used in VS Code).
+  const loader = document.createElement("script");
+  loader.src = "https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js";
+  loader.onload = () => {
+    require.config({ paths: { vs: "https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs" } });
+    require(["vs/editor/editor.main"], () => {
+      for (const lang of Object.keys(STARTERS)) {
+        models[lang] = monaco.editor.createModel(savedCode(lang) || STARTERS[lang], MONACO_LANG[lang]);
+        models[lang].onDidChangeContent(() => saveCode(lang, models[lang].getValue()));
+      }
+      const startLang = STARTERS[savedLang()] ? savedLang() : "c";
+      langSelect.value = startLang;
+
+      editor = monaco.editor.create(document.getElementById("editor"), {
+        model: models[startLang],
+        theme: "vs-dark",
+        fontSize: 15,
+        minimap: { enabled: false },
+        automaticLayout: true,
+        scrollBeyondLastLine: false,
+        tabSize: 4,
+      });
+      editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, run);
+      editor.focus();
+    });
+  };
+  loader.onerror = () => {
+    showOutput([["The code editor could not load. Check your internet connection and refresh the page.", "err"]]);
+  };
+  document.head.appendChild(loader);
+
+  langSelect.addEventListener("change", () => switchLang(langSelect.value));
+  runBtn.addEventListener("click", run);
+  resetBtn.addEventListener("click", () => {
+    const lang = langSelect.value;
+    if (confirm("Replace your " + langSelect.options[langSelect.selectedIndex].text + " code with the starter program?")) {
+      models[lang].setValue(STARTERS[lang]);
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); run(); }
+  });
+</script>
+</body>
+</html>
