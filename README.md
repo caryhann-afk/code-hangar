@@ -7,6 +7,7 @@ A personal site for learning C, C++, and Python by writing and running code in t
 | Path | What it is |
 | --- | --- |
 | `index.html` | The site: lesson panel, code editor (Monaco), program input, and output with automatic exercise checking. Served by Cloudflare Pages. |
+| `vendor/codemirror.js` | The code editor (CodeMirror 6 with C, C++, and Python support), bundled into one file. It works on phones and desktops. |
 | `lessons/index.json` | The lesson list: id, track, module, title, lesson file, language, and starter code. |
 | `lessons/c/*.md` | Lesson text in Markdown. A ` ```expected ` block holds the exercise's exact expected output. |
 | `worker/worker.js` | Backup copy of the `code-hangar-run` Cloudflare Worker. It receives code from the page, sends it to the free Compiler Explorer (godbolt.org) API to compile and run, and returns the output. |
@@ -25,3 +26,18 @@ Opening the Worker address in a browser runs a built-in test program. Add `?lang
 ## Updating the Worker
 
 The live Worker is edited in the Cloudflare dashboard, not deployed from this repo. After changing `worker/worker.js` here, paste it into **Workers & Pages → code-hangar-run → Edit code** and click **Deploy**.
+
+## Phones
+
+On screens narrower than 800 px, the site switches to three tabs (Lesson, Code, Run). The Code tab has a row of one-tap symbol keys (`{ } ( ) ; " < > #` and more) that phone keyboards hide. Pressing Run jumps to the Run tab.
+
+## Rebuilding the editor bundle
+
+Only needed to update CodeMirror. In an empty folder:
+
+```
+npm install codemirror @codemirror/lang-cpp @codemirror/lang-python @codemirror/theme-one-dark @codemirror/state @codemirror/view @codemirror/language @codemirror/commands esbuild
+npx esbuild entry.js --bundle --minify --format=esm --outfile=vendor/codemirror.js
+```
+
+`entry.js` re-exports: `EditorView, basicSetup` (codemirror), `EditorState, Prec` (state), `keymap` (view), `indentUnit` (language), `indentWithTab` (commands), `cpp`, `python`, `oneDark`.

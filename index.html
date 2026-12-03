@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#161c23">
 <title>Code Hangar</title>
 <style>
   :root {
@@ -22,26 +23,29 @@
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; }
   body {
+    height: 100dvh;
     background: var(--bg);
     color: var(--text);
     font-family: var(--sans);
     display: flex;
     flex-direction: column;
+    overflow: hidden;
   }
 
+  /* ---------- Header ---------- */
   header {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 12px 16px;
     padding: 10px 18px;
+    padding-top: max(10px, env(safe-area-inset-top));
     border-bottom: 1px solid var(--line);
     background: var(--panel);
     flex-wrap: wrap;
   }
   .brand h1 { margin: 0; font-size: 18px; letter-spacing: 0.02em; white-space: nowrap; }
   .brand h1 span { color: var(--accent); }
-
-  .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .controls { display: flex; align-items: center; gap: 8px; }
   .controls.right { margin-left: auto; }
   select, button {
     font: inherit;
@@ -54,7 +58,7 @@
   }
   select:disabled { opacity: 0.55; }
   select:focus, button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-  button { cursor: pointer; }
+  button { cursor: pointer; touch-action: manipulation; }
   #runBtn {
     background: var(--accent);
     color: var(--accent-ink);
@@ -66,6 +70,7 @@
   .hint { color: var(--muted); font-size: 12px; }
   #lessonSelect { max-width: 340px; }
 
+  /* ---------- Desktop layout: three columns ---------- */
   main {
     flex: 1;
     min-height: 0;
@@ -74,6 +79,7 @@
   }
   main.no-lesson { grid-template-columns: 0 minmax(0, 3fr) minmax(0, 2fr); }
   main.no-lesson #lessonPane { display: none; }
+  .pane { min-height: 0; }
 
   /* Lesson panel */
   #lessonPane {
@@ -82,6 +88,7 @@
     padding: 18px 24px 40px;
     line-height: 1.6;
     font-size: 15px;
+    -webkit-overflow-scrolling: touch;
   }
   #lessonPane h1 { font-size: 22px; margin: 0 0 6px; }
   #lessonPane h2 {
@@ -95,12 +102,13 @@
     font-family: var(--mono); font-size: 0.92em;
     background: var(--panel-2); border: 1px solid var(--line);
     padding: 1px 5px; border-radius: 4px;
+    overflow-wrap: anywhere;
   }
   #lessonPane pre {
     background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
     padding: 12px 14px; overflow: auto; margin: 0 0 14px;
   }
-  #lessonPane pre code { background: none; border: 0; padding: 0; font-size: 14px; }
+  #lessonPane pre code { background: none; border: 0; padding: 0; font-size: 14px; overflow-wrap: normal; }
   #lessonPane pre.expected { border-left: 3px solid var(--accent); }
   #lessonPane strong { color: #fff; }
   .lesson-meta { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 4px; }
@@ -109,13 +117,39 @@
     background: rgba(76, 195, 138, 0.12); border: 1px solid var(--ok); color: var(--ok); font-weight: 700;
   }
   .badge.show { display: block; }
+  .go-code { display: none; }
 
-  .editor-pane { border-right: 1px solid var(--line); min-height: 0; display: flex; flex-direction: column; }
-  #editor { flex: 1; min-height: 300px; }
+  /* Code panel */
+  #codePane { border-right: 1px solid var(--line); display: flex; flex-direction: column; }
+  #editor { flex: 1; min-height: 0; overflow: hidden; }
+  #editor .cm-editor { height: 100%; font-size: 15px; }
+  #editor .cm-scroller { font-family: var(--mono); line-height: 1.55; }
+  #editor .cm-editor.cm-focused { outline: none; }
 
-  .side { display: flex; flex-direction: column; min-height: 0; }
-  .side section { display: flex; flex-direction: column; min-height: 0; }
-  .side section + section { border-top: 1px solid var(--line); }
+  /* Symbol bar: one-tap keys that phone keyboards hide */
+  #symbolBar {
+    display: none;
+    gap: 6px;
+    padding: 6px 8px;
+    overflow-x: auto;
+    background: var(--panel);
+    border-top: 1px solid var(--line);
+    scrollbar-width: none;
+  }
+  #symbolBar::-webkit-scrollbar { display: none; }
+  #symbolBar button {
+    flex: 0 0 auto;
+    min-width: 40px;
+    height: 38px;
+    padding: 0 10px;
+    font-family: var(--mono);
+    font-size: 17px;
+  }
+
+  /* Run panel: input + output */
+  #runPane { display: flex; flex-direction: column; }
+  #runPane section { display: flex; flex-direction: column; min-height: 0; }
+  #runPane section + section { border-top: 1px solid var(--line); }
   .label {
     display: flex; justify-content: space-between; align-items: center;
     padding: 8px 14px;
@@ -153,15 +187,66 @@
   #status.ok { color: var(--ok); }
   #status.err { color: var(--err); }
 
-  @media (max-width: 1000px) {
-    main, main.no-lesson { grid-template-columns: 1fr; grid-template-rows: auto 60vh auto; overflow: auto; }
-    #lessonPane, .editor-pane { border-right: 0; border-bottom: 1px solid var(--line); }
-    #lessonPane { max-height: none; overflow: visible; }
+  /* Bottom tab bar (phones only) */
+  #tabBar { display: none; }
+
+  /* ---------- Phone / narrow layout: one panel at a time, with tabs ---------- */
+  @media (max-width: 800px) {
+    header { padding: 8px 12px; padding-top: max(8px, env(safe-area-inset-top)); gap: 8px; }
+    .brand { display: none; }
+    .controls { width: 100%; }
+    .controls.right { margin-left: 0; }
+    #lessonSelect { flex: 1; max-width: none; font-size: 16px; }
+    #lang { flex: 1; font-size: 16px; }
+    select, button { padding: 9px 10px; }
     .hint { display: none; }
+
+    main, main.no-lesson { display: block; position: relative; }
+    .pane { position: absolute; inset: 0; display: none !important; border: 0 !important; }
+    body[data-tab="lesson"] #lessonPane { display: block !important; }
+    body[data-tab="code"] #codePane { display: flex !important; }
+    body[data-tab="run"] #runPane { display: flex !important; }
+
+    #lessonPane { padding: 16px 16px 32px; font-size: 16px; }
+    #lessonPane h1 { font-size: 21px; }
+    .go-code {
+      display: block; width: 100%; margin-top: 18px; padding: 12px;
+      background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; font-size: 16px;
+    }
+
+    #editor .cm-editor { font-size: 15px; }
+    #symbolBar { display: flex; }
+
+    #stdin { font-size: 16px; height: 70px; }   /* 16px stops iPhone zooming in */
+
+    #tabBar {
+      display: flex;
+      border-top: 1px solid var(--line);
+      background: var(--panel);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    #tabBar button {
+      flex: 1;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      color: var(--muted);
+      padding: 12px 0 13px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-top: 2px solid transparent;
+    }
+    #tabBar button[aria-selected="true"] { color: var(--accent); border-top-color: var(--accent); }
+    #tabBar button[hidden] { display: none; }
+    #tabBar .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-left: 5px; vertical-align: 1px; }
+    #tabBar .dot.ok { background: var(--ok); }
+    #tabBar .dot.err { background: var(--err); }
   }
 </style>
 </head>
-<body>
+<body data-tab="lesson">
 
 <header>
   <div class="brand"><h1>Code <span>Hangar</span></h1></div>
@@ -181,20 +266,22 @@
 </header>
 
 <main id="main">
-  <article id="lessonPane">
+  <article id="lessonPane" class="pane">
     <div class="lesson-meta" id="lessonMeta"></div>
     <div id="lessonBody"><p class="hint">Loading lesson…</p></div>
     <div class="badge" id="passBadge">&#10003; Exercise complete</div>
+    <button class="go-code" type="button" data-goto="code">Go to the code &rarr;</button>
   </article>
 
-  <div class="editor-pane">
+  <div id="codePane" class="pane">
     <div id="editor"></div>
+    <div id="symbolBar" aria-label="Insert symbol"></div>
   </div>
 
-  <div class="side">
+  <div id="runPane" class="pane">
     <section>
       <div class="label"><span>Program input (stdin)</span></div>
-      <textarea id="stdin" spellcheck="false" placeholder="Type anything your program reads with scanf, cin, or input() here."></textarea>
+      <textarea id="stdin" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Type anything your program reads with scanf, cin, or input() here."></textarea>
     </section>
     <section class="output-section">
       <div class="label"><span>Output</span><span id="status"></span></div>
@@ -203,8 +290,17 @@
   </div>
 </main>
 
+<nav id="tabBar" role="tablist">
+  <button type="button" role="tab" data-goto="lesson" id="tabLesson">Lesson</button>
+  <button type="button" role="tab" data-goto="code">Code</button>
+  <button type="button" role="tab" data-goto="run">Run<span class="dot" id="runDot"></span></button>
+</nav>
+
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
-<script>
+<script type="module">
+  // The code editor (CodeMirror 6) is bundled into one file in this repo: vendor/codemirror.js
+  import { EditorView, basicSetup, EditorState, Prec, keymap, indentUnit, indentWithTab, cpp, python, oneDark } from "./vendor/codemirror.js";
+
   // The Cloudflare Worker that compiles and runs code through Compiler Explorer.
   const RUN_URL = "https://code-hangar-run.caryhann.workers.dev/";
   const FREE = "free";   // value of the "Free practice" choice in the lesson menu
@@ -240,13 +336,19 @@ print()
 print(f"Hello, {name}! Welcome to Code Hangar.")
 `,
   };
-  const MONACO_LANG = { c: "c", cpp: "cpp", python: "python" };
+  const LANG_EXT = { c: cpp, cpp: cpp, python: python };
+  const SYMBOLS = {
+    c:      ["{", "}", "(", ")", ";", "\"", "<", ">", "#", "\\n", "%", "&", "*", "[", "]", "=", "+", "-", "/", "_", "'", "|", "!"],
+    cpp:    ["{", "}", "(", ")", ";", "\"", "<<", ">>", "::", "#", "<", ">", "&", "*", "[", "]", "=", "+", "-", "/", "_", "'", "!"],
+    python: ["(", ")", ":", "\"", "'", "[", "]", "{", "}", "=", "+", "-", "*", "/", "#", "_", "<", ">", ",", ".", "!", "    "],
+  };
 
   const $ = (id) => document.getElementById(id);
   const mainEl = $("main"), lessonSelect = $("lessonSelect"), langSelect = $("lang");
   const runBtn = $("runBtn"), resetBtn = $("resetBtn"), stdinBox = $("stdin");
-  const output = $("output"), statusEl = $("status");
+  const output = $("output"), statusEl = $("status"), runDot = $("runDot");
   const lessonMeta = $("lessonMeta"), lessonBody = $("lessonBody"), passBadge = $("passBadge");
+  const phone = window.matchMedia("(max-width: 800px)");
 
   // ---------- Browser storage (wrapped so the page still works if storage is blocked) ----------
   const store = {
@@ -259,8 +361,69 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
   let lessons = [];
   let current = null;        // the lesson object, or null in free practice
   let expected = null;       // expected output for the current lesson's exercise
-  let editor = null;
-  const models = {};         // one editor model per lesson / per free-practice language
+  let activeKey = null;      // which saved code the editor is showing
+  const states = {};         // one editor state per lesson / per free-practice language
+
+  // ---------- Tabs (phones) ----------
+  function showTab(tab) {
+    if (tab === "lesson" && !current) tab = "code";
+    document.body.dataset.tab = tab;
+    document.querySelectorAll("#tabBar [data-goto]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.goto === tab)));
+    if (tab === "run") runDot.className = "dot";
+  }
+  document.querySelectorAll("[data-goto]").forEach((b) => b.addEventListener("click", () => {
+    showTab(b.dataset.goto);
+    if (b.dataset.goto === "code") view.focus();
+  }));
+
+  // ---------- Editor ----------
+  const view = new EditorView({ parent: $("editor") });
+
+  function makeState(key, lang, text) {
+    return EditorState.create({
+      doc: text,
+      extensions: [
+        basicSetup,
+        LANG_EXT[lang](),
+        oneDark,
+        indentUnit.of("    "),
+        EditorState.tabSize.of(4),
+        Prec.highest(keymap.of([{ key: "Mod-Enter", run: () => { run(); return true; } }])),
+        keymap.of([indentWithTab]),
+        EditorView.contentAttributes.of({ autocapitalize: "off", autocorrect: "off", spellcheck: "false" }),
+        EditorView.updateListener.of((u) => { if (u.docChanged) store.set("ch-code-" + key, u.state.doc.toString()); }),
+      ],
+    });
+  }
+  function useCode(key, lang, starter) {
+    if (activeKey) states[activeKey] = view.state;
+    if (!states[key]) states[key] = makeState(key, lang, store.get("ch-code-" + key) ?? starter);
+    view.setState(states[key]);
+    activeKey = key;
+    buildSymbolBar(lang);
+  }
+  function setCode(text) {
+    view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: text } });
+  }
+  function getCode() { return view.state.doc.toString(); }
+
+  function buildSymbolBar(lang) {
+    const bar = $("symbolBar");
+    bar.innerHTML = "";
+    for (const s of SYMBOLS[lang]) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = s === "    " ? "⇥" : s;
+      b.title = s === "    " ? "Indent" : "Insert " + s;
+      // pointerdown + preventDefault keeps the phone keyboard open
+      b.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        view.dispatch(view.state.replaceSelection(s));
+        view.focus();
+      });
+      bar.appendChild(b);
+    }
+  }
 
   // ---------- Output panel ----------
   const stripColors = (t) => t.replace(/\x1b\[[0-9;]*[A-Za-z]/g, "");
@@ -299,47 +462,37 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
     lessonSelect.appendChild(free);
   }
 
-  // ---------- Editor models ----------
-  function modelFor(key, lang, starter) {
-    if (!models[key]) {
-      models[key] = monaco.editor.createModel(store.get("ch-code-" + key) || starter, MONACO_LANG[lang]);
-      models[key].onDidChangeContent(() => store.set("ch-code-" + key, models[key].getValue()));
-    }
-    return models[key];
-  }
-  function starterFor() {
-    return current ? current.starter : FREE_STARTERS[langSelect.value];
-  }
-  function modelKey() {
-    return current ? "lesson-" + current.id : "free-" + langSelect.value;
-  }
-
   // ---------- Opening a lesson ----------
   async function openLesson(id) {
     store.set("ch-lesson", id);
+    runDot.className = "dot";
     if (id === FREE) {
       current = null; expected = null;
       mainEl.classList.add("no-lesson");
+      $("tabLesson").hidden = true;
       langSelect.disabled = false;
       const lang = store.get("ch-lang") || "c";
       langSelect.value = FREE_STARTERS[lang] ? lang : "c";
       stdinBox.value = store.get("ch-free-stdin") ?? "Cary";
-      editor.setModel(modelFor(modelKey(), langSelect.value, starterFor()));
+      useCode("free-" + langSelect.value, langSelect.value, FREE_STARTERS[langSelect.value]);
       showOutput([["Free practice: write anything and press Run.", "note"]]);
       setStatus("");
+      showTab("code");
       return;
     }
 
     current = lessons.find((l) => l.id === id) || lessons[0];
     mainEl.classList.remove("no-lesson");
+    $("tabLesson").hidden = false;
     langSelect.value = current.language;
     langSelect.disabled = true;
     stdinBox.value = current.stdin || "";
-    editor.setModel(modelFor(modelKey(), current.language, current.starter));
+    useCode("lesson-" + current.id, current.language, current.starter);
     lessonMeta.textContent = current.track + " · " + current.module;
     passBadge.classList.toggle("show", isDone(current.id));
-    showOutput([["Read the lesson on the left, then press Run.", "note"]]);
+    showOutput([["Read the lesson, then press Run.", "note"]]);
     setStatus("");
+    showTab("lesson");
 
     lessonBody.innerHTML = '<p class="hint">Loading lesson…</p>';
     try {
@@ -357,17 +510,22 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
 
   // ---------- Running code ----------
   async function run() {
-    if (!editor || runBtn.disabled) return; // ignore a second press while running
+    if (runBtn.disabled) return; // ignore a second press while running
     runBtn.disabled = true;
+    if (phone.matches) {
+      view.contentDOM.blur();    // closes the phone keyboard
+      showTab("run");
+    }
     setStatus("RUNNING…");
     showOutput([["Compiling and running…", "note"]]);
     if (!current) store.set("ch-free-stdin", stdinBox.value);
 
+    let good = false;
     try {
       const res = await fetch(RUN_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ language: langSelect.value, source: editor.getValue(), stdin: stdinBox.value }),
+        body: JSON.stringify({ language: langSelect.value, source: getCode(), stdin: stdinBox.value }),
       });
       const r = await res.json();
 
@@ -387,7 +545,8 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
         if (r.stderr) parts.push(["\n" + r.stderr, "err"]);
         if (!r.stdout && !r.stderr) parts.push(["(Your program printed nothing.)", "note"]);
         parts.push(["\n\n— Program exited with code " + r.exitCode, "note"]);
-        setStatus(r.exitCode === 0 ? "OK" : "EXIT " + r.exitCode, r.exitCode === 0 ? "ok" : "err");
+        good = r.exitCode === 0;
+        setStatus(good ? "OK" : "EXIT " + r.exitCode, good ? "ok" : "err");
 
         if (current && expected !== null) {
           if (normalize(r.stdout || "") === normalize(expected)) {
@@ -397,6 +556,7 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
             fillLessonMenu();
             lessonSelect.value = current.id;
           } else {
+            good = false;
             parts.push(["\n\nExercise not passed yet. The output should be exactly:\n", "fail"]);
             parts.push([expected, "note"]);
           }
@@ -408,47 +568,20 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
       showOutput([["Could not reach the run service. Check your internet connection and try again.\n\n" + e, "err"]]);
     } finally {
       runBtn.disabled = false;
+      if (document.body.dataset.tab !== "run") runDot.className = "dot " + (good ? "ok" : "err");
     }
   }
 
   // ---------- Start up ----------
-  function startEditor() {
-    return new Promise((resolve, reject) => {
-      const loader = document.createElement("script");
-      loader.src = "https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js";
-      loader.onload = () => {
-        require.config({ paths: { vs: "https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs" } });
-        require(["vs/editor/editor.main"], () => {
-          editor = monaco.editor.create($("editor"), {
-            theme: "vs-dark",
-            fontSize: 15,
-            minimap: { enabled: false },
-            automaticLayout: true,
-            scrollBeyondLastLine: false,
-            tabSize: 4,
-          });
-          editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, run);
-          resolve();
-        });
-      };
-      loader.onerror = reject;
-      document.head.appendChild(loader);
-    });
-  }
-
   (async () => {
     try {
-      const [list] = await Promise.all([
-        fetch("lessons/index.json", { cache: "no-cache" }).then((r) => r.json()),
-        startEditor(),
-      ]);
-      lessons = list;
+      lessons = await (await fetch("lessons/index.json", { cache: "no-cache" })).json();
       fillLessonMenu();
       const saved = store.get("ch-lesson");
       const first = saved === FREE || lessons.some((l) => l.id === saved) ? saved : lessons[0].id;
       lessonSelect.value = first;
       await openLesson(first);
-      editor.focus();
+      if (!phone.matches) view.focus();
     } catch (e) {
       showOutput([["Code Hangar could not finish loading. Check your internet connection and refresh the page.\n\n" + e, "err"]]);
     }
@@ -458,19 +591,20 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
   langSelect.addEventListener("change", () => {
     if (current) return;
     store.set("ch-lang", langSelect.value);
-    editor.setModel(modelFor(modelKey(), langSelect.value, starterFor()));
-    editor.focus();
+    useCode("free-" + langSelect.value, langSelect.value, FREE_STARTERS[langSelect.value]);
   });
   runBtn.addEventListener("click", run);
   resetBtn.addEventListener("click", () => {
-    if (!editor) return;
     if (confirm("Replace your code with the starter program?")) {
-      editor.getModel().setValue(starterFor());
+      setCode(current ? current.starter : FREE_STARTERS[langSelect.value]);
     }
   });
   document.addEventListener("keydown", (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); run(); }
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter" && !view.hasFocus) { e.preventDefault(); run(); }
   });
+
+  // Expose for automated testing.
+  window.codeHangar = { view, setCode, getCode };
 </script>
 </body>
 </html>
