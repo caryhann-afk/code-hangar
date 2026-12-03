@@ -6,7 +6,9 @@ A personal site for learning C, C++, and Python by writing and running code in t
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Practice Bay: a code editor (Monaco) with a Run button. Served by Cloudflare Pages. |
+| `index.html` | The site: lesson panel, code editor (Monaco), program input, and output with automatic exercise checking. Served by Cloudflare Pages. |
+| `lessons/index.json` | The lesson list: id, track, module, title, lesson file, language, and starter code. |
+| `lessons/c/*.md` | Lesson text in Markdown. A ` ```expected ` block holds the exercise's exact expected output. |
 | `worker/worker.js` | Backup copy of the `code-hangar-run` Cloudflare Worker. It receives code from the page, sends it to the free Compiler Explorer (godbolt.org) API to compile and run, and returns the output. |
 
 ## How running code works

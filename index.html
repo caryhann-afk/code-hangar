@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Code Hangar — Practice Bay</title>
+<title>Code Hangar</title>
 <style>
   :root {
     --bg: #0f1419;
@@ -36,13 +36,13 @@
     padding: 10px 18px;
     border-bottom: 1px solid var(--line);
     background: var(--panel);
+    flex-wrap: wrap;
   }
-  .brand { display: flex; align-items: baseline; gap: 10px; }
-  .brand h1 { margin: 0; font-size: 18px; letter-spacing: 0.02em; }
+  .brand h1 { margin: 0; font-size: 18px; letter-spacing: 0.02em; white-space: nowrap; }
   .brand h1 span { color: var(--accent); }
-  .brand small { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; }
 
-  .controls { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+  .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .controls.right { margin-left: auto; }
   select, button {
     font: inherit;
     font-size: 14px;
@@ -52,6 +52,7 @@
     color: var(--text);
     padding: 7px 10px;
   }
+  select:disabled { opacity: 0.55; }
   select:focus, button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
   button { cursor: pointer; }
   #runBtn {
@@ -63,13 +64,52 @@
   }
   #runBtn:disabled { opacity: 0.6; cursor: progress; }
   .hint { color: var(--muted); font-size: 12px; }
+  #lessonSelect { max-width: 340px; }
 
   main {
     flex: 1;
     min-height: 0;
     display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 3fr) minmax(0, 2fr);
   }
+  main.no-lesson { grid-template-columns: 0 minmax(0, 3fr) minmax(0, 2fr); }
+  main.no-lesson #lessonPane { display: none; }
+
+  /* Lesson panel */
+  #lessonPane {
+    border-right: 1px solid var(--line);
+    overflow: auto;
+    padding: 18px 24px 40px;
+    line-height: 1.6;
+    font-size: 15px;
+  }
+  #lessonPane h1 { font-size: 22px; margin: 0 0 6px; }
+  #lessonPane h2 {
+    font-size: 13px; text-transform: uppercase; letter-spacing: 0.14em;
+    color: var(--accent); margin: 28px 0 8px;
+  }
+  #lessonPane p { margin: 0 0 12px; }
+  #lessonPane ul, #lessonPane ol { padding-left: 22px; margin: 0 0 12px; }
+  #lessonPane li { margin-bottom: 4px; }
+  #lessonPane code {
+    font-family: var(--mono); font-size: 0.92em;
+    background: var(--panel-2); border: 1px solid var(--line);
+    padding: 1px 5px; border-radius: 4px;
+  }
+  #lessonPane pre {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+    padding: 12px 14px; overflow: auto; margin: 0 0 14px;
+  }
+  #lessonPane pre code { background: none; border: 0; padding: 0; font-size: 14px; }
+  #lessonPane pre.expected { border-left: 3px solid var(--accent); }
+  #lessonPane strong { color: #fff; }
+  .lesson-meta { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 4px; }
+  .badge {
+    display: none; margin: 16px 0 0; padding: 10px 14px; border-radius: 6px;
+    background: rgba(76, 195, 138, 0.12); border: 1px solid var(--ok); color: var(--ok); font-weight: 700;
+  }
+  .badge.show { display: block; }
+
   .editor-pane { border-right: 1px solid var(--line); min-height: 0; display: flex; flex-direction: column; }
   #editor { flex: 1; min-height: 300px; }
 
@@ -84,7 +124,7 @@
     background: var(--panel);
   }
   #stdin {
-    height: 90px;
+    height: 80px;
     resize: vertical;
     border: 0;
     background: var(--bg);
@@ -107,13 +147,16 @@
   }
   #output .note { color: var(--muted); }
   #output .err { color: var(--err); }
+  #output .pass { color: var(--ok); font-weight: 700; }
+  #output .fail { color: var(--accent); font-weight: 700; }
   #status { font-weight: 700; letter-spacing: 0.08em; }
   #status.ok { color: var(--ok); }
   #status.err { color: var(--err); }
 
-  @media (max-width: 800px) {
-    main { grid-template-columns: 1fr; grid-template-rows: 60vh auto; }
-    .editor-pane { border-right: 0; border-bottom: 1px solid var(--line); }
+  @media (max-width: 1000px) {
+    main, main.no-lesson { grid-template-columns: 1fr; grid-template-rows: auto 60vh auto; overflow: auto; }
+    #lessonPane, .editor-pane { border-right: 0; border-bottom: 1px solid var(--line); }
+    #lessonPane { max-height: none; overflow: visible; }
     .hint { display: none; }
   }
 </style>
@@ -121,13 +164,12 @@
 <body>
 
 <header>
-  <div class="brand">
-    <h1>Code <span>Hangar</span></h1>
-    <small>Practice Bay</small>
-  </div>
+  <div class="brand"><h1>Code <span>Hangar</span></h1></div>
   <div class="controls">
-    <label for="lang" class="hint">Language</label>
-    <select id="lang">
+    <select id="lessonSelect" aria-label="Choose a lesson"></select>
+  </div>
+  <div class="controls right">
+    <select id="lang" aria-label="Language">
       <option value="c">C (C17)</option>
       <option value="cpp">C++ (C++20)</option>
       <option value="python">Python 3.14</option>
@@ -138,7 +180,13 @@
   </div>
 </header>
 
-<main>
+<main id="main">
+  <article id="lessonPane">
+    <div class="lesson-meta" id="lessonMeta"></div>
+    <div id="lessonBody"><p class="hint">Loading lesson…</p></div>
+    <div class="badge" id="passBadge">&#10003; Exercise complete</div>
+  </article>
+
   <div class="editor-pane">
     <div id="editor"></div>
   </div>
@@ -155,11 +203,13 @@
   </div>
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script>
   // The Cloudflare Worker that compiles and runs code through Compiler Explorer.
   const RUN_URL = "https://code-hangar-run.caryhann.workers.dev/";
+  const FREE = "free";   // value of the "Free practice" choice in the lesson menu
 
-  const STARTERS = {
+  const FREE_STARTERS = {
     c: `#include <stdio.h>
 
 int main(void) {
@@ -190,43 +240,31 @@ print()
 print(f"Hello, {name}! Welcome to Code Hangar.")
 `,
   };
-
   const MONACO_LANG = { c: "c", cpp: "cpp", python: "python" };
 
-  const langSelect = document.getElementById("lang");
-  const runBtn = document.getElementById("runBtn");
-  const resetBtn = document.getElementById("resetBtn");
-  const stdinBox = document.getElementById("stdin");
-  const output = document.getElementById("output");
-  const statusEl = document.getElementById("status");
+  const $ = (id) => document.getElementById(id);
+  const mainEl = $("main"), lessonSelect = $("lessonSelect"), langSelect = $("lang");
+  const runBtn = $("runBtn"), resetBtn = $("resetBtn"), stdinBox = $("stdin");
+  const output = $("output"), statusEl = $("status");
+  const lessonMeta = $("lessonMeta"), lessonBody = $("lessonBody"), passBadge = $("passBadge");
 
-  // Keep each language's code separately, saved in this browser.
-  function savedCode(lang) {
-    try { return localStorage.getItem("ch-code-" + lang); } catch { return null; }
-  }
-  function saveCode(lang, code) {
-    try { localStorage.setItem("ch-code-" + lang, code); } catch { /* storage unavailable */ }
-  }
-  function savedLang() {
-    try { return localStorage.getItem("ch-lang"); } catch { return null; }
-  }
-  function saveLang(lang) {
-    try { localStorage.setItem("ch-lang", lang); } catch { /* storage unavailable */ }
-  }
+  // ---------- Browser storage (wrapped so the page still works if storage is blocked) ----------
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch { /* storage unavailable */ } },
+  };
+  const isDone = (id) => store.get("ch-done-" + id) === "1";
 
-  stdinBox.value = "Cary";
+  // ---------- State ----------
+  let lessons = [];
+  let current = null;        // the lesson object, or null in free practice
+  let expected = null;       // expected output for the current lesson's exercise
+  let editor = null;
+  const models = {};         // one editor model per lesson / per free-practice language
 
-  let editor;
-  const models = {};
-
-  function setStatus(text, kind) {
-    statusEl.textContent = text;
-    statusEl.className = kind || "";
-  }
-
-  // Compilers add terminal color codes to their messages; remove them for the web page.
+  // ---------- Output panel ----------
   const stripColors = (t) => t.replace(/\x1b\[[0-9;]*[A-Za-z]/g, "");
-
+  function setStatus(text, kind) { statusEl.textContent = text; statusEl.className = kind || ""; }
   function showOutput(parts) {
     output.innerHTML = "";
     for (const [text, cls] of parts) {
@@ -236,23 +274,100 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
       output.appendChild(span);
     }
   }
+  const normalize = (t) => t.replace(/\r/g, "").split("\n").map((l) => l.replace(/\s+$/, "")).join("\n").replace(/\n+$/, "");
 
+  // ---------- Lesson menu ----------
+  function fillLessonMenu() {
+    lessonSelect.innerHTML = "";
+    let group = null, groupName = null;
+    for (const l of lessons) {
+      const name = l.track + " — " + l.module;
+      if (name !== groupName) {
+        group = document.createElement("optgroup");
+        group.label = name;
+        lessonSelect.appendChild(group);
+        groupName = name;
+      }
+      const opt = document.createElement("option");
+      opt.value = l.id;
+      opt.textContent = (isDone(l.id) ? "✓ " : "") + l.title;
+      group.appendChild(opt);
+    }
+    const free = document.createElement("option");
+    free.value = FREE;
+    free.textContent = "Free practice (no lesson)";
+    lessonSelect.appendChild(free);
+  }
+
+  // ---------- Editor models ----------
+  function modelFor(key, lang, starter) {
+    if (!models[key]) {
+      models[key] = monaco.editor.createModel(store.get("ch-code-" + key) || starter, MONACO_LANG[lang]);
+      models[key].onDidChangeContent(() => store.set("ch-code-" + key, models[key].getValue()));
+    }
+    return models[key];
+  }
+  function starterFor() {
+    return current ? current.starter : FREE_STARTERS[langSelect.value];
+  }
+  function modelKey() {
+    return current ? "lesson-" + current.id : "free-" + langSelect.value;
+  }
+
+  // ---------- Opening a lesson ----------
+  async function openLesson(id) {
+    store.set("ch-lesson", id);
+    if (id === FREE) {
+      current = null; expected = null;
+      mainEl.classList.add("no-lesson");
+      langSelect.disabled = false;
+      const lang = store.get("ch-lang") || "c";
+      langSelect.value = FREE_STARTERS[lang] ? lang : "c";
+      stdinBox.value = store.get("ch-free-stdin") ?? "Cary";
+      editor.setModel(modelFor(modelKey(), langSelect.value, starterFor()));
+      showOutput([["Free practice: write anything and press Run.", "note"]]);
+      setStatus("");
+      return;
+    }
+
+    current = lessons.find((l) => l.id === id) || lessons[0];
+    mainEl.classList.remove("no-lesson");
+    langSelect.value = current.language;
+    langSelect.disabled = true;
+    stdinBox.value = current.stdin || "";
+    editor.setModel(modelFor(modelKey(), current.language, current.starter));
+    lessonMeta.textContent = current.track + " · " + current.module;
+    passBadge.classList.toggle("show", isDone(current.id));
+    showOutput([["Read the lesson on the left, then press Run.", "note"]]);
+    setStatus("");
+
+    lessonBody.innerHTML = '<p class="hint">Loading lesson…</p>';
+    try {
+      const md = await (await fetch(current.file, { cache: "no-cache" })).text();
+      // An ```expected block in a lesson holds the exercise's exact expected output.
+      const m = md.match(/```expected\n([\s\S]*?)```/);
+      expected = m ? m[1] : null;
+      lessonBody.innerHTML = marked.parse(md);
+      lessonBody.querySelectorAll("code.language-expected").forEach((c) => c.parentElement.classList.add("expected"));
+      $("lessonPane").scrollTop = 0;
+    } catch (e) {
+      lessonBody.innerHTML = '<p class="hint">This lesson could not load. Refresh the page to try again.</p>';
+    }
+  }
+
+  // ---------- Running code ----------
   async function run() {
     if (!editor || runBtn.disabled) return; // ignore a second press while running
-    const lang = langSelect.value;
     runBtn.disabled = true;
     setStatus("RUNNING…");
     showOutput([["Compiling and running…", "note"]]);
+    if (!current) store.set("ch-free-stdin", stdinBox.value);
 
     try {
       const res = await fetch(RUN_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          language: lang,
-          source: editor.getValue(),
-          stdin: stdinBox.value,
-        }),
+        body: JSON.stringify({ language: langSelect.value, source: editor.getValue(), stdin: stdinBox.value }),
       });
       const r = await res.json();
 
@@ -273,6 +388,19 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
         if (!r.stdout && !r.stderr) parts.push(["(Your program printed nothing.)", "note"]);
         parts.push(["\n\n— Program exited with code " + r.exitCode, "note"]);
         setStatus(r.exitCode === 0 ? "OK" : "EXIT " + r.exitCode, r.exitCode === 0 ? "ok" : "err");
+
+        if (current && expected !== null) {
+          if (normalize(r.stdout || "") === normalize(expected)) {
+            parts.push(["\n\n✓ Exercise complete! Your output matches.", "pass"]);
+            store.set("ch-done-" + current.id, "1");
+            passBadge.classList.add("show");
+            fillLessonMenu();
+            lessonSelect.value = current.id;
+          } else {
+            parts.push(["\n\nExercise not passed yet. The output should be exactly:\n", "fail"]);
+            parts.push([expected, "note"]);
+          }
+        }
       }
       showOutput(parts);
     } catch (e) {
@@ -283,49 +411,61 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
     }
   }
 
-  function switchLang(lang) {
-    editor.setModel(models[lang]);
-    saveLang(lang);
-    editor.focus();
+  // ---------- Start up ----------
+  function startEditor() {
+    return new Promise((resolve, reject) => {
+      const loader = document.createElement("script");
+      loader.src = "https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js";
+      loader.onload = () => {
+        require.config({ paths: { vs: "https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs" } });
+        require(["vs/editor/editor.main"], () => {
+          editor = monaco.editor.create($("editor"), {
+            theme: "vs-dark",
+            fontSize: 15,
+            minimap: { enabled: false },
+            automaticLayout: true,
+            scrollBeyondLastLine: false,
+            tabSize: 4,
+          });
+          editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, run);
+          resolve();
+        });
+      };
+      loader.onerror = reject;
+      document.head.appendChild(loader);
+    });
   }
 
-  // Load the Monaco editor (the same editor used in VS Code).
-  const loader = document.createElement("script");
-  loader.src = "https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js";
-  loader.onload = () => {
-    require.config({ paths: { vs: "https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs" } });
-    require(["vs/editor/editor.main"], () => {
-      for (const lang of Object.keys(STARTERS)) {
-        models[lang] = monaco.editor.createModel(savedCode(lang) || STARTERS[lang], MONACO_LANG[lang]);
-        models[lang].onDidChangeContent(() => saveCode(lang, models[lang].getValue()));
-      }
-      const startLang = STARTERS[savedLang()] ? savedLang() : "c";
-      langSelect.value = startLang;
-
-      editor = monaco.editor.create(document.getElementById("editor"), {
-        model: models[startLang],
-        theme: "vs-dark",
-        fontSize: 15,
-        minimap: { enabled: false },
-        automaticLayout: true,
-        scrollBeyondLastLine: false,
-        tabSize: 4,
-      });
-      editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, run);
+  (async () => {
+    try {
+      const [list] = await Promise.all([
+        fetch("lessons/index.json", { cache: "no-cache" }).then((r) => r.json()),
+        startEditor(),
+      ]);
+      lessons = list;
+      fillLessonMenu();
+      const saved = store.get("ch-lesson");
+      const first = saved === FREE || lessons.some((l) => l.id === saved) ? saved : lessons[0].id;
+      lessonSelect.value = first;
+      await openLesson(first);
       editor.focus();
-    });
-  };
-  loader.onerror = () => {
-    showOutput([["The code editor could not load. Check your internet connection and refresh the page.", "err"]]);
-  };
-  document.head.appendChild(loader);
+    } catch (e) {
+      showOutput([["Code Hangar could not finish loading. Check your internet connection and refresh the page.\n\n" + e, "err"]]);
+    }
+  })();
 
-  langSelect.addEventListener("change", () => switchLang(langSelect.value));
+  lessonSelect.addEventListener("change", () => openLesson(lessonSelect.value));
+  langSelect.addEventListener("change", () => {
+    if (current) return;
+    store.set("ch-lang", langSelect.value);
+    editor.setModel(modelFor(modelKey(), langSelect.value, starterFor()));
+    editor.focus();
+  });
   runBtn.addEventListener("click", run);
   resetBtn.addEventListener("click", () => {
-    const lang = langSelect.value;
-    if (confirm("Replace your " + langSelect.options[langSelect.selectedIndex].text + " code with the starter program?")) {
-      models[lang].setValue(STARTERS[lang]);
+    if (!editor) return;
+    if (confirm("Replace your code with the starter program?")) {
+      editor.getModel().setValue(starterFor());
     }
   });
   document.addEventListener("keydown", (e) => {

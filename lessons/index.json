@@ -1,0 +1,12 @@
+[
+  {
+    "id": "c-01",
+    "track": "C",
+    "module": "Module 1: Getting started",
+    "title": "Lesson 1: Your First C Program",
+    "file": "lessons/c/01-first-program.md",
+    "language": "c",
+    "starter": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, World!\\n\");\n    return 0;\n}\n",
+    "stdin": ""
+  }
+]
