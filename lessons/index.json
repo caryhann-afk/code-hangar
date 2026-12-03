@@ -1,10 +1,20 @@
 [
   {
-    "id": "c-01",
+    "id": "c-01-what-is-a-program",
     "track": "C",
     "module": "Module 1: Getting started",
-    "title": "Lesson 1: Your First C Program",
+    "title": "Lesson 1: What Is a Program?",
     "file": "lessons/c/01-first-program.md",
+    "language": "c",
+    "starter": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, World!\\n\");\n    return 0;\n}\n",
+    "stdin": ""
+  },
+  {
+    "id": "c-02-reading-the-program",
+    "track": "C",
+    "module": "Module 1: Getting started",
+    "title": "Lesson 2: Reading Your First Program",
+    "file": "lessons/c/02-reading-the-program.md",
     "language": "c",
     "starter": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, World!\\n\");\n    return 0;\n}\n",
     "stdin": ""

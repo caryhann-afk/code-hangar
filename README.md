@@ -9,7 +9,23 @@ A personal site for learning C, C++, and Python by writing and running code in t
 | `index.html` | The site: lesson panel, code editor (Monaco), program input, and output with automatic exercise checking. Served by Cloudflare Pages. |
 | `vendor/codemirror.js` | The code editor (CodeMirror 6 with C, C++, and Python support), bundled into one file. It works on phones and desktops. |
 | `lessons/index.json` | The lesson list: id, track, module, title, lesson file, language, and starter code. |
-| `lessons/c/*.md` | Lesson text in Markdown. A ` ```expected ` block holds the exercise's exact expected output. |
+| `lessons/c/*.md` | Lesson text in Markdown (format below). |
+
+## Writing lessons
+
+- A line with only `---` splits the lesson into steps. Each step is one screen with Back / Next.
+- A ` ```expected ` block holds the exercise's exact expected output. Running code that prints it marks the lesson complete.
+- A ` ```quiz ` block is a quick-check question:
+
+```
+What does the compiler do?
+- A wrong answer
+* The right answer (marked with *)
+- Another wrong answer
+? Explanation shown after the right answer is picked.
+```
+
+- Lesson ids in `lessons/index.json` are permanent. Progress and saved code are stored under them, so changing an id resets that lesson.
 | `worker/worker.js` | Backup copy of the `code-hangar-run` Cloudflare Worker. It receives code from the page, sends it to the free Compiler Explorer (godbolt.org) API to compile and run, and returns the output. |
 
 ## How running code works

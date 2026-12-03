@@ -58,7 +58,7 @@
   }
   select:disabled { opacity: 0.55; }
   select:focus, button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-  button { cursor: pointer; touch-action: manipulation; }
+  button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
   #runBtn {
     background: var(--accent);
     color: var(--accent-ink);
@@ -84,13 +84,53 @@
   /* Lesson panel */
   #lessonPane {
     border-right: 1px solid var(--line);
-    overflow: auto;
-    padding: 18px 24px 40px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
     line-height: 1.6;
     font-size: 15px;
+  }
+  #lessonScroll {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 18px 24px 28px;
     -webkit-overflow-scrolling: touch;
   }
-  #lessonPane h1 { font-size: 22px; margin: 0 0 6px; }
+  #lessonPane h1 { font-size: 22px; margin: 0 0 10px; }
+
+  /* Progress bar + Back / Next */
+  .progress { height: 3px; background: var(--line); }
+  .progress > div { height: 100%; width: 0; background: var(--accent); transition: width 0.25s ease; }
+  .step-nav {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 16px;
+    border-top: 1px solid var(--line);
+    background: var(--panel);
+  }
+  .step-nav .count { flex: 1; text-align: center; color: var(--muted); font-size: 13px; }
+  .step-nav button { min-width: 92px; padding: 9px 14px; font-weight: 600; }
+  #nextBtn, #nextBtn:hover, #nextBtn:active, #nextBtn:focus { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .step-nav button:disabled { visibility: hidden; }
+
+  /* Quick-check questions */
+  .quiz {
+    margin: 4px 0 16px; padding: 14px 16px;
+    border: 1px solid var(--line); border-radius: 8px; background: var(--panel);
+  }
+  .quiz .q { font-weight: 700; margin: 0 0 12px; }
+  .quiz button.choice {
+    display: block; width: 100%; text-align: left; margin: 0 0 8px;
+    padding: 11px 14px; font-size: 15px; line-height: 1.4;
+  }
+  .quiz button.choice:hover:not(:disabled) { border-color: var(--accent); }
+  .quiz button.choice.right { border-color: var(--ok); background: rgba(76, 195, 138, 0.14); }
+  .quiz button.choice.wrong { border-color: var(--err); background: rgba(242, 104, 92, 0.12); }
+  .quiz button.choice:disabled { cursor: default; color: var(--text); }
+  .quiz .feedback { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 6px; font-size: 15px; }
+  .quiz .feedback.show { display: block; }
+  .quiz .feedback.right { background: rgba(76, 195, 138, 0.12); color: #bfeed6; }
+  .quiz .feedback.wrong { background: rgba(242, 104, 92, 0.10); color: #f6c1bb; }
   #lessonPane h2 {
     font-size: 13px; text-transform: uppercase; letter-spacing: 0.14em;
     color: var(--accent); margin: 28px 0 8px;
@@ -203,15 +243,17 @@
 
     main, main.no-lesson { display: block; position: relative; }
     .pane { position: absolute; inset: 0; display: none !important; border: 0 !important; }
-    body[data-tab="lesson"] #lessonPane { display: block !important; }
+    body[data-tab="lesson"] #lessonPane { display: flex !important; }
     body[data-tab="code"] #codePane { display: flex !important; }
     body[data-tab="run"] #runPane { display: flex !important; }
 
-    #lessonPane { padding: 16px 16px 32px; font-size: 16px; }
+    #lessonPane { font-size: 16px; }
+    #lessonScroll { padding: 16px 16px 24px; }
     #lessonPane h1 { font-size: 21px; }
-    .go-code {
+    .step-nav { padding: 8px 12px; }
+    .go-code.show {
       display: block; width: 100%; margin-top: 18px; padding: 12px;
-      background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; font-size: 16px;
+      background: var(--panel-2); color: var(--accent); border-color: var(--accent); font-weight: 700; font-size: 16px;
     }
 
     #editor .cm-editor { font-size: 15px; }
@@ -267,10 +309,18 @@
 
 <main id="main">
   <article id="lessonPane" class="pane">
-    <div class="lesson-meta" id="lessonMeta"></div>
-    <div id="lessonBody"><p class="hint">Loading lesson…</p></div>
-    <div class="badge" id="passBadge">&#10003; Exercise complete</div>
-    <button class="go-code" type="button" data-goto="code">Go to the code &rarr;</button>
+    <div class="progress"><div id="progressBar"></div></div>
+    <div id="lessonScroll">
+      <div class="lesson-meta" id="lessonMeta"></div>
+      <div id="lessonBody"><p class="hint">Loading lesson…</p></div>
+      <div class="badge" id="passBadge">&#10003; Exercise complete</div>
+      <button class="go-code" id="goCode" type="button" data-goto="code">Open the code editor &rarr;</button>
+    </div>
+    <div class="step-nav">
+      <button id="backBtn" type="button">&larr; Back</button>
+      <span class="count" id="stepCount"></span>
+      <button id="nextBtn" type="button">Next &rarr;</button>
+    </div>
   </article>
 
   <div id="codePane" class="pane">
@@ -489,24 +539,98 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
     stdinBox.value = current.stdin || "";
     useCode("lesson-" + current.id, current.language, current.starter);
     lessonMeta.textContent = current.track + " · " + current.module;
-    passBadge.classList.toggle("show", isDone(current.id));
-    showOutput([["Read the lesson, then press Run.", "note"]]);
+    showOutput([["Work through the lesson. When it asks you to, press Run.", "note"]]);
     setStatus("");
     showTab("lesson");
 
+    steps = [];
     lessonBody.innerHTML = '<p class="hint">Loading lesson…</p>';
     try {
       const md = await (await fetch(current.file, { cache: "no-cache" })).text();
       // An ```expected block in a lesson holds the exercise's exact expected output.
       const m = md.match(/```expected\n([\s\S]*?)```/);
       expected = m ? m[1] : null;
-      lessonBody.innerHTML = marked.parse(md);
-      lessonBody.querySelectorAll("code.language-expected").forEach((c) => c.parentElement.classList.add("expected"));
-      $("lessonPane").scrollTop = 0;
+      // A line with only --- splits the lesson into steps (one screen each).
+      steps = md.split(/\n---\s*\n/).map((s) => s.trim()).filter(Boolean);
+      const saved = parseInt(store.get("ch-step-" + current.id) || "0", 10);
+      showStep(Math.min(Math.max(saved, 0), steps.length - 1));
     } catch (e) {
       lessonBody.innerHTML = '<p class="hint">This lesson could not load. Refresh the page to try again.</p>';
     }
   }
+
+  // ---------- Lesson steps ----------
+  let steps = [];
+  let stepIndex = 0;
+
+  // ```quiz blocks: first line is the question, "* " marks the right answer,
+  // "- " marks wrong answers, and "? " is the explanation shown after answering.
+  marked.use({
+    renderer: {
+      code(code, lang) {
+        const text = typeof code === "object" ? code.text : code;
+        const language = typeof code === "object" ? code.lang : lang;
+        if (language !== "quiz") return false;
+        const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);
+        const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        let q = "", why = "", choices = "";
+        for (const l of lines) {
+          if (l.startsWith("* ")) choices += `<button type="button" class="choice" data-right="1">${esc(l.slice(2))}</button>`;
+          else if (l.startsWith("- ")) choices += `<button type="button" class="choice">${esc(l.slice(2))}</button>`;
+          else if (l.startsWith("? ")) why = l.slice(2);
+          else q += (q ? " " : "") + l;
+        }
+        return `<div class="quiz"><p class="q">${esc(q)}</p>${choices}<div class="feedback" data-why="${esc(why)}"></div></div>`;
+      },
+    },
+  });
+
+  function showStep(i) {
+    stepIndex = i;
+    store.set("ch-step-" + current.id, String(i));
+    const md = steps[i];
+    lessonBody.innerHTML = marked.parse(md);
+    lessonBody.querySelectorAll("code.language-expected").forEach((c) => c.parentElement.classList.add("expected"));
+
+    const last = i === steps.length - 1;
+    const hasExercise = md.includes("```expected");
+    // Phones: offer a jump to the editor on steps that ask you to run or change code.
+    $("goCode").classList.toggle("show", hasExercise || md.includes("▶ Run"));
+    passBadge.classList.toggle("show", (hasExercise || last) && isDone(current.id));
+
+    $("stepCount").textContent = "Step " + (i + 1) + " of " + steps.length;
+    $("progressBar").style.width = ((i + 1) / steps.length) * 100 + "%";
+    $("backBtn").disabled = i === 0;
+    const next = lessons[lessons.findIndex((l) => l.id === current.id) + 1];
+    $("nextBtn").disabled = last && !next;
+    $("nextBtn").innerHTML = last && next ? "Next lesson &rarr;" : "Next &rarr;";
+    $("lessonScroll").scrollTop = 0;
+  }
+
+  $("backBtn").addEventListener("click", () => { if (stepIndex > 0) showStep(stepIndex - 1); });
+  $("nextBtn").addEventListener("click", () => {
+    if (stepIndex < steps.length - 1) return showStep(stepIndex + 1);
+    const next = lessons[lessons.findIndex((l) => l.id === current.id) + 1];
+    if (next) { lessonSelect.value = next.id; openLesson(next.id); }
+  });
+
+  lessonBody.addEventListener("click", (e) => {
+    const btn = e.target.closest("button.choice");
+    if (!btn) return;
+    const quiz = btn.closest(".quiz");
+    const fb = quiz.querySelector(".feedback");
+    if (btn.dataset.right) {
+      btn.classList.add("right");
+      quiz.querySelectorAll("button.choice").forEach((b) => (b.disabled = true));
+      fb.className = "feedback show right";
+      fb.textContent = "✓ " + fb.dataset.why;
+    } else {
+      btn.classList.add("wrong");
+      btn.disabled = true;
+      fb.className = "feedback show wrong";
+      fb.textContent = "Not quite. Give it another try.";
+    }
+  });
 
   // ---------- Running code ----------
   async function run() {
@@ -552,7 +676,7 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
           if (normalize(r.stdout || "") === normalize(expected)) {
             parts.push(["\n\n✓ Exercise complete! Your output matches.", "pass"]);
             store.set("ch-done-" + current.id, "1");
-            passBadge.classList.add("show");
+            if (steps[stepIndex].includes("```expected")) passBadge.classList.add("show");
             fillLessonMenu();
             lessonSelect.value = current.id;
           } else {
