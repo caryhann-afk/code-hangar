@@ -230,6 +230,54 @@
   /* Bottom tab bar (phones only) */
   #tabBar { display: none; }
 
+  /* Sync button + window */
+  #syncBtn { display: inline-flex; align-items: center; gap: 2px; }
+  #syncBtn .cloud { font-size: 16px; line-height: 1; }
+  #syncBtn .dot { width: 7px; height: 7px; border-radius: 50%; margin-left: 6px; background: var(--muted); opacity: 0.5; }
+  #syncBtn .dot.ok { background: var(--ok); opacity: 1; }
+  #syncBtn .dot.busy { background: var(--accent); opacity: 1; }
+  #syncBtn .dot.err { background: var(--err); opacity: 1; }
+  #syncDialog {
+    width: min(460px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
+    overflow: auto;
+    padding: 0 20px 18px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  #syncDialog::backdrop { background: rgba(0, 0, 0, 0.6); }
+  .sync-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 0 4px; }
+  .sync-head h2 { margin: 0; font-size: 18px; }
+  #syncClose { border: 0; background: none; font-size: 26px; line-height: 1; padding: 2px 8px; color: var(--muted); }
+  #syncDialog h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin: 20px 0 4px; }
+  #syncDialog p { margin: 8px 0; }
+  #syncDialog .small { color: var(--muted); font-size: 14px; }
+  #syncDialog button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+  #syncDialog #syncOff button.primary { width: 100%; padding: 11px; margin-top: 6px; font-size: 15px; }
+  #syncInput {
+    width: 100%; padding: 11px 12px; margin-top: 4px;
+    font-family: var(--mono); font-size: 16px; letter-spacing: 0.04em;
+    background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px;
+  }
+  #syncInput:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .sync-code {
+    font-family: var(--mono); font-size: 19px; font-weight: 700; letter-spacing: 0.06em; text-align: center;
+    padding: 14px 10px; margin: 6px 0 10px; border: 1px dashed var(--accent); border-radius: 8px; color: var(--accent);
+    user-select: all; overflow-wrap: anywhere;
+  }
+  .sync-status { color: var(--ok); font-size: 14px; }
+  .sync-status.err { color: var(--err); }
+  .sync-actions { display: flex; gap: 8px; margin-top: 10px; }
+  .sync-actions button { flex: 1; padding: 10px; }
+  #syncDialog button.link { border: 0; background: none; color: var(--muted); text-decoration: underline; padding: 14px 0 0; font-size: 13px; }
+  .sync-msg { color: var(--accent); font-size: 14px; min-height: 0; }
+  .sync-msg:empty { display: none; }
+  [hidden] { display: none !important; }
+
   /* ---------- Phone / narrow layout: one panel at a time, with tabs ---------- */
   @media (max-width: 800px) {
     header { padding: 8px 12px; padding-top: max(8px, env(safe-area-inset-top)); gap: 8px; }
@@ -237,7 +285,8 @@
     .controls { width: 100%; }
     .controls.right { margin-left: 0; }
     #lessonSelect { flex: 1; max-width: none; font-size: 16px; }
-    #lang { flex: 1; font-size: 16px; }
+    #lang { flex: 1; min-width: 0; font-size: 16px; }
+    #syncBtn .sync-label { display: none; }
     select, button { padding: 9px 10px; }
     .hint { display: none; }
 
@@ -301,6 +350,7 @@
       <option value="cpp">C++ (C++20)</option>
       <option value="python">Python 3.14</option>
     </select>
+    <button id="syncBtn" type="button" title="Sync progress across your devices"><span class="cloud">&#9729;</span><span class="sync-label"> Sync</span><span class="dot" id="syncDot"></span></button>
     <button id="resetBtn" type="button" title="Put the starter code back">Reset</button>
     <button id="runBtn" type="button">&#9654; Run</button>
     <span class="hint">Ctrl+Enter</span>
@@ -339,6 +389,38 @@
     </section>
   </div>
 </main>
+
+<dialog id="syncDialog" aria-labelledby="syncTitle">
+  <div class="sync-head">
+    <h2 id="syncTitle">&#9729; Sync across devices</h2>
+    <button id="syncClose" type="button" aria-label="Close">&times;</button>
+  </div>
+
+  <div id="syncOff">
+    <p>Sync keeps your lessons, progress, and code the same on your computer, phone, and any other device.</p>
+    <h3>First device</h3>
+    <p class="small">Start here on the device you've been using. It creates your private sync code.</p>
+    <button id="syncCreate" type="button" class="primary">Create my sync code</button>
+    <h3>Another device</h3>
+    <p class="small">Already have a code? Type it in to connect this device.</p>
+    <input id="syncInput" type="text" placeholder="HANGAR-XXXX-XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false">
+    <button id="syncJoin" type="button" class="primary">Connect this device</button>
+  </div>
+
+  <div id="syncOn">
+    <p>Sync is on. Your sync code:</p>
+    <div class="sync-code" id="syncCode"></div>
+    <p class="small">Enter this code on your other devices (Sync &rarr; Another device). Keep it private: anyone with it can see and change your progress.</p>
+    <p id="syncStatus" class="sync-status"></p>
+    <div class="sync-actions">
+      <button id="syncCopy" type="button">Copy code</button>
+      <button id="syncNow" type="button" class="primary">Sync now</button>
+    </div>
+    <button id="syncOffBtn" type="button" class="link">Turn off sync on this device</button>
+  </div>
+
+  <p id="syncMsg" class="sync-msg" role="status"></p>
+</dialog>
 
 <nav id="tabBar" role="tablist">
   <button type="button" role="tab" data-goto="lesson" id="tabLesson">Lesson</button>
@@ -401,11 +483,149 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
   const phone = window.matchMedia("(max-width: 800px)");
 
   // ---------- Browser storage (wrapped so the page still works if storage is blocked) ----------
+  // Every saved item starts with "ch-". Each change is timestamped in ch-sync-meta so
+  // sync can tell which device changed an item most recently.
+  const LOCAL_ONLY = new Set(["ch-sync-key", "ch-sync-meta", "ch-sync-last"]);
+  let applyingRemote = false;   // true while writing data that came from another device
+  const readMeta = () => { try { return JSON.parse(localStorage.getItem("ch-sync-meta") || "{}"); } catch { return {}; } };
+  const writeMeta = (m) => { try { localStorage.setItem("ch-sync-meta", JSON.stringify(m)); } catch { /* storage unavailable */ } };
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
-    set(k, v) { try { localStorage.setItem(k, v); } catch { /* storage unavailable */ } },
+    set(k, v) {
+      try {
+        if (localStorage.getItem(k) === v) return;
+        localStorage.setItem(k, v);
+      } catch { return; /* storage unavailable */ }
+      if (!LOCAL_ONLY.has(k) && !applyingRemote) {
+        const m = readMeta(); m[k] = Date.now(); writeMeta(m);
+        sync.schedule();
+      }
+    },
   };
   const isDone = (id) => store.get("ch-done-" + id) === "1";
+
+  // ---------- Sync across devices ----------
+  const SYNC_URL = RUN_URL + "sync";
+  const sync = {
+    timer: null,
+    key() { return store.get("ch-sync-key"); },
+    // Send changes a couple of seconds after the last edit, not on every keystroke.
+    schedule() {
+      if (!this.key()) return;
+      clearTimeout(this.timer);
+      this.timer = setTimeout(() => this.now(), 2500);
+    },
+    async now({ keepalive = false } = {}) {
+      const key = this.key();
+      if (!key) return { ok: false };
+      clearTimeout(this.timer);
+      setSyncState("busy");
+      const meta = readMeta();
+      const data = {};
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k.startsWith("ch-") && !LOCAL_ONLY.has(k)) data[k] = { v: localStorage.getItem(k), t: meta[k] || 1 };
+        }
+      } catch { /* storage unavailable */ }
+
+      try {
+        const res = await fetch(SYNC_URL, {
+          method: "POST",
+          keepalive,
+          headers: { "Content-Type": "application/json", "X-Sync-Key": key },
+          body: JSON.stringify({ data }),
+        });
+        const r = await res.json();
+        if (!res.ok) throw new Error(r.error || "HTTP " + res.status);
+
+        // Take anything another device changed more recently than this one.
+        const changed = [];
+        applyingRemote = true;
+        try {
+          for (const [k, item] of Object.entries(r.data || {})) {
+            if (LOCAL_ONLY.has(k) || item.t <= (data[k] ? data[k].t : 0)) continue;
+            if (item.v === null) localStorage.removeItem(k); else localStorage.setItem(k, item.v);
+            meta[k] = item.t;
+            changed.push(k);
+          }
+        } finally {
+          applyingRemote = false;
+        }
+        writeMeta(meta);
+        store.set("ch-sync-last", String(Date.now()));
+        setSyncState("ok");
+        if (changed.length) onRemoteChanges(changed);
+        return { ok: true, changed };
+      } catch (e) {
+        setSyncState("err", String(e.message || e));
+        return { ok: false, error: String(e.message || e) };
+      }
+    },
+  };
+
+  let syncError = "";
+  function setSyncState(state, message) {
+    const dot = $("syncDot");
+    dot.className = "dot " + (sync.key() ? state : "");
+    syncError = state === "err" ? message : "";
+    if ($("syncDialog").open) renderSyncDialog();
+  }
+
+  // Refresh what's on screen when another device's changes arrive.
+  function onRemoteChanges(changed) {
+    if (lessons.length) {
+      fillLessonMenu();
+      lessonSelect.value = current ? current.id : FREE;
+      if (current) passBadge.classList.toggle("show", passBadge.classList.contains("show") || isDone(current.id));
+    }
+    for (const k of changed) {
+      if (!k.startsWith("ch-code-")) continue;
+      const codeKey = k.slice("ch-code-".length);
+      if (codeKey === activeKey) {
+        applyingRemote = true;
+        try { setCode(store.get(k) ?? ""); } finally { applyingRemote = false; }
+      } else {
+        delete states[codeKey];
+      }
+    }
+  }
+
+  // Sync codes look like HANGAR-7KQ2-M9XD-4TPR-B3NW (16 random characters).
+  function newSyncKey() {
+    const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";   // no 0/O or 1/I, to avoid mix-ups
+    let s = "";
+    for (const x of crypto.getRandomValues(new Uint8Array(16))) s += A[x % 32];
+    return "HANGAR-" + s.match(/.{4}/g).join("-");
+  }
+  function cleanSyncKey(text) {
+    let t = text.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (t.startsWith("HANGAR")) t = t.slice(6);
+    return t.length === 16 ? "HANGAR-" + t.match(/.{4}/g).join("-") : null;
+  }
+
+  function timeAgo(ms) {
+    const s = Math.round((Date.now() - ms) / 1000);
+    if (s < 10) return "just now";
+    if (s < 60) return s + " seconds ago";
+    if (s < 3600) return Math.round(s / 60) + " min ago";
+    return new Date(ms).toLocaleString();
+  }
+
+  function renderSyncDialog() {
+    const key = sync.key();
+    $("syncOff").hidden = !!key;
+    $("syncOn").hidden = !key;
+    $("syncMsg").textContent = "";
+    if (key) {
+      $("syncCode").textContent = key;
+      const last = parseInt(store.get("ch-sync-last") || "0", 10);
+      $("syncStatus").className = "sync-status" + (syncError ? " err" : "");
+      $("syncStatus").textContent = syncError
+        ? "Sync problem: " + syncError
+        : last ? "Last synced " + timeAgo(last) + "." : "Not synced yet.";
+    }
+  }
 
   // ---------- State ----------
   let lessons = [];
@@ -699,7 +919,14 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
   // ---------- Start up ----------
   (async () => {
     try {
-      lessons = await (await fetch("lessons/index.json", { cache: "no-cache" })).json();
+      setSyncState(sync.key() ? "busy" : "");
+      // Pull other devices' progress first (but don't wait more than 6 seconds for it).
+      const pulled = sync.key() ? Promise.race([sync.now(), new Promise((r) => setTimeout(r, 6000))]) : null;
+      const [list] = await Promise.all([
+        fetch("lessons/index.json", { cache: "no-cache" }).then((r) => r.json()),
+        pulled,
+      ]);
+      lessons = list;
       fillLessonMenu();
       const saved = store.get("ch-lesson");
       const first = saved === FREE || lessons.some((l) => l.id === saved) ? saved : lessons[0].id;
@@ -727,8 +954,75 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
     if ((e.ctrlKey || e.metaKey) && e.key === "Enter" && !view.hasFocus) { e.preventDefault(); run(); }
   });
 
+  // ---------- Sync triggers and the Sync window ----------
+  // Coming back to the page: fetch anything changed elsewhere. Leaving: send changes now.
+  document.addEventListener("visibilitychange", () => {
+    if (!sync.key()) return;
+    if (document.visibilityState === "visible") sync.now();
+    else if (sync.timer) sync.now({ keepalive: true });
+  });
+
+  $("syncBtn").addEventListener("click", () => { renderSyncDialog(); $("syncDialog").showModal(); });
+  $("syncClose").addEventListener("click", () => $("syncDialog").close());
+
+  $("syncCreate").addEventListener("click", async () => {
+    store.set("ch-sync-key", newSyncKey());
+    renderSyncDialog();
+    $("syncStatus").textContent = "Saving this device's progress…";
+    await sync.now();
+  });
+
+  $("syncJoin").addEventListener("click", async () => {
+    const key = cleanSyncKey($("syncInput").value);
+    if (!key) {
+      $("syncMsg").textContent = "That doesn't look like a sync code. It should look like HANGAR-XXXX-XXXX-XXXX-XXXX.";
+      return;
+    }
+    store.set("ch-sync-key", key);
+    $("syncMsg").textContent = "Connecting…";
+    // When joining, progress already saved under the code wins over this device's,
+    // so a fresh device doesn't overwrite real progress with "Lesson 1, step 1".
+    // Anything only this device has is still kept and uploaded.
+    const meta = readMeta();
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k.startsWith("ch-") && !LOCAL_ONLY.has(k)) meta[k] = 1;
+      }
+    } catch { /* storage unavailable */ }
+    writeMeta(meta);
+    const r = await sync.now();
+    if (r.ok) {
+      location.reload();   // reload so every lesson, step and piece of code reflects the merged progress
+    } else {
+      try { localStorage.removeItem("ch-sync-key"); } catch { /* storage unavailable */ }
+      setSyncState("");
+      renderSyncDialog();
+      $("syncMsg").textContent = "Couldn't connect: " + r.error;
+    }
+  });
+
+  $("syncNow").addEventListener("click", () => sync.now());
+
+  $("syncCopy").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(sync.key());
+      $("syncCopy").textContent = "Copied ✓";
+      setTimeout(() => ($("syncCopy").textContent = "Copy code"), 2000);
+    } catch {
+      $("syncMsg").textContent = "Couldn't copy automatically. Select the code and copy it by hand.";
+    }
+  });
+
+  $("syncOffBtn").addEventListener("click", () => {
+    if (!confirm("Turn off sync on this device? Your progress stays on this device, and your other devices keep syncing.")) return;
+    try { localStorage.removeItem("ch-sync-key"); localStorage.removeItem("ch-sync-last"); } catch { /* storage unavailable */ }
+    setSyncState("");
+    renderSyncDialog();
+  });
+
   // Expose for automated testing.
-  window.codeHangar = { view, setCode, getCode };
+  window.codeHangar = { view, setCode, getCode, sync };
 </script>
 </body>
 </html>

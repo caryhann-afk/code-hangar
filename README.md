@@ -26,7 +26,7 @@ What does the compiler do?
 ```
 
 - Lesson ids in `lessons/index.json` are permanent. Progress and saved code are stored under them, so changing an id resets that lesson.
-| `worker/worker.js` | Backup copy of the `code-hangar-run` Cloudflare Worker. It receives code from the page, sends it to the free Compiler Explorer (godbolt.org) API to compile and run, and returns the output. |
+| `worker/worker.js` | Copy of the `code-hangar-run` Cloudflare Worker. It compiles and runs code through the free Compiler Explorer (godbolt.org) API, and stores synced progress (`/sync`). |
 
 ## How running code works
 
@@ -42,6 +42,16 @@ Opening the Worker address in a browser runs a built-in test program. Add `?lang
 ## Updating the Worker
 
 The live Worker is edited in the Cloudflare dashboard, not deployed from this repo. After changing `worker/worker.js` here, paste it into **Workers & Pages → code-hangar-run → Edit code** and click **Deploy**.
+
+## Sync across devices
+
+The **☁ Sync** button keeps progress, saved code, and your place in each lesson the same on every device.
+
+- The first device creates a sync code (`HANGAR-XXXX-XXXX-XXXX-XXXX`). Other devices enter it to join.
+- Everything the site saves starts with `ch-` in the browser's localStorage. Each change is timestamped, and when two devices changed the same thing, the newer change wins.
+- A device joining with a code takes the saved progress first, so a fresh device never overwrites real progress.
+- Data is stored by the Worker (`/sync`) in a Cloudflare KV namespace bound as `SYNC`, under a SHA-256 hash of the sync code.
+- Sync runs when the page opens, about 2.5 seconds after a change, when you switch back to the tab, and when you leave it.
 
 ## Phones
 
