@@ -7,7 +7,8 @@ int main(void) {
 
     // 2. seconds gets total_seconds % 60
 
-    // 3. Display:  215 seconds is 3 minutes and 35 seconds
+    // 3. Print this, using all three variables:
+    //    "215 seconds is 3 minutes and 35 seconds"
 
     return 0;
 }

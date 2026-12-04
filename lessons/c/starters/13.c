@@ -1,7 +1,8 @@
 #include <stdio.h>
 
 void print_divider(void) {
-    // 1. Display ten dashes and a new line:  ----------
+    // 1. Print ten dashes and a new line:
+    //    "----------"
 }
 
 int main(void) {

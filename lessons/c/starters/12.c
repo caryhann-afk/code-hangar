@@ -9,7 +9,8 @@ int main(void) {
     //   if it is 0, stop the loop
     //   otherwise, add it to total
 
-    // After the loop, display:  Total: ___
+    // After the loop, print the total so it shows:
+    //    "Total: 45"
 
     return 0;
 }

@@ -7,8 +7,9 @@ typedef struct {
 } Player;
 
 void show(Player p) {
-    // 1. Display:  Nova: level 4, 53.0 HP
-    //    Pattern:  "%s: level %d, %.1f HP\n"
+    // 1. Print a line like:
+    //    "Nova: level 4, 53.0 HP"
+    //    (printf pattern:  "%s: level %d, %.1f HP\n")
 }
 
 int main(void) {

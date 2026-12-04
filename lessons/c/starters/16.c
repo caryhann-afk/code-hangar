@@ -6,8 +6,8 @@ int main(void) {
 
     // 2. Read it with  scanf("%15s", username);
 
-    // 3. Display:  Username gamer42 has 7 characters
-    //    (use %s for the username, %zu with strlen(username) for the length)
+    // 3. Print this, using %s for the username and %zu with strlen(username):
+    //    "Username gamer42 has 7 characters"
 
     return 0;
 }

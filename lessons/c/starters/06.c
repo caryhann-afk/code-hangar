@@ -5,7 +5,8 @@ int main(void) {
 
     // 2. Read both with one scanf (remember the &)
 
-    // 3. Display:  Total slices: ___   (pizzas * slices)
+    // 3. Print the total (pizzas * slices) so it shows:
+    //    "Total slices: 32"
 
     return 0;
 }

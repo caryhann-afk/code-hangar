@@ -7,10 +7,10 @@ int main(void) {
 
     // 3. A char called grade, holding 'A'
 
-    // 4. Display all three:
-    //    Lives: 3
-    //    Height: 5.9 feet
-    //    Grade: A
+    // 4. Print all three, one per line:
+    //    "Lives: 3"
+    //    "Height: 5.9 feet"
+    //    "Grade: A"
 
     return 0;
 }
