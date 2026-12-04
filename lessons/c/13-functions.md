@@ -91,6 +91,26 @@ What happens when the compiler reaches the definition of print_divider, above ma
 
 ---
 
+## Try it: your own function ▶
+
+Change what `cheer` displays, then call it a few more times from `main`.
+
+```try
+#include <stdio.h>
+
+void cheer(void) {
+    printf("Let's go!\n");
+}
+
+int main(void) {
+    cheer();
+    cheer();
+    return 0;
+}
+```
+
+---
+
 ## Why bother?
 
 - **Write once, use everywhere.** Want the divider to be `==========` instead? Change it in one spot, and every use updates.
@@ -108,6 +128,65 @@ You call the same function 3 times, and it displays one line each time. How many
 - 0, functions can't display anything
 - It depends on the function's name
 ? Right! Every call runs the function's steps again, so three calls give you three lines.
+```
+
+---
+
+## Predict it 🔮
+
+Follow the program as it jumps in and out of the function.
+
+```predict
+#include <stdio.h>
+
+void say_hi(void) {
+    printf("Hi!\n");
+}
+
+int main(void) {
+    say_hi();
+    printf("Middle\n");
+    say_hi();
+    return 0;
+}
+===
+Hi!
+Middle
+Hi!
+```
+
+---
+
+## Find the bug 🐛
+
+This compiles, but the function never actually runs. Why?
+
+```bug
+void say_hi(void) {
+    printf("Hi!\n");
+}
+int main(void) {
+!    say_hi;
+    return 0;
+}
+? To call a function you need the parentheses: say_hi(); Without them, the name just sits there and nothing runs.
+```
+
+---
+
+## Put it in order 🧩
+
+The function has to be defined before `main` uses it.
+
+```order
+#include <stdio.h>
+void beep(void) {
+    printf("Beep!\n");
+}
+int main(void) {
+    beep();
+    return 0;
+}
 ```
 
 ---
@@ -141,5 +220,14 @@ New words:
 - **Define:** write the function's steps. This doesn't run it.
 - **Call:** run a function, like `print_divider();`.
 - **`void`:** "nothing." No answer handed back, or no information needed.
+
+Match them up:
+
+```match
+function = A named chunk of code you can run by name
+define = Write a function's steps
+call = Run a function, like beep();
+void = Nothing: no answer handed back
+```
 
 **Next up:** giving functions information, and getting answers back.

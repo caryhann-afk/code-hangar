@@ -136,6 +136,22 @@ World
 
 ---
 
+## Try it: the newline ▶
+
+Here's code with no `\n` at all. Run it and see what happens. Then add `\n` inside the quotes (right before the closing `"`) and run it again.
+
+```try
+#include <stdio.h>
+
+int main(void) {
+    printf("Hello");
+    printf("World");
+    return 0;
+}
+```
+
+---
+
 ## Line 5: reporting back
 
 ```c
@@ -159,6 +175,41 @@ What would this display?  printf("Ready\n"); printf("Set\n");
 - Nothing, because there's an error
 - \nReady\nSet
 ? Nice! Each printf ends with \n, so each word gets its own line. The \n itself never shows up.
+```
+
+---
+
+## Predict it 🔮
+
+Watch where the `\n`s are... and where they aren't.
+
+```predict
+#include <stdio.h>
+
+int main(void) {
+    printf("A\n");
+    printf("B");
+    printf("C\n");
+    return 0;
+}
+===
+A
+BC
+```
+
+---
+
+## Fill in the blanks ✏️
+
+Type the missing pieces to finish the program.
+
+```blanks
+#[[include]] <stdio.h>
+
+int [[main]](void) {
+    printf("I can code!\n")[[;]]
+    return [[0]];
+}
 ```
 
 ---
@@ -204,5 +255,16 @@ New words:
 - **Semicolon `;`:** ends an instruction.
 - **`\n`:** starts a new line in the output.
 - **Exit code:** the number `main` reports back. 0 means all good.
+
+Match each piece to its job:
+
+```match
+#include = Grabs a toolbox of ready-made code
+main = Where every C program starts
+{ } = Mark where a function starts and ends
+; = Ends an instruction
+\n = Starts a new line in the output
+return 0 = Reports back "everything went fine"
+```
 
 **Next up:** reading error messages like a pro.

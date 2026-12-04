@@ -90,6 +90,25 @@ printf("%d\n", coins);  // 25: coins itself changed!
 
 ---
 
+## Try it: pointer playground ▶
+
+Run it, then change `*p = 99;` to a different number. Notice `coins` changes even though the code never says `coins =` after the start.
+
+```try
+#include <stdio.h>
+
+int main(void) {
+    int coins = 40;
+    int *p = &coins;
+    printf("coins = %d, *p = %d\n", coins, *p);
+    *p = 99;
+    printf("coins = %d, *p = %d\n", coins, *p);
+    return 0;
+}
+```
+
+---
+
 ## The * symbol has two jobs
 
 This confuses everyone, so here it is plainly:
@@ -133,6 +152,52 @@ And strings don't need `&` because an array's name already works like the addres
 
 ---
 
+## Predict it 🔮
+
+Follow the pointer.
+
+```predict
+#include <stdio.h>
+
+int main(void) {
+    int x = 10;
+    int *p = &x;
+    *p = *p + 5;
+    x = x * 2;
+    printf("%d %d\n", x, *p);
+    return 0;
+}
+===
+30 30
+```
+
+---
+
+## Fill in the blanks ✏️
+
+Make `p` point to `score`, then use it to set score to 99.
+
+```blanks
+int score = 0;
+int *p = [[&]]score;
+[[*]]p = 99;
+```
+
+---
+
+## Find the bug 🐛
+
+The compiler warns about one of these lines. Which one?
+
+```bug
+int lives = 3;
+!int *p = lives;
+*p = 5;
+? A pointer needs an address, so it should be int *p = &lives; Without the &, p gets the number 3 instead of a location.
+```
+
+---
+
 ## Exercise
 
 The starter code has a `coins` variable and a pointer `p` pointing to it. **Without** writing `coins =` anywhere, use only the pointer to spend 15 coins, so the output is exactly:
@@ -159,5 +224,14 @@ New words:
 - **`&x`:** the address of x.
 - **Pointer:** a variable that holds an address, declared like `int *p`.
 - **Dereference, `*p`:** follow the pointer to read or change the value there.
+
+Match them up:
+
+```match
+address = Where a variable lives in memory
+&x = The address of x
+int *p = Declares p as a pointer
+*p = The value at the address in p
+```
 
 **Next up:** using pointers to let a function change your variables.

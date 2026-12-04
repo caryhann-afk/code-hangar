@@ -116,6 +116,78 @@ With score = 85, what does this display?  if (score > 100) { printf("Winner\n");
 
 ---
 
+## Try it: change the condition ▶
+
+Change `age` to different numbers, or change `>=` to `>`, and see which message shows up.
+
+```try
+#include <stdio.h>
+
+int main(void) {
+    int age = 13;
+    if (age >= 13) {
+        printf("You're a teen!\n");
+    } else {
+        printf("Not a teen yet\n");
+    }
+    return 0;
+}
+```
+
+---
+
+## Predict it 🔮
+
+Trace which branch runs.
+
+```predict
+#include <stdio.h>
+
+int main(void) {
+    int lives = 0;
+    if (lives == 0) {
+        printf("Game over\n");
+    } else {
+        printf("Keep going\n");
+    }
+    printf("Thanks for playing\n");
+    return 0;
+}
+===
+Game over
+Thanks for playing
+```
+
+---
+
+## Find the bug 🐛
+
+This compiles, but it always says "Game over," even with 3 lives. Why?
+
+```bug
+int lives = 3;
+!if (lives = 0) {
+    printf("Game over\n");
+}
+? One = puts 0 into lives instead of comparing. Use == to ask "is lives equal to 0?"
+```
+
+---
+
+## Put it in order 🧩
+
+Build an if / else that checks the battery.
+
+```order
+if (battery < 20) {
+    printf("Low battery!\n");
+} else {
+    printf("Battery OK\n");
+}
+```
+
+---
+
 ## Exercise: battery check 🔋
 
 Write a program that reads your phone's battery percentage and decides what to say:
@@ -148,5 +220,15 @@ New words:
 - **`if`:** runs a block only when its condition is true.
 - **`else`:** runs when the condition is false.
 - **`==` vs `=`:** two equals signs compare, one assigns.
+
+Match them up:
+
+```match
+if = Runs code only when a condition is true
+else = Runs when the condition is false
+== = Asks "are these equal?"
+!= = Asks "are these different?"
+>= = Greater than or equal to
+```
 
 **Next up:** more than two choices, and combining conditions.

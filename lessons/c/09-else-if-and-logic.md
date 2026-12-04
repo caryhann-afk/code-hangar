@@ -53,6 +53,32 @@ With temp = 5, what does this display?  if (temp < 0) { printf("Freezing\n"); } 
 
 ---
 
+## Predict it 🔮
+
+Which branch wins?
+
+```predict
+#include <stdio.h>
+
+int main(void) {
+    int score = 72;
+    if (score >= 90) {
+        printf("A\n");
+    } else if (score >= 80) {
+        printf("B\n");
+    } else if (score >= 70) {
+        printf("C\n");
+    } else {
+        printf("Keep practicing\n");
+    }
+    return 0;
+}
+===
+C
+```
+
+---
+
 ## Combining conditions: and, or, not
 
 Sometimes one question isn't enough. C has three **logical operators**:
@@ -112,6 +138,59 @@ With day = 7, is (day == 6 || day == 7) true?
 
 ---
 
+## Try it: and & or ▶
+
+Change `height` and `has_ticket` and see when you're allowed on the ride.
+
+```try
+#include <stdio.h>
+
+int main(void) {
+    int height = 50;
+    int has_ticket = 1;
+    if (height >= 48 && has_ticket == 1) {
+        printf("Enjoy the ride!\n");
+    } else {
+        printf("Sorry, not today\n");
+    }
+    return 0;
+}
+```
+
+---
+
+## Fill in the blanks ✏️
+
+It's the weekend if the day is 6 **or** 7. You're allowed in if you're 13 or older **and** have permission.
+
+```blanks
+if (day == 6 [[||]] day == 7) {
+    printf("Weekend!\n");
+}
+if (age >= 13 [[&&]] permission == 1) {
+    printf("Come on in\n");
+}
+```
+
+---
+
+## Find the bug 🐛
+
+Someone who knows another language wrote this. One line isn't C.
+
+```bug
+if (score >= 90) {
+    printf("A\n");
+!} elif (score >= 80) {
+    printf("B\n");
+} else {
+    printf("Keep practicing\n");
+}
+? C spells it else if (two words). elif is how Python says it.
+```
+
+---
+
 ## Exercise: grade calculator 📝
 
 Write a program that reads a test score and displays the letter grade:
@@ -144,5 +223,14 @@ New words:
 - **`&&` (and):** true only when both sides are true.
 - **`||` (or):** true when at least one side is true.
 - **`!` (not):** flips true and false.
+
+Match them up:
+
+```match
+else if = Checks another condition when the ones above were false
+&& = True only when both sides are true
+|| = True when at least one side is true
+! = Flips true and false
+```
 
 **Next up, Module 4:** loops, which repeat code so you don't have to copy and paste.

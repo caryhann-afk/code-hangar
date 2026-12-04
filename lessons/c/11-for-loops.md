@@ -90,6 +90,25 @@ Always start the total at 0. A variable you forget to set starts with random lef
 
 ---
 
+## Try it: running total ▶
+
+This adds up 1 through 5. Change the 5 to 100 and see how fast the computer does it.
+
+```try
+#include <stdio.h>
+
+int main(void) {
+    int total = 0;
+    for (int i = 1; i <= 5; i++) {
+        total += i;
+    }
+    printf("Total: %d\n", total);
+    return 0;
+}
+```
+
+---
+
 ## Counting by other steps
 
 The step doesn't have to be `i++`:
@@ -115,6 +134,51 @@ What's in total afterward?  int total = 0; for (int i = 1; i <= 3; i++) { total 
 - 3
 - 18
 ? Correct! It adds 1×2, then 2×2, then 3×2: 2 + 4 + 6 = 12.
+```
+
+---
+
+## Predict it 🔮
+
+Look closely at the start, the condition, and the step.
+
+```predict
+#include <stdio.h>
+
+int main(void) {
+    for (int i = 2; i <= 8; i += 2) {
+        printf("%d ", i);
+    }
+    printf("\n");
+    return 0;
+}
+===
+2 4 6 8
+```
+
+---
+
+## Fill in the blanks ✏️
+
+Make the loop count from 1 up to 5.
+
+```blanks
+for (int i = [[1]]; i [[<=]] 5; i[[++]]) {
+    printf("%d\n", i);
+}
+```
+
+---
+
+## Find the bug 🐛
+
+This loop won't compile. What's wrong?
+
+```bug
+!for (int i = 1, i <= 5, i++) {
+    printf("%d\n", i);
+}
+? The three parts of a for loop are separated by semicolons, not commas: for (int i = 1; i <= 5; i++)
 ```
 
 ---
@@ -149,5 +213,14 @@ New words:
 - **`for` loop:** a loop with start, condition, and step on one line.
 - **Counter:** the variable that changes each trip, often named `i`.
 - **Running total:** a variable that starts at 0 and gets added to each trip.
+
+Match the parts of a for loop:
+
+```match
+int i = 1 = The start: runs once at the beginning
+i <= 5 = The condition: keep going while true
+i++ = The step: runs after each trip
+total = 0 = Starting a running total
+```
 
 **Next up:** stopping a loop early, and adding up a list of numbers.

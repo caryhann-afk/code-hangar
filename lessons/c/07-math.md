@@ -75,6 +75,27 @@ What is 23 % 4?
 
 ---
 
+## Predict it 🔮
+
+Division and remainder, side by side.
+
+```predict
+#include <stdio.h>
+
+int main(void) {
+    printf("%d %d\n", 17 / 5, 17 % 5);
+    printf("%d\n", 2 + 3 * 4);
+    printf("%d\n", (2 + 3) * 4);
+    return 0;
+}
+===
+3 2
+14
+20
+```
+
+---
+
 ## Shortcuts for updating a variable
 
 Changing a variable based on its own value happens so often that C has shortcuts:
@@ -99,6 +120,36 @@ What's in x after:  int x = 10;  x += 4;  x++;
 * 15
 - 11
 ? Correct! x += 4 makes it 14, then x++ adds one more: 15.
+```
+
+---
+
+## Try it: even or odd? ▶
+
+A number is even when `number % 2` is 0. Change `n` to different numbers and see the remainder.
+
+```try
+#include <stdio.h>
+
+int main(void) {
+    int n = 7;
+    printf("%d %% 2 = %d\n", n, n % 2);
+    printf("%d / 2 = %d\n", n, n / 2);
+    return 0;
+}
+```
+
+(Inside `printf`'s quotes, `%%` displays a single `%` sign.)
+
+---
+
+## Fill in the blanks ✏️
+
+Turn 135 seconds into minutes and seconds.
+
+```blanks
+int minutes = 135 [[/]] 60;
+int seconds = 135 [[%]] 60;
 ```
 
 ---
@@ -128,5 +179,15 @@ New words:
 - **Operators:** `+ - * /` and `%` for remainder.
 - **Order of operations:** `*` `/` `%` before `+` `-`. Parentheses go first.
 - **Shortcuts:** `+=`, `-=`, `++` (add one), `--` (subtract one).
+
+Match them up:
+
+```match
+% = Remainder after dividing
+/ = Divide (whole numbers drop the remainder)
+* = Multiply
+++ = Add one
++= = Add to a variable's current value
+```
 
 **Next up:** making decisions with `if`.

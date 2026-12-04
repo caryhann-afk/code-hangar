@@ -76,6 +76,28 @@ Most C code uses this style.
 
 ---
 
+## Try it: make a player ▶
+
+Change the name, level, and health. Then try giving the player some damage: `hero.health = hero.health - 20;`
+
+```try
+#include <stdio.h>
+
+typedef struct {
+    char name[10];
+    int level;
+    double health;
+} Player;
+
+int main(void) {
+    Player hero = {"Nova", 4, 53.0};
+    printf("%s is level %d with %.1f HP\n", hero.name, hero.level, hero.health);
+    return 0;
+}
+```
+
+---
+
 ## Arrays of structs
 
 A team is just an array of players:
@@ -124,6 +146,60 @@ In a function with parameter Player *p (a pointer), how do you read the health f
 
 ---
 
+## Predict it 🔮
+
+Fields fill in order. Then one changes.
+
+```predict
+#include <stdio.h>
+
+typedef struct {
+    char name[10];
+    int level;
+    double health;
+} Player;
+
+int main(void) {
+    Player p = {"Zed", 7, 99.5};
+    p.level = p.level + 1;
+    printf("%s %d\n", p.name, p.level);
+    printf("%.1f\n", p.health);
+    return 0;
+}
+===
+Zed 8
+99.5
+```
+
+---
+
+## Fill in the blanks ✏️
+
+Use a dot for a struct, and an arrow for a pointer to a struct.
+
+```blanks
+Player hero = {"Nova", 4, 53.0};
+Player *p = &hero;
+printf("%d\n", hero[[.]]level);
+printf("%.1f\n", p[[->]]health);
+```
+
+---
+
+## Find the bug 🐛
+
+This struct definition won't compile. Which line?
+
+```bug
+struct Player {
+    char name[10];
+    int level;
+!}
+? The closing brace of a struct definition needs a semicolon after it: };
+```
+
+---
+
 ## Exercise: team roster
 
 The starter code defines a `Player` type and a team of two. Write the `show` function and call it for each player, so the output is exactly:
@@ -153,5 +229,15 @@ You finished the entire C track. Seriously, look how far you've come:
 - structs
 
 That's the foundation every C program is built on, and most of it carries straight over to C++ and other languages. You're a programmer now. 🎉
+
+One last match for the whole C track:
+
+```match
+struct = Bundles related values into one thing
+field = One value inside a struct
+. = Reaches a field, like hero.level
+-> = Reaches a field through a pointer
+typedef = Gives a type a shorter name
+```
 
 **Next up:** the C++ track, which builds on everything here.

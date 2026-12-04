@@ -74,6 +74,24 @@ The loop runs with `i` = 0, 1, 2, 3, 4, which hits every index exactly. Notice t
 
 ---
 
+## Try it: array playground ▶
+
+Change the numbers, change an item with `nums[2] = 99;`, or add up the whole array.
+
+```try
+#include <stdio.h>
+
+int main(void) {
+    int nums[5] = {4, 8, 15, 16, 23};
+    for (int i = 0; i < 5; i++) {
+        printf("nums[%d] = %d\n", i, nums[i]);
+    }
+    return 0;
+}
+```
+
+---
+
 ## Going past the end ⚠️
 
 C does **not** stop you from using an index that doesn't exist:
@@ -120,6 +138,54 @@ For an array declared as int nums[10], what's the last valid index?
 
 ---
 
+## Predict it 🔮
+
+Remember: counting starts at 0.
+
+```predict
+#include <stdio.h>
+
+int main(void) {
+    int a[4] = {5, 10, 15, 20};
+    a[1] = a[0] + a[3];
+    printf("%d %d\n", a[0], a[3]);
+    printf("%d\n", a[1]);
+    return 0;
+}
+===
+5 20
+25
+```
+
+---
+
+## Find the bug 🐛
+
+The array has 5 items. One line makes the loop go one step too far.
+
+```bug
+int scores[5] = {10, 20, 30, 40, 50};
+!for (int i = 0; i <= 5; i++) {
+    printf("%d\n", scores[i]);
+}
+? With <= 5 the loop also uses scores[5], which is past the end. An array of 5 has indexes 0 to 4, so use i < 5.
+```
+
+---
+
+## Fill in the blanks ✏️
+
+Add up every item in the array.
+
+```blanks
+int total = 0;
+for (int i = 0; i < 5; i++) {
+    total [[+=]] nums[ [[i]] ];
+}
+```
+
+---
+
 ## Exercise: high score 🏆
 
 The starter code has an array of five game scores. Find the highest and display exactly:
@@ -146,5 +212,15 @@ New words:
 - **Array:** a fixed-size row of values of the same type, under one name.
 - **Index:** a position in the array, in square brackets. **Starts at 0.**
 - **Out of bounds:** using an index past the end. C won't stop you, so be careful.
+
+Match them up:
+
+```match
+array = A row of values under one name
+index = A position number in square brackets
+nums[0] = The first item
+nums[4] = The last item in an array of 5
+out of bounds = Using an index past the end
+```
 
 **Next up:** strings, which are arrays of letters.

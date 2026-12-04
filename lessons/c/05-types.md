@@ -91,6 +91,24 @@ Which line correctly stores a price of 12.75?
 
 ---
 
+## Try it: decimals ▶
+
+Play with the number of decimal places: try `%.0f`, `%.3f`, and plain `%f`.
+
+```try
+#include <stdio.h>
+
+int main(void) {
+    double price = 4.99;
+    char grade = 'A';
+    printf("Price: %.2f\n", price);
+    printf("Grade: %c\n", grade);
+    return 0;
+}
+```
+
+---
+
 ## Matching placeholders to types
 
 The placeholder has to match the variable's type:
@@ -139,6 +157,41 @@ What does this display?  printf("%d\n", 9 / 2);
 
 ---
 
+## Predict it 🔮
+
+Remember the trap with whole-number division.
+
+```predict
+#include <stdio.h>
+
+int main(void) {
+    printf("%d\n", 7 / 2);
+    printf("%.1f\n", 7.0 / 2);
+    return 0;
+}
+===
+3
+3.5
+```
+
+---
+
+## Find the bug 🐛
+
+One line uses the wrong placeholder for its variable's type.
+
+```bug
+double price = 4.99;
+int lives = 3;
+char grade = 'B';
+!printf("Price: %d\n", price);
+printf("Lives: %d\n", lives);
+printf("Grade: %c\n", grade);
+? price is a double, so it needs %f (like %.2f), not %d. With %d you'd get garbage.
+```
+
+---
+
 ## Exercise
 
 Create three variables and display them so the output is exactly:
@@ -165,5 +218,15 @@ New words:
 - **`double`:** a number with a decimal point. Placeholder `%f`, or `%.1f` for one decimal place.
 - **`char`:** one character in single quotes, like `'A'`. Placeholder `%c`.
 - **Whole-number division:** `int / int` drops the remainder. Use a `double` to keep it.
+
+Match each type or placeholder to what it's for:
+
+```match
+int = Whole numbers like 3 or -40
+double = Numbers with a decimal point like 5.9
+char = One single character like 'A'
+%f = Placeholder for a double
+%c = Placeholder for a char
+```
 
 **Next up:** letting the user type numbers into your program.

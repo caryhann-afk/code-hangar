@@ -107,6 +107,65 @@ The input box has: 7 12. The program runs scanf("%d %d", &a, &b);  What's in b?
 
 ---
 
+## Try it: input ▶
+
+This program reads two numbers and adds them. The input `4 8` is already set. Try changing the `+` to `-` or `*` and run it again.
+
+```try input=4 8
+#include <stdio.h>
+
+int main(void) {
+    int a;
+    int b;
+    scanf("%d %d", &a, &b);
+    printf("%d + %d = %d\n", a, b, a + b);
+    return 0;
+}
+```
+
+---
+
+## Fill in the blanks ✏️
+
+Read a number into `age`, then display it.
+
+```blanks
+int age;
+[[scanf]]("%d", [[&age]]);
+printf("You are %d\n", [[age]]);
+```
+
+---
+
+## Find the bug 🐛
+
+This compiles, but the program can't store what the user types. Which line is wrong?
+
+```bug
+int score;
+!scanf("%d", score);
+printf("Score: %d\n", score);
+? scanf needs the location of the variable: &score. Without the &, it has no idea where to put the number.
+```
+
+---
+
+## Put it in order 🧩
+
+Arrange the lines so the program reads a number and then displays it.
+
+```order
+#include <stdio.h>
+int main(void) {
+    int number;
+    scanf("%d", &number);
+    printf("You typed %d\n", number);
+    return 0;
+}
+```
+
+---
+
 ## Exercise: pizza calculator 🍕
 
 Write a program that reads how many pizzas you ordered and how many slices each one has, then displays the total slices.
@@ -137,5 +196,15 @@ New words:
 - **`scanf`:** reads typed values into variables, like `scanf("%d", &age);`.
 - **`&`:** "the location of." `scanf` needs it before each variable.
 - **`%lf`:** reads a `double` with `scanf`.
+
+Match them up:
+
+```match
+scanf = Reads values the user typed
+printf = Displays output
+& = "The location of" a variable
+%lf = Reads a double with scanf
+input = Values going into the program
+```
 
 **Next up, Module 3:** math, and making decisions with `if`.

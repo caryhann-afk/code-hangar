@@ -71,6 +71,36 @@ This is exactly what `scanf` does with `&`.
 
 ---
 
+## Predict it 🔮
+
+Does the function change x or not?
+
+```predict
+#include <stdio.h>
+
+void change(int n) {
+    n = 99;
+}
+
+void really_change(int *n) {
+    *n = 99;
+}
+
+int main(void) {
+    int x = 5;
+    change(x);
+    printf("%d\n", x);
+    really_change(&x);
+    printf("%d\n", x);
+    return 0;
+}
+===
+5
+99
+```
+
+---
+
 ## The swap problem
 
 A classic puzzle: swap the values of two variables.
@@ -118,6 +148,57 @@ Which call correctly uses void swap(int *x, int *y) on variables a and b?
 
 ---
 
+## Try it: add coins ▶
+
+This function adds coins through a pointer. Try making a `spend` function that subtracts instead.
+
+```try
+#include <stdio.h>
+
+void add_coins(int *coins, int amount) {
+    *coins = *coins + amount;
+}
+
+int main(void) {
+    int wallet = 30;
+    add_coins(&wallet, 10);
+    add_coins(&wallet, 5);
+    printf("Wallet: %d\n", wallet);
+    return 0;
+}
+```
+
+---
+
+## Put it in order 🧩
+
+Arrange the lines of the swap function. Think about the three cups!
+
+```order
+void swap(int *x, int *y) {
+    int temp = *x;
+    *x = *y;
+    *y = temp;
+}
+```
+
+---
+
+## Find the bug 🐛
+
+This swap ends up with both variables holding the same value. Which line is wrong?
+
+```bug
+void swap(int *x, int *y) {
+    int temp = *x;
+    *x = *y;
+!    *y = *x;
+}
+? By then *x has already been overwritten. The last line should use the saved copy: *y = temp;
+```
+
+---
+
 ## Exercise: write swap
 
 The starter code has `a = 4` and `b = 9`, and calls `swap(&a, &b)`. Fill in the `swap` function so the output is exactly:
@@ -144,5 +225,14 @@ New words:
 - **Pass by value:** the function gets a copy. Changes don't affect the original.
 - **Pass a pointer:** the function gets the address and can change the original with `*`.
 - **Swap:** trade two values using a temporary variable.
+
+Match them up:
+
+```match
+pass by value = The function gets a copy
+pass a pointer = The function can change the original
+temp = A spare spot that holds a value during a swap
+&a = Passes the address of a
+```
 
 **Next up, Module 8:** asking for memory while the program is running.

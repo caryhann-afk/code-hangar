@@ -101,6 +101,68 @@
   .streak-num { font-size: 18px; font-weight: 700; }
   .streak.on .streak-num { color: var(--accent); }
   .streak-sub { color: var(--muted); font-size: 14px; }
+  .streak > div:nth-child(2) { flex: 1; }
+  .star-total { display: flex; flex-direction: column; align-items: center; line-height: 1.1; }
+  .star-total span { font-size: 22px; }
+  .star-total b { font-size: 18px; }
+  .star-total small { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; }
+
+  /* Activities inside lessons */
+  .act { border: 1px solid var(--line); border-left: 3px solid #5aa9ff; border-radius: 8px; background: var(--panel); margin: 4px 0 18px; overflow: hidden; }
+  .act-head { display: flex; justify-content: space-between; padding: 8px 14px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #8cc4ff; background: rgba(90, 169, 255, 0.08); }
+  .act-body { padding: 12px 14px 14px; }
+  .act-q { margin: 0 0 10px !important; font-weight: 600; }
+  .act-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .act-row button { padding: 8px 14px; }
+  .act button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+  #lessonPane .act pre.act-code { margin: 0 0 10px; background: var(--bg); }
+  .mini-editor { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .mini-editor .cm-editor { font-size: 14px; max-height: 340px; }
+  .mini-editor .cm-scroller { font-family: var(--mono); }
+  #lessonPane pre.mini-out { margin: 10px 0 0; background: var(--bg); white-space: pre-wrap; font-family: var(--mono); font-size: 14px; }
+  #lessonPane pre.mini-out.ok { border-color: var(--ok); }
+  #lessonPane pre.mini-out.bad { border-color: var(--err); color: #f6c1bb; }
+  .predict-in { width: 100%; resize: vertical; font-family: var(--mono); font-size: 16px; padding: 8px 10px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px; }
+  .act .feedback { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 6px; font-size: 15px; white-space: pre-wrap; }
+  .act .feedback.show { display: block; }
+  .act .feedback.right { background: rgba(76, 195, 138, 0.12); color: #bfeed6; }
+  .act .feedback.wrong { background: rgba(242, 104, 92, 0.10); color: #f6c1bb; }
+  .blanks-code { line-height: 2.1 !important; }
+  input.blank { font-family: var(--mono); font-size: 15px; padding: 1px 4px; background: var(--panel-2); color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; text-align: center; }
+  input.blank:focus { outline: 2px solid var(--accent); }
+  input.blank.right { border-color: var(--ok); color: var(--ok); }
+  input.blank.wrong { border-color: var(--err); color: var(--err); }
+  .order-list { list-style: none; padding: 0 !important; margin: 0 !important; }
+  .order-list li { display: flex; align-items: center; gap: 8px; padding: 6px 8px; margin: 0 0 6px !important; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+  .order-list li.right { border-color: var(--ok); }
+  .order-list li.wrong { border-color: var(--err); }
+  .order-list code { flex: 1; min-width: 0; white-space: pre; overflow-x: auto; background: none !important; border: 0 !important; }
+  .moves { display: flex; gap: 4px; }
+  .moves button { padding: 6px 10px; font-size: 13px; }
+  .moves button:disabled { opacity: 0.3; }
+  .bug-lines { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 4px 0; }
+  .bug-line { display: flex; gap: 10px; width: 100%; text-align: left; border: 0; border-radius: 0; background: none; padding: 5px 10px; font-family: var(--mono); font-size: 14px; }
+  .bug-line .ln { color: var(--muted); min-width: 1.5em; text-align: right; }
+  .bug-line code { white-space: pre; background: none !important; border: 0 !important; padding: 0 !important; }
+  .bug-line:hover:not(:disabled) { background: var(--panel-2); }
+  .bug-line.right { background: rgba(76, 195, 138, 0.18); }
+  .bug-line.wrong { background: rgba(242, 104, 92, 0.15); }
+  .bug-line:disabled { cursor: default; color: var(--text); }
+  .match-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; }
+  .match-col { display: flex; flex-direction: column; gap: 8px; }
+  .match-col button { text-align: left; padding: 9px 10px; font-size: 14px; line-height: 1.35; min-height: 44px; }
+  .match-col button.sel { border-color: var(--accent); background: rgba(242, 163, 58, 0.12); }
+  .match-col button.right { border-color: var(--ok); background: rgba(76, 195, 138, 0.12); color: var(--text); }
+  .match-col button.wrong { border-color: var(--err); }
+  .match-col code { background: none !important; border: 0 !important; padding: 0 !important; }
+  .toast {
+    position: fixed; left: 50%; top: 18%; transform: translateX(-50%); z-index: 1001;
+    background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: 18px;
+    padding: 8px 18px; border-radius: 999px; box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+    animation: pop 1.6s ease forwards; pointer-events: none;
+  }
+  @keyframes pop { 0% { opacity: 0; transform: translate(-50%, 10px) scale(0.8); } 15% { opacity: 1; transform: translate(-50%, 0) scale(1.05); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -16px); } }
+
   canvas.confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 1000; }
   .home-actions button { padding: 10px 14px; }
   .controls { display: flex; align-items: center; gap: 8px; }
@@ -378,6 +440,8 @@
     #symbolBar { display: flex; }
 
     #stdin { font-size: 16px; height: 70px; }   /* 16px stops iPhone zooming in */
+    #lessonPane .act pre.act-code code, .bug-line, .order-list code { font-size: 12.5px; }
+    .act-body { padding: 10px 10px 12px; }
 
     #tabBar {
       display: flex;
@@ -868,13 +932,20 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
   let steps = [];
   let stepIndex = 0;
 
-  // ```quiz blocks: first line is the question, "* " marks the right answer,
-  // "- " marks wrong answers, and "? " is the explanation shown after answering.
+  // Interactive blocks in lesson Markdown (see README "Writing lessons"):
+  //   quiz, try, predict, blanks, order, bug, match
+  // Each becomes a placeholder <div class="act"> that mountActivities() brings to life.
+  const ACTIVITIES = ["try", "predict", "blanks", "order", "bug", "match"];
   marked.use({
     renderer: {
       code(code, lang) {
         const text = typeof code === "object" ? code.text : code;
-        const language = typeof code === "object" ? code.lang : lang;
+        const info = ((typeof code === "object" ? code.lang : lang) || "").trim();
+        const language = info.split(/\s+/)[0];
+        if (ACTIVITIES.includes(language)) {
+          const extra = info.slice(language.length).trim();
+          return `<div class="act act-${language}" data-kind="${language}" data-extra="${encodeURIComponent(extra)}" data-src="${encodeURIComponent(text)}"></div>`;
+        }
         if (language !== "quiz") return false;
         const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);
         const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -885,7 +956,7 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
           else if (l.startsWith("? ")) why = l.slice(2);
           else q += (q ? " " : "") + l;
         }
-        return `<div class="quiz"><p class="q">${esc(q)}</p>${choices}<div class="feedback" data-why="${esc(why)}"></div></div>`;
+        return `<div class="quiz" data-src="${encodeURIComponent(text)}"><p class="q">${esc(q)}</p>${choices}<div class="feedback" data-why="${esc(why)}"></div></div>`;
       },
     },
   });
@@ -963,6 +1034,278 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
     return { count: n, today: start === 0 };
   }
 
+  // ---------- Activities ----------
+  const escHtml = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const hash = (t) => { let h = 5381; for (const c of t) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return h.toString(36); };
+  const shuffled = (list) => {
+    const a = list.slice();
+    for (let n = 0; n < 6; n++) {
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      if (a.some((x, i) => x !== list[i]) || a.length < 2) break;
+    }
+    return a;
+  };
+  let inlineEditors = [];
+
+  // Stars: one per activity, earned the first time you get it right.
+  // Each is its own saved item (ch-star-...), so stars from two devices never overwrite each other.
+  function starKey(el) {
+    return "ch-star-" + (current ? current.id : "free") + "-" + hash(decodeURIComponent(el.dataset.src || ""));
+  }
+  function starCount() {
+    let n = 0;
+    try { for (let i = 0; i < localStorage.length; i++) if (localStorage.key(i).startsWith("ch-star-")) n++; } catch { /* storage unavailable */ }
+    return n;
+  }
+  function award(el) {
+    markActive();
+    const key = starKey(el);
+    if (store.get(key) === "1") return;
+    store.set(key, "1");
+    toast("+1 ⭐");
+  }
+  function toast(text) {
+    const t = document.createElement("div");
+    t.className = "toast";
+    t.textContent = text;
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 1600);
+  }
+  function feedback(box, ok, text) {
+    box.className = "feedback show " + (ok ? "right" : "wrong");
+    box.textContent = text;
+  }
+
+  async function runCode(language, source, stdin) {
+    const res = await fetch(RUN_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ language, source, stdin }),
+    });
+    return res.json();
+  }
+  function describeRun(r) {
+    if (r.error) return { ok: false, text: r.error };
+    if (!r.compiled) return { ok: false, text: stripColors(r.compilerOutput || "The compiler reported an error.") };
+    let text = (r.stdout || "") + (r.stderr ? "\n" + r.stderr : "");
+    if (!text.trim()) text = "(Nothing was printed.)";
+    return { ok: r.exitCode === 0, text: stripColors(text) };
+  }
+
+  function mountActivities(root) {
+    inlineEditors.forEach((v) => v.destroy());
+    inlineEditors = [];
+    root.querySelectorAll(".act").forEach((el) => {
+      const src = decodeURIComponent(el.dataset.src).replace(/\n$/, "");
+      const extra = decodeURIComponent(el.dataset.extra || "");
+      const done = store.get(starKey(el)) === "1";
+      const label = { try: "▶ Try it", predict: "🔮 Predict the output", blanks: "✏️ Fill in the blanks",
+                      order: "🧩 Put it in order", bug: "🐛 Find the bug", match: "🔗 Match them up" }[el.dataset.kind];
+      el.innerHTML = `<div class="act-head"><span>${label}</span><span class="act-star">${done ? "⭐" : ""}</span></div>`;
+      const body = document.createElement("div");
+      body.className = "act-body";
+      el.appendChild(body);
+      const win = (msg) => { award(el); el.querySelector(".act-star").textContent = "⭐"; return msg; };
+      ({ try: mountTry, predict: mountPredict, blanks: mountBlanks, order: mountOrder, bug: mountBug, match: mountMatch })[el.dataset.kind](body, src, extra, win);
+    });
+  }
+
+  // ```try  [input=...]  — a runnable program right in the lesson
+  function mountTry(body, src, extra, win) {
+    const stdin = (extra.match(/input=(.*)$/) || [])[1] || "";
+    const lang = current ? current.language : langSelect.value;
+    body.innerHTML = `<div class="mini-editor"></div>
+      <div class="act-row"><button type="button" class="primary run-it">▶ Run</button><button type="button" class="reset-it">Reset</button>${stdin ? `<span class="hint">Input: ${escHtml(stdin)}</span>` : ""}</div>
+      <pre class="mini-out" hidden></pre>`;
+    const v = new EditorView({
+      parent: body.querySelector(".mini-editor"),
+      state: EditorState.create({
+        doc: src,
+        extensions: [basicSetup, LANG_EXT[lang](), oneDark, indentUnit.of("    "),
+          EditorView.contentAttributes.of({ autocapitalize: "off", autocorrect: "off", spellcheck: "false" })],
+      }),
+    });
+    inlineEditors.push(v);
+    const out = body.querySelector(".mini-out"), btn = body.querySelector(".run-it");
+    btn.addEventListener("click", async () => {
+      btn.disabled = true;
+      out.hidden = false;
+      out.className = "mini-out";
+      out.textContent = "Running…";
+      try {
+        const d = describeRun(await runCode(lang, v.state.doc.toString(), stdin));
+        out.className = "mini-out " + (d.ok ? "ok" : "bad");
+        out.textContent = d.text;
+        if (d.ok) win();
+      } catch {
+        out.className = "mini-out bad";
+        out.textContent = "Couldn't reach the run service. Check your internet connection.";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+    body.querySelector(".reset-it").addEventListener("click", () =>
+      v.dispatch({ changes: { from: 0, to: v.state.doc.length, insert: src } }));
+  }
+
+  // ```predict  — code, then a line "===", then the exact output
+  function mountPredict(body, src, extra, win) {
+    const [code, answer = ""] = src.split(/\n===\n/);
+    const lines = answer.split("\n").length;
+    body.innerHTML = `<pre class="act-code"><code>${escHtml(code)}</code></pre>
+      <p class="act-q">What will this print? Type it exactly.</p>
+      <textarea class="predict-in" rows="${Math.max(1, lines)}" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Your prediction"></textarea>
+      <div class="act-row"><button type="button" class="primary check">Check</button><button type="button" class="show" hidden>Show answer</button><button type="button" class="run-real" hidden>▶ Run it for real</button></div>
+      <div class="feedback"></div><pre class="mini-out" hidden></pre>`;
+    const inp = body.querySelector("textarea"), fb = body.querySelector(".feedback");
+    const reveal = () => { body.querySelector(".run-real").hidden = false; };
+    body.querySelector(".check").addEventListener("click", () => {
+      if (normalize(inp.value) === normalize(answer)) {
+        feedback(fb, true, win(pick(CHEERS) + " That's exactly what it prints."));
+        reveal();
+      } else {
+        feedback(fb, false, "Not quite. Read it line by line and try again.");
+        body.querySelector(".show").hidden = false;
+      }
+    });
+    body.querySelector(".show").addEventListener("click", () => {
+      feedback(fb, true, "It prints:\n" + answer);
+      reveal();
+    });
+    body.querySelector(".run-real").addEventListener("click", async (e) => {
+      const out = body.querySelector(".mini-out");
+      e.target.disabled = true;
+      out.hidden = false;
+      out.textContent = "Running…";
+      try { out.textContent = describeRun(await runCode(current.language, code, "")).text; }
+      catch { out.textContent = "Couldn't reach the run service."; }
+      e.target.disabled = false;
+    });
+  }
+
+  // ```blanks  — code with [[answer]] or [[answer|other accepted answer]] gaps
+  function mountBlanks(body, src, extra, win) {
+    let html = "", last = 0;
+    for (const m of src.matchAll(/\[\[(.+?)\]\]/g)) {
+      const answers = m[1].split("|");
+      html += escHtml(src.slice(last, m.index));
+      const w = Math.max(...answers.map((a) => a.length)) + 1;
+      html += `<input class="blank" data-ans="${escHtml(m[1])}" size="${w}" style="width:${w + 1}ch" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off">`;
+      last = m.index + m[0].length;
+    }
+    html += escHtml(src.slice(last));
+    body.innerHTML = `<pre class="act-code blanks-code"><code>${html}</code></pre>
+      <div class="act-row"><button type="button" class="primary check">Check</button><button type="button" class="show" hidden>Show answers</button></div>
+      <div class="feedback"></div>`;
+    const inputs = [...body.querySelectorAll("input.blank")], fb = body.querySelector(".feedback");
+    const clean = (t) => t.trim().replace(/\s+/g, " ");
+    body.querySelector(".check").addEventListener("click", () => {
+      let right = 0;
+      for (const i of inputs) {
+        const ok = i.dataset.ans.split("|").some((a) => clean(a) === clean(i.value));
+        i.classList.toggle("right", ok);
+        i.classList.toggle("wrong", !ok);
+        if (ok) right++;
+      }
+      if (right === inputs.length) feedback(fb, true, win(pick(CHEERS) + " All blanks are right."));
+      else {
+        feedback(fb, false, `${right} of ${inputs.length} right. Fix the red ones and check again.`);
+        body.querySelector(".show").hidden = false;
+      }
+    });
+    body.querySelector(".show").addEventListener("click", () => {
+      inputs.forEach((i) => { i.value = i.dataset.ans.split("|")[0]; i.classList.remove("wrong"); i.classList.add("right"); });
+      feedback(fb, true, "Here are the answers. Read through them, then try typing one yourself.");
+    });
+  }
+
+  // ```order  — the lines in the right order; shown shuffled
+  function mountOrder(body, src, extra, win) {
+    const answer = src.split("\n");
+    let order = shuffled(answer.map((t, i) => ({ t, i })));
+    body.innerHTML = `<p class="act-q">Use the arrows to put the lines in the right order.</p><ol class="order-list"></ol>
+      <div class="act-row"><button type="button" class="primary check">Check</button></div><div class="feedback"></div>`;
+    const list = body.querySelector(".order-list"), fb = body.querySelector(".feedback");
+    const draw = (marks) => {
+      list.innerHTML = order.map((x, n) => `<li class="${marks ? (x.t === answer[n] ? "right" : "wrong") : ""}">
+        <code>${escHtml(x.t) || "&nbsp;"}</code>
+        <span class="moves"><button type="button" data-move="-1" data-n="${n}" ${n === 0 ? "disabled" : ""} aria-label="Move up">▲</button><button type="button" data-move="1" data-n="${n}" ${n === order.length - 1 ? "disabled" : ""} aria-label="Move down">▼</button></span></li>`).join("");
+    };
+    draw(false);
+    list.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-move]");
+      if (!b) return;
+      const n = +b.dataset.n, m = n + +b.dataset.move;
+      [order[n], order[m]] = [order[m], order[n]];
+      draw(false);
+      fb.className = "feedback";
+    });
+    body.querySelector(".check").addEventListener("click", () => {
+      const right = order.filter((x, n) => x.t === answer[n]).length;
+      draw(true);
+      if (right === answer.length) feedback(fb, true, win(pick(CHEERS) + " Perfect order."));
+      else feedback(fb, false, `${right} of ${answer.length} lines are in the right spot (green). Keep moving the red ones.`);
+    });
+  }
+
+  // ```bug  — code lines; the broken one starts with "!"; "? " lines explain the fix
+  function mountBug(body, src, extra, win) {
+    const raw = src.split("\n");
+    const why = raw.filter((l) => l.startsWith("? ")).map((l) => l.slice(2)).join(" ");
+    const lines = raw.filter((l) => !l.startsWith("? "));
+    body.innerHTML = `<p class="act-q">One line has a bug. Tap it.</p><div class="bug-lines">${lines.map((l, n) =>
+      `<button type="button" class="bug-line" data-bug="${l.startsWith("!") ? 1 : ""}"><span class="ln">${n + 1}</span><code>${escHtml(l.startsWith("!") ? l.slice(1) : l) || "&nbsp;"}</code></button>`).join("")}</div>
+      <div class="feedback"></div>`;
+    const fb = body.querySelector(".feedback");
+    body.querySelector(".bug-lines").addEventListener("click", (e) => {
+      const b = e.target.closest(".bug-line");
+      if (!b || b.disabled) return;
+      if (b.dataset.bug) {
+        b.classList.add("right");
+        body.querySelectorAll(".bug-line").forEach((x) => (x.disabled = true));
+        feedback(fb, true, win(pick(CHEERS) + " " + why));
+      } else {
+        b.classList.add("wrong");
+        b.disabled = true;
+        feedback(fb, false, "That line is fine. Look again.");
+      }
+    });
+  }
+
+  // ```match  — "term = meaning" per line
+  function mountMatch(body, src, extra, win) {
+    const pairs = src.split("\n").filter(Boolean).map((l) => { const k = l.indexOf(" = "); return [l.slice(0, k), l.slice(k + 3)]; });
+    const defs = shuffled(pairs.map((p, i) => ({ t: p[1], i })));
+    body.innerHTML = `<p class="act-q">Tap a word, then tap what it means.</p><div class="match-grid">
+      <div class="match-col">${pairs.map((p, i) => `<button type="button" class="m-term" data-i="${i}"><code>${escHtml(p[0])}</code></button>`).join("")}</div>
+      <div class="match-col">${defs.map((d) => `<button type="button" class="m-def" data-i="${d.i}">${escHtml(d.t)}</button>`).join("")}</div>
+      </div><div class="feedback"></div>`;
+    const fb = body.querySelector(".feedback");
+    let chosen = null, matched = 0;
+    body.querySelector(".match-grid").addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b || b.disabled) return;
+      if (b.classList.contains("m-term")) {
+        body.querySelectorAll(".m-term").forEach((x) => x.classList.remove("sel"));
+        b.classList.add("sel");
+        chosen = b;
+        return;
+      }
+      if (!chosen) { feedback(fb, false, "Tap a word on the left first."); return; }
+      if (b.dataset.i === chosen.dataset.i) {
+        [b, chosen].forEach((x) => { x.classList.remove("sel"); x.classList.add("right"); x.disabled = true; });
+        chosen = null;
+        matched++;
+        fb.className = "feedback";
+        if (matched === pairs.length) feedback(fb, true, win(pick(CHEERS) + " All matched."));
+      } else {
+        b.classList.add("wrong");
+        setTimeout(() => b.classList.remove("wrong"), 600);
+        feedback(fb, false, "Not a match. Try a different one.");
+      }
+    });
+  }
+
   function showStep(i) {
     stepIndex = i;
     store.set("ch-step-" + current.id, String(i));
@@ -970,6 +1313,7 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
     const md = steps[i];
     lessonBody.innerHTML = marked.parse(md);
     lessonBody.querySelectorAll("code.language-expected").forEach((c) => c.parentElement.classList.add("expected"));
+    mountActivities(lessonBody);
     // Wide tables scroll sideways inside their own frame instead of squeezing.
     lessonBody.querySelectorAll("table").forEach((t) => {
       const wrap = document.createElement("div");
@@ -1012,7 +1356,7 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
       // The cheer replaces the explanation's own opener ("Correct!", "Right!"...).
       const why = fb.dataset.why.replace(/^(Correct|Right|Exactly|Nice work|Nice|You got it)[!.]?\s+/, "");
       fb.textContent = pick(CHEERS) + " " + why;
-      markActive();
+      award(quiz);
     } else {
       btn.classList.add("wrong");
       btn.disabled = true;
@@ -1157,10 +1501,11 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
 
     // Overall progress
     const st = streak();
+    const stars = starCount();
     html += `<div class="card streak ${st.count ? "on" : ""}"><span class="flame">${st.count ? "🔥" : "✨"}</span><div><div class="streak-num">${st.count ? st.count + "-day streak" : "Start a streak"}</div><div class="streak-sub">${
       st.count === 0 ? "Run some code or answer a quick check today."
       : st.today ? "You practiced today. Come back tomorrow to keep it going!"
-      : "Practice today to keep your streak alive!"}</div></div></div>`;
+      : "Practice today to keep your streak alive!"}</div></div><div class="star-total"><span>⭐</span><b>${stars}</b><small>stars</small></div></div>`;
     html += `<div class="card"><div class="stat"><span>Overall progress</span><span><b>${doneCount}</b> of ${lessons.length} lessons · ${pct}%</span></div><div class="bar"><div style="width:${pct}%"></div></div></div>`;
 
     // Tracks

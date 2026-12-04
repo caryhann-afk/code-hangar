@@ -90,6 +90,25 @@ printf("%zu\n", strlen(word));    // 5
 
 ---
 
+## Try it: string tools ▶
+
+Change the word, and watch `strlen` change. Try a word with a space in it, too.
+
+```try
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char word[20] = "pizza";
+    printf("%s has %zu letters\n", word, strlen(word));
+    strcpy(word, "tacos");
+    printf("Now it says %s\n", word);
+    return 0;
+}
+```
+
+---
+
 ## You can't use = or == on strings
 
 Arrays can't be assigned or compared with the normal operators:
@@ -122,6 +141,58 @@ How do you check whether the string in password is "letmein"?
 
 ---
 
+## Predict it 🔮
+
+Remember: `strcmp` returns 0 when the strings match.
+
+```predict
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char pet[10] = "cat";
+    printf("%zu\n", strlen(pet));
+    if (strcmp(pet, "cat") == 0) {
+        printf("Meow\n");
+    } else {
+        printf("Woof\n");
+    }
+    return 0;
+}
+===
+3
+Meow
+```
+
+---
+
+## Find the bug 🐛
+
+This compiles, but it never says "Welcome!" even with the right password. Why?
+
+```bug
+char password[20];
+scanf("%19s", password);
+!if (password == "letmein") {
+    printf("Welcome!\n");
+}
+? == on arrays doesn't compare the letters. Use strcmp(password, "letmein") == 0 instead.
+```
+
+---
+
+## Fill in the blanks ✏️
+
+Read a name, then greet it.
+
+```blanks
+char name[16];
+scanf("[[%15s]]", [[name]]);
+printf("Hi, [[%s]]!\n", name);
+```
+
+---
+
 ## Exercise: username length
 
 Write a program that reads a username and displays how many characters it has.
@@ -150,5 +221,15 @@ New words:
 - **`\0`:** the invisible end-of-string marker. Leave a box for it.
 - **`%s`:** placeholder for strings. In `scanf`, use a width like `%15s` and no `&`.
 - **`string.h`:** `strlen` (length), `strcpy` (copy), `strcmp` (compare; 0 means equal).
+
+Match them up:
+
+```match
+\0 = The invisible end-of-string marker
+%s = Placeholder for a string
+strlen = Counts the characters in a string
+strcpy = Copies text into a string
+strcmp = Compares two strings (0 means equal)
+```
 
 **Next up, Module 7:** pointers, which finally explain that `&`.

@@ -70,6 +70,32 @@ What does this display?  for (int i = 1; i <= 5; i++) { if (i == 2) { continue; 
 
 ---
 
+## Predict it 🔮
+
+break and continue in the same loop. Careful!
+
+```predict
+#include <stdio.h>
+
+int main(void) {
+    for (int i = 1; i <= 6; i++) {
+        if (i == 3) {
+            continue;
+        }
+        if (i == 5) {
+            break;
+        }
+        printf("%d ", i);
+    }
+    printf("\n");
+    return 0;
+}
+===
+1 2 4
+```
+
+---
+
 ## Loops that run "until"
 
 Sometimes the data itself tells you when to stop. A common trick is a **stop value**: a special number that means "that's the end."
@@ -113,6 +139,63 @@ In C, which of these counts as false?
 
 ---
 
+## Try it: stop value ▶
+
+The input is `3 4 5 0`. The program adds numbers until it reads 0. Try changing the code to count how many numbers it read, too.
+
+```try input=3 4 5 0
+#include <stdio.h>
+
+int main(void) {
+    int n;
+    int total = 0;
+    while (1) {
+        scanf("%d", &n);
+        if (n == 0) {
+            break;
+        }
+        total += n;
+    }
+    printf("Total: %d\n", total);
+    return 0;
+}
+```
+
+---
+
+## Find the bug 🐛
+
+This is supposed to stop when it reads a 0, but it never does. Which line?
+
+```bug
+while (1) {
+    scanf("%d", &points);
+    if (points == 0) {
+!        continue;
+    }
+    total += points;
+}
+? continue just skips to the next round, so the loop keeps going forever. To leave the loop, use break.
+```
+
+---
+
+## Put it in order 🧩
+
+Arrange the lines of the "add until 0" loop.
+
+```order
+while (1) {
+    scanf("%d", &points);
+    if (points == 0) {
+        break;
+    }
+    total += points;
+}
+```
+
+---
+
 ## Exercise: add up the points 🏀
 
 Write a program that reads points one at a time and adds them up, stopping when it reads a `0`. Then display the total.
@@ -144,5 +227,15 @@ New words:
 - **True and false in C:** 0 is false, any other number is true.
 
 **Module 4 done!** You now know the core of almost every program ever written: variables, input, decisions, and loops. 💪
+
+Match them up:
+
+```match
+break = Leaves the loop immediately
+continue = Skips to the next trip around
+while (1) = Repeat until something says stop
+stop value = A special input that means "the end"
+0 = Counts as false in C
+```
 
 **Next up, Module 5:** functions, which let you name a chunk of code and reuse it.

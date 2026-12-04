@@ -123,6 +123,23 @@ For now, look at just this one line:
 
 ---
 
+## Predict it 🔮
+
+Here's a challenge before you run anything: look at a program and guess what it'll display. Predicting is the best way to check you really understand it.
+
+```predict
+#include <stdio.h>
+
+int main(void) {
+    printf("Pizza time!\n");
+    return 0;
+}
+===
+Pizza time!
+```
+
+---
+
 ## Run it
 
 Time to run your very first program!
@@ -164,6 +181,37 @@ When it matches, you'll get a celebration. 🎉
 
 ---
 
+## Spot the mistake
+
+Every program needs its symbols in exactly the right place. One line below is broken. Can you find it?
+
+```bug
+#include <stdio.h>
+int main(void) {
+!    printf("Hello, World!\n);
+    return 0;
+}
+? The text is missing its closing quote mark. It should be "Hello, World!\n" with a quote at both ends.
+```
+
+---
+
+## Build the program 🧩
+
+The lines of the Hello program got scrambled. Put them back in order, top to bottom.
+
+```order
+#include <stdio.h>
+int main(void) {
+    printf("Hello, World!\n");
+    return 0;
+}
+```
+
+**Hint:** the toolbox comes first, then `main` opens, then the instructions, then it closes.
+
+---
+
 ## You did it! 🎉
 
 You just wrote, compiled, and ran a real C program. Here are the words you learned:
@@ -173,5 +221,15 @@ You just wrote, compiled, and ran a real C program. Here are the words you learn
 - **Compiler:** the translator that turns your code into numbers the computer understands.
 - **Error:** the compiler saying "I don't get this." Normal, and fixable.
 - **Output:** whatever the program displays.
+
+Lock those words in:
+
+```match
+Program = A list of instructions a computer follows exactly
+Code = The instructions you write in a language like C
+Compiler = Translates your code into numbers the computer understands
+Error = The compiler saying "I don't get this"
+Output = Whatever the program displays
+```
 
 **Next up, Lesson 2:** what every line of that program does, and what that mysterious `\n` is for.

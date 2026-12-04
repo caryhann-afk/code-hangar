@@ -29,6 +29,18 @@ What does the compiler do?
 ```
 
 - In `lessons/index.json`, `starterFile` and `solutionFile` point at the code files, `stdin` pre-fills the Program input box, and `starterBroken: true` marks starter code that has mistakes on purpose.
+- Every lesson should have at least 5 activities (quick checks count). The checker enforces it. Activity blocks:
+
+| Block | What the learner does | Format |
+| --- | --- | --- |
+| ` ```try ` | Edits and runs a program inside the lesson | A complete program. Add `input=4 8` after `try` to feed it input. |
+| ` ```predict ` | Types what a program will print | The program, a line with only `===`, then the exact output. |
+| ` ```blanks ` | Fills in missing pieces of code | Code with `[[answer]]` gaps; `[[a\|b]]` accepts either. |
+| ` ```order ` | Puts scrambled lines back in order | The lines in the correct order (shown shuffled). |
+| ` ```bug ` | Taps the broken line | Code lines; start the broken one with `!`; `? ` lines explain the fix. |
+| ` ```match ` | Matches terms to meanings | One `term = meaning` per line, 3 or more. |
+
+- Each activity done right earns a star, saved as `ch-star-<lesson>-<hash>` and counted on Home. The checker runs every `try`, `predict`, and complete `blanks`/`order` program through the Worker.
 - Bump a lesson's `v` in `lessons/index.json` when you rewrite its starter code, so devices load the new starter instead of old saved code.
 - Lesson ids in `lessons/index.json` are permanent. Progress and saved code are stored under them, so changing an id resets that lesson.
 | `worker/worker.js` | Copy of the `code-hangar-run` Cloudflare Worker. It compiles and runs code through the free Compiler Explorer (godbolt.org) API, and stores synced progress (`/sync`). |

@@ -107,6 +107,23 @@ What does this display?  int likes = 7;  printf("Likes: %d\n", likes);
 
 ---
 
+## Try it: your own variables ▶
+
+Change the numbers, rename the variables, add a third one. Press Run to see what happens. You can't break anything.
+
+```try
+#include <stdio.h>
+
+int main(void) {
+    int lives = 3;
+    int coins = 42;
+    printf("Lives: %d, Coins: %d\n", lives, coins);
+    return 0;
+}
+```
+
+---
+
 ## Changing a value
 
 Once a variable exists, you can put something new in it. **Don't** write the type again, because the box already exists:
@@ -157,6 +174,51 @@ What's in count after this?  int count = 10;  count = count + 5;
 
 ---
 
+## Predict it 🔮
+
+Follow the box as its value changes.
+
+```predict
+#include <stdio.h>
+
+int main(void) {
+    int x = 5;
+    x = x + 3;
+    x = x * 2;
+    printf("%d\n", x);
+    return 0;
+}
+===
+16
+```
+
+---
+
+## Fill in the blanks ✏️
+
+Create a variable called `lives` and display it.
+
+```blanks
+[[int]] lives = 3;
+printf("Lives: [[%d]]\n", [[lives]]);
+```
+
+---
+
+## Find the bug 🐛
+
+One of these variable names breaks C's naming rules.
+
+```bug
+int score = 100;
+!int high score = 500;
+int lives = 3;
+int coins_left = 12;
+? Variable names can't have spaces. Use an underscore instead: high_score.
+```
+
+---
+
 ## Exercise
 
 The starter code creates a `score` variable. Finish the program so it displays exactly:
@@ -185,5 +247,15 @@ New words:
 - **Declare:** create a variable, like `int score = 100;`.
 - **`=`:** "gets." Puts the value on the right into the variable on the left.
 - **`%d`:** a `printf` placeholder for a whole number.
+
+Match them up:
+
+```match
+variable = A named box that holds a value
+int = The type for whole numbers
+= = Puts the value on the right into the variable
+%d = printf placeholder for a whole number
+declare = Create a variable for the first time
+```
 
 **Next up:** numbers with decimal points, and single letters.

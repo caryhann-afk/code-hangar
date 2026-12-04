@@ -103,6 +103,26 @@ printf("%.1f\n", half(7));    // 3.5
 
 ---
 
+## Try it: make your own function ▶
+
+`triple` takes a number and returns it times 3. Try writing a `square` function underneath it and calling it from `main`.
+
+```try
+#include <stdio.h>
+
+int triple(int n) {
+    return n * 3;
+}
+
+int main(void) {
+    printf("%d\n", triple(4));
+    printf("%d\n", triple(10));
+    return 0;
+}
+```
+
+---
+
 ## Variables stay inside their function
 
 A variable made inside a function only exists inside that function. That's called its **scope**.
@@ -128,6 +148,54 @@ What's the difference between void and int at the start of a function?
 - int functions can only be called once
 - There's no difference
 ? Correct! The type at the start is the return type. void means no answer comes back; int means a whole number comes back with return.
+```
+
+---
+
+## Predict it 🔮
+
+Work out what `square` returns, then what `main` does with it.
+
+```predict
+#include <stdio.h>
+
+int square(int n) {
+    return n * n;
+}
+
+int main(void) {
+    printf("%d\n", square(4) + 1);
+    printf("%d\n", square(square(2)));
+    return 0;
+}
+===
+17
+16
+```
+
+---
+
+## Fill in the blanks ✏️
+
+Finish a function that adds two numbers and hands back the answer.
+
+```blanks
+[[int]] add(int a, int [[b]]) {
+    [[return]] a + b;
+}
+```
+
+---
+
+## Find the bug 🐛
+
+The compiler complains about this function. Which line breaks the rules?
+
+```bug
+void double_it(int n) {
+!    return n * 2;
+}
+? A void function promises to return nothing, so it can't return a value. Change void to int.
 ```
 
 ---
@@ -162,5 +230,15 @@ New words:
 - **`return`:** sends an answer back and ends the function.
 - **Return type:** the type at the start (`int`, `double`, or `void` for nothing).
 - **Scope:** where a variable exists. Variables inside a function stay inside.
+
+Match them up:
+
+```match
+parameter = A variable in the parentheses that receives a value
+argument = The value you pass in when calling
+return = Sends an answer back
+return type = The type at the start, like int or double
+scope = Where a variable exists
+```
 
 **Next up, Module 6:** arrays, which store a whole list under one name.

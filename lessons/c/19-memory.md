@@ -94,6 +94,27 @@ What's a memory leak?
 
 ---
 
+## Predict it 🔮
+
+How many bytes does each type take up? (On this computer, it's the usual answer.)
+
+```predict
+#include <stdio.h>
+
+int main(void) {
+    printf("%zu\n", sizeof(int));
+    printf("%zu\n", sizeof(double));
+    printf("%zu\n", sizeof(char));
+    return 0;
+}
+===
+4
+8
+1
+```
+
+---
+
 ## A complete example
 
 Read how many numbers are coming, then the numbers themselves:
@@ -117,6 +138,62 @@ free(values);
 ```
 
 `&values[i]` is the address of box i, which is what `scanf` needs.
+
+---
+
+## Try it: malloc in action ▶
+
+This asks for room for 5 numbers, fills them in, and frees the memory. Change `n` to 10.
+
+```try
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+    int n = 5;
+    int *nums = malloc(n * sizeof(int));
+    if (nums == NULL) {
+        return 1;
+    }
+    for (int i = 0; i < n; i++) {
+        nums[i] = i * i;
+    }
+    for (int i = 0; i < n; i++) {
+        printf("%d ", nums[i]);
+    }
+    printf("\n");
+    free(nums);
+    return 0;
+}
+```
+
+---
+
+## Fill in the blanks ✏️
+
+Ask for memory, then give it back.
+
+```blanks
+int *nums = [[malloc]](n * [[sizeof]](int));
+if (nums == [[NULL]]) {
+    return 1;
+}
+[[free]](nums);
+```
+
+---
+
+## Find the bug 🐛
+
+One line uses memory after it was given back.
+
+```bug
+int *nums = malloc(3 * sizeof(int));
+nums[0] = 7;
+free(nums);
+!printf("%d\n", nums[0]);
+? After free, that memory isn't yours anymore. Use it before you free it, never after.
+```
 
 ---
 
@@ -151,5 +228,16 @@ New words:
 - **`sizeof`:** how many bytes a type uses.
 - **`NULL`:** an address that means "nothing." `malloc` returns it if it fails.
 - **Memory leak:** heap memory that never gets freed.
+
+Match them up:
+
+```match
+stack = Automatic memory for normal variables
+heap = Memory you ask for while the program runs
+malloc = Asks for heap memory
+free = Gives heap memory back
+NULL = An address that means "nothing"
+memory leak = Heap memory that never gets freed
+```
 
 **Next up, Module 9:** structs, which bundle related info together.

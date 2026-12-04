@@ -76,6 +76,26 @@ How many times does this loop run?  int n = 1; while (n <= 3) { printf("Hi\n"); 
 
 ---
 
+## Try it: loop playground ▶
+
+Change the starting number, the condition, or the message. Try making it count down from 10.
+
+```try
+#include <stdio.h>
+
+int main(void) {
+    int count = 3;
+    while (count > 0) {
+        printf("%d...\n", count);
+        count--;
+    }
+    printf("Go!\n");
+    return 0;
+}
+```
+
+---
+
 ## The loop that never ends 😱
 
 What if the condition never becomes false?
@@ -131,6 +151,57 @@ What's missing that turns this into an infinite loop?  int x = 0; while (x < 10)
 
 ---
 
+## Predict it 🔮
+
+How many times does it go around?
+
+```predict
+#include <stdio.h>
+
+int main(void) {
+    int n = 1;
+    while (n <= 4) {
+        printf("%d ", n * 10);
+        n++;
+    }
+    printf("\n");
+    return 0;
+}
+===
+10 20 30 40
+```
+
+---
+
+## Find the bug 🐛
+
+This countdown never ends. Which line is the problem?
+
+```bug
+int count = 5;
+while (count > 0) {
+    printf("%d\n", count);
+!    count++;
+}
+? count++ makes count go UP, so it's always more than 0. A countdown needs count-- to go down.
+```
+
+---
+
+## Put it in order 🧩
+
+Build a loop that displays 1, 2, 3.
+
+```order
+int n = 1;
+while (n <= 3) {
+    printf("%d\n", n);
+    n++;
+}
+```
+
+---
+
 ## Exercise: New Year's countdown 🎆
 
 Write a countdown from 5 to 1, followed by `Happy New Year!`. The output must be exactly:
@@ -163,5 +234,15 @@ New words:
 - **`while`:** repeats a block as long as its condition is true.
 - **Iteration:** one trip through a loop.
 - **Infinite loop:** a loop whose condition never becomes false. Something inside has to change it.
+
+Match them up:
+
+```match
+loop = Code that repeats
+while = Repeats while its condition is true
+iteration = One trip through a loop
+infinite loop = A loop that never stops
+count-- = Subtracts one from count
+```
 
 **Next up:** the `for` loop, a neater way to count.

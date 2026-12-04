@@ -49,6 +49,63 @@ def read(path):
         return f.read()
 
 
+def check_activities(lesson, md):
+    """Verify the interactive blocks in a lesson against the real compiler."""
+    problems = []
+    lang = lesson["language"]
+    counts = {}
+    for kind, info, body in re.findall(r"```(try|predict|blanks|order|bug|match)([^\n]*)\n(.*?)```", md, re.S):
+        counts[kind] = counts.get(kind, 0) + 1
+        body = body.rstrip("\n")
+        label = f"{kind}: {body.splitlines()[0][:50] if body else ''}"
+        if kind == "try":
+            m = re.search(r"input=(.*)$", info.strip())
+            r = run(lang, body, m.group(1) if m else "")
+            if not r.get("compiled") or r.get("exitCode") != 0:
+                problems.append(f"{label} does not run cleanly:\n{r.get('compilerOutput','')}{r.get('stderr','')}")
+            elif r.get("compilerOutput"):
+                problems.append(f"{label} has warnings:\n{r['compilerOutput']}")
+        elif kind == "predict":
+            if "\n===\n" not in body:
+                problems.append(f"{label} has no === line"); continue
+            code, answer = body.split("\n===\n", 1)
+            r = run(lang, code, "")
+            if not r.get("compiled"):
+                problems.append(f"{label} does not compile:\n{r.get('compilerOutput','')}")
+            elif normalize(r.get("stdout", "")) != normalize(answer):
+                problems.append(f"{label} answer is wrong.\n--- stated ---\n{answer}\n--- actual ---\n{r.get('stdout','')}")
+        elif kind in ("blanks", "order"):
+            filled = re.sub(r"\[\[(.+?)\]\]", lambda m: m.group(1).split("|")[0], body) if kind == "blanks" else body
+            if kind == "blanks" and "[[" not in body:
+                problems.append(f"{label} has no [[blanks]]")
+            if kind == "order" and len(body.splitlines()) < 3:
+                problems.append(f"{label} needs at least 3 lines")
+            if "int main" in filled:
+                r = run(lang, filled, "")
+                if not r.get("compiled") or r.get("exitCode") != 0:
+                    problems.append(f"{label} answer does not run:\n{r.get('compilerOutput','')}")
+                elif r.get("compilerOutput"):
+                    problems.append(f"{label} answer has warnings:\n{r['compilerOutput']}")
+        elif kind == "bug":
+            lines = body.splitlines()
+            bugs = [l for l in lines if l.startswith("!")]
+            if len(bugs) != 1:
+                problems.append(f"{label} needs exactly one ! line (has {len(bugs)})")
+            if not any(l.startswith("? ") for l in lines):
+                problems.append(f"{label} has no ? explanation")
+        elif kind == "match":
+            pairs = [l for l in body.splitlines() if l.strip()]
+            if len(pairs) < 3 or any(" = " not in l for l in pairs):
+                problems.append(f"{label} needs 3+ lines of 'term = meaning'")
+            defs = [l.split(" = ", 1)[1] for l in pairs if " = " in l]
+            if len(set(defs)) != len(defs):
+                problems.append(f"{label} has duplicate meanings")
+    total = sum(counts.values()) + len(re.findall(r"```quiz", md))
+    if total < 5:
+        problems.append(f"only {total} activities (want 5 or more, counting quick checks)")
+    return problems
+
+
 def check(lesson):
     problems = []
     lid = lesson["id"]
@@ -61,6 +118,8 @@ def check(lesson):
             problems.append(f"quiz has {len(right)} right answers: {lines[0][:60]}")
         if not any(l.startswith("? ") for l in lines):
             problems.append(f"quiz has no explanation: {lines[0][:60]}")
+
+    problems += check_activities(lesson, md)
 
     m = re.search(r"```expected\n(.*?)```", md, re.S)
     expected = m.group(1) if m else None

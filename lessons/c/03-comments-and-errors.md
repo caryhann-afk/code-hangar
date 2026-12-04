@@ -58,6 +58,23 @@ What does the compiler do with a comment?
 
 ---
 
+## Try it: comments ▶
+
+Run this program. One line doesn't show up. Then delete the `//` in front of it and run it again.
+
+```try
+#include <stdio.h>
+
+int main(void) {
+    printf("You can see me\n");
+    // printf("I'm hiding in a comment\n");
+    printf("Me too\n");
+    return 0;
+}
+```
+
+---
+
 ## Reading an error message
 
 When the compiler finds a mistake, it stops and shows something like this:
@@ -89,6 +106,27 @@ The editor shows line numbers down the left side, so you can find line 5 fast.
 
 ---
 
+## Predict it 🔮
+
+Comments are invisible to the compiler. So what does this display?
+
+```predict
+#include <stdio.h>
+
+int main(void) {
+    // printf("one\n");
+    printf("two\n");
+    /* printf("three\n"); */
+    printf("four\n");
+    return 0;
+}
+===
+two
+four
+```
+
+---
+
 ## Errors vs warnings
 
 Sometimes you'll see `warning:` instead of `error:`.
@@ -109,6 +147,23 @@ An error says line 7, but line 7 looks perfect. What should you check?
 - The very first line of the program
 - Nothing, the compiler must be glitching
 ? Exactly. The compiler often notices a problem only when it reaches the next line, so a missing ; or ) on line 6 gets reported on line 7.
+```
+
+---
+
+## Find the bug 🐛
+
+The compiler says: **expected ';' before 'return'** on line 6. Which line actually has the problem?
+
+```bug
+#include <stdio.h>
+
+int main(void) {
+    printf("Ready\n");
+!    printf("Go!\n")
+    return 0;
+}
+? Line 5 is missing its semicolon. The compiler only noticed when it reached return on line 6, which is why it pointed one line late.
 ```
 
 ---
@@ -143,5 +198,15 @@ New words:
 - **Error:** the compiler can't translate your code. Nothing runs until it's fixed.
 - **Warning:** the code runs, but something looks sketchy.
 - **Line number:** where the compiler got confused. Check that line and the one above it.
+
+Match them up:
+
+```match
+// = A comment that lasts until the end of the line
+/* */ = A comment that can cover several lines
+error = The compiler refuses to translate. Must fix
+warning = The code runs, but something looks sketchy
+line number = Where the compiler got confused
+```
 
 **Next up, Module 2:** variables, which let your program remember stuff.
