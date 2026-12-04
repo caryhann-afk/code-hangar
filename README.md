@@ -7,6 +7,7 @@ A personal site for learning C, C++, and Python by writing and running code in t
 | Path | What it is |
 | --- | --- |
 | `index.html` | The site: lesson panel, code editor (Monaco), program input, and output with automatic exercise checking. Served by Cloudflare Pages. |
+| `vendor/marked.min.js` | Markdown formatter for lesson text (marked 12.0.2). |
 | `vendor/codemirror.js` | The code editor (CodeMirror 6 with C, C++, and Python support), bundled into one file. It works on phones and desktops. |
 | `lessons/index.json` | The lesson list: id, track, module, title, lesson file, language, and starter code. |
 | `lessons/c/*.md` | Lesson text in Markdown (format below). |
@@ -52,6 +53,13 @@ The **☁ Sync** button keeps progress, saved code, and your place in each lesso
 - A device joining with a code takes the saved progress first, so a fresh device never overwrites real progress.
 - Data is stored by the Worker (`/sync`) in a Cloudflare KV namespace bound as `SYNC`, under a SHA-256 hash of the sync code.
 - Sync runs when the page opens, about 2.5 seconds after a change, when you switch back to the tab, and when you leave it.
+
+## Installing as an app
+
+The site is a PWA (`manifest.webmanifest`, `sw.js`, `icons/`), so it can be installed to a phone home screen or a computer's app list and opens in its own window.
+
+- `sw.js` loads the page, lessons, and manifest from the network first (so updates show right away) and falls back to the saved copy offline. `vendor/` and `icons/` come from the saved copy. **After changing anything in `vendor/` or `icons/`, bump `VERSION` in `sw.js`.**
+- Running code and sync always need internet.
 
 ## Phones
 
