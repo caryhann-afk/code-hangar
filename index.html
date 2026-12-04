@@ -52,6 +52,51 @@
   }
   .brand h1 { margin: 0; font-size: 18px; letter-spacing: 0.02em; white-space: nowrap; }
   .brand h1 span { color: var(--accent); }
+  button.brand { display: flex; align-items: center; gap: 8px; border: 0; background: none; padding: 4px 6px; margin-left: -6px; }
+  button.brand:hover h1 { color: #fff; }
+  .home-icon { font-size: 22px; line-height: 1; color: var(--accent); }
+
+  /* ---------- Home screen ---------- */
+  #homePane { flex: 1; min-height: 0; overflow: auto; -webkit-overflow-scrolling: touch; }
+  body.home main, body.home #tabBar, body.home .controls.right { display: none !important; }
+  .home-inner { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; }
+  .home-inner h2 { font-size: 24px; margin: 0 0 4px; }
+  .home-sub { color: var(--muted); margin: 0 0 18px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 0 0 16px; }
+  .bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin: 10px 0 6px; }
+  .bar > div { height: 100%; background: var(--accent); border-radius: 4px; }
+  .bar.small { height: 5px; margin: 6px 0 0; }
+  .stat { display: flex; justify-content: space-between; color: var(--muted); font-size: 14px; }
+  .stat b { color: var(--text); }
+  .continue { display: flex; align-items: center; gap: 14px; border-color: var(--accent); }
+  .continue .what { flex: 1; min-width: 0; }
+  .continue .eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); }
+  .continue .title { font-size: 17px; font-weight: 700; margin: 2px 0; }
+  .continue .where { color: var(--muted); font-size: 14px; }
+  .continue button { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; padding: 11px 18px; font-size: 15px; white-space: nowrap; }
+  .track-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .track-head h3 { margin: 0; font-size: 18px; }
+  .track-head .count { color: var(--muted); font-size: 14px; white-space: nowrap; }
+  .module { margin-top: 16px; }
+  .module-head { display: flex; justify-content: space-between; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 6px; }
+  .module-head .done-all { color: var(--ok); }
+  .lesson-row {
+    display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+    padding: 10px 12px; margin: 0 0 6px; font-size: 15px; border-radius: 8px;
+  }
+  .lesson-row:hover { border-color: var(--accent); }
+  .lesson-row .mark {
+    flex: 0 0 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700;
+  }
+  .lesson-row.done .mark { background: var(--ok); border-color: var(--ok); color: #0b1a12; }
+  .lesson-row.started .mark { border-color: var(--accent); }
+  .lesson-row .name { flex: 1; min-width: 0; }
+  .lesson-row .tag { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .lesson-row.current { border-color: var(--accent); }
+  .soon { opacity: 0.6; }
+  .home-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .home-actions button { padding: 10px 14px; }
   .controls { display: flex; align-items: center; gap: 8px; }
   .controls.right { margin-left: auto; }
   select, button {
@@ -293,7 +338,13 @@
   /* ---------- Phone / narrow layout: one panel at a time, with tabs ---------- */
   @media (max-width: 800px) {
     header { padding: 8px 12px; padding-top: max(8px, env(safe-area-inset-top)); gap: 8px; }
-    .brand { display: none; }
+    button.brand h1 { display: none; }
+    button.brand { margin-left: 0; padding: 4px 8px; border: 1px solid var(--line); background: var(--panel-2); border-radius: 6px; }
+    header > .controls:has(#lessonSelect) { width: auto; flex: 1 1 0; min-width: 0; }
+    header #lessonSelect { width: 100%; min-width: 0; }
+    .home-inner { padding: 18px 14px 40px; }
+    .continue { flex-direction: column; align-items: stretch; }
+    .continue button { width: 100%; }
     .controls { width: 100%; }
     .controls.right { margin-left: 0; }
     #lessonSelect { flex: 1; max-width: none; font-size: 16px; }
@@ -352,7 +403,7 @@
 <body data-tab="lesson">
 
 <header>
-  <div class="brand"><h1>Code <span>Hangar</span></h1></div>
+  <button id="homeBtn" class="brand" type="button" title="Home: your progress"><span class="home-icon" aria-hidden="true">&#8962;</span><h1>Code <span>Hangar</span></h1></button>
   <div class="controls">
     <select id="lessonSelect" aria-label="Choose a lesson"></select>
   </div>
@@ -433,6 +484,10 @@
 
   <p id="syncMsg" class="sync-msg" role="status"></p>
 </dialog>
+
+<section id="homePane" hidden aria-label="Home">
+  <div class="home-inner" id="homeInner"></div>
+</section>
 
 <nav id="tabBar" role="tablist">
   <button type="button" role="tab" data-goto="lesson" id="tabLesson">Lesson</button>
@@ -586,6 +641,7 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
 
   // Refresh what's on screen when another device's changes arrive.
   function onRemoteChanges(changed) {
+    if (isHome()) renderHome();
     if (lessons.length) {
       fillLessonMenu();
       lessonSelect.value = current ? current.id : FREE;
@@ -829,6 +885,7 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
   function showStep(i) {
     stepIndex = i;
     store.set("ch-step-" + current.id, String(i));
+    store.set("ch-steps-" + current.id, String(steps.length));
     const md = steps[i];
     lessonBody.innerHTML = marked.parse(md);
     lessonBody.querySelectorAll("code.language-expected").forEach((c) => c.parentElement.classList.add("expected"));
@@ -944,6 +1001,115 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
     }
   }
 
+  // ---------- Home screen ----------
+  const TRACKS = [
+    { track: "C", blurb: "The foundation: how programs and memory really work." },
+    { track: "C++", blurb: "C plus classes, the standard library, and modern features.", soon: true },
+    { track: "Python", blurb: "A friendly, popular language for scripts, data, and automation.", soon: true },
+  ];
+  const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+  function isHome() { return document.body.classList.contains("home"); }
+  function showHome() {
+    document.body.classList.add("home");
+    $("homePane").hidden = false;
+    renderHome();
+    $("homePane").scrollTop = 0;
+  }
+  function hideHome() {
+    document.body.classList.remove("home");
+    $("homePane").hidden = true;
+  }
+  async function goLesson(id) {
+    hideHome();
+    lessonSelect.value = id;
+    await openLesson(id);
+  }
+
+  function stepInfo(id) {
+    const step = parseInt(store.get("ch-step-" + id) || "-1", 10);
+    const total = parseInt(store.get("ch-steps-" + id) || "0", 10);
+    // Counts as started once you've moved past the first screen.
+    return { started: step >= 1, step: step + 1, total };
+  }
+
+  // Where "Continue" should go: the last lesson opened, unless it's finished,
+  // in which case the next lesson that isn't.
+  function continueTarget() {
+    const last = store.get("ch-lesson");
+    if (last === FREE) return { free: true };
+    let idx = lessons.findIndex((l) => l.id === last);
+    if (idx < 0) return { lesson: lessons[0], fresh: true };
+    if (isDone(lessons[idx].id)) {
+      const next = lessons.slice(idx + 1).find((l) => !isDone(l.id)) || lessons.find((l) => !isDone(l.id));
+      if (next) return { lesson: next, fresh: !stepInfo(next.id).started };
+    }
+    return { lesson: lessons[idx] };
+  }
+
+  function renderHome() {
+    if (!lessons.length) return;
+    const doneCount = lessons.filter((l) => isDone(l.id)).length;
+    const pct = Math.round((doneCount / lessons.length) * 100);
+    let html = "";
+
+    html += doneCount === 0
+      ? `<h2>Welcome to Code Hangar</h2><p class="home-sub">Start with Lesson 1. No experience needed.</p>`
+      : `<h2>Welcome back</h2><p class="home-sub">${doneCount === lessons.length ? "Every lesson complete. Nice work." : "Pick up where you left off."}</p>`;
+
+    // Continue card
+    const t = continueTarget();
+    if (t.free) {
+      html += `<div class="card continue"><div class="what"><div class="eyebrow">Continue</div><div class="title">Free practice</div><div class="where">Write and run anything</div></div><button type="button" data-open="${FREE}">Continue &rarr;</button></div>`;
+    } else if (t.lesson) {
+      const s = stepInfo(t.lesson.id);
+      const where = t.fresh || !s.started ? t.lesson.track + " · " + t.lesson.module
+        : "Step " + s.step + (s.total ? " of " + s.total : "") + " · " + t.lesson.module;
+      const label = t.fresh || !s.started ? (doneCount === 0 ? "Start" : "Up next") : "Continue";
+      html += `<div class="card continue"><div class="what"><div class="eyebrow">${label}</div><div class="title">${esc(t.lesson.title)}</div><div class="where">${esc(where)}</div></div><button type="button" data-open="${esc(t.lesson.id)}">${label === "Start" ? "Start" : "Continue"} &rarr;</button></div>`;
+    }
+
+    // Overall progress
+    html += `<div class="card"><div class="stat"><span>Overall progress</span><span><b>${doneCount}</b> of ${lessons.length} lessons · ${pct}%</span></div><div class="bar"><div style="width:${pct}%"></div></div></div>`;
+
+    // Tracks
+    const currentId = store.get("ch-lesson");
+    for (const tr of TRACKS) {
+      const list = lessons.filter((l) => l.track === tr.track);
+      if (tr.soon || !list.length) {
+        html += `<div class="card soon"><div class="track-head"><h3>${esc(tr.track)} track</h3><span class="count">Coming soon</span></div><p class="home-sub" style="margin:6px 0 0">${esc(tr.blurb)}</p></div>`;
+        continue;
+      }
+      const d = list.filter((l) => isDone(l.id)).length;
+      html += `<div class="card"><div class="track-head"><h3>${esc(tr.track)} track</h3><span class="count">${d} of ${list.length} done</span></div>`;
+      html += `<div class="bar small"><div style="width:${Math.round((d / list.length) * 100)}%"></div></div>`;
+      const modules = [...new Set(list.map((l) => l.module))];
+      for (const m of modules) {
+        const ml = list.filter((l) => l.module === m);
+        const md = ml.filter((l) => isDone(l.id)).length;
+        html += `<div class="module"><div class="module-head"><span>${esc(m)}</span><span class="${md === ml.length ? "done-all" : ""}">${md === ml.length ? "&#10003; " : ""}${md}/${ml.length}</span></div>`;
+        for (const l of ml) {
+          const done = isDone(l.id), s = stepInfo(l.id);
+          const cls = ["lesson-row", done ? "done" : s.started ? "started" : "", l.id === currentId ? "current" : ""].join(" ");
+          const tag = done ? "Done" : s.started ? "Step " + s.step + (s.total ? "/" + s.total : "") : "";
+          html += `<button type="button" class="${cls}" data-open="${esc(l.id)}"><span class="mark">${done ? "&#10003;" : ""}</span><span class="name">${esc(l.title)}</span><span class="tag">${tag}</span></button>`;
+        }
+        html += `</div>`;
+      }
+      html += `</div>`;
+    }
+
+    html += `<div class="home-actions"><button type="button" data-open="${FREE}">Free practice</button><button type="button" id="homeSync">&#9729; Sync settings</button></div>`;
+    $("homeInner").innerHTML = html;
+  }
+
+  $("homeInner").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-open]");
+    if (b) return goLesson(b.dataset.open);
+    if (e.target.closest("#homeSync")) { renderSyncDialog(); $("syncDialog").showModal(); }
+  });
+  $("homeBtn").addEventListener("click", () => (isHome() ? null : showHome()));
+
   // ---------- Start up ----------
   (async () => {
     try {
@@ -960,13 +1126,13 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
       const first = saved === FREE || lessons.some((l) => l.id === saved) ? saved : lessons[0].id;
       lessonSelect.value = first;
       await openLesson(first);
-      if (!phone.matches) view.focus();
+      showHome();               // the app opens on the Home screen
     } catch (e) {
       showOutput([["Code Hangar could not finish loading. Check your internet connection and refresh the page.\n\n" + e, "err"]]);
     }
   })();
 
-  lessonSelect.addEventListener("change", () => openLesson(lessonSelect.value));
+  lessonSelect.addEventListener("change", () => { hideHome(); openLesson(lessonSelect.value); });
   langSelect.addEventListener("change", () => {
     if (current) return;
     store.set("ch-lang", langSelect.value);

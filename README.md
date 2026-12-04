@@ -47,6 +47,10 @@ Opening the Worker address in a browser runs a built-in test program. Add `?lang
 
 The live Worker is edited in the Cloudflare dashboard, not deployed from this repo. After changing `worker/worker.js` here, paste it into **Workers & Pages → code-hangar-run → Edit code** and click **Deploy**.
 
+## Home screen
+
+The app opens on Home: a Continue button (last lesson and step, or the next unfinished lesson), overall progress, and every track, module, and lesson with checkmarks and step progress. The **⌂** button at the top left returns to it from anywhere.
+
 ## Sync across devices
 
 The **☁ Sync** button keeps progress, saved code, and your place in each lesson the same on every device.
