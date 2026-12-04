@@ -1,13 +1,13 @@
 #include <stdio.h>
 
 int main(void) {
-    int seats = 4;
-    double fuel = 38.5;
-    char side = 'L';
+    int lives = 3;
+    double height = 5.9;
+    char grade = 'A';
 
-    printf("Seats: %d\n", seats);
-    printf("Fuel: %.1f gallons\n", fuel);
-    printf("Runway side: %c\n", side);
+    printf("Lives: %d\n", lives);
+    printf("Height: %.1f feet\n", height);
+    printf("Grade: %c\n", grade);
 
     return 0;
 }

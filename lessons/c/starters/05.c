@@ -1,16 +1,16 @@
 #include <stdio.h>
 
 int main(void) {
-    // 1. An int called seats, holding 4
+    // 1. An int called lives, holding 3
 
-    // 2. A double called fuel, holding 38.5
+    // 2. A double called height, holding 5.9
 
-    // 3. A char called side, holding 'L'
+    // 3. A char called grade, holding 'A'
 
     // 4. Display all three:
-    //    Seats: 4
-    //    Fuel: 38.5 gallons
-    //    Runway side: L
+    //    Lives: 3
+    //    Height: 5.9 feet
+    //    Grade: A
 
     return 0;
 }

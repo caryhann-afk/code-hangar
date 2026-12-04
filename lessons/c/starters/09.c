@@ -1,11 +1,12 @@
 #include <stdio.h>
 
 int main(void) {
-    // 1. Read an int called wind
+    // 1. Read an int called score
 
-    // 2. under 10   -> Calm
-    //    10 to 20   -> Breezy
-    //    over 20    -> Too windy to fly
+    // 2. 90 or more  -> A
+    //    80 to 89    -> B
+    //    70 to 79    -> C
+    //    below 70    -> Keep practicing
 
     return 0;
 }

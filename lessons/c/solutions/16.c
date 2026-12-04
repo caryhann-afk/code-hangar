@@ -2,10 +2,10 @@
 #include <string.h>
 
 int main(void) {
-    char callsign[16];
-    scanf("%15s", callsign);
+    char username[16];
+    scanf("%15s", username);
 
-    printf("Callsign %s has %zu characters\n", callsign, strlen(callsign));
+    printf("Username %s has %zu characters\n", username, strlen(username));
 
     return 0;
 }

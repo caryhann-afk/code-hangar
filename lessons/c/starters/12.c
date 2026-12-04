@@ -1,11 +1,11 @@
 #include <stdio.h>
 
 int main(void) {
-    int amount;
+    int points;
     int total = 0;
 
     // Repeat forever:
-    //   read one number into amount
+    //   read one number into points
     //   if it is 0, stop the loop
     //   otherwise, add it to total
 

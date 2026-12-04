@@ -1,13 +1,13 @@
 #include <stdio.h>
 
 int main(void) {
-    int fuel = 40;
-    int *p = &fuel;     // p points to fuel
+    int coins = 40;
+    int *p = &coins;     // p points to coins
 
-    printf("Fuel before: %d\n", fuel);
+    printf("Coins before: %d\n", coins);
 
     *p = *p - 15;
 
-    printf("Fuel after: %d\n", fuel);
+    printf("Coins after: %d\n", coins);
     return 0;
 }

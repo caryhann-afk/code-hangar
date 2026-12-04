@@ -29,6 +29,7 @@ What does the compiler do?
 ```
 
 - In `lessons/index.json`, `starterFile` and `solutionFile` point at the code files, `stdin` pre-fills the Program input box, and `starterBroken: true` marks starter code that has mistakes on purpose.
+- Bump a lesson's `v` in `lessons/index.json` when you rewrite its starter code, so devices load the new starter instead of old saved code.
 - Lesson ids in `lessons/index.json` are permanent. Progress and saved code are stored under them, so changing an id resets that lesson.
 | `worker/worker.js` | Copy of the `code-hangar-run` Cloudflare Worker. It compiles and runs code through the free Compiler Explorer (godbolt.org) API, and stores synced progress (`/sync`). |
 
@@ -50,6 +51,12 @@ The live Worker is edited in the Cloudflare dashboard, not deployed from this re
 ## Home screen
 
 The app opens on Home: a Continue button (last lesson and step, or the next unfinished lesson), overall progress, and every track, module, and lesson with checkmarks and step progress. The **⌂** button at the top left returns to it from anywhere.
+
+## Fun stuff
+
+- Passing an exercise sets off confetti and a random cheer. Reduced-motion settings turn the confetti off.
+- Quick-check answers get varied cheers.
+- Home shows a daily streak: a day counts when you run code or answer a quick check (`ch-days`, synced).
 
 ## Sync across devices
 

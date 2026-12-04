@@ -1,13 +1,13 @@
 #include <stdio.h>
 
 int main(void) {
-    int fuel;
-    scanf("%d", &fuel);
+    int battery;
+    scanf("%d", &battery);
 
-    if (fuel < 20) {
-        printf("Refuel before flight\n");
+    if (battery < 20) {
+        printf("Low battery! Plug in.\n");
     } else {
-        printf("Fuel OK\n");
+        printf("Battery OK\n");
     }
 
     return 0;

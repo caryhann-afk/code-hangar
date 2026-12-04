@@ -1,9 +1,9 @@
 #include <stdio.h>
 
 int main(void) {
-    // This program has two mistakes. Find and fix them.
-    printf("Engine start\n");
-    printf("Taxi\n")
-    prinft("Takeoff\n");
+    // This program has two bugs. Find and fix them.
+    printf("Ready\n");
+    printf("Set\n")
+    prinft("Go!\n");
     return 0;
 }

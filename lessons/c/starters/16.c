@@ -2,12 +2,12 @@
 #include <string.h>
 
 int main(void) {
-    // 1. Create a char array called callsign with 16 boxes
+    // 1. Create a char array called username with 16 boxes
 
-    // 2. Read it with  scanf("%15s", callsign);
+    // 2. Read it with  scanf("%15s", username);
 
-    // 3. Display:  Callsign N172SP has 6 characters
-    //    (use %s for the callsign, %zu with strlen(callsign) for the length)
+    // 3. Display:  Username gamer42 has 7 characters
+    //    (use %s for the username, %zu with strlen(username) for the length)
 
     return 0;
 }

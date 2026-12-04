@@ -1,12 +1,12 @@
 #include <stdio.h>
 
 int main(void) {
-    int total_minutes = 125;
+    int total_seconds = 215;
 
-    int hours = total_minutes / 60;
-    int minutes = total_minutes % 60;
+    int minutes = total_seconds / 60;
+    int seconds = total_seconds % 60;
 
-    printf("%d minutes is %d hours and %d minutes\n", total_minutes, hours, minutes);
+    printf("%d seconds is %d minutes and %d seconds\n", total_seconds, minutes, seconds);
 
     return 0;
 }

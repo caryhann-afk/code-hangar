@@ -1,23 +1,23 @@
 #include <stdio.h>
 
 typedef struct {
-    char tail[10];
-    int seats;
-    double fuel;
-} Aircraft;
+    char name[10];
+    int level;
+    double health;
+} Player;
 
-void show(Aircraft a) {
-    // 1. Display:  N172SP: 4 seats, 53.0 gal
-    //    Pattern:  "%s: %d seats, %.1f gal\n"
+void show(Player p) {
+    // 1. Display:  Nova: level 4, 53.0 HP
+    //    Pattern:  "%s: level %d, %.1f HP\n"
 }
 
 int main(void) {
-    Aircraft fleet[2] = {
-        {"N172SP", 4, 53.0},
-        {"N9876A", 2, 24.5}
+    Player team[2] = {
+        {"Nova", 4, 53.0},
+        {"Rex", 2, 24.5}
     };
 
-    // 2. Loop over the fleet and call show(fleet[i]) for each aircraft
+    // 2. Loop over the team and call show(team[i]) for each player
 
     return 0;
 }

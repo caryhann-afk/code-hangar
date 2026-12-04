@@ -1,12 +1,12 @@
 #include <stdio.h>
 
 int main(void) {
-    int altitude = 3500;
+    int score = 100;
 
-    printf("Altitude: %d feet\n", altitude);
-    printf("Climbing...\n");
-    altitude = 5500;
-    printf("Altitude: %d feet\n", altitude);
+    printf("Score: %d\n", score);
+    printf("Level up!\n");
+    score = 250;
+    printf("Score: %d\n", score);
 
     return 0;
 }

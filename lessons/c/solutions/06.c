@@ -1,11 +1,11 @@
 #include <stdio.h>
 
 int main(void) {
-    int speed;
-    int hours;
+    int pizzas;
+    int slices;
 
-    scanf("%d %d", &speed, &hours);
-    printf("Distance: %d nautical miles\n", speed * hours);
+    scanf("%d %d", &pizzas, &slices);
+    printf("Total slices: %d\n", pizzas * slices);
 
     return 0;
 }

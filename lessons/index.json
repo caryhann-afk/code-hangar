@@ -31,7 +31,8 @@
     "starterFile": "lessons/c/starters/03.c",
     "starterBroken": true,
     "solutionFile": "lessons/c/solutions/03.c",
-    "stdin": ""
+    "stdin": "",
+    "v": 2
   },
   {
     "id": "c-04-variables",
@@ -42,7 +43,8 @@
     "language": "c",
     "starterFile": "lessons/c/starters/04.c",
     "solutionFile": "lessons/c/solutions/04.c",
-    "stdin": ""
+    "stdin": "",
+    "v": 2
   },
   {
     "id": "c-05-types",
@@ -53,7 +55,8 @@
     "language": "c",
     "starterFile": "lessons/c/starters/05.c",
     "solutionFile": "lessons/c/solutions/05.c",
-    "stdin": ""
+    "stdin": "",
+    "v": 2
   },
   {
     "id": "c-06-input",
@@ -64,7 +67,8 @@
     "language": "c",
     "starterFile": "lessons/c/starters/06.c",
     "solutionFile": "lessons/c/solutions/06.c",
-    "stdin": "120 3"
+    "stdin": "4 8",
+    "v": 2
   },
   {
     "id": "c-07-math",
@@ -75,7 +79,8 @@
     "language": "c",
     "starterFile": "lessons/c/starters/07.c",
     "solutionFile": "lessons/c/solutions/07.c",
-    "stdin": ""
+    "stdin": "",
+    "v": 2
   },
   {
     "id": "c-08-if-else",
@@ -86,7 +91,8 @@
     "language": "c",
     "starterFile": "lessons/c/starters/08.c",
     "solutionFile": "lessons/c/solutions/08.c",
-    "stdin": "12"
+    "stdin": "15",
+    "v": 2
   },
   {
     "id": "c-09-else-if-and-logic",
@@ -97,7 +103,8 @@
     "language": "c",
     "starterFile": "lessons/c/starters/09.c",
     "solutionFile": "lessons/c/solutions/09.c",
-    "stdin": "18"
+    "stdin": "84",
+    "v": 2
   },
   {
     "id": "c-10-while-loops",
@@ -108,7 +115,8 @@
     "language": "c",
     "starterFile": "lessons/c/starters/10.c",
     "solutionFile": "lessons/c/solutions/10.c",
-    "stdin": ""
+    "stdin": "",
+    "v": 2
   },
   {
     "id": "c-11-for-loops",
@@ -119,7 +127,8 @@
     "language": "c",
     "starterFile": "lessons/c/starters/11.c",
     "solutionFile": "lessons/c/solutions/11.c",
-    "stdin": ""
+    "stdin": "",
+    "v": 2
   },
   {
     "id": "c-12-loop-control",
@@ -130,7 +139,8 @@
     "language": "c",
     "starterFile": "lessons/c/starters/12.c",
     "solutionFile": "lessons/c/solutions/12.c",
-    "stdin": "15 22 8 0"
+    "stdin": "15 22 8 0",
+    "v": 2
   },
   {
     "id": "c-13-functions",
@@ -141,7 +151,8 @@
     "language": "c",
     "starterFile": "lessons/c/starters/13.c",
     "solutionFile": "lessons/c/solutions/13.c",
-    "stdin": ""
+    "stdin": "",
+    "v": 2
   },
   {
     "id": "c-14-parameters-and-return",
@@ -152,7 +163,8 @@
     "language": "c",
     "starterFile": "lessons/c/starters/14.c",
     "solutionFile": "lessons/c/solutions/14.c",
-    "stdin": ""
+    "stdin": "",
+    "v": 2
   },
   {
     "id": "c-15-arrays",
@@ -163,7 +175,8 @@
     "language": "c",
     "starterFile": "lessons/c/starters/15.c",
     "solutionFile": "lessons/c/solutions/15.c",
-    "stdin": ""
+    "stdin": "",
+    "v": 2
   },
   {
     "id": "c-16-strings",
@@ -174,7 +187,8 @@
     "language": "c",
     "starterFile": "lessons/c/starters/16.c",
     "solutionFile": "lessons/c/solutions/16.c",
-    "stdin": "N172SP"
+    "stdin": "gamer42",
+    "v": 2
   },
   {
     "id": "c-17-pointers",
@@ -185,7 +199,8 @@
     "language": "c",
     "starterFile": "lessons/c/starters/17.c",
     "solutionFile": "lessons/c/solutions/17.c",
-    "stdin": ""
+    "stdin": "",
+    "v": 2
   },
   {
     "id": "c-18-pointers-and-functions",
@@ -196,7 +211,8 @@
     "language": "c",
     "starterFile": "lessons/c/starters/18.c",
     "solutionFile": "lessons/c/solutions/18.c",
-    "stdin": ""
+    "stdin": "",
+    "v": 2
   },
   {
     "id": "c-19-memory",
@@ -207,7 +223,8 @@
     "language": "c",
     "starterFile": "lessons/c/starters/19.c",
     "solutionFile": "lessons/c/solutions/19.c",
-    "stdin": "4 10 20 30 40"
+    "stdin": "4 10 20 30 40",
+    "v": 2
   },
   {
     "id": "c-20-structs",
@@ -218,6 +235,7 @@
     "language": "c",
     "starterFile": "lessons/c/starters/20.c",
     "solutionFile": "lessons/c/solutions/20.c",
-    "stdin": ""
+    "stdin": "",
+    "v": 2
   }
 ]

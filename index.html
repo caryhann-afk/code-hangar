@@ -20,7 +20,7 @@
     --line: #2a343f;
     --text: #e6e9ec;
     --muted: #8b96a3;
-    --accent: #f2a33a;      /* taxiway amber */
+    --accent: #f2a33a;      /* warm amber */
     --accent-ink: #1a1206;
     --ok: #4cc38a;
     --err: #f2685c;
@@ -96,6 +96,12 @@
   .lesson-row.current { border-color: var(--accent); }
   .soon { opacity: 0.6; }
   .home-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .streak { display: flex; align-items: center; gap: 14px; }
+  .streak .flame { font-size: 34px; line-height: 1; }
+  .streak-num { font-size: 18px; font-weight: 700; }
+  .streak.on .streak-num { color: var(--accent); }
+  .streak-sub { color: var(--muted); font-size: 14px; }
+  canvas.confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 1000; }
   .home-actions button { padding: 10px 14px; }
   .controls { display: flex; align-items: center; gap: 8px; }
   .controls.right { margin-left: auto; }
@@ -834,7 +840,9 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
         current.starter = "// The starter code could not load. Refresh the page to try again.\n";
       }
     }
-    useCode("lesson-" + current.id, current.language, current.starter);
+    // A lesson's "v" goes up when its starter code is rewritten, so old saved code
+    // from the previous version isn't loaded over the new starter.
+    useCode("lesson-" + current.id + (current.v ? "-v" + current.v : ""), current.language, current.starter);
     lessonMeta.textContent = current.track + " · " + current.module;
     showOutput([["Work through the lesson. When it asks you to, press Run.", "note"]]);
     setStatus("");
@@ -882,6 +890,79 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
     },
   });
 
+  // ---------- Fun stuff: cheers, confetti, streaks ----------
+  const CHEERS = ["Nailed it!", "You got it!", "Boom! 💥", "Correct!", "Big brain move 🧠", "Yes! 🙌", "Exactly!"];
+  const TRY_AGAIN = ["Not quite. Try another one!", "Close! Give it another shot.", "Nope, but you've got this. 💪", "Not that one. Try again!"];
+  const WINS = ["You crushed it!", "Level up!", "Great job!", "That's how it's done!", "Awesome work!", "Look at you go!"];
+  const pick = (list) => list[Math.floor(Math.random() * list.length)];
+
+  function celebrate() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const canvas = document.createElement("canvas");
+    canvas.className = "confetti";
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = innerWidth * dpr;
+    canvas.height = innerHeight * dpr;
+    document.body.appendChild(canvas);
+    const ctx = canvas.getContext("2d");
+    ctx.scale(dpr, dpr);
+    const colors = ["#f2a33a", "#4cc38a", "#5aa9ff", "#f2685c", "#c58af9", "#ffe066"];
+    const bits = Array.from({ length: 140 }, () => ({
+      x: innerWidth / 2 + (Math.random() - 0.5) * innerWidth * 0.3,
+      y: innerHeight * 0.35,
+      vx: (Math.random() - 0.5) * 14,
+      vy: -Math.random() * 14 - 4,
+      size: 6 + Math.random() * 6,
+      spin: Math.random() * 6,
+      angle: Math.random() * Math.PI,
+      color: pick(colors),
+    }));
+    const start = performance.now();
+    (function frame(now) {
+      const t = now - start;
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      for (const b of bits) {
+        b.vy += 0.35;
+        b.vx *= 0.99;
+        b.x += b.vx;
+        b.y += b.vy;
+        b.angle += b.spin * 0.05;
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        ctx.rotate(b.angle);
+        ctx.globalAlpha = Math.max(0, 1 - t / 2600);
+        ctx.fillStyle = b.color;
+        ctx.fillRect(-b.size / 2, -b.size / 4, b.size, b.size / 2);
+        ctx.restore();
+      }
+      if (t < 2600) requestAnimationFrame(frame); else canvas.remove();
+    })(start);
+  }
+
+  // A day counts toward your streak when you run code or answer a quick check.
+  function today(offset = 0) {
+    const d = new Date();
+    d.setDate(d.getDate() - offset);
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function activeDays() {
+    try { return JSON.parse(store.get("ch-days") || "[]"); } catch { return []; }
+  }
+  function markActive() {
+    const days = activeDays();
+    if (days.includes(today())) return;
+    days.push(today());
+    store.set("ch-days", JSON.stringify(days.slice(-90)));
+  }
+  function streak() {
+    const days = new Set(activeDays());
+    let start = days.has(today()) ? 0 : days.has(today(1)) ? 1 : -1;
+    if (start < 0) return { count: 0, today: false };
+    let n = 0;
+    while (days.has(today(start + n))) n++;
+    return { count: n, today: start === 0 };
+  }
+
   function showStep(i) {
     stepIndex = i;
     store.set("ch-step-" + current.id, String(i));
@@ -928,17 +1009,21 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
       btn.classList.add("right");
       quiz.querySelectorAll("button.choice").forEach((b) => (b.disabled = true));
       fb.className = "feedback show right";
-      fb.textContent = "✓ " + fb.dataset.why;
+      // The cheer replaces the explanation's own opener ("Correct!", "Right!"...).
+      const why = fb.dataset.why.replace(/^(Correct|Right|Exactly|Nice work|Nice|You got it)[!.]?\s+/, "");
+      fb.textContent = pick(CHEERS) + " " + why;
+      markActive();
     } else {
       btn.classList.add("wrong");
       btn.disabled = true;
       fb.className = "feedback show wrong";
-      fb.textContent = "Not quite. Give it another try.";
+      fb.textContent = pick(TRY_AGAIN);
     }
   });
 
   // ---------- Running code ----------
   async function run() {
+    markActive();
     if (runBtn.disabled) return; // ignore a second press while running
     runBtn.disabled = true;
     if (phone.matches) {
@@ -979,7 +1064,8 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
 
         if (current && expected !== null) {
           if (normalize(r.stdout || "") === normalize(expected)) {
-            parts.push(["\n\n✓ Exercise complete! Your output matches.", "pass"]);
+            parts.push(["\n\n🎉 " + pick(WINS) + " Exercise complete. Your output matches.", "pass"]);
+            celebrate();
             store.set("ch-done-" + current.id, "1");
             if (steps[stepIndex].includes("```expected")) passBadge.classList.add("show");
             fillLessonMenu();
@@ -1070,6 +1156,11 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
     }
 
     // Overall progress
+    const st = streak();
+    html += `<div class="card streak ${st.count ? "on" : ""}"><span class="flame">${st.count ? "🔥" : "✨"}</span><div><div class="streak-num">${st.count ? st.count + "-day streak" : "Start a streak"}</div><div class="streak-sub">${
+      st.count === 0 ? "Run some code or answer a quick check today."
+      : st.today ? "You practiced today. Come back tomorrow to keep it going!"
+      : "Practice today to keep your streak alive!"}</div></div></div>`;
     html += `<div class="card"><div class="stat"><span>Overall progress</span><span><b>${doneCount}</b> of ${lessons.length} lessons · ${pct}%</span></div><div class="bar"><div style="width:${pct}%"></div></div></div>`;
 
     // Tracks

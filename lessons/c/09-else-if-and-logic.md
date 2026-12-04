@@ -1,10 +1,10 @@
-# Lesson 9: More Choices
+# Lesson 9: More Choices 🔀
 
-Some decisions have more than two outcomes. Wind can be calm, breezy, or too strong to fly. This lesson covers chains of choices, and how to combine several conditions into one.
+Some decisions have more than two outcomes. A test score could be an A, a B, a C, or "keep practicing." This lesson covers chains of choices, and how to combine conditions.
 
-By the end of this lesson, you will:
+By the end of this lesson, you'll:
 
-- choose between three or more paths with `else if`
+- pick between three or more paths with `else if`
 - combine conditions with **and**, **or**, and **not**
 
 ---
@@ -12,16 +12,18 @@ By the end of this lesson, you will:
 ## else if: more than two paths
 
 ```c
-if (wind < 10) {
-    printf("Calm\n");
-} else if (wind <= 20) {
-    printf("Breezy\n");
+if (score >= 90) {
+    printf("A\n");
+} else if (score >= 80) {
+    printf("B\n");
+} else if (score >= 70) {
+    printf("C\n");
 } else {
-    printf("Too windy to fly\n");
+    printf("Keep practicing\n");
 }
 ```
 
-C checks each condition **from the top down** and runs the **first** block whose condition is true. Then it skips the rest.
+C checks each condition **from the top down**, runs the **first** block that's true, and then skips the rest.
 
 The final `else` catches everything that didn't match above it.
 
@@ -29,26 +31,24 @@ The final `else` catches everything that didn't match above it.
 
 ## Why the order matters
 
-With wind = 15:
+With score = 84:
 
-1. `wind < 10`? No. Move on.
-2. `wind <= 20`? Yes. Display "Breezy" and **stop checking**.
+1. `score >= 90`? No. Move on.
+2. `score >= 80`? Yes! Display "B" and **stop checking**.
 
-That's why the second condition doesn't need to say "10 or more." If the wind were under 10, the first branch would already have caught it.
-
-Like a decision tree in an emergency checklist: you take the first branch that applies.
+That's why the B line doesn't need to say "and less than 90." If the score were 90 or higher, the first branch would already have grabbed it.
 
 ---
 
 ## Quick check
 
 ```quiz
-With temp = 5, what does this display?  if (temp < 0) { printf("Ice\n"); } else if (temp < 10) { printf("Cold\n"); } else if (temp < 20) { printf("Cool\n"); } else { printf("Warm\n"); }
-- Ice
+With temp = 5, what does this display?  if (temp < 0) { printf("Freezing\n"); } else if (temp < 10) { printf("Cold\n"); } else if (temp < 20) { printf("Cool\n"); } else { printf("Warm\n"); }
+- Freezing
 * Cold
 - Cool
 - Cold, then Cool
-? Right. 5 < 0 is false, then 5 < 10 is true, so it displays Cold and skips the rest. Even though 5 < 20 is also true, C never gets that far.
+? Right! 5 < 0 is false, then 5 < 10 is true, so it shows Cold and skips the rest. Even though 5 < 20 is also true, C never gets that far.
 ```
 
 ---
@@ -63,26 +63,26 @@ Sometimes one question isn't enough. C has three **logical operators**:
 | `\|\|` | or | **at least one** side is true |
 | `!` | not | flips true to false, and false to true |
 
-The `||` is two "pipe" characters. On most keyboards it's Shift + the backslash key, above Enter.
+The `||` is two "pipe" characters. On most keyboards it's Shift + the backslash key, right above Enter.
 
 ---
 
 ## Examples
 
 ```c
-// VFR needs BOTH good visibility AND a high enough ceiling
-if (visibility >= 3 && ceiling >= 1000) {
-    printf("VFR\n");
+// You can ride the roller coaster if you're tall enough AND have a ticket
+if (height >= 48 && has_ticket == 1) {
+    printf("Enjoy the ride!\n");
 }
 
-// Cancel if EITHER the wind is too strong OR there's a storm
-if (wind > 25 || storm == 1) {
-    printf("Cancel flight\n");
+// It's the weekend if it's Saturday OR Sunday
+if (day == 6 || day == 7) {
+    printf("Weekend!\n");
 }
 
 // "not" flips a condition
-if (!(fuel >= 20)) {
-    printf("Low fuel\n");    // same as fuel < 20
+if (!(battery >= 20)) {
+    printf("Low battery\n");    // same as battery < 20
 }
 ```
 
@@ -91,12 +91,12 @@ if (!(fuel >= 20)) {
 ## Quick check
 
 ```quiz
-With visibility = 5 and ceiling = 800, is (visibility >= 3 && ceiling >= 1000) true?
-- True, because visibility is fine
-* False, because the ceiling is too low
+With height = 50 and has_ticket = 0, is (height >= 48 && has_ticket == 1) true?
+- True, because they're tall enough
+* False, because they don't have a ticket
 - True, because at least one is fine
-- It causes an error
-? Correct. && needs both sides to be true. Visibility passes but the ceiling (800) is below 1000, so the whole condition is false.
+- It's an error
+? Correct! && needs both sides to be true. Height passes, but there's no ticket, so the whole thing is false. No ride. 😢
 ```
 
 ---
@@ -104,44 +104,45 @@ With visibility = 5 and ceiling = 800, is (visibility >= 3 && ceiling >= 1000) t
 ## Quick check
 
 ```quiz
-With wind = 10 and storm = 1, is (wind > 25 || storm == 1) true?
+With day = 7, is (day == 6 || day == 7) true?
 * True
 - False
-? Right. || only needs one side to be true. The wind is fine, but storm == 1 is true, so the whole condition is true.
+? Right! || only needs one side to be true. day isn't 6, but it is 7, so the whole condition is true.
 ```
 
 ---
 
-## Exercise: wind check
+## Exercise: grade calculator 📝
 
-Write a program that reads the wind speed (whole knots) and displays one of three messages:
+Write a program that reads a test score and displays the letter grade:
 
-- under 10: `Calm`
-- 10 to 20: `Breezy`
-- over 20: `Too windy to fly`
+- 90 or more: `A`
+- 80 to 89: `B`
+- 70 to 79: `C`
+- below 70: `Keep practicing`
 
-The input box contains `18`. With that input, the output must be exactly:
+The input box has `84`. With that input, the output must be exactly:
 
 ```expected
-Breezy
+B
 ```
 
 **How:**
 
-1. Read an `int` called `wind` with `scanf`.
-2. Write an `if` / `else if` / `else` chain like the one at the start of this lesson.
+1. Read an `int` called `score` with `scanf`.
+2. Write an `if` / `else if` / `else if` / `else` chain like the one at the start of this lesson.
 
-Then test all three paths by changing the input: try `5`, `18`, and `30`. Also try `10` and `20`, the edges, to make sure they say Breezy.
+Then test every path by changing the input: try `95`, `84`, `72`, and `50`. Also try the edges, `90` and `80`, to make sure they land in the right place.
 
 ---
 
-## Lesson 9 complete
+## Lesson 9 complete! 🎉
 
-Here are the new words:
+New words:
 
 - **`else if`:** checks another condition when the ones above were false. The first true one wins.
 - **`&&` (and):** true only when both sides are true.
 - **`||` (or):** true when at least one side is true.
 - **`!` (not):** flips true and false.
 
-**Next up, Module 4:** loops, which repeat code without copying it.
+**Next up, Module 4:** loops, which repeat code so you don't have to copy and paste.

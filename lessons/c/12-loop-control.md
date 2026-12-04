@@ -1,16 +1,16 @@
-# Lesson 12: Steering Loops
+# Lesson 12: Steering Loops 🕹️
 
-Sometimes you don't know ahead of time how many times a loop should run. A pilot logs legs until the trip is over, not for a fixed count. This lesson shows how to stop or skip from inside a loop.
+Sometimes you don't know ahead of time how many times a loop should run. Think of a game that keeps going until you lose all your lives, not for a set number of rounds. This lesson shows how to stop or skip from inside a loop.
 
-By the end of this lesson, you will:
+By the end of this lesson, you'll:
 
 - leave a loop early with `break`
 - skip ahead with `continue`
-- read numbers until a stop signal and add them up
+- add up numbers until a "stop" signal
 
 ---
 
-## break: leave the loop now
+## break: get out of the loop now
 
 `break` jumps straight out of the loop, no matter what the condition says.
 
@@ -33,13 +33,13 @@ Output:
 Done
 ```
 
-When `i` reaches 4, `break` ends the loop immediately, before the `printf`. The program continues after the loop.
+When `i` hits 4, `break` ends the loop right away, before the `printf`. The program carries on after the loop.
 
 ---
 
-## continue: skip to the next pass
+## continue: skip to the next round
 
-`continue` skips the rest of *this* pass and jumps to the next one. The loop keeps going.
+`continue` skips the rest of *this* trip and jumps to the next one. The loop keeps going.
 
 ```c
 for (int i = 1; i <= 5; i++) {
@@ -50,10 +50,10 @@ for (int i = 1; i <= 5; i++) {
 }
 ```
 
-Output: `1 2 4 5`, each on its own line. 3 was skipped, but the loop carried on.
+Output: `1 2 4 5`, each on its own line. 3 got skipped, but the loop kept going.
 
-- **break:** stop the whole loop. *Abort the approach.*
-- **continue:** skip this one, keep going. *Skip this checklist item, go to the next.*
+- **break:** quit the whole thing. *Close the app.*
+- **continue:** skip this one, keep going. *Skip this song, play the next one.* ⏭️
 
 ---
 
@@ -65,27 +65,27 @@ What does this display?  for (int i = 1; i <= 5; i++) { if (i == 2) { continue; 
 * 1 3
 - 1 3 5
 - 1
-? Right. i = 1 displays. i = 2 is skipped by continue. i = 3 displays. At i = 4, break ends the loop, so 4 and 5 never display.
+? Nice work! i = 1 displays. i = 2 is skipped by continue. i = 3 displays. At i = 4, break ends the loop, so 4 and 5 never show up.
 ```
 
 ---
 
 ## Loops that run "until"
 
-Sometimes the data itself says when to stop. A common approach is a **stop value**: a special number that means "that's the end."
+Sometimes the data itself tells you when to stop. A common trick is a **stop value**: a special number that means "that's the end."
 
-For example: keep reading fuel purchases, and stop when you read a 0.
+For example: keep reading points scored, and stop when you read a 0.
 
 ```c
-int amount;
+int points;
 int total = 0;
 
 while (1) {
-    scanf("%d", &amount);
-    if (amount == 0) {
+    scanf("%d", &points);
+    if (points == 0) {
         break;
     }
-    total += amount;
+    total += points;
 }
 printf("Total: %d\n", total);
 ```
@@ -94,11 +94,9 @@ printf("Total: %d\n", total);
 
 ## What while (1) means
 
-`while (1)` looks strange. In C, the number **1 counts as true** and **0 counts as false**. So `while (1)` means "repeat forever."
+`while (1)` looks strange. In C, **1 counts as true** and **0 counts as false**. So `while (1)` means "repeat forever."
 
-That's safe here because the `break` inside provides the exit. Read it as: *"keep going until I say stop."*
-
-It's like an open-ended holding pattern: you stay in it until the controller clears you out.
+That's fine here, because the `break` inside is the exit door. Read it as: *"keep going until I say stop."*
 
 ---
 
@@ -110,16 +108,16 @@ In C, which of these counts as false?
 - -1
 * 0
 - 100
-? Correct. In C, 0 is false and any other number counts as true. That's why while (1) repeats until a break.
+? Correct! In C, 0 is false and any other number counts as true. That's why while (1) repeats until it hits a break.
 ```
 
 ---
 
-## Exercise: add up fuel purchases
+## Exercise: add up the points 🏀
 
-Write a program that reads whole numbers one at a time and adds them up, stopping when it reads a `0`. Then display the total.
+Write a program that reads points one at a time and adds them up, stopping when it reads a `0`. Then display the total.
 
-The input box contains `15 22 8 0`. With that input, the output must be exactly:
+The input box has `15 22 8 0`. With that input, the output must be exactly:
 
 ```expected
 Total: 45
@@ -127,24 +125,24 @@ Total: 45
 
 **How:**
 
-1. Create `int amount;` and `int total = 0;`.
+1. Create `int points;` and `int total = 0;`.
 2. Write a `while (1)` loop.
-3. Inside: read one number into `amount`. If it's 0, `break`. Otherwise add it to `total`.
+3. Inside: read one number into `points`. If it's 0, `break`. Otherwise add it to `total`.
 4. After the loop, display the total.
 
-Then try a different input, like `5 5 5 5 0`, and check the answer.
+Then try your own numbers, like `5 5 5 5 0`, and check the answer.
 
 ---
 
-## Lesson 12 complete
+## Lesson 12 complete! 🎉
 
-Here are the new words:
+New words:
 
 - **`break`:** leaves the loop immediately.
-- **`continue`:** skips the rest of this pass and starts the next one.
+- **`continue`:** skips the rest of this trip and starts the next one.
 - **Stop value:** a special input that means "the end," like 0.
-- **True and false in C:** 0 is false, and any other number is true.
+- **True and false in C:** 0 is false, any other number is true.
 
-**Module 4 done.** You now know the core of nearly every program: variables, input, decisions, and loops.
+**Module 4 done!** You now know the core of almost every program ever written: variables, input, decisions, and loops. 💪
 
 **Next up, Module 5:** functions, which let you name a chunk of code and reuse it.

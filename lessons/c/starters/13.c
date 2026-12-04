@@ -5,8 +5,8 @@ void print_divider(void) {
 }
 
 int main(void) {
-    // 2. Call print_divider, display Preflight,
-    //    call print_divider, display Taxi,
+    // 2. Call print_divider, display Level 1,
+    //    call print_divider, display Level 2,
     //    call print_divider
 
     return 0;

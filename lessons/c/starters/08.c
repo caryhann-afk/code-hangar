@@ -1,10 +1,10 @@
 #include <stdio.h>
 
 int main(void) {
-    // 1. Create an int called fuel and read it with scanf
+    // 1. Create an int called battery and read it with scanf
 
-    // 2. If fuel is less than 20, display:  Refuel before flight
-    //    Otherwise, display:                Fuel OK
+    // 2. If battery is less than 20, display:  Low battery! Plug in.
+    //    Otherwise, display:                   Battery OK
 
     return 0;
 }

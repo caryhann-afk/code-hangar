@@ -1,13 +1,13 @@
 #include <stdio.h>
 
 int main(void) {
-    int total_minutes = 125;
+    int total_seconds = 215;
 
-    // 1. hours gets total_minutes / 60
+    // 1. minutes gets total_seconds / 60
 
-    // 2. minutes gets total_minutes % 60
+    // 2. seconds gets total_seconds % 60
 
-    // 3. Display:  125 minutes is 2 hours and 5 minutes
+    // 3. Display:  215 seconds is 3 minutes and 35 seconds
 
     return 0;
 }

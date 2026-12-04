@@ -1,15 +1,15 @@
 #include <stdio.h>
 
 int main(void) {
-    int amount;
+    int points;
     int total = 0;
 
     while (1) {
-        scanf("%d", &amount);
-        if (amount == 0) {
+        scanf("%d", &points);
+        if (points == 0) {
             break;
         }
-        total += amount;
+        total += points;
     }
     printf("Total: %d\n", total);
 

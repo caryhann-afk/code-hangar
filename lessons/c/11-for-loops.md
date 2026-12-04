@@ -1,8 +1,8 @@
-# Lesson 11: Counting with for
+# Lesson 11: Counting with for 🔢
 
-Most loops count: 1 to 10, every item in a list, every leg of a trip. The `for` loop puts all the counting pieces on one line, so they're harder to forget.
+Most loops count: 1 to 10, every song in a playlist, every player on a team. The `for` loop puts all the counting pieces on one line, so they're harder to forget.
 
-By the end of this lesson, you will:
+By the end of this lesson, you'll:
 
 - write a `for` loop
 - add up numbers with a loop
@@ -18,7 +18,7 @@ Every counting loop needs three things:
 2. **Keep going while:** the condition (`i <= 5`)
 3. **Step:** how the counter changes each time (`i++`)
 
-With `while`, those are spread across three lines. With `for`, they're together:
+With `while`, those are spread over three lines. With `for`, they're all together:
 
 ```c
 for (int i = 1; i <= 5; i++) {
@@ -38,10 +38,10 @@ for (start; keep going while; step) {
 }
 ```
 
-The order of events:
+What happens, in order:
 
 1. Run **start** once.
-2. Check **keep going while**. If false, the loop is over.
+2. Check **keep going while**. If it's false, the loop is over.
 3. Run the **body**.
 4. Run **step**.
 5. Go back to 2.
@@ -52,9 +52,9 @@ The two semicolons inside the parentheses separate the three parts. They're requ
 
 ## Why i?
 
-`i` is a traditional name for a loop counter (short for "index"). You'll see it everywhere. You can use any name, like `lap` or `leg`, when that's clearer.
+`i` is the classic name for a loop counter (short for "index"). You'll see it everywhere. You can use any name, like `round` or `song`, if that's clearer.
 
-The counter created in the `for` line only exists inside the loop. After the loop ends, `i` is gone.
+The counter made in the `for` line only exists inside the loop. Once the loop ends, `i` is gone.
 
 ---
 
@@ -66,14 +66,14 @@ What does this display?  for (int i = 0; i < 3; i++) { printf("%d ", i); }
 * 0 1 2
 - 0 1 2 3
 - 3 2 1
-? Right. i starts at 0 and the loop runs while i < 3, so i is 0, 1, then 2. When i reaches 3, the condition is false and the loop stops.
+? Right! i starts at 0 and the loop runs while i < 3, so i is 0, 1, then 2. When i hits 3, the condition is false and the loop stops.
 ```
 
 ---
 
 ## Adding things up
 
-A very common pattern: keep a running **total** and add to it each time around.
+A super common pattern: keep a running **total** and add to it each time around.
 
 ```c
 int total = 0;
@@ -84,9 +84,9 @@ for (int i = 1; i <= 4; i++) {
 printf("Total: %d\n", total);
 ```
 
-Each pass adds the next number: 0+1 = 1, then 3, then 6, then 10. It displays `Total: 10`.
+Each trip adds the next number: 0+1 = 1, then 3, then 6, then 10. It displays `Total: 10`.
 
-Always start the total at 0. A variable you forget to set starts with leftover garbage in it.
+Always start the total at 0. A variable you forget to set starts with random leftover junk in it.
 
 ---
 
@@ -95,12 +95,12 @@ Always start the total at 0. A variable you forget to set starts with leftover g
 The step doesn't have to be `i++`:
 
 ```c
-for (int alt = 1000; alt <= 5000; alt += 1000) {
-    printf("%d feet\n", alt);      // 1000, 2000, 3000, 4000, 5000
+for (int n = 10; n <= 50; n += 10) {
+    printf("%d\n", n);         // 10, 20, 30, 40, 50
 }
 
 for (int i = 10; i > 0; i--) {
-    printf("%d\n", i);             // counts down from 10
+    printf("%d\n", i);         // counts down from 10
 }
 ```
 
@@ -109,17 +109,17 @@ for (int i = 10; i > 0; i--) {
 ## Quick check
 
 ```quiz
-What is in total afterward?  int total = 0; for (int i = 1; i <= 3; i++) { total += i * 2; }
+What's in total afterward?  int total = 0; for (int i = 1; i <= 3; i++) { total += i * 2; }
 - 6
 * 12
 - 3
 - 18
-? Correct. It adds 1×2, then 2×2, then 3×2: 2 + 4 + 6 = 12.
+? Correct! It adds 1×2, then 2×2, then 3×2: 2 + 4 + 6 = 12.
 ```
 
 ---
 
-## Exercise: times table
+## Exercise: times table ✖️
 
 Use a `for` loop to display the 7 times table, from 1 to 5. The output must be exactly:
 
@@ -138,16 +138,16 @@ Use a `for` loop to display the 7 times table, from 1 to 5. The output must be e
 
 There's a space on both sides of the `x` and the `=`. Match them exactly.
 
-Then try the 9 times table, or go up to 12.
+Then try the 9 times table, or go all the way to 12. A computer does it instantly. No more memorizing! 😎
 
 ---
 
-## Lesson 11 complete
+## Lesson 11 complete! 🎉
 
-Here are the new words:
+New words:
 
 - **`for` loop:** a loop with start, condition, and step on one line.
-- **Counter:** the variable that changes each pass, often named `i`.
-- **Running total:** a variable that starts at 0 and gets added to each pass.
+- **Counter:** the variable that changes each trip, often named `i`.
+- **Running total:** a variable that starts at 0 and gets added to each trip.
 
-**Next up:** stopping a loop early, and reading a list of numbers.
+**Next up:** stopping a loop early, and adding up a list of numbers.

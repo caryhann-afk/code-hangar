@@ -1,23 +1,23 @@
 #include <stdio.h>
 
 typedef struct {
-    char tail[10];
-    int seats;
-    double fuel;
-} Aircraft;
+    char name[10];
+    int level;
+    double health;
+} Player;
 
-void show(Aircraft a) {
-    printf("%s: %d seats, %.1f gal\n", a.tail, a.seats, a.fuel);
+void show(Player p) {
+    printf("%s: level %d, %.1f HP\n", p.name, p.level, p.health);
 }
 
 int main(void) {
-    Aircraft fleet[2] = {
-        {"N172SP", 4, 53.0},
-        {"N9876A", 2, 24.5}
+    Player team[2] = {
+        {"Nova", 4, 53.0},
+        {"Rex", 2, 24.5}
     };
 
     for (int i = 0; i < 2; i++) {
-        show(fleet[i]);
+        show(team[i]);
     }
 
     return 0;

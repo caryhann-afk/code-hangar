@@ -1,20 +1,20 @@
-# Lesson 10: Repeating with while
+# Lesson 10: Repeating with while 🔁
 
-Say you want to count down from 5 to 1. You could write five `printf` lines. But what about counting down from 1,000? Loops repeat code for you.
+Say you want to count down from 5 to 1. You could write five `printf` lines. But what about counting down from 1,000? Nope. Loops repeat code for you.
 
-By the end of this lesson, you will:
+By the end of this lesson, you'll:
 
 - repeat code with a `while` loop
 - use a counter to control how many times it runs
-- avoid the never-ending loop
+- avoid the loop that never ends
 
 ---
 
-## A loop is a holding pattern
+## A loop is like a song on repeat
 
-In a holding pattern, you fly the same racetrack over and over **while** you wait for clearance. Once cleared, you leave.
+Put a song on repeat and it plays again and again, **while** repeat is on. Turn repeat off, and it stops.
 
-A `while` loop works the same way. It repeats a block of code **while** a condition is true, and stops as soon as the condition is false.
+A `while` loop works the same way. It repeats a block of code **while** a condition is true, and stops as soon as it's false.
 
 ```c
 while (condition) {
@@ -33,7 +33,7 @@ while (count > 0) {
     printf("%d\n", count);
     count--;            // subtract one
 }
-printf("Liftoff!\n");
+printf("Happy New Year!\n");
 ```
 
 Output:
@@ -44,22 +44,22 @@ Output:
 3
 2
 1
-Liftoff!
+Happy New Year!
 ```
 
 ---
 
 ## Tracing it step by step
 
-Each pass through the loop is called an **iteration**.
+Each trip through the loop is called an **iteration**.
 
 1. `count` is 5. Is 5 > 0? Yes, so display 5, then count becomes 4.
 2. Is 4 > 0? Yes, so display 4, then count becomes 3.
-3. …and so on down to 1…
+3. …same thing down to 1…
 4. count becomes 0. Is 0 > 0? **No**, so the loop ends.
-5. The program continues after the loop and displays `Liftoff!`.
+5. The program keeps going after the loop and displays `Happy New Year!` 🎆
 
-The condition is checked **before** every pass, including the first.
+The condition gets checked **before** every trip, including the very first one.
 
 ---
 
@@ -71,12 +71,12 @@ How many times does this loop run?  int n = 1; while (n <= 3) { printf("Hi\n"); 
 * 3
 - 4
 - It never stops
-? Right. It runs with n = 1, 2, and 3. When n becomes 4, the condition 4 <= 3 is false and the loop ends.
+? Right! It runs with n = 1, 2, and 3. When n becomes 4, the condition 4 <= 3 is false and the loop ends.
 ```
 
 ---
 
-## The never-ending loop
+## The loop that never ends 😱
 
 What if the condition never becomes false?
 
@@ -88,32 +88,32 @@ while (count > 0) {
 }
 ```
 
-`count` stays 5 forever, so the loop never stops. This is called an **infinite loop**.
+`count` stays 5 forever, so the loop never stops. That's called an **infinite loop**.
 
-In Code Hangar, the remote computer stops your program after a few seconds, so nothing breaks. On a normal computer, you'd stop it by pressing Ctrl+C.
+In Code Hangar, the computer running your code stops it after a few seconds, so nothing breaks. On a normal computer, you'd stop it by pressing Ctrl+C.
 
-**Rule:** something inside the loop must eventually make the condition false.
+**Rule:** something inside the loop has to eventually make the condition false.
 
 ---
 
 ## Counting up
 
-Loops can count in either direction:
+Loops can count either direction:
 
 ```c
-int lap = 1;
-while (lap <= 3) {
-    printf("Lap %d\n", lap);
-    lap++;
+int round = 1;
+while (round <= 3) {
+    printf("Round %d\n", round);
+    round++;
 }
 ```
 
 Output:
 
 ```text
-Lap 1
-Lap 2
-Lap 3
+Round 1
+Round 2
+Round 3
 ```
 
 ---
@@ -121,19 +121,19 @@ Lap 3
 ## Quick check
 
 ```quiz
-What's missing that would make this an infinite loop?  int x = 0; while (x < 10) { printf("%d\n", x); }
+What's missing that turns this into an infinite loop?  int x = 0; while (x < 10) { printf("%d\n", x); }
 - A semicolon after while
 * Something that changes x, like x++
 - An else block
 - A second condition
-? Correct. Nothing inside the loop changes x, so x < 10 stays true forever. Adding x++ inside the braces fixes it.
+? Correct! Nothing inside the loop changes x, so x < 10 stays true forever. Adding x++ inside the braces fixes it.
 ```
 
 ---
 
-## Exercise: countdown
+## Exercise: New Year's countdown 🎆
 
-Write a countdown from 5 to 1, followed by `Liftoff!`. The output must be exactly:
+Write a countdown from 5 to 1, followed by `Happy New Year!`. The output must be exactly:
 
 ```expected
 5
@@ -141,7 +141,7 @@ Write a countdown from 5 to 1, followed by `Liftoff!`. The output must be exactl
 3
 2
 1
-Liftoff!
+Happy New Year!
 ```
 
 **How:**
@@ -149,19 +149,19 @@ Liftoff!
 1. Create an `int` called `count` starting at 5.
 2. Write a `while` loop that runs while `count > 0`.
 3. Inside the loop: display `count` with `%d\n`, then subtract one with `count--;`.
-4. After the loop's closing brace, display `Liftoff!`.
+4. After the loop's closing brace, display `Happy New Year!`.
 
 Then try counting down from 10 instead.
 
 ---
 
-## Lesson 10 complete
+## Lesson 10 complete! 🎉
 
-Here are the new words:
+New words:
 
 - **Loop:** code that repeats.
 - **`while`:** repeats a block as long as its condition is true.
-- **Iteration:** one pass through a loop.
-- **Infinite loop:** a loop whose condition never becomes false. Something inside must change it.
+- **Iteration:** one trip through a loop.
+- **Infinite loop:** a loop whose condition never becomes false. Something inside has to change it.
 
-**Next up:** the `for` loop, a tidier way to count.
+**Next up:** the `for` loop, a neater way to count.

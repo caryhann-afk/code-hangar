@@ -6,7 +6,7 @@ int main(void) {
     // 2. While count is greater than 0:
     //      display count, then subtract one
 
-    // 3. After the loop, display:  Liftoff!
+    // 3. After the loop, display:  Happy New Year!
 
     return 0;
 }

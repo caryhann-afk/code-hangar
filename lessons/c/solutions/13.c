@@ -6,9 +6,9 @@ void print_divider(void) {
 
 int main(void) {
     print_divider();
-    printf("Preflight\n");
+    printf("Level 1\n");
     print_divider();
-    printf("Taxi\n");
+    printf("Level 2\n");
     print_divider();
 
     return 0;
