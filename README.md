@@ -10,7 +10,9 @@ A personal site for learning C, C++, and Python by writing and running code in t
 | `vendor/marked.min.js` | Markdown formatter for lesson text (marked 12.0.2). |
 | `vendor/codemirror.js` | The code editor (CodeMirror 6 with C, C++, and Python support), bundled into one file. It works on phones and desktops. |
 | `lessons/index.json` | The lesson list: id, track, module, title, lesson file, language, and starter code. |
-| `lessons/c/*.md` | Lesson text in Markdown (format below). |
+| `lessons/c/*.md` | C track: 20 lessons in 9 modules, in Markdown (format below). |
+| `lessons/c/starters/`, `lessons/c/solutions/` | Starter code each lesson opens with, and a working answer for each exercise. |
+| `tools/check_lessons.py` | Runs every solution through the Worker and confirms it prints exactly the expected output. Run it after editing lessons. |
 
 ## Writing lessons
 
@@ -26,6 +28,7 @@ What does the compiler do?
 ? Explanation shown after the right answer is picked.
 ```
 
+- In `lessons/index.json`, `starterFile` and `solutionFile` point at the code files, `stdin` pre-fills the Program input box, and `starterBroken: true` marks starter code that has mistakes on purpose.
 - Lesson ids in `lessons/index.json` are permanent. Progress and saved code are stored under them, so changing an id resets that lesson.
 | `worker/worker.js` | Copy of the `code-hangar-run` Cloudflare Worker. It compiles and runs code through the free Compiler Explorer (godbolt.org) API, and stores synced progress (`/sync`). |
 

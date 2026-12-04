@@ -158,6 +158,13 @@
   #lessonPane pre code { background: none; border: 0; padding: 0; font-size: 14px; overflow-wrap: normal; }
   #lessonPane pre.expected { border-left: 3px solid var(--accent); }
   #lessonPane strong { color: #fff; }
+  #lessonPane table {
+    border-collapse: collapse; margin: 0 0 14px; font-size: 14px;
+    max-width: 100%;
+  }
+  #lessonPane th, #lessonPane td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+  #lessonPane td code { white-space: nowrap; }
+  #lessonPane th { background: var(--panel); color: var(--muted); font-weight: 600; }
   .lesson-meta { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 4px; }
   .badge {
     display: none; margin: 16px 0 0; padding: 10px 14px; border-radius: 6px;
@@ -764,6 +771,15 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
     langSelect.value = current.language;
     langSelect.disabled = true;
     stdinBox.value = current.stdin || "";
+    // A lesson's starter code is either written in index.json ("starter")
+    // or kept in its own file ("starterFile").
+    if (current.starter == null && current.starterFile) {
+      try {
+        current.starter = await (await fetch(current.starterFile, { cache: "no-cache" })).text();
+      } catch {
+        current.starter = "// The starter code could not load. Refresh the page to try again.\n";
+      }
+    }
     useCode("lesson-" + current.id, current.language, current.starter);
     lessonMeta.textContent = current.track + " · " + current.module;
     showOutput([["Work through the lesson. When it asks you to, press Run.", "note"]]);

@@ -7,6 +7,7 @@
     "file": "lessons/c/01-first-program.md",
     "language": "c",
     "starter": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, World!\\n\");\n    return 0;\n}\n",
+    "solutionFile": "lessons/c/solutions/01.c",
     "stdin": ""
   },
   {
@@ -17,6 +18,206 @@
     "file": "lessons/c/02-reading-the-program.md",
     "language": "c",
     "starter": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, World!\\n\");\n    return 0;\n}\n",
+    "solutionFile": "lessons/c/solutions/02.c",
+    "stdin": ""
+  },
+  {
+    "id": "c-03-comments-and-errors",
+    "track": "C",
+    "module": "Module 1: Getting started",
+    "title": "Lesson 3: Notes and Errors",
+    "file": "lessons/c/03-comments-and-errors.md",
+    "language": "c",
+    "starterFile": "lessons/c/starters/03.c",
+    "starterBroken": true,
+    "solutionFile": "lessons/c/solutions/03.c",
+    "stdin": ""
+  },
+  {
+    "id": "c-04-variables",
+    "track": "C",
+    "module": "Module 2: Variables and input",
+    "title": "Lesson 4: Variables",
+    "file": "lessons/c/04-variables.md",
+    "language": "c",
+    "starterFile": "lessons/c/starters/04.c",
+    "solutionFile": "lessons/c/solutions/04.c",
+    "stdin": ""
+  },
+  {
+    "id": "c-05-types",
+    "track": "C",
+    "module": "Module 2: Variables and input",
+    "title": "Lesson 5: Decimals and Letters",
+    "file": "lessons/c/05-types.md",
+    "language": "c",
+    "starterFile": "lessons/c/starters/05.c",
+    "solutionFile": "lessons/c/solutions/05.c",
+    "stdin": ""
+  },
+  {
+    "id": "c-06-input",
+    "track": "C",
+    "module": "Module 2: Variables and input",
+    "title": "Lesson 6: Reading Input",
+    "file": "lessons/c/06-input.md",
+    "language": "c",
+    "starterFile": "lessons/c/starters/06.c",
+    "solutionFile": "lessons/c/solutions/06.c",
+    "stdin": "120 3"
+  },
+  {
+    "id": "c-07-math",
+    "track": "C",
+    "module": "Module 3: Math and decisions",
+    "title": "Lesson 7: Doing Math",
+    "file": "lessons/c/07-math.md",
+    "language": "c",
+    "starterFile": "lessons/c/starters/07.c",
+    "solutionFile": "lessons/c/solutions/07.c",
+    "stdin": ""
+  },
+  {
+    "id": "c-08-if-else",
+    "track": "C",
+    "module": "Module 3: Math and decisions",
+    "title": "Lesson 8: Making Decisions",
+    "file": "lessons/c/08-if-else.md",
+    "language": "c",
+    "starterFile": "lessons/c/starters/08.c",
+    "solutionFile": "lessons/c/solutions/08.c",
+    "stdin": "12"
+  },
+  {
+    "id": "c-09-else-if-and-logic",
+    "track": "C",
+    "module": "Module 3: Math and decisions",
+    "title": "Lesson 9: More Choices",
+    "file": "lessons/c/09-else-if-and-logic.md",
+    "language": "c",
+    "starterFile": "lessons/c/starters/09.c",
+    "solutionFile": "lessons/c/solutions/09.c",
+    "stdin": "18"
+  },
+  {
+    "id": "c-10-while-loops",
+    "track": "C",
+    "module": "Module 4: Loops",
+    "title": "Lesson 10: Repeating with while",
+    "file": "lessons/c/10-while-loops.md",
+    "language": "c",
+    "starterFile": "lessons/c/starters/10.c",
+    "solutionFile": "lessons/c/solutions/10.c",
+    "stdin": ""
+  },
+  {
+    "id": "c-11-for-loops",
+    "track": "C",
+    "module": "Module 4: Loops",
+    "title": "Lesson 11: Counting with for",
+    "file": "lessons/c/11-for-loops.md",
+    "language": "c",
+    "starterFile": "lessons/c/starters/11.c",
+    "solutionFile": "lessons/c/solutions/11.c",
+    "stdin": ""
+  },
+  {
+    "id": "c-12-loop-control",
+    "track": "C",
+    "module": "Module 4: Loops",
+    "title": "Lesson 12: Steering Loops",
+    "file": "lessons/c/12-loop-control.md",
+    "language": "c",
+    "starterFile": "lessons/c/starters/12.c",
+    "solutionFile": "lessons/c/solutions/12.c",
+    "stdin": "15 22 8 0"
+  },
+  {
+    "id": "c-13-functions",
+    "track": "C",
+    "module": "Module 5: Functions",
+    "title": "Lesson 13: Your Own Functions",
+    "file": "lessons/c/13-functions.md",
+    "language": "c",
+    "starterFile": "lessons/c/starters/13.c",
+    "solutionFile": "lessons/c/solutions/13.c",
+    "stdin": ""
+  },
+  {
+    "id": "c-14-parameters-and-return",
+    "track": "C",
+    "module": "Module 5: Functions",
+    "title": "Lesson 14: Inputs and Answers",
+    "file": "lessons/c/14-parameters-and-return.md",
+    "language": "c",
+    "starterFile": "lessons/c/starters/14.c",
+    "solutionFile": "lessons/c/solutions/14.c",
+    "stdin": ""
+  },
+  {
+    "id": "c-15-arrays",
+    "track": "C",
+    "module": "Module 6: Arrays and strings",
+    "title": "Lesson 15: Arrays",
+    "file": "lessons/c/15-arrays.md",
+    "language": "c",
+    "starterFile": "lessons/c/starters/15.c",
+    "solutionFile": "lessons/c/solutions/15.c",
+    "stdin": ""
+  },
+  {
+    "id": "c-16-strings",
+    "track": "C",
+    "module": "Module 6: Arrays and strings",
+    "title": "Lesson 16: Strings",
+    "file": "lessons/c/16-strings.md",
+    "language": "c",
+    "starterFile": "lessons/c/starters/16.c",
+    "solutionFile": "lessons/c/solutions/16.c",
+    "stdin": "N172SP"
+  },
+  {
+    "id": "c-17-pointers",
+    "track": "C",
+    "module": "Module 7: Pointers",
+    "title": "Lesson 17: Pointers",
+    "file": "lessons/c/17-pointers.md",
+    "language": "c",
+    "starterFile": "lessons/c/starters/17.c",
+    "solutionFile": "lessons/c/solutions/17.c",
+    "stdin": ""
+  },
+  {
+    "id": "c-18-pointers-and-functions",
+    "track": "C",
+    "module": "Module 7: Pointers",
+    "title": "Lesson 18: Pointers and Functions",
+    "file": "lessons/c/18-pointers-and-functions.md",
+    "language": "c",
+    "starterFile": "lessons/c/starters/18.c",
+    "solutionFile": "lessons/c/solutions/18.c",
+    "stdin": ""
+  },
+  {
+    "id": "c-19-memory",
+    "track": "C",
+    "module": "Module 8: Memory",
+    "title": "Lesson 19: Asking for Memory",
+    "file": "lessons/c/19-memory.md",
+    "language": "c",
+    "starterFile": "lessons/c/starters/19.c",
+    "solutionFile": "lessons/c/solutions/19.c",
+    "stdin": "4 10 20 30 40"
+  },
+  {
+    "id": "c-20-structs",
+    "track": "C",
+    "module": "Module 9: Structs",
+    "title": "Lesson 20: Structs",
+    "file": "lessons/c/20-structs.md",
+    "language": "c",
+    "starterFile": "lessons/c/starters/20.c",
+    "solutionFile": "lessons/c/solutions/20.c",
     "stdin": ""
   }
 ]
