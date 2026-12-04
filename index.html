@@ -158,10 +158,8 @@
   #lessonPane pre code { background: none; border: 0; padding: 0; font-size: 14px; overflow-wrap: normal; }
   #lessonPane pre.expected { border-left: 3px solid var(--accent); }
   #lessonPane strong { color: #fff; }
-  #lessonPane table {
-    border-collapse: collapse; margin: 0 0 14px; font-size: 14px;
-    max-width: 100%;
-  }
+  #lessonPane .table-wrap { overflow-x: auto; margin: 0 0 14px; -webkit-overflow-scrolling: touch; }
+  #lessonPane table { border-collapse: collapse; font-size: 14px; }
   #lessonPane th, #lessonPane td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
   #lessonPane td code { white-space: nowrap; }
   #lessonPane th { background: var(--panel); color: var(--muted); font-weight: 600; }
@@ -834,6 +832,13 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
     const md = steps[i];
     lessonBody.innerHTML = marked.parse(md);
     lessonBody.querySelectorAll("code.language-expected").forEach((c) => c.parentElement.classList.add("expected"));
+    // Wide tables scroll sideways inside their own frame instead of squeezing.
+    lessonBody.querySelectorAll("table").forEach((t) => {
+      const wrap = document.createElement("div");
+      wrap.className = "table-wrap";
+      t.replaceWith(wrap);
+      wrap.appendChild(t);
+    });
 
     const last = i === steps.length - 1;
     const hasExercise = md.includes("```expected");
