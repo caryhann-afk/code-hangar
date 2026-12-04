@@ -108,7 +108,8 @@ if (day == 6 || day == 7) {
 
 // "not" flips a condition
 if (!(battery >= 20)) {
-    printf("Low battery\n");    // same as battery < 20
+    // same as battery < 20
+    printf("Low battery\n");
 }
 ```
 

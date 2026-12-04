@@ -29,8 +29,10 @@ Multiply is `*` (not `×`) and divide is `/` (not `÷`), because those are on ev
 C follows the same order you learned in math class: multiply and divide come before add and subtract.
 
 ```c
-int a = 2 + 3 * 4;      // 14, because 3 * 4 happens first
-int b = (2 + 3) * 4;    // 20, because parentheses go first
+// 14, because 3 * 4 happens first
+int a = 2 + 3 * 4;
+// 20, because parentheses go first
+int b = (2 + 3) * 4;
 ```
 
 When in doubt, add parentheses. They make it obvious to everyone, including the compiler.
@@ -42,8 +44,10 @@ When in doubt, add parentheses. They make it obvious to everyone, including the 
 `%` gives the **remainder** after dividing. It's also called "mod" (short for modulo).
 
 ```c
-printf("%d\n", 17 / 5);   // 3   (5 goes into 17 three times)
-printf("%d\n", 17 % 5);   // 2   (with 2 left over)
+// 3   (5 goes into 17 three times)
+printf("%d\n", 17 / 5);
+// 2   (with 2 left over)
+printf("%d\n", 17 % 5);
 ```
 
 Think of it like sharing 17 cookies among 5 friends: everyone gets 3, and there are 2 left over for you. 🍪

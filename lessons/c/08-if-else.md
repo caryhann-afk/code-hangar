@@ -48,7 +48,8 @@ A condition is usually a comparison. It's always either **true** or **false**.
 A single `=` means "put this value in" (from Lesson 4). So:
 
 ```c
-if (lives == 0)   // asks: are lives equal to 0?
+// asks: are lives equal to 0?
+if (lives == 0)
 if (lives = 0)    // WRONG: sets lives to 0!
 ```
 

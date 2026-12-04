@@ -153,7 +153,8 @@ A new value can be worked out from the old one:
 
 ```c
 int coins = 40;
-coins = coins - 12;    // bought something for 12 coins
+// bought something for 12 coins
+coins = coins - 12;
 printf("Coins: %d\n", coins);
 ```
 

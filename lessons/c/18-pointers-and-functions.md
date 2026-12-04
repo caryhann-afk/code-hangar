@@ -110,9 +110,11 @@ You can't just write `a = b; b = a;`. After the first line, a's original value i
 Think of swapping the drinks in two cups. You need a third, empty cup:
 
 ```c
-int temp = a;   // pour cup a into the empty cup
+// pour cup a into the empty cup
+int temp = a;
 a = b;          // pour cup b into cup a
-b = temp;       // pour the empty cup (a's original drink) into cup b
+// pour the empty cup (a's original drink) into cup b
+b = temp;
 ```
 
 🥤 → 🫙 → 🥤

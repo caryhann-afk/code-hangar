@@ -136,14 +136,14 @@
   .order-list li { display: flex; align-items: center; gap: 8px; padding: 6px 8px; margin: 0 0 6px !important; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
   .order-list li.right { border-color: var(--ok); }
   .order-list li.wrong { border-color: var(--err); }
-  .order-list code { flex: 1; min-width: 0; white-space: pre; overflow-x: auto; background: none !important; border: 0 !important; }
+  .order-list code { flex: 1; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; background: none !important; border: 0 !important; }
   .moves { display: flex; gap: 4px; }
   .moves button { padding: 6px 10px; font-size: 13px; }
   .moves button:disabled { opacity: 0.3; }
   .bug-lines { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 4px 0; }
   .bug-line { display: flex; gap: 10px; width: 100%; text-align: left; border: 0; border-radius: 0; background: none; padding: 5px 10px; font-family: var(--mono); font-size: 14px; }
   .bug-line .ln { color: var(--muted); min-width: 1.5em; text-align: right; }
-  .bug-line code { white-space: pre; background: none !important; border: 0 !important; padding: 0 !important; }
+  .bug-line code { white-space: pre-wrap; overflow-wrap: anywhere; background: none !important; border: 0 !important; padding: 0 !important; }
   .bug-line:hover:not(:disabled) { background: var(--panel-2); }
   .bug-line.right { background: rgba(76, 195, 138, 0.18); }
   .bug-line.wrong { background: rgba(242, 104, 92, 0.15); }
@@ -195,7 +195,7 @@
     flex: 1;
     min-height: 0;
     display: grid;
-    grid-template-columns: minmax(0, 2.2fr) minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-columns: minmax(0, 2.7fr) minmax(0, 2.6fr) minmax(0, 1.7fr);
   }
   main.no-lesson { grid-template-columns: 0 minmax(0, 3fr) minmax(0, 2fr); }
   main.no-lesson #lessonPane { display: none; }
@@ -268,7 +268,10 @@
     background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
     padding: 12px 14px; overflow: auto; margin: 0 0 14px;
   }
-  #lessonPane pre code { background: none; border: 0; padding: 0; font-size: 14px; overflow-wrap: normal; }
+  /* Code in lessons wraps long lines instead of scrolling sideways;
+     wrapped parts are indented a little so it's clear they continue the line above. */
+  #lessonPane pre code { background: none; border: 0; padding: 0; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  #lessonPane pre { overflow-x: hidden; }
   #lessonPane pre.expected { border-left: 3px solid var(--accent); }
   #lessonPane strong { color: #fff; }
   #lessonPane .table-wrap { overflow-x: auto; margin: 0 0 14px; -webkit-overflow-scrolling: touch; }
@@ -1121,7 +1124,7 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
       parent: body.querySelector(".mini-editor"),
       state: EditorState.create({
         doc: src,
-        extensions: [basicSetup, LANG_EXT[lang](), oneDark, indentUnit.of("    "),
+        extensions: [basicSetup, LANG_EXT[lang](), oneDark, indentUnit.of("    "), EditorView.lineWrapping,
           EditorView.contentAttributes.of({ autocapitalize: "off", autocorrect: "off", spellcheck: "false" })],
       }),
     });

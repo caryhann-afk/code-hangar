@@ -51,8 +51,10 @@ Price: 4.990000
 Six decimal places is way too many! Add `.1` for one place, or `.2` for two:
 
 ```c
-printf("Price: %.2f\n", price);    // Price: 4.99
-printf("Price: %.1f\n", price);    // Price: 5.0  (rounded)
+// Price: 4.99
+printf("Price: %.2f\n", price);
+// Price: 5.0  (rounded)
+printf("Price: %.1f\n", price);
 ```
 
 ---
@@ -130,7 +132,8 @@ When you divide two `int`s, C throws away the remainder:
 ```c
 int a = 7;
 int b = 2;
-printf("%d\n", a / b);    // displays 3, not 3.5!
+// displays 3, not 3.5!
+printf("%d\n", a / b);
 ```
 
 If you want 3.5, at least one number has to be a `double`:

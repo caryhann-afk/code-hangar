@@ -37,7 +37,8 @@ Comments are like sticky notes in your textbook. They explain the *why* that the
 int main(void) {
     // Say hi before anything else happens
     printf("Welcome!\n");
-    return 0;   // 0 means everything went fine
+    // 0 means everything went fine
+    return 0;
 }
 ```
 

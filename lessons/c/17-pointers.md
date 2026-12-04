@@ -80,10 +80,13 @@ Put `*` in front of a pointer to **go to** that address and use what's there. Th
 int coins = 40;
 int *p = &coins;
 
-printf("%d\n", *p);     // 40: follow p to coins, read the value
+// 40: follow p to coins, read the value
+printf("%d\n", *p);
 
-*p = 25;                // follow p to coins, and change it
-printf("%d\n", coins);  // 25: coins itself changed!
+// follow p to coins, and change it
+*p = 25;
+// 25: coins itself changed!
+printf("%d\n", coins);
 ```
 
 `*p = 25` didn't change `p`. It went to the house `p` points at, and changed what's inside.

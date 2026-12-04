@@ -79,7 +79,8 @@ A super common pattern: keep a running **total** and add to it each time around.
 int total = 0;
 
 for (int i = 1; i <= 4; i++) {
-    total += i;            // add i to the total
+    // add i to the total
+    total += i;
 }
 printf("Total: %d\n", total);
 ```
@@ -115,11 +116,13 @@ The step doesn't have to be `i++`:
 
 ```c
 for (int n = 10; n <= 50; n += 10) {
-    printf("%d\n", n);         // 10, 20, 30, 40, 50
+    // 10, 20, 30, 40, 50
+    printf("%d\n", n);
 }
 
 for (int i = 10; i > 0; i--) {
-    printf("%d\n", i);         // counts down from 10
+    // counts down from 10
+    printf("%d\n", i);
 }
 ```
 

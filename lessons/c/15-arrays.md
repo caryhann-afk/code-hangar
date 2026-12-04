@@ -34,9 +34,12 @@ Each box is reached by its **index** (position number) in square brackets. In C,
 | Value | 3000 | 4500 | 9500 | 6000 | 2500 |
 
 ```c
-printf("%d\n", scores[0]);   // 3000, the first item
-printf("%d\n", scores[4]);   // 2500, the last item
-scores[1] = 5000;            // change the second item
+// 3000, the first item
+printf("%d\n", scores[0]);
+// 2500, the last item
+printf("%d\n", scores[4]);
+// change the second item
+scores[1] = 5000;
 ```
 
 An array of 5 has indexes 0 through 4. There is no `scores[5]`. This feels weird at first, and then you get used to it.

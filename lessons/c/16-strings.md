@@ -23,7 +23,8 @@ Double quotes make a string. (Single quotes, `'g'`, are just one `char`.)
 Display a string with **`%s`**:
 
 ```c
-printf("Username: %s\n", username);   // Username: gamer42
+// Username: gamer42
+printf("Username: %s\n", username);
 ```
 
 ---
@@ -115,8 +116,10 @@ Arrays can't be assigned or compared with the normal operators:
 
 ```c
 char name[10] = "Sam";
-name = "Alex";               // error: can't assign to an array
-if (name == "Sam") { }       // compiles, but doesn't compare the text!
+// error: can't assign to an array
+name = "Alex";
+// compiles, but doesn't compare the text!
+if (name == "Sam") { }
 ```
 
 Use the toolbox instead:

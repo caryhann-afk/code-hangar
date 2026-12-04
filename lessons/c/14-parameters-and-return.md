@@ -21,8 +21,10 @@ void show_score(int points) {
 `int points` inside the parentheses is a **parameter**: a variable that gets its value from whoever calls the function.
 
 ```c
-show_score(350);    // inside the function, points is 350
-show_score(900);    // this time, points is 900
+// inside the function, points is 350
+show_score(350);
+// this time, points is 900
+show_score(900);
 ```
 
 The value you pass in (350) is called an **argument**.
@@ -38,7 +40,8 @@ void show_player(int level, int lives) {
     printf("Level %d, %d lives left\n", level, lives);
 }
 
-show_player(4, 2);     // Level 4, 2 lives left
+// Level 4, 2 lives left
+show_player(4, 2);
 ```
 
 Arguments match up with parameters **in order**: 4 goes into `level`, 2 into `lives`.
@@ -59,8 +62,10 @@ int add(int a, int b) {
 Whoever called it can use the answer like any value:
 
 ```c
-int total = add(3, 4);              // total gets 7
-printf("%d\n", add(10, 5));         // displays 15
+// total gets 7
+int total = add(3, 4);
+// displays 15
+printf("%d\n", add(10, 5));
 ```
 
 ---

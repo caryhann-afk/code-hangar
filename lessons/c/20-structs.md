@@ -38,7 +38,8 @@ Use a **dot** to reach a field:
 
 ```c
 printf("%s is level %d\n", hero.name, hero.level);
-hero.health = hero.health - 8.5;     // took some damage!
+// took some damage!
+hero.health = hero.health - 8.5;
 ```
 
 Read `hero.health` as "hero's health."
@@ -69,7 +70,8 @@ typedef struct {
     double health;
 } Player;
 
-Player hero = {"Nova", 4, 53.0};    // no "struct" needed
+// no "struct" needed
+Player hero = {"Nova", 4, 53.0};
 ```
 
 Most C code uses this style.
