@@ -122,6 +122,10 @@
   #lessonPane pre.mini-out { margin: 10px 0 0; background: var(--bg); white-space: pre-wrap; font-family: var(--mono); font-size: 14px; }
   #lessonPane pre.mini-out.ok { border-color: var(--ok); }
   #lessonPane pre.mini-out.bad { border-color: var(--err); color: #f6c1bb; }
+  .try-input { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .try-input input { flex: 1; min-width: 0; font-family: var(--mono); font-size: 16px; padding: 7px 10px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px; text-transform: none; letter-spacing: 0; }
+  .try-input input:focus { outline: 2px solid var(--accent); }
+  #lessonPane p.act-input { margin: 0 0 10px; color: var(--muted); }
   .predict-in { width: 100%; resize: vertical; font-family: var(--mono); font-size: 16px; padding: 8px 10px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px; }
   .act .feedback { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 6px; font-size: 15px; white-space: pre-wrap; }
   .act .feedback.show { display: block; }
@@ -1118,7 +1122,8 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
     const stdin = (extra.match(/input=(.*)$/) || [])[1] || "";
     const lang = current ? current.language : langSelect.value;
     body.innerHTML = `<div class="mini-editor"></div>
-      <div class="act-row"><button type="button" class="primary run-it">▶ Run</button><button type="button" class="reset-it">Reset</button>${stdin ? `<span class="hint">Input: ${escHtml(stdin)}</span>` : ""}</div>
+      ${stdin ? `<label class="try-input">Program input <input type="text" value="${escHtml(stdin)}" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"></label>` : ""}
+      <div class="act-row"><button type="button" class="primary run-it">▶ Run</button><button type="button" class="reset-it">Reset</button></div>
       <pre class="mini-out" hidden></pre>`;
     const v = new EditorView({
       parent: body.querySelector(".mini-editor"),
@@ -1136,7 +1141,8 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
       out.className = "mini-out";
       out.textContent = "Running…";
       try {
-        const d = describeRun(await runCode(lang, v.state.doc.toString(), stdin));
+        const box = body.querySelector(".try-input input");
+        const d = describeRun(await runCode(lang, v.state.doc.toString(), box ? box.value : ""));
         out.className = "mini-out " + (d.ok ? "ok" : "bad");
         out.textContent = d.text;
         if (d.ok) win();
@@ -1147,15 +1153,20 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
         btn.disabled = false;
       }
     });
-    body.querySelector(".reset-it").addEventListener("click", () =>
-      v.dispatch({ changes: { from: 0, to: v.state.doc.length, insert: src } }));
+    body.querySelector(".reset-it").addEventListener("click", () => {
+      v.dispatch({ changes: { from: 0, to: v.state.doc.length, insert: src } });
+      const box = body.querySelector(".try-input input");
+      if (box) box.value = stdin;
+    });
   }
 
   // ```predict  — code, then a line "===", then the exact output
   function mountPredict(body, src, extra, win) {
     const [code, answer = ""] = src.split(/\n===\n/);
+    const stdin = (extra.match(/input=(.*)$/) || [])[1] || "";
     const lines = answer.split("\n").length;
     body.innerHTML = `<pre class="act-code"><code>${escHtml(code)}</code></pre>
+      ${stdin ? `<p class="act-input">Program input: <code>${escHtml(stdin)}</code></p>` : ""}
       <p class="act-q">What will this print? Type it exactly.</p>
       <textarea class="predict-in" rows="${Math.max(1, lines)}" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Your prediction"></textarea>
       <div class="act-row"><button type="button" class="primary check">Check</button><button type="button" class="show" hidden>Show answer</button><button type="button" class="run-real" hidden>▶ Run it for real</button></div>
@@ -1180,7 +1191,7 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
       e.target.disabled = true;
       out.hidden = false;
       out.textContent = "Running…";
-      try { out.textContent = describeRun(await runCode(current.language, code, "")).text; }
+      try { out.textContent = describeRun(await runCode(current.language, code, stdin)).text; }
       catch { out.textContent = "Couldn't reach the run service."; }
       e.target.disabled = false;
     });

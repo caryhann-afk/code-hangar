@@ -69,7 +69,8 @@ def check_activities(lesson, md):
             if "\n===\n" not in body:
                 problems.append(f"{label} has no === line"); continue
             code, answer = body.split("\n===\n", 1)
-            r = run(lang, code, "")
+            m = re.search(r"input=(.*)$", info.strip())
+            r = run(lang, code, m.group(1) if m else "")
             if not r.get("compiled"):
                 problems.append(f"{label} does not compile:\n{r.get('compilerOutput','')}")
             elif normalize(r.get("stdout", "")) != normalize(answer):
