@@ -28,6 +28,11 @@
     --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
   * { box-sizing: border-box; }
+  /* Never draw >= as ≥ or != as ≠ (font ligatures): code shows exactly the keys you type. */
+  code, pre, textarea, input, .cm-editor, .cm-content, .bug-line, .order-list, #output, #symbolBar button {
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0, "calt" 0;
+  }
   html, body { height: 100%; margin: 0; }
   body {
     height: 100dvh;
@@ -1197,11 +1202,13 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
     });
   }
 
-  // ```blanks  — code with [[answer]] or [[answer|other accepted answer]] gaps
+  // ```blanks  — code with [[answer]] gaps; [[answer ¦ other accepted answer]] accepts either.
+  // (¦ separates alternatives because | and || are real C symbols that can be answers.)
+  const altAnswers = (text) => text.split("¦").map((a) => a.trim());
   function mountBlanks(body, src, extra, win) {
     let html = "", last = 0;
     for (const m of src.matchAll(/\[\[(.+?)\]\]/g)) {
-      const answers = m[1].split("|");
+      const answers = altAnswers(m[1]);
       html += escHtml(src.slice(last, m.index));
       const w = Math.max(...answers.map((a) => a.length)) + 1;
       html += `<input class="blank" data-ans="${escHtml(m[1])}" size="${w}" style="width:${w + 1}ch" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off">`;
@@ -1216,7 +1223,7 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
     body.querySelector(".check").addEventListener("click", () => {
       let right = 0;
       for (const i of inputs) {
-        const ok = i.dataset.ans.split("|").some((a) => clean(a) === clean(i.value));
+        const ok = altAnswers(i.dataset.ans).some((a) => clean(a) === clean(i.value));
         i.classList.toggle("right", ok);
         i.classList.toggle("wrong", !ok);
         if (ok) right++;
@@ -1228,7 +1235,7 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
       }
     });
     body.querySelector(".show").addEventListener("click", () => {
-      inputs.forEach((i) => { i.value = i.dataset.ans.split("|")[0]; i.classList.remove("wrong"); i.classList.add("right"); });
+      inputs.forEach((i) => { i.value = altAnswers(i.dataset.ans)[0]; i.classList.remove("wrong"); i.classList.add("right"); });
       feedback(fb, true, "Here are the answers. Read through them, then try typing one yourself.");
     });
   }

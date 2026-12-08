@@ -76,7 +76,11 @@ def check_activities(lesson, md):
             elif normalize(r.get("stdout", "")) != normalize(answer):
                 problems.append(f"{label} answer is wrong.\n--- stated ---\n{answer}\n--- actual ---\n{r.get('stdout','')}")
         elif kind in ("blanks", "order"):
-            filled = re.sub(r"\[\[(.+?)\]\]", lambda m: m.group(1).split("|")[0], body) if kind == "blanks" else body
+            filled = re.sub(r"\[\[(.+?)\]\]", lambda m: m.group(1).split("¦")[0].strip(), body) if kind == "blanks" else body
+            if kind == "blanks":
+                for gap in re.findall(r"\[\[(.+?)\]\]", body):
+                    if any(not a.strip() for a in gap.split("¦")):
+                        problems.append(f"{label} has an empty answer in [[{gap}]]")
             if kind == "blanks" and "[[" not in body:
                 problems.append(f"{label} has no [[blanks]]")
             if kind == "order" and len(body.splitlines()) < 3:

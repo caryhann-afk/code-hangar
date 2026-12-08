@@ -144,10 +144,10 @@ Type the whole `scanf` line that reads a whole number into a box called `age`. T
 
 ```blanks
 int age;
-[[scanf("%d", &age);|scanf("%d",&age);]]
+[[scanf("%d", &age); ¦ scanf("%d",&age);]]
 
 int battery;
-[[scanf("%d", &battery);|scanf("%d",&battery);]]
+[[scanf("%d", &battery); ¦ scanf("%d",&battery);]]
 ```
 
 Got a red box? Compare yours with the table on the last screen, one character at a time.
