@@ -11,6 +11,17 @@
     "stdin": ""
   },
   {
+    "id": "c-00-keyboard",
+    "track": "C",
+    "module": "Module 1: Getting started",
+    "title": "Keyboard Guide: Typing Code Symbols",
+    "file": "lessons/c/00-keyboard.md",
+    "language": "c",
+    "stdin": "",
+    "starterFile": "lessons/c/starters/00.c",
+    "solutionFile": "lessons/c/solutions/00.c"
+  },
+  {
     "id": "c-02-reading-the-program",
     "track": "C",
     "module": "Module 1: Getting started",

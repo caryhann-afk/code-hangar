@@ -232,4 +232,4 @@ Error = The compiler saying "I don't get this"
 Output = Whatever the program displays
 ```
 
-**Next up, Lesson 2:** what every line of that program does, and what that mysterious `\n` is for.
+**Next up:** the **Keyboard Guide**, which shows where to find every coding symbol (like `{ } ; &`) on a computer and on a phone. Then Lesson 2: what every line of that program does.

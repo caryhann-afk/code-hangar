@@ -614,9 +614,9 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
   };
   const LANG_EXT = { c: cpp, cpp: cpp, python: python };
   const SYMBOLS = {
-    c:      ["{", "}", "(", ")", ";", "\"", "&", "%", "\\n", ",", "<", ">", "=", "#", "*", "[", "]", "+", "-", "/", "_", "'", "|", "!"],
-    cpp:    ["{", "}", "(", ")", ";", "\"", "<<", ">>", "&", "::", ",", "<", ">", "=", "#", "*", "[", "]", "+", "-", "/", "_", "'", "!"],
-    python: ["(", ")", ":", "\"", "'", "[", "]", "{", "}", "=", "+", "-", "*", "/", "#", "_", "<", ">", ",", ".", "!", "    "],
+    c:      ["{", "}", "(", ")", ";", "\"", "&", "%", "\\n", ",", "<", ">", "=", "<=", ">=", "==", "!=", "&&", "||", "++", "#", "*", "[", "]", "+", "-", "/", "_", "'", "|", "!"],
+    cpp:    ["{", "}", "(", ")", ";", "\"", "<<", ">>", "&", "::", ",", "<", ">", "=", "<=", ">=", "==", "!=", "&&", "||", "++", "#", "*", "[", "]", "+", "-", "/", "_", "'", "!"],
+    python: ["(", ")", ":", "\"", "'", "[", "]", "{", "}", "=", "<=", ">=", "==", "!=", "+", "-", "*", "/", "#", "_", "<", ">", ",", ".", "!", "    "],
   };
 
   const $ = (id) => document.getElementById(id);
@@ -1549,7 +1549,7 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
       html += `</div>`;
     }
 
-    html += `<div class="home-actions"><button type="button" data-open="${FREE}">Free practice</button><button type="button" id="homeSync">&#9729; Sync settings</button></div>`;
+    html += `<div class="home-actions"><button type="button" data-open="c-00-keyboard">⌨ Keyboard guide</button><button type="button" data-open="${FREE}">Free practice</button><button type="button" id="homeSync">&#9729; Sync settings</button></div>`;
     $("homeInner").innerHTML = html;
   }
 

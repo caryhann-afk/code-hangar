@@ -39,6 +39,8 @@ A condition is usually a comparison. It's always either **true** or **false**.
 | `==` | equal to | `lives == 0` |
 | `!=` | not equal to | `level != 1` |
 
+**Typing tip ⌨️:** each two-symbol operator is just two normal keys typed together, with no space. `<=` is `<` then `=`. There's no ≤ key in code. Forgot where a symbol is? Open **⌨ Keyboard guide** from the Home screen.
+
 ---
 
 ## The == trap ⚠️
