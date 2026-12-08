@@ -1,9 +1,12 @@
 #include <stdio.h>
 
 int main(void) {
-    // 1. Create an int called battery and read it with scanf
+    // This part is done for you. It reads the battery level
+    // from the Program input box (you learned this in Lesson 6):
+    int battery;
+    scanf("%d", &battery);
 
-    // 2. If battery is less than 20, print:
+    // Your job: if battery is less than 20, print:
     //      "Low battery! Plug in."
     //    Otherwise, print:
     //      "Battery OK"

@@ -5,7 +5,7 @@ int main(void) {
     int total = 0;
 
     // Repeat forever:
-    //   read one number into points
+    //   read one number into points:   scanf("%d", &points);
     //   if it is 0, stop the loop
     //   otherwise, add it to total
 

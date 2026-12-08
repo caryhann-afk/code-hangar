@@ -210,7 +210,7 @@ Total: 45
 
 1. Create `int points;` and `int total = 0;`.
 2. Write a `while (1)` loop.
-3. Inside: read one number into `points`. If it's 0, `break`. Otherwise add it to `total`.
+3. Inside: read one number into `points` with `scanf("%d", &points);`. If it's 0, `break`. Otherwise add it to `total`.
 4. After the loop, display the total.
 
 Then try your own numbers, like `5 5 5 5 0`, and check the answer.

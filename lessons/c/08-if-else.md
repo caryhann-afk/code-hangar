@@ -204,8 +204,8 @@ Low battery! Plug in.
 
 **How:**
 
-1. Create an `int` called `battery` and read it with `scanf`.
-2. Write an `if` that checks `battery < 20`, with an `else`.
+1. The starter code already reads the battery level for you with `scanf("%d", &battery);`. Leave those lines alone.
+2. Below them, write an `if` that checks `battery < 20`, with an `else`.
 3. Put the matching `printf` in each block.
 
 Then change the input to `80` and run it again. You should see `Battery OK`.

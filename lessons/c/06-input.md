@@ -106,6 +106,54 @@ scanf("%d", &age);
 
 ---
 
+## Typing it, one character at a time ⌨️
+
+Every `scanf` line follows the same pattern. Only the box name changes:
+
+```c
+scanf("%d", &age);
+```
+
+Here's every character, in order:
+
+| Type | What it is |
+| --- | --- |
+| `scanf` | the name |
+| `(` | open parenthesis |
+| `"` | double quote: starts the "what to read" part |
+| `%d` | percent sign, then the letter d: "a whole number" |
+| `"` | double quote: ends the "what to read" part |
+| `,` | comma, then a space |
+| `&` | ampersand: "the address of" |
+| `age` | the name of your box |
+| `)` | close parenthesis |
+| `;` | semicolon: end of the instruction |
+
+**On a phone:** the symbol bar above the keyboard has `(`, `"`, `&`, `%`, `)`, and `;`. Tap them instead of hunting through the 123 keyboard.
+
+**Two things to double-check every time:**
+
+- `%d` is **inside** the quotes: `"%d"`, not `%d`.
+- Before the box name is `&` (ampersand), **not** `%` (percent).
+
+---
+
+## Type it yourself ✏️
+
+Type the whole `scanf` line that reads a whole number into a box called `age`. Then do the same for a box called `battery`.
+
+```blanks
+int age;
+[[scanf("%d", &age);|scanf("%d",&age);]]
+
+int battery;
+[[scanf("%d", &battery);|scanf("%d",&battery);]]
+```
+
+Got a red box? Compare yours with the table on the last screen, one character at a time.
+
+---
+
 ## Quick check
 
 ```quiz

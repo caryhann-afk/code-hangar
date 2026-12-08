@@ -209,8 +209,8 @@ B
 
 **How:**
 
-1. Read an `int` called `score` with `scanf`.
-2. Write an `if` / `else if` / `else if` / `else` chain like the one at the start of this lesson.
+1. The starter code already reads the score for you with `scanf("%d", &score);`. Leave those lines alone.
+2. Below them, write an `if` / `else if` / `else if` / `else` chain like the one at the start of this lesson.
 
 Then test every path by changing the input: try `95`, `84`, `72`, and `50`. Also try the edges, `90` and `80`, to make sure they land in the right place.
 

@@ -1,9 +1,12 @@
 #include <stdio.h>
 
 int main(void) {
-    // 1. Read an int called score
+    // This part is done for you. It reads the score
+    // from the Program input box (you learned this in Lesson 6):
+    int score;
+    scanf("%d", &score);
 
-    // 2. Print the grade:
+    // Your job: print the grade.
     //      90 or more:  "A"
     //      80 to 89:    "B"
     //      70 to 79:    "C"
