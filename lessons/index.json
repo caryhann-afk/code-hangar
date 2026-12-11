@@ -325,5 +325,60 @@
     "starterFile": "lessons/c/starters/26.c",
     "solutionFile": "lessons/c/solutions/26.c",
     "stdin": "5\n0 0 100\n10 45 92\n20 118 85\n30 124 78\n40 60 71"
+  },
+  {
+    "id": "py-01-hello",
+    "track": "Python",
+    "module": "Module 1: Python basics",
+    "title": "Python Lesson 1: Hello, Python",
+    "file": "lessons/python/01-hello-python.md",
+    "language": "python",
+    "starterFile": "lessons/python/starters/01.py",
+    "solutionFile": "lessons/python/solutions/01.py",
+    "stdin": ""
+  },
+  {
+    "id": "py-02-variables",
+    "track": "Python",
+    "module": "Module 1: Python basics",
+    "title": "Python Lesson 2: Variables and Types",
+    "file": "lessons/python/02-variables.md",
+    "language": "python",
+    "starterFile": "lessons/python/starters/02.py",
+    "solutionFile": "lessons/python/solutions/02.py",
+    "stdin": ""
+  },
+  {
+    "id": "py-03-input-math",
+    "track": "Python",
+    "module": "Module 1: Python basics",
+    "title": "Python Lesson 3: Input and Math",
+    "file": "lessons/python/03-input-and-math.md",
+    "language": "python",
+    "starterFile": "lessons/python/starters/03.py",
+    "solutionFile": "lessons/python/solutions/03.py",
+    "stdin": "4 8"
+  },
+  {
+    "id": "py-04-decisions",
+    "track": "Python",
+    "module": "Module 1: Python basics",
+    "title": "Python Lesson 4: Decisions",
+    "file": "lessons/python/04-decisions.md",
+    "language": "python",
+    "starterFile": "lessons/python/starters/04.py",
+    "solutionFile": "lessons/python/solutions/04.py",
+    "stdin": "84"
+  },
+  {
+    "id": "py-05-loops",
+    "track": "Python",
+    "module": "Module 1: Python basics",
+    "title": "Python Lesson 5: Loops",
+    "file": "lessons/python/05-loops.md",
+    "language": "python",
+    "starterFile": "lessons/python/starters/05.py",
+    "solutionFile": "lessons/python/solutions/05.py",
+    "stdin": ""
   }
 ]
