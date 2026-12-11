@@ -380,5 +380,60 @@
     "starterFile": "lessons/python/starters/05.py",
     "solutionFile": "lessons/python/solutions/05.py",
     "stdin": ""
+  },
+  {
+    "id": "py-06-functions",
+    "track": "Python",
+    "module": "Module 2: Organizing code and data",
+    "title": "Python Lesson 6: Functions",
+    "file": "lessons/python/06-functions.md",
+    "language": "python",
+    "starterFile": "lessons/python/starters/06.py",
+    "solutionFile": "lessons/python/solutions/06.py",
+    "stdin": ""
+  },
+  {
+    "id": "py-07-lists",
+    "track": "Python",
+    "module": "Module 2: Organizing code and data",
+    "title": "Python Lesson 7: Lists",
+    "file": "lessons/python/07-lists.md",
+    "language": "python",
+    "starterFile": "lessons/python/starters/07.py",
+    "solutionFile": "lessons/python/solutions/07.py",
+    "stdin": ""
+  },
+  {
+    "id": "py-08-strings",
+    "track": "Python",
+    "module": "Module 2: Organizing code and data",
+    "title": "Python Lesson 8: Strings",
+    "file": "lessons/python/08-strings.md",
+    "language": "python",
+    "starterFile": "lessons/python/starters/08.py",
+    "solutionFile": "lessons/python/solutions/08.py",
+    "stdin": "ALT:45,BAT:92,SAT:12"
+  },
+  {
+    "id": "py-09-dictionaries",
+    "track": "Python",
+    "module": "Module 2: Organizing code and data",
+    "title": "Python Lesson 9: Dictionaries",
+    "file": "lessons/python/09-dictionaries.md",
+    "language": "python",
+    "starterFile": "lessons/python/starters/09.py",
+    "solutionFile": "lessons/python/solutions/09.py",
+    "stdin": ""
+  },
+  {
+    "id": "py-10-classes",
+    "track": "Python",
+    "module": "Module 2: Organizing code and data",
+    "title": "Python Lesson 10: Classes",
+    "file": "lessons/python/10-classes.md",
+    "language": "python",
+    "starterFile": "lessons/python/starters/10.py",
+    "solutionFile": "lessons/python/solutions/10.py",
+    "stdin": ""
   }
 ]

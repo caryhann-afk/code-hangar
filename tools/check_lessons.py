@@ -10,6 +10,7 @@ For each lesson this:
 
 Run from the repo folder:  python3 tools/check_lessons.py
 """
+import ast
 import json
 import re
 import sys
@@ -85,6 +86,11 @@ def check_activities(lesson, md):
                 problems.append(f"{label} has no [[blanks]]")
             if kind == "order" and len(body.splitlines()) < 3:
                 problems.append(f"{label} needs at least 3 lines")
+            if lang == "python":
+                try:
+                    ast.parse(filled)
+                except SyntaxError as e:
+                    problems.append(f"{label} answer is not valid Python: {e}")
             if "int main" in filled:
                 r = run(lang, filled, "")
                 if not r.get("compiled") or r.get("exitCode") != 0:
