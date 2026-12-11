@@ -1,15 +1,15 @@
 #include <stdio.h>
 
 int main(void) {
-    int scores[5] = {3000, 4500, 9500, 6000, 2500};
+    int altitudes[5] = {12, 48, 117, 86, 20};
 
-    int highest = scores[0];
+    int highest = altitudes[0];
     for (int i = 1; i < 5; i++) {
-        if (scores[i] > highest) {
-            highest = scores[i];
+        if (altitudes[i] > highest) {
+            highest = altitudes[i];
         }
     }
-    printf("High score: %d\n", highest);
+    printf("Max altitude: %d m\n", highest);
 
     return 0;
 }

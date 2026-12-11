@@ -1,17 +1,17 @@
 #include <stdio.h>
 
 int main(void) {
-    int points;
+    int meters;
     int total = 0;
 
     while (1) {
-        scanf("%d", &points);
-        if (points == 0) {
+        scanf("%d", &meters);
+        if (meters == 0) {
             break;
         }
-        total += points;
+        total += meters;
     }
-    printf("Total: %d\n", total);
+    printf("Total: %d meters\n", total);
 
     return 0;
 }

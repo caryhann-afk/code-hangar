@@ -1,6 +1,6 @@
 # Lesson 10: Repeating with while 🔁
 
-Say you want to count down from 5 to 1. You could write five `printf` lines. But what about counting down from 1,000? Nope. Loops repeat code for you.
+Before takeoff, a drone app counts down: 5, 4, 3, 2, 1. You could write five `printf` lines. But a flight controller repeats its work hundreds of times a second, for the whole flight. Nobody can write that many lines. Loops repeat code for you.
 
 By the end of this lesson, you'll:
 
@@ -10,9 +10,9 @@ By the end of this lesson, you'll:
 
 ---
 
-## A loop is like a song on repeat
+## A loop is like a drone hovering
 
-Put a song on repeat and it plays again and again, **while** repeat is on. Turn repeat off, and it stops.
+A hovering drone holds its spot again and again, **while** the battery has charge left. When the battery gets low, it stops hovering and lands.
 
 A `while` loop works the same way. It repeats a block of code **while** a condition is true, and stops as soon as it's false.
 
@@ -33,7 +33,7 @@ while (count > 0) {
     printf("%d\n", count);
     count--;            // subtract one
 }
-printf("Happy New Year!\n");
+printf("Liftoff!\n");
 ```
 
 Output:
@@ -44,7 +44,7 @@ Output:
 3
 2
 1
-Happy New Year!
+Liftoff!
 ```
 
 ---
@@ -57,7 +57,7 @@ Each trip through the loop is called an **iteration**.
 2. Is 4 > 0? Yes, so display 4, then count becomes 3.
 3. …same thing down to 1…
 4. count becomes 0. Is 0 > 0? **No**, so the loop ends.
-5. The program keeps going after the loop and displays `Happy New Year!` 🎆
+5. The program keeps going after the loop and displays `Liftoff!` 🚀
 
 The condition gets checked **before** every trip, including the very first one.
 
@@ -114,6 +114,8 @@ In Code Hangar, the computer running your code stops it after a few seconds, so 
 
 **Rule:** something inside the loop has to eventually make the condition false.
 
+🚁 **Drone fact:** a flight controller's main loop is infinite *on purpose*. It runs from the moment the drone powers on until it powers off: read the sensors, adjust the motors, repeat.
+
 ---
 
 ## Counting up
@@ -121,19 +123,19 @@ In Code Hangar, the computer running your code stops it after a few seconds, so 
 Loops can count either direction:
 
 ```c
-int round = 1;
-while (round <= 3) {
-    printf("Round %d\n", round);
-    round++;
+int waypoint = 1;
+while (waypoint <= 3) {
+    printf("Flying to waypoint %d\n", waypoint);
+    waypoint++;
 }
 ```
 
 Output:
 
 ```text
-Round 1
-Round 2
-Round 3
+Flying to waypoint 1
+Flying to waypoint 2
+Flying to waypoint 3
 ```
 
 ---
@@ -153,7 +155,7 @@ What's missing that turns this into an infinite loop?  int x = 0; while (x < 10)
 
 ## Predict it 🔮
 
-How many times does it go around?
+The drone climbs 10 meters on each trip around the loop. What altitudes get shown?
 
 ```predict
 #include <stdio.h>
@@ -202,9 +204,9 @@ while (n <= 3) {
 
 ---
 
-## Exercise: New Year's countdown 🎆
+## Exercise: takeoff countdown 🚀
 
-Write a countdown from 5 to 1, followed by `Happy New Year!`. The output must be exactly:
+Write a countdown from 5 to 1, followed by `Liftoff!`. The output must be exactly:
 
 ```expected
 5
@@ -212,7 +214,7 @@ Write a countdown from 5 to 1, followed by `Happy New Year!`. The output must be
 3
 2
 1
-Happy New Year!
+Liftoff!
 ```
 
 **How:**
@@ -220,7 +222,7 @@ Happy New Year!
 1. Create an `int` called `count` starting at 5.
 2. Write a `while` loop that runs while `count > 0`.
 3. Inside the loop: display `count` with `%d\n`, then subtract one with `count--;`.
-4. After the loop's closing brace, display `Happy New Year!`.
+4. After the loop's closing brace, display `Liftoff!`.
 
 Then try counting down from 10 instead.
 

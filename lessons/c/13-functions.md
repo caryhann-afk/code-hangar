@@ -12,7 +12,7 @@ By the end of this lesson, you'll:
 
 ## A function is a shortcut you create
 
-On your phone you can set up a shortcut: tap one button, and it does a bunch of steps for you (turn on Do Not Disturb, start a playlist, set an alarm). You set it up once, then just tap the name.
+Most drone apps have a **Return to Home** button. One tap, and the drone does a bunch of steps for you: climb to a safe height, turn toward home, fly back, and land. Someone wrote those steps once, gave them a name, and now one tap runs them all.
 
 A **function** is exactly that: a named chunk of code. You write the steps once, then run them anytime just by using the name.
 
@@ -60,7 +60,7 @@ void print_divider(void) {
 
 int main(void) {
     print_divider();
-    printf("Main Menu\n");
+    printf("Flight Log\n");
     print_divider();
     return 0;
 }
@@ -70,7 +70,7 @@ Output:
 
 ```text
 ----------
-Main Menu
+Flight Log
 ----------
 ```
 
@@ -93,18 +93,18 @@ What happens when the compiler reaches the definition of print_divider, above ma
 
 ## Try it: your own function ▶
 
-Change what `cheer` displays, then call it a few more times from `main`.
+Change what `arm_motors` displays, then call it a few more times from `main`.
 
 ```try
 #include <stdio.h>
 
-void cheer(void) {
-    printf("Let's go!\n");
+void arm_motors(void) {
+    printf("Motors armed!\n");
 }
 
 int main(void) {
-    cheer();
-    cheer();
+    arm_motors();
+    arm_motors();
     return 0;
 }
 ```
@@ -114,8 +114,8 @@ int main(void) {
 ## Why bother?
 
 - **Write once, use everywhere.** Want the divider to be `==========` instead? Change it in one spot, and every use updates.
-- **Readable names.** `show_menu();` explains itself. Fifty lines of code don't.
-- **Smaller pieces.** Big programs (games, apps) are built from tons of small functions that each do one job, like a team where everyone has a role.
+- **Readable names.** `return_to_home();` explains itself. Fifty lines of code don't.
+- **Smaller pieces.** Big programs (like PX4, which flies real drones) are built from thousands of small functions that each do one job, like a team where everyone has a role.
 
 ---
 
@@ -191,22 +191,22 @@ int main(void) {
 
 ---
 
-## Exercise
+## Exercise: preflight checklist ✅
 
 The starter code has an empty function called `print_divider`. Finish it, then call it from `main` so the output is exactly:
 
 ```expected
 ----------
-Level 1
+Motors: OK
 ----------
-Level 2
+GPS: OK
 ----------
 ```
 
 **How:**
 
 1. Inside `print_divider`'s braces, add a `printf` that displays ten dashes and a new line.
-2. In `main`: call `print_divider();`, display `Level 1`, call it again, display `Level 2`, and call it once more.
+2. In `main`: call `print_divider();`, display `Motors: OK`, call it again, display `GPS: OK`, and call it once more.
 
 Count the dashes: exactly 10.
 

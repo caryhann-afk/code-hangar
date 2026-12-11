@@ -2,23 +2,23 @@
 
 typedef struct {
     char name[10];
-    int level;
-    double health;
-} Player;
+    int battery;
+    double altitude;
+} Drone;
 
-void show(Player p) {
+void show(Drone p) {
     // 1. Print a line like:
-    //    "Nova: level 4, 53.0 HP"
-    //    (printf pattern:  "%s: level %d, %.1f HP\n")
+    //    "Hawk: battery 82, 53.0 m"
+    //    (printf pattern:  "%s: battery %d, %.1f m\n")
 }
 
 int main(void) {
-    Player team[2] = {
-        {"Nova", 4, 53.0},
-        {"Rex", 2, 24.5}
+    Drone fleet[2] = {
+        {"Hawk", 82, 53.0},
+        {"Bolt", 47, 24.5}
     };
 
-    // 2. Loop over the team and call show(team[i]) for each player
+    // 2. Loop over the fleet and call show(fleet[i]) for each drone
 
     return 0;
 }

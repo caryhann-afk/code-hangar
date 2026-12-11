@@ -1,6 +1,6 @@
 # Lesson 12: Steering Loops 🕹️
 
-Sometimes you don't know ahead of time how many times a loop should run. Think of a game that keeps going until you lose all your lives, not for a set number of rounds. This lesson shows how to stop or skip from inside a loop.
+Sometimes you don't know ahead of time how many times a loop should run. Think of a drone that keeps flying until its battery gets low, not for a set number of minutes. This lesson shows how to stop or skip from inside a loop.
 
 By the end of this lesson, you'll:
 
@@ -52,8 +52,8 @@ for (int i = 1; i <= 5; i++) {
 
 Output: `1 2 4 5`, each on its own line. 3 got skipped, but the loop kept going.
 
-- **break:** quit the whole thing. *Close the app.*
-- **continue:** skip this one, keep going. *Skip this song, play the next one.* ⏭️
+- **break:** quit the whole thing. *Land now.*
+- **continue:** skip this one, keep going. *Skip this waypoint, fly to the next one.* ⏭️
 
 ---
 
@@ -100,18 +100,18 @@ int main(void) {
 
 Sometimes the data itself tells you when to stop. A common trick is a **stop value**: a special number that means "that's the end."
 
-For example: keep reading points scored, and stop when you read a 0.
+For example: keep reading the length of each leg of a flight, in meters, and stop when you read a 0.
 
 ```c
-int points;
+int meters;
 int total = 0;
 
 while (1) {
-    scanf("%d", &points);
-    if (points == 0) {
+    scanf("%d", &meters);
+    if (meters == 0) {
         break;
     }
-    total += points;
+    total += meters;
 }
 printf("Total: %d\n", total);
 ```
@@ -169,11 +169,11 @@ This is supposed to stop when it reads a 0, but it never does. Which line?
 
 ```bug
 while (1) {
-    scanf("%d", &points);
-    if (points == 0) {
+    scanf("%d", &meters);
+    if (meters == 0) {
 !        continue;
     }
-    total += points;
+    total += meters;
 }
 ? continue just skips to the next round, so the loop keeps going forever. To leave the loop, use break.
 ```
@@ -186,31 +186,31 @@ Arrange the lines of the "add until 0" loop.
 
 ```order
 while (1) {
-    scanf("%d", &points);
-    if (points == 0) {
+    scanf("%d", &meters);
+    if (meters == 0) {
         break;
     }
-    total += points;
+    total += meters;
 }
 ```
 
 ---
 
-## Exercise: add up the points 🏀
+## Exercise: total flight distance 🗺️
 
-Write a program that reads points one at a time and adds them up, stopping when it reads a `0`. Then display the total.
+A drone's route is made of several straight legs. Write a program that reads the length of each leg one at a time and adds them up, stopping when it reads a `0`. Then display the total.
 
 The input box has `15 22 8 0`. With that input, the output must be exactly:
 
 ```expected
-Total: 45
+Total: 45 meters
 ```
 
 **How:**
 
-1. Create `int points;` and `int total = 0;`.
+1. Create `int meters;` and `int total = 0;`.
 2. Write a `while (1)` loop.
-3. Inside: read one number into `points` with `scanf("%d", &points);`. If it's 0, `break`. Otherwise add it to `total`.
+3. Inside: read one number into `meters` with `scanf("%d", &meters);`. If it's 0, `break`. Otherwise add it to `total`.
 4. After the loop, display the total.
 
 Then try your own numbers, like `5 5 5 5 0`, and check the answer.

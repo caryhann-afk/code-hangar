@@ -1,12 +1,12 @@
 # Lesson 15: Arrays 📋
 
-What if you need to store your last five game scores? Five separate variables (`score1`, `score2`…) gets messy fast, and impossible with 500. An **array** holds a whole list under one name.
+A drone checks its altitude over and over during a flight. What if you need to keep the last five readings? Five separate variables (`alt1`, `alt2`…) gets messy fast, and impossible with 500. An **array** holds a whole list under one name.
 
 By the end of this lesson, you'll:
 
 - create an array and fill it with values
 - read and change one item by its position
-- loop through an array to find the high score 🏆
+- loop through an array to find the highest altitude 🏔️
 
 ---
 
@@ -15,11 +15,11 @@ By the end of this lesson, you'll:
 A variable is one labeled box. An array is a **row** of boxes with one label, where each box has a number. Like a row of school lockers.
 
 ```c
-int scores[5] = {3000, 4500, 9500, 6000, 2500};
+int altitudes[5] = {12, 48, 117, 86, 20};
 ```
 
 - **`int`**: every box holds a whole number.
-- **`scores`**: the name of the whole row.
+- **`altitudes`**: the name of the whole row.
 - **`[5]`**: how many boxes. This can't change later.
 - **`{...}`**: the starting values, in order.
 
@@ -31,18 +31,18 @@ Each box is reached by its **index** (position number) in square brackets. In C,
 
 | Index | 0 | 1 | 2 | 3 | 4 |
 | --- | --- | --- | --- | --- | --- |
-| Value | 3000 | 4500 | 9500 | 6000 | 2500 |
+| Value | 12 | 48 | 117 | 86 | 20 |
 
 ```c
-// 3000, the first item
-printf("%d\n", scores[0]);
-// 2500, the last item
-printf("%d\n", scores[4]);
+// 12, the first item
+printf("%d\n", altitudes[0]);
+// 20, the last item
+printf("%d\n", altitudes[4]);
 // change the second item
-scores[1] = 5000;
+altitudes[1] = 50;
 ```
 
-An array of 5 has indexes 0 through 4. There is no `scores[5]`. This feels weird at first, and then you get used to it.
+An array of 5 has indexes 0 through 4. There is no `altitudes[5]`. This feels weird at first, and then you get used to it.
 
 ---
 
@@ -64,16 +64,16 @@ int pets[4] = {12, 30, 18, 25};  What is pets[2]?
 A `for` loop's counter makes a perfect index:
 
 ```c
-int scores[5] = {3000, 4500, 9500, 6000, 2500};
+int altitudes[5] = {12, 48, 117, 86, 20};
 
 for (int i = 0; i < 5; i++) {
-    printf("Game %d: %d points\n", i + 1, scores[i]);
+    printf("Reading %d: %d m\n", i + 1, altitudes[i]);
 }
 ```
 
 The loop runs with `i` = 0, 1, 2, 3, 4, which hits every index exactly. Notice the condition is `i < 5`, not `i <= 5`.
 
-(The `i + 1` is just so the display says "Game 1" for humans, who count from 1.)
+(The `i + 1` is just so the display says "Reading 1" for humans, who count from 1.)
 
 ---
 
@@ -110,16 +110,16 @@ This writes into memory that belongs to something else. The program might crash,
 
 ---
 
-## Finding the high score
+## Finding the highest
 
 A classic pattern: assume the first item is the highest, then check each of the others.
 
 ```c
-int highest = scores[0];
+int highest = altitudes[0];
 
 for (int i = 1; i < 5; i++) {
-    if (scores[i] > highest) {
-        highest = scores[i];
+    if (altitudes[i] > highest) {
+        highest = altitudes[i];
     }
 }
 ```
@@ -167,11 +167,11 @@ int main(void) {
 The array has 5 items. One line makes the loop go one step too far.
 
 ```bug
-int scores[5] = {10, 20, 30, 40, 50};
+int altitudes[5] = {10, 20, 30, 40, 50};
 !for (int i = 0; i <= 5; i++) {
-    printf("%d\n", scores[i]);
+    printf("%d\n", altitudes[i]);
 }
-? With <= 5 the loop also uses scores[5], which is past the end. An array of 5 has indexes 0 to 4, so use i < 5.
+? With <= 5 the loop also uses altitudes[5], which is past the end. An array of 5 has indexes 0 to 4, so use i < 5.
 ```
 
 ---
@@ -189,22 +189,22 @@ for (int i = 0; i < 5; i++) {
 
 ---
 
-## Exercise: high score 🏆
+## Exercise: highest altitude 🏔️
 
-The starter code has an array of five game scores. Find the highest and display exactly:
+The starter code has an array of five altitude readings from a flight, in meters. Find the highest and display exactly:
 
 ```expected
-High score: 9500
+Max altitude: 117 m
 ```
 
 **How:**
 
-1. Create `int highest` and set it to `scores[0]`.
+1. Create `int highest` and set it to `altitudes[0]`.
 2. Loop with `i` starting at 1, while `i < 5`.
-3. Inside, if `scores[i]` is bigger than `highest`, put it in `highest`.
+3. Inside, if `altitudes[i]` is bigger than `highest`, put it in `highest`.
 4. After the loop, display the result.
 
-Then move 9500 to a different spot in the array and run it again. It should still find it.
+Then move 117 to a different spot in the array and run it again. It should still find it.
 
 ---
 

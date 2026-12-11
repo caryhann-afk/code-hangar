@@ -15,7 +15,7 @@ By the end of this lesson, you'll:
 The computer's memory is like a giant street with millions of houses, and every house has a number. Every variable lives in one house, and that house number is its **address**.
 
 ```c
-int coins = 40;
+int altitude = 40;
 ```
 
 This variable has a value (40) **and** an address (some house number, like 7,340,112). Up to now, you've only used the value.
@@ -27,9 +27,9 @@ This variable has a value (40) **and** an address (some house number, like 7,340
 Put `&` in front of a variable to get its address:
 
 ```c
-int coins = 40;
-printf("Value: %d\n", coins);
-printf("Address: %p\n", (void *)&coins);
+int altitude = 40;
+printf("Value: %d\n", altitude);
+printf("Address: %p\n", (void *)&altitude);
 ```
 
 Output (the address changes every run):
@@ -48,14 +48,14 @@ Address: 0x7ffd5e8c3a4c
 A **pointer** is a variable whose value is an address.
 
 ```c
-int coins = 40;
-int *p = &coins;
+int altitude = 40;
+int *p = &altitude;
 ```
 
 - **`int *p`** means "p is a pointer to an int." The `*` marks it as a pointer.
-- **`= &coins`** stores coins' address in p.
+- **`= &altitude`** stores altitude' address in p.
 
-Now `p` **points to** `coins`. It's like writing your friend's address on a piece of paper. The paper isn't your friend's house, but it tells you exactly how to get there.
+Now `p` **points to** `altitude`. It's like writing your friend's address on a piece of paper. The paper isn't your friend's house, but it tells you exactly how to get there.
 
 ---
 
@@ -77,16 +77,16 @@ After  int lives = 3;  int *p = &lives;  what does p hold?
 Put `*` in front of a pointer to **go to** that address and use what's there. This is called **dereferencing**.
 
 ```c
-int coins = 40;
-int *p = &coins;
+int altitude = 40;
+int *p = &altitude;
 
-// 40: follow p to coins, read the value
+// 40: follow p to altitude, read the value
 printf("%d\n", *p);
 
-// follow p to coins, and change it
+// follow p to altitude, and change it
 *p = 25;
-// 25: coins itself changed!
-printf("%d\n", coins);
+// 25: altitude itself changed!
+printf("%d\n", altitude);
 ```
 
 `*p = 25` didn't change `p`. It went to the house `p` points at, and changed what's inside.
@@ -95,17 +95,17 @@ printf("%d\n", coins);
 
 ## Try it: pointer playground ▶
 
-Run it, then change `*p = 99;` to a different number. Notice `coins` changes even though the code never says `coins =` after the start.
+Run it, then change `*p = 99;` to a different number. Notice `altitude` changes even though the code never says `altitude =` after the start.
 
 ```try
 #include <stdio.h>
 
 int main(void) {
-    int coins = 40;
-    int *p = &coins;
-    printf("coins = %d, *p = %d\n", coins, *p);
+    int altitude = 40;
+    int *p = &altitude;
+    printf("altitude = %d, *p = %d\n", altitude, *p);
     *p = 99;
-    printf("coins = %d, *p = %d\n", coins, *p);
+    printf("altitude = %d, *p = %d\n", altitude, *p);
     return 0;
 }
 ```
@@ -124,7 +124,7 @@ And remember:
 - **`&x`**: the address of x. ("Where is it?")
 - **`*p`**: the value at the address in p. ("What's there?")
 
-They're opposites. `*&coins` is just `coins`.
+They're opposites. `*&altitude` is just `altitude`.
 
 ---
 
@@ -203,19 +203,19 @@ int lives = 3;
 
 ## Exercise
 
-The starter code has a `coins` variable and a pointer `p` pointing to it. **Without** writing `coins =` anywhere, use only the pointer to spend 15 coins, so the output is exactly:
+The starter code has a `altitude` variable and a pointer `p` pointing to it. **Without** writing `altitude =` anywhere, use only the pointer to descend 15 meters, so the output is exactly:
 
 ```expected
-Coins before: 40
-Coins after: 25
+Altitude before: 40
+Altitude after: 25
 ```
 
 **How:**
 
 1. On the marked line, subtract 15 through the pointer: `*p = *p - 15;`
-2. Run it. The last line displays `coins` directly, and it changed!
+2. Run it. The last line displays `altitude` directly, and it changed!
 
-That's the whole trick of pointers: changing something from somewhere else.
+That's the whole trick of pointers: changing something from somewhere else. Flight code does this constantly: one part of the program reads a sensor and updates a value, and every other part sees the new number.
 
 ---
 

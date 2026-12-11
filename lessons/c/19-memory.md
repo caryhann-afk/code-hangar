@@ -1,6 +1,6 @@
 # Lesson 19: Asking for Memory 🧠
 
-Every array so far had a size baked into the code, like `int scores[5]`. But often you don't know the size until the program runs: how many friends are in this group chat? This lesson shows how to ask for exactly the memory you need, and how to give it back.
+Every array so far had a size baked into the code, like `int altitudes[5]`. But often you don't know the size until the program runs: how many waypoints are in the mission the pilot just planned? This lesson shows how to ask for exactly the memory you need, and how to give it back.
 
 By the end of this lesson, you'll:
 
@@ -62,7 +62,7 @@ When you're done with heap memory, return it:
 free(nums);
 ```
 
-Forgetting to `free` is called a **memory leak**. In a tiny program, it doesn't matter much, because everything gets returned when the program ends. But in an app that runs for days (like a game left open, or a server), leaks pile up until the memory runs out and things slow down or crash.
+Forgetting to `free` is called a **memory leak**. In a tiny program, it doesn't matter much, because everything gets returned when the program ends. But in an app that runs for days (like a flight controller during a long flight, or a server), leaks pile up until the memory runs out and things slow down or crash.
 
 After `free`, don't touch that pointer again. The memory isn't yours anymore.
 
@@ -197,11 +197,11 @@ free(nums);
 
 ---
 
-## Exercise: flip the list 🔃
+## Exercise: fly it back home 🔃
 
-Read a count, then that many numbers, and display them in **reverse** order on one line.
+A drone flew through some waypoints, and now it should retrace its route to fly home. Read a count, then that many waypoint numbers, and display them in **reverse** order on one line.
 
-The input box has `4 10 20 30 40` (the 4 means four numbers follow). The output must be exactly:
+The input box has `4 10 20 30 40` (the 4 means four waypoints follow). The output must be exactly:
 
 ```expected
 40 30 20 10

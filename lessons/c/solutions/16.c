@@ -2,10 +2,10 @@
 #include <string.h>
 
 int main(void) {
-    char username[16];
-    scanf("%15s", username);
+    char drone_name[16];
+    scanf("%15s", drone_name);
 
-    printf("Username %s has %zu characters\n", username, strlen(username));
+    printf("Drone name %s has %zu characters\n", drone_name, strlen(drone_name));
 
     return 0;
 }

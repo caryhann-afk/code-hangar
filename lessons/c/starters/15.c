@@ -1,15 +1,15 @@
 #include <stdio.h>
 
 int main(void) {
-    int scores[5] = {3000, 4500, 9500, 6000, 2500};
+    int altitudes[5] = {12, 48, 117, 86, 20};
 
-    // 1. Create highest, starting with scores[0]
+    // 1. Create highest, starting with altitudes[0]
 
     // 2. Loop i from 1 while i < 5:
-    //      if scores[i] is bigger than highest, store it in highest
+    //      if altitudes[i] is bigger than highest, store it in highest
 
     // 3. Print the result so it shows:
-    //    "High score: 9500"
+    //    "Max altitude: 117 m"
 
     return 0;
 }

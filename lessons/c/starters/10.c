@@ -7,7 +7,7 @@ int main(void) {
     //      print count, then subtract one
 
     // 3. After the loop, print:
-    //    "Happy New Year!"
+    //    "Liftoff!"
 
     return 0;
 }

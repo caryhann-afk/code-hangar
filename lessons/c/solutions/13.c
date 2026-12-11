@@ -6,9 +6,9 @@ void print_divider(void) {
 
 int main(void) {
     print_divider();
-    printf("Level 1\n");
+    printf("Motors: OK\n");
     print_divider();
-    printf("Level 2\n");
+    printf("GPS: OK\n");
     print_divider();
 
     return 0;

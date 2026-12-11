@@ -1,6 +1,6 @@
 # Lesson 20: Structs 🎮
 
-A character in a game has a name, a level, and a health bar. Keeping those in three separate variables (or three separate arrays for a whole team) gets confusing fast. A **struct** bundles related info into one thing.
+A drone in a fleet has a name, a battery level, and an altitude. Keeping those in three separate variables (or three separate arrays for a whole fleet) gets confusing fast. A **struct** bundles related info into one thing.
 
 By the end of this lesson, you'll:
 
@@ -10,90 +10,90 @@ By the end of this lesson, you'll:
 
 ---
 
-## A struct is a character card
+## A struct is a status card
 
-Think of a struct like a blank character card in a game: it has spots for name, level, and health. You design the card once, then fill out as many as you need.
+Think of a struct like a blank status card for a drone: it has spots for name, battery, and altitude. You design the card once, then fill out one for every drone in the fleet.
 
 ```c
-struct Player {
+struct Drone {
     char name[10];
-    int level;
-    double health;
+    int battery;
+    double altitude;
 };
 ```
 
-This doesn't create any players yet. It defines a new **type** called `struct Player`, with three **fields** (also called members). Note the semicolon after the closing brace. It's required, and super easy to forget.
+This doesn't create any drones yet. It defines a new **type** called `struct Drone`, with three **fields** (also called members). Note the semicolon after the closing brace. It's required, and super easy to forget.
 
 ---
 
 ## Filling one out
 
 ```c
-struct Player hero = {"Nova", 4, 53.0};
+struct Drone scout = {"Hawk", 82, 53.0};
 ```
 
-The values go into the fields in the order they were defined: name, level, health.
+The values go into the fields in the order they were defined: name, battery, altitude.
 
 Use a **dot** to reach a field:
 
 ```c
-printf("%s is level %d\n", hero.name, hero.level);
-// took some damage!
-hero.health = hero.health - 8.5;
+printf("%s has %d percent battery\n", scout.name, scout.battery);
+// descend 8.5 meters
+scout.altitude = scout.altitude - 8.5;
 ```
 
-Read `hero.health` as "hero's health."
+Read `scout.altitude` as "scout's altitude."
 
 ---
 
 ## Quick check
 
 ```quiz
-Given struct Player p = {"Rex", 2, 24.5}; what is p.level?
-- "Rex"
-* 2
+Given struct Drone p = {"Bolt", 47, 24.5}; what is p.battery?
+- "Bolt"
+* 47
 - 24.5
-- 3
-? Right! Values fill the fields in order: name is "Rex", level is 2, health is 24.5.
+- 48
+? Right! Values fill the fields in order: name is "Bolt", battery is 47, altitude is 24.5.
 ```
 
 ---
 
 ## typedef: a shorter name
 
-Typing `struct Player` every time is a lot. `typedef` gives a type a new, shorter name:
+Typing `struct Drone` every time is a lot. `typedef` gives a type a new, shorter name:
 
 ```c
 typedef struct {
     char name[10];
-    int level;
-    double health;
-} Player;
+    int battery;
+    double altitude;
+} Drone;
 
 // no "struct" needed
-Player hero = {"Nova", 4, 53.0};
+Drone scout = {"Hawk", 82, 53.0};
 ```
 
 Most C code uses this style.
 
 ---
 
-## Try it: make a player ▶
+## Try it: make a drone ▶
 
-Change the name, level, and health. Then try giving the player some damage: `hero.health = hero.health - 20;`
+Change the name, battery, and altitude. Then try making it descend: `scout.altitude = scout.altitude - 20;`
 
 ```try
 #include <stdio.h>
 
 typedef struct {
     char name[10];
-    int level;
-    double health;
-} Player;
+    int battery;
+    double altitude;
+} Drone;
 
 int main(void) {
-    Player hero = {"Nova", 4, 53.0};
-    printf("%s is level %d with %.1f HP\n", hero.name, hero.level, hero.health);
+    Drone scout = {"Hawk", 82, 53.0};
+    printf("%s has battery %d at %.1f m\n", scout.name, scout.battery, scout.altitude);
     return 0;
 }
 ```
@@ -102,20 +102,20 @@ int main(void) {
 
 ## Arrays of structs
 
-A team is just an array of players:
+A fleet is just an array of drones:
 
 ```c
-Player team[2] = {
-    {"Nova", 4, 53.0},
-    {"Rex", 2, 24.5}
+Drone fleet[2] = {
+    {"Hawk", 82, 53.0},
+    {"Bolt", 47, 24.5}
 };
 
 for (int i = 0; i < 2; i++) {
-    printf("%s\n", team[i].name);
+    printf("%s\n", fleet[i].name);
 }
 ```
 
-`team[i].name` reads as "player number i's name."
+`fleet[i].name` reads as "drone number i's name."
 
 ---
 
@@ -124,26 +124,26 @@ for (int i = 0; i < 2; i++) {
 You can pass a struct to a function like any other value:
 
 ```c
-void show(Player p) {
-    printf("%s: level %d, %.1f HP\n", p.name, p.level, p.health);
+void show(Drone p) {
+    printf("%s: battery %d, %.1f m\n", p.name, p.battery, p.altitude);
 }
 
-show(team[0]);
+show(fleet[0]);
 ```
 
-Like any parameter, the function gets a **copy**. To change the original (say, to heal a player), you'd pass a pointer, and use an arrow instead of a dot: `p->health`. The arrow means "follow the pointer, then get the field."
+Like any parameter, the function gets a **copy**. To change the original (say, to land a drone), you'd pass a pointer, and use an arrow instead of a dot: `p->altitude`. The arrow means "follow the pointer, then get the field."
 
 ---
 
 ## Quick check
 
 ```quiz
-In a function with parameter Player *p (a pointer), how do you read the health field?
-- p.health
-* p->health
-- *p.health
-- p[health]
-? Correct! With a pointer to a struct, use the arrow: p->health means "follow p, then get its health."
+In a function with parameter Drone *p (a pointer), how do you read the altitude field?
+- p.altitude
+* p->altitude
+- *p.altitude
+- p[altitude]
+? Correct! With a pointer to a struct, use the arrow: p->altitude means "follow p, then get its altitude."
 ```
 
 ---
@@ -157,19 +157,19 @@ Fields fill in order. Then one changes.
 
 typedef struct {
     char name[10];
-    int level;
-    double health;
-} Player;
+    int battery;
+    double altitude;
+} Drone;
 
 int main(void) {
-    Player p = {"Zed", 7, 99.5};
-    p.level = p.level + 1;
-    printf("%s %d\n", p.name, p.level);
-    printf("%.1f\n", p.health);
+    Drone p = {"Kite", 90, 99.5};
+    p.battery = p.battery - 10;
+    printf("%s %d\n", p.name, p.battery);
+    printf("%.1f\n", p.altitude);
     return 0;
 }
 ===
-Zed 8
+Kite 80
 99.5
 ```
 
@@ -180,10 +180,10 @@ Zed 8
 Use a dot for a struct, and an arrow for a pointer to a struct.
 
 ```blanks
-Player hero = {"Nova", 4, 53.0};
-Player *p = &hero;
-printf("%d\n", hero[[.]]level);
-printf("%.1f\n", p[[->]]health);
+Drone scout = {"Hawk", 82, 53.0};
+Drone *p = &scout;
+printf("%d\n", scout[[.]]battery);
+printf("%.1f\n", p[[->]]altitude);
 ```
 
 ---
@@ -193,34 +193,34 @@ printf("%.1f\n", p[[->]]health);
 This struct definition won't compile. Which line?
 
 ```bug
-struct Player {
+struct Drone {
     char name[10];
-    int level;
+    int battery;
 !}
 ? The closing brace of a struct definition needs a semicolon after it: };
 ```
 
 ---
 
-## Exercise: team roster
+## Exercise: fleet roster 🛸
 
-The starter code defines a `Player` type and a team of two. Write the `show` function and call it for each player, so the output is exactly:
+The starter code defines a `Drone` type and a fleet of two. Write the `show` function and call it for each drone, so the output is exactly:
 
 ```expected
-Nova: level 4, 53.0 HP
-Rex: level 2, 24.5 HP
+Hawk: battery 82, 53.0 m
+Bolt: battery 47, 24.5 m
 ```
 
 **How:**
 
-1. Fill in `show` with one `printf` using `"%s: level %d, %.1f HP\n"` and `p.name`, `p.level`, `p.health`.
-2. In `main`, loop over the team and call `show(team[i])`.
+1. Fill in `show` with one `printf` using `"%s: battery %d, %.1f m\n"` and `p.name`, `p.battery`, `p.altitude`.
+2. In `main`, loop over the fleet and call `show(fleet[i])`.
 
 ---
 
-## C track complete! 🏆
+## Core C complete! 🏆
 
-You finished the entire C track. Seriously, look how far you've come:
+You finished the core of C. Seriously, look how far you've come:
 
 - programs, compiling, and reading errors
 - variables, types, and input
@@ -230,16 +230,16 @@ You finished the entire C track. Seriously, look how far you've come:
 - pointers and memory
 - structs
 
-That's the foundation every C program is built on, and most of it carries straight over to C++ and other languages. You're a programmer now. 🎉
+That's the foundation every C program is built on, including the flight code in PX4 and ArduPilot, and most of it carries straight over to C++, Python, and other languages. You're a programmer now. 🎉
 
-One last match for the whole C track:
+One last match for core C:
 
 ```match
 struct = Bundles related values into one thing
 field = One value inside a struct
-. = Reaches a field, like hero.level
+. = Reaches a field, like scout.battery
 -> = Reaches a field through a pointer
 typedef = Gives a type a shorter name
 ```
 
-**Next up:** the C++ track, which builds on everything here.
+**Next up, Module 10:** real drone code. You'll write a control loop, decode sensor data, check radio messages, and build a mini stabilizer.

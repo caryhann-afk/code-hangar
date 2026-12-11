@@ -1,5 +1,16 @@
 [
   {
+    "id": "c-drone-00-intro",
+    "track": "C",
+    "module": "Module 1: Getting started",
+    "title": "Start Here: The Code Inside a Drone",
+    "file": "lessons/c/drone-00-intro.md",
+    "language": "c",
+    "starterFile": "lessons/c/starters/drone-00.c",
+    "solutionFile": "lessons/c/solutions/drone-00.c",
+    "stdin": ""
+  },
+  {
     "id": "c-01-what-is-a-program",
     "track": "C",
     "module": "Module 1: Getting started",
@@ -127,7 +138,7 @@
     "starterFile": "lessons/c/starters/10.c",
     "solutionFile": "lessons/c/solutions/10.c",
     "stdin": "",
-    "v": 2
+    "v": 3
   },
   {
     "id": "c-11-for-loops",
@@ -139,7 +150,7 @@
     "starterFile": "lessons/c/starters/11.c",
     "solutionFile": "lessons/c/solutions/11.c",
     "stdin": "",
-    "v": 2
+    "v": 3
   },
   {
     "id": "c-12-loop-control",
@@ -151,7 +162,7 @@
     "starterFile": "lessons/c/starters/12.c",
     "solutionFile": "lessons/c/solutions/12.c",
     "stdin": "15 22 8 0",
-    "v": 2
+    "v": 3
   },
   {
     "id": "c-13-functions",
@@ -163,7 +174,7 @@
     "starterFile": "lessons/c/starters/13.c",
     "solutionFile": "lessons/c/solutions/13.c",
     "stdin": "",
-    "v": 2
+    "v": 3
   },
   {
     "id": "c-14-parameters-and-return",
@@ -175,7 +186,7 @@
     "starterFile": "lessons/c/starters/14.c",
     "solutionFile": "lessons/c/solutions/14.c",
     "stdin": "",
-    "v": 2
+    "v": 3
   },
   {
     "id": "c-15-arrays",
@@ -187,7 +198,7 @@
     "starterFile": "lessons/c/starters/15.c",
     "solutionFile": "lessons/c/solutions/15.c",
     "stdin": "",
-    "v": 2
+    "v": 3
   },
   {
     "id": "c-16-strings",
@@ -198,8 +209,8 @@
     "language": "c",
     "starterFile": "lessons/c/starters/16.c",
     "solutionFile": "lessons/c/solutions/16.c",
-    "stdin": "gamer42",
-    "v": 2
+    "stdin": "Falcon1",
+    "v": 3
   },
   {
     "id": "c-17-pointers",
@@ -211,7 +222,7 @@
     "starterFile": "lessons/c/starters/17.c",
     "solutionFile": "lessons/c/solutions/17.c",
     "stdin": "",
-    "v": 2
+    "v": 3
   },
   {
     "id": "c-18-pointers-and-functions",
@@ -223,7 +234,7 @@
     "starterFile": "lessons/c/starters/18.c",
     "solutionFile": "lessons/c/solutions/18.c",
     "stdin": "",
-    "v": 2
+    "v": 3
   },
   {
     "id": "c-19-memory",
@@ -235,7 +246,7 @@
     "starterFile": "lessons/c/starters/19.c",
     "solutionFile": "lessons/c/solutions/19.c",
     "stdin": "4 10 20 30 40",
-    "v": 2
+    "v": 3
   },
   {
     "id": "c-20-structs",
@@ -247,6 +258,6 @@
     "starterFile": "lessons/c/starters/20.c",
     "solutionFile": "lessons/c/solutions/20.c",
     "stdin": "",
-    "v": 2
+    "v": 3
   }
 ]

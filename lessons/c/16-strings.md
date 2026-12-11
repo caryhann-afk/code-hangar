@@ -6,25 +6,25 @@ By the end of this lesson, you'll:
 
 - store text in a `char` array
 - know about the invisible end marker, `\0`
-- read a username and count its letters
+- read a drone's name and count its letters
 
 ---
 
 ## A string is an array of characters
 
 ```c
-char username[10] = "gamer42";
+char drone_name[10] = "Falcon1";
 ```
 
-This makes an array of 10 `char` boxes and fills the start with the letters of `"gamer42"`.
+This makes an array of 10 `char` boxes and fills the start with the letters of `"Falcon1"`.
 
-Double quotes make a string. (Single quotes, `'g'`, are just one `char`.)
+Double quotes make a string. (Single quotes, `'F'`, are just one `char`.)
 
 Display a string with **`%s`**:
 
 ```c
-// Username: gamer42
-printf("Username: %s\n", username);
+// Drone name: Falcon1
+printf("Drone name: %s\n", drone_name);
 ```
 
 ---
@@ -35,7 +35,7 @@ How does `printf` know where the text ends inside a 10-box array? C sneaks in a 
 
 | Index | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8–9 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Char | g | a | m | e | r | 4 | 2 | \0 | (unused) |
+| Char | F | a | l | c | o | n | 1 | \0 | (unused) |
 
 Every string function reads letters until it hits `\0`, then stops.
 
@@ -61,8 +61,8 @@ What's the smallest array that can hold the string "cats"?
 Use `%s` with `scanf` to read one word:
 
 ```c
-char username[16];
-scanf("%15s", username);
+char drone_name[16];
+scanf("%15s", drone_name);
 ```
 
 Two things are different from reading a number:
@@ -83,7 +83,7 @@ Two things are different from reading a number:
 ```c
 #include <string.h>
 
-char word[20] = "pizza";
+char word[20] = "hover";
 printf("%zu\n", strlen(word));    // 5
 ```
 
@@ -100,9 +100,9 @@ Change the word, and watch `strlen` change. Try a word with a space in it, too.
 #include <string.h>
 
 int main(void) {
-    char word[20] = "pizza";
+    char word[20] = "hover";
     printf("%s has %zu letters\n", word, strlen(word));
-    strcpy(word, "tacos");
+    strcpy(word, "orbit");
     printf("Now it says %s\n", word);
     return 0;
 }
@@ -127,7 +127,7 @@ Use the toolbox instead:
 - **`strcpy(name, "Alex");`** copies text into an array.
 - **`strcmp(name, "Sam") == 0`** checks whether two strings match. It returns 0 when they're the same.
 
-Checking a password? That's `strcmp`. 🔐
+Checking which flight mode the pilot picked, like `"LAND"` or `"HOVER"`? That's `strcmp`. 🎛️
 
 ---
 
@@ -146,25 +146,25 @@ How do you check whether the string in password is "letmein"?
 
 ## Predict it 🔮
 
-Remember: `strcmp` returns 0 when the strings match.
+Remember: `strcmp` returns 0 when the strings match. (RTL means Return to Launch, a real flight mode on PX4 and ArduPilot drones.)
 
 ```predict
 #include <stdio.h>
 #include <string.h>
 
 int main(void) {
-    char pet[10] = "cat";
-    printf("%zu\n", strlen(pet));
-    if (strcmp(pet, "cat") == 0) {
-        printf("Meow\n");
+    char mode[10] = "RTL";
+    printf("%zu\n", strlen(mode));
+    if (strcmp(mode, "RTL") == 0) {
+        printf("Returning home\n");
     } else {
-        printf("Woof\n");
+        printf("Holding position\n");
     }
     return 0;
 }
 ===
 3
-Meow
+Returning home
 ```
 
 ---
@@ -196,23 +196,23 @@ printf("Hi, [[%s]]!\n", name);
 
 ---
 
-## Exercise: username length
+## Exercise: name that drone 🏷️
 
-Write a program that reads a username and displays how many characters it has.
+Write a program that reads a drone's name and displays how many characters it has.
 
-The input box has `gamer42`. With that input, the output must be exactly:
+The input box has `Falcon1`. With that input, the output must be exactly:
 
 ```expected
-Username gamer42 has 7 characters
+Drone name Falcon1 has 7 characters
 ```
 
 **How:**
 
 1. Keep `#include <string.h>` at the top (the starter has it).
-2. Create `char username[16];` and read it with `scanf("%15s", username);`.
-3. Display the username with `%s` and its length with `%zu` and `strlen(username)`.
+2. Create `char drone_name[16];` and read it with `scanf("%15s", drone_name);`.
+3. Display the drone_name with `%s` and its length with `%zu` and `strlen(drone_name)`.
 
-Then try your own username.
+Then try your own drone name (one word, no spaces).
 
 ---
 

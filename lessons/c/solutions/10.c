@@ -7,7 +7,7 @@ int main(void) {
         printf("%d\n", count);
         count--;
     }
-    printf("Happy New Year!\n");
+    printf("Liftoff!\n");
 
     return 0;
 }

@@ -6,28 +6,28 @@ By the end of this lesson, you'll:
 
 - give a function information with **parameters**
 - get an answer back with **`return`**
-- build a temperature converter 🌡️
+- build a meters-to-feet converter 📏
 
 ---
 
 ## Parameters: info going in
 
 ```c
-void show_score(int points) {
-    printf("Score: %d points\n", points);
+void show_battery(int percent) {
+    printf("Battery: %d percent\n", percent);
 }
 ```
 
-`int points` inside the parentheses is a **parameter**: a variable that gets its value from whoever calls the function.
+`int percent` inside the parentheses is a **parameter**: a variable that gets its value from whoever calls the function.
 
 ```c
-// inside the function, points is 350
-show_score(350);
-// this time, points is 900
-show_score(900);
+// inside the function, percent is 85
+show_battery(85);
+// this time, percent is 40
+show_battery(40);
 ```
 
-The value you pass in (350) is called an **argument**.
+The value you pass in (85) is called an **argument**.
 
 ---
 
@@ -36,15 +36,15 @@ The value you pass in (350) is called an **argument**.
 Separate parameters with commas, each with its own type:
 
 ```c
-void show_player(int level, int lives) {
-    printf("Level %d, %d lives left\n", level, lives);
+void show_motor(int motor, int rpm) {
+    printf("Motor %d: %d RPM\n", motor, rpm);
 }
 
-// Level 4, 2 lives left
-show_player(4, 2);
+// Motor 2: 5400 RPM
+show_motor(2, 5400);
 ```
 
-Arguments match up with parameters **in order**: 4 goes into `level`, 2 into `lives`.
+Arguments match up with parameters **in order**: 2 goes into `motor`, 5400 into `rpm`. (RPM means revolutions per minute: how fast a propeller spins.)
 
 ---
 
@@ -205,22 +205,24 @@ void double_it(int n) {
 
 ---
 
-## Exercise: temperature converter 🌡️
+## Exercise: meters to feet 📏
 
-Write a function that converts Celsius to Fahrenheit. The formula is: **F = C × 9 / 5 + 32**.
+Drone apps often show altitude in meters, but US drone rules use feet: most drones must stay at or below 400 feet. Write a function that converts meters to feet. The formula is: **feet = meters × 3.28084**.
 
 Use it in `main` so the output is exactly:
 
 ```expected
-15.0 C = 59.0 F
--5.0 C = 23.0 F
+100.0 m = 328.1 ft
+120.0 m = 393.7 ft
 ```
 
 **How:**
 
-1. Write `double c_to_f(double c)` that returns `c * 9 / 5 + 32`.
-2. In `main`, display `15.0` and `c_to_f(15)` using `"%.1f C = %.1f F\n"`.
-3. Do the same for -5.
+1. Write `double m_to_ft(double m)` that returns `m * 3.28084`.
+2. In `main`, display `100.0` and `m_to_ft(100)` using `"%.1f m = %.1f ft\n"`.
+3. Do the same for 120.
+
+So 120 meters is just under the 400-foot limit.
 
 Notice you wrote the formula once and used it twice. That's the whole point of functions.
 

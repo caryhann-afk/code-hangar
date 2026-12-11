@@ -2,22 +2,22 @@
 
 typedef struct {
     char name[10];
-    int level;
-    double health;
-} Player;
+    int battery;
+    double altitude;
+} Drone;
 
-void show(Player p) {
-    printf("%s: level %d, %.1f HP\n", p.name, p.level, p.health);
+void show(Drone p) {
+    printf("%s: battery %d, %.1f m\n", p.name, p.battery, p.altitude);
 }
 
 int main(void) {
-    Player team[2] = {
-        {"Nova", 4, 53.0},
-        {"Rex", 2, 24.5}
+    Drone fleet[2] = {
+        {"Hawk", 82, 53.0},
+        {"Bolt", 47, 24.5}
     };
 
     for (int i = 0; i < 2; i++) {
-        show(team[i]);
+        show(fleet[i]);
     }
 
     return 0;

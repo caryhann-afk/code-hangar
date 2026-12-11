@@ -1,13 +1,13 @@
 #include <stdio.h>
 
 int main(void) {
-    int coins = 40;
-    int *p = &coins;     // p points to coins
+    int altitude = 40;
+    int *p = &altitude;     // p points to altitude
 
-    printf("Coins before: %d\n", coins);
+    printf("Altitude before: %d\n", altitude);
 
-    // Spend 15 coins using ONLY the pointer p (don't write "coins =")
+    // Descend 15 meters using ONLY the pointer p (don't write "altitude =")
 
-    printf("Coins after: %d\n", coins);
+    printf("Altitude after: %d\n", altitude);
     return 0;
 }

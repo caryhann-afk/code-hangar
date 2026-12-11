@@ -1,12 +1,12 @@
 # Lesson 11: Counting with for 🔢
 
-Most loops count: 1 to 10, every song in a playlist, every player on a team. The `for` loop puts all the counting pieces on one line, so they're harder to forget.
+Most loops count: 1 to 10, every motor on a drone, every waypoint on a route. The `for` loop puts all the counting pieces on one line, so they're harder to forget.
 
 By the end of this lesson, you'll:
 
 - write a `for` loop
 - add up numbers with a loop
-- print a times table
+- print a climb table for a drone
 
 ---
 
@@ -52,7 +52,15 @@ The two semicolons inside the parentheses separate the three parts. They're requ
 
 ## Why i?
 
-`i` is the classic name for a loop counter (short for "index"). You'll see it everywhere. You can use any name, like `round` or `song`, if that's clearer.
+`i` is the classic name for a loop counter (short for "index"). You'll see it everywhere. You can use any name, like `motor` or `waypoint`, if that's clearer.
+
+A quadcopter has 4 motors, so checking each one is a perfect `for` loop:
+
+```c
+for (int motor = 1; motor <= 4; motor++) {
+    printf("Motor %d: OK\n", motor);
+}
+```
 
 The counter made in the `for` line only exists inside the loop. Once the loop ends, `i` is gone.
 
@@ -116,7 +124,7 @@ The step doesn't have to be `i++`:
 
 ```c
 for (int n = 10; n <= 50; n += 10) {
-    // 10, 20, 30, 40, 50
+    // altitude checkpoints: 10, 20, 30, 40, 50
     printf("%d\n", n);
 }
 
@@ -186,26 +194,26 @@ This loop won't compile. What's wrong?
 
 ---
 
-## Exercise: times table ✖️
+## Exercise: climb table 📈
 
-Use a `for` loop to display the 7 times table, from 1 to 5. The output must be exactly:
+A drone climbs 3 meters every second. Use a `for` loop to display its altitude for the first 5 seconds. The output must be exactly:
 
 ```expected
-7 x 1 = 7
-7 x 2 = 14
-7 x 3 = 21
-7 x 4 = 28
-7 x 5 = 35
+Second 1: 3 m
+Second 2: 6 m
+Second 3: 9 m
+Second 4: 12 m
+Second 5: 15 m
 ```
 
 **How:**
 
 1. Write a `for` loop where `i` goes from 1 to 5.
-2. Inside, display `i` and `7 * i` with this pattern: `"7 x %d = %d\n"`.
+2. Inside, display `i` and `3 * i` with this pattern: `"Second %d: %d m\n"`.
 
-There's a space on both sides of the `x` and the `=`. Match them exactly.
+Match the spaces exactly: one after the colon, and one before the `m`.
 
-Then try the 9 times table, or go all the way to 12. A computer does it instantly. No more memorizing! 😎
+Then try a faster climb, like 5 meters per second, or go all the way to 20 seconds. The computer does it instantly. 😎
 
 ---
 

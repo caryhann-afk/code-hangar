@@ -13,19 +13,19 @@ By the end of this lesson, you'll:
 ## Functions get copies
 
 ```c
-void add_coins(int coins) {
-    coins = coins + 10;
+void climb(int altitude) {
+    altitude = altitude + 10;
 }
 
 int main(void) {
-    int wallet = 30;
-    add_coins(wallet);
-    printf("%d\n", wallet);    // still 30!
+    int height = 30;
+    climb(height);
+    printf("%d\n", height);    // still 30!
     return 0;
 }
 ```
 
-When you call `add_coins(wallet)`, the function's `coins` parameter gets a **copy** of 30. It changes its copy to 40, then the copy gets thrown away when the function ends. `wallet` was never touched.
+When you call `climb(height)`, the function's `altitude` parameter gets a **copy** of 30. It changes its copy to 40, then the copy gets thrown away when the function ends. `height` was never touched.
 
 This is called **passing by value**. It's like sending someone a screenshot of your notes: they can draw all over the screenshot, and your original notes don't change.
 
@@ -49,23 +49,23 @@ void double_it(int n) { n = n * 2; }   With x = 5, after double_it(x), what is x
 To let a function change your variable, give it the **address**. That's like sharing the actual doc with edit access, not a screenshot:
 
 ```c
-void add_coins(int *coins) {
-    *coins = *coins + 10;
+void climb(int *altitude) {
+    *altitude = *altitude + 10;
 }
 
 int main(void) {
-    int wallet = 30;
-    add_coins(&wallet);
-    printf("%d\n", wallet);    // 40
+    int height = 30;
+    climb(&height);
+    printf("%d\n", height);    // 40
     return 0;
 }
 ```
 
 Three changes:
 
-1. The parameter is `int *coins`, a pointer.
-2. Inside, `*coins` follows the pointer to the real variable.
-3. The call passes `&wallet`, the address.
+1. The parameter is `int *altitude`, a pointer.
+2. Inside, `*altitude` follows the pointer to the real variable.
+3. The call passes `&height`, the address.
 
 This is exactly what `scanf` does with `&`.
 
@@ -103,7 +103,7 @@ int main(void) {
 
 ## The swap problem
 
-A classic puzzle: swap the values of two variables.
+A classic puzzle: swap the values of two variables. Mission apps do this when you drag one waypoint ahead of another to reorder a route.
 
 You can't just write `a = b; b = a;`. After the first line, a's original value is gone forever.
 
@@ -150,22 +150,22 @@ Which call correctly uses void swap(int *x, int *y) on variables a and b?
 
 ---
 
-## Try it: add coins ▶
+## Try it: climb ▶
 
-This function adds coins through a pointer. Try making a `spend` function that subtracts instead.
+This function makes the drone climb through a pointer. Try making a `descend` function that subtracts instead.
 
 ```try
 #include <stdio.h>
 
-void add_coins(int *coins, int amount) {
-    *coins = *coins + amount;
+void climb(int *altitude, int amount) {
+    *altitude = *altitude + amount;
 }
 
 int main(void) {
-    int wallet = 30;
-    add_coins(&wallet, 10);
-    add_coins(&wallet, 5);
-    printf("Wallet: %d\n", wallet);
+    int height = 30;
+    climb(&height, 10);
+    climb(&height, 5);
+    printf("Height: %d\n", height);
     return 0;
 }
 ```
