@@ -259,5 +259,71 @@
     "solutionFile": "lessons/c/solutions/20.c",
     "stdin": "",
     "v": 3
+  },
+  {
+    "id": "c-21-control-loop",
+    "track": "C",
+    "module": "Module 10: Drone code: flight data",
+    "title": "Lesson 21: The Control Loop",
+    "file": "lessons/c/21-control-loop.md",
+    "language": "c",
+    "starterFile": "lessons/c/starters/21.c",
+    "solutionFile": "lessons/c/solutions/21.c",
+    "stdin": ""
+  },
+  {
+    "id": "c-22-bits-and-bytes",
+    "track": "C",
+    "module": "Module 10: Drone code: flight data",
+    "title": "Lesson 22: Bits and Bytes",
+    "file": "lessons/c/22-bits-and-bytes.md",
+    "language": "c",
+    "starterFile": "lessons/c/starters/22.c",
+    "solutionFile": "lessons/c/solutions/22.c",
+    "stdin": ""
+  },
+  {
+    "id": "c-23-decoding-data",
+    "track": "C",
+    "module": "Module 10: Drone code: flight data",
+    "title": "Lesson 23: Decoding Sensor Data",
+    "file": "lessons/c/23-decoding-data.md",
+    "language": "c",
+    "starterFile": "lessons/c/starters/23.c",
+    "solutionFile": "lessons/c/solutions/23.c",
+    "stdin": ""
+  },
+  {
+    "id": "c-24-checksums",
+    "track": "C",
+    "module": "Module 11: Drone code: control",
+    "title": "Lesson 24: Catching Radio Errors",
+    "file": "lessons/c/24-checksums.md",
+    "language": "c",
+    "starterFile": "lessons/c/starters/24.c",
+    "solutionFile": "lessons/c/solutions/24.c",
+    "stdin": ""
+  },
+  {
+    "id": "c-25-stabilizer",
+    "track": "C",
+    "module": "Module 11: Drone code: control",
+    "title": "Lesson 25: A Mini Stabilizer",
+    "file": "lessons/c/25-stabilizer.md",
+    "language": "c",
+    "starterFile": "lessons/c/starters/25.c",
+    "solutionFile": "lessons/c/solutions/25.c",
+    "stdin": ""
+  },
+  {
+    "id": "c-26-flight-log",
+    "track": "C",
+    "module": "Module 11: Drone code: control",
+    "title": "Lesson 26: Flight Log Analyzer",
+    "file": "lessons/c/26-flight-log.md",
+    "language": "c",
+    "starterFile": "lessons/c/starters/26.c",
+    "solutionFile": "lessons/c/solutions/26.c",
+    "stdin": "5\n0 0 100\n10 45 92\n20 118 85\n30 124 78\n40 60 71"
   }
 ]
