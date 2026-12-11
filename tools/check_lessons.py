@@ -61,7 +61,7 @@ def check_activities(lesson, md):
         label = f"{kind}: {body.splitlines()[0][:50] if body else ''}"
         if kind == "try":
             m = re.search(r"input=(.*)$", info.strip())
-            r = run(lang, body, m.group(1) if m else "")
+            r = run(lang, body, m.group(1).replace("\\n", "\n") if m else "")
             if not r.get("compiled") or r.get("exitCode") != 0:
                 problems.append(f"{label} does not run cleanly:\n{r.get('compilerOutput','')}{r.get('stderr','')}")
             elif r.get("compilerOutput"):
@@ -71,7 +71,7 @@ def check_activities(lesson, md):
                 problems.append(f"{label} has no === line"); continue
             code, answer = body.split("\n===\n", 1)
             m = re.search(r"input=(.*)$", info.strip())
-            r = run(lang, code, m.group(1) if m else "")
+            r = run(lang, code, m.group(1).replace("\\n", "\n") if m else "")
             if not r.get("compiled"):
                 problems.append(f"{label} does not compile:\n{r.get('compilerOutput','')}")
             elif normalize(r.get("stdout", "")) != normalize(answer):

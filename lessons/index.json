@@ -435,5 +435,60 @@
     "starterFile": "lessons/python/starters/10.py",
     "solutionFile": "lessons/python/solutions/10.py",
     "stdin": ""
+  },
+  {
+    "id": "py-11-mission-math",
+    "track": "Python",
+    "module": "Module 3: Drone Python",
+    "title": "Python Lesson 11: Mission Math",
+    "file": "lessons/python/11-mission-math.md",
+    "language": "python",
+    "starterFile": "lessons/python/starters/11.py",
+    "solutionFile": "lessons/python/solutions/11.py",
+    "stdin": ""
+  },
+  {
+    "id": "py-12-flight-logs",
+    "track": "Python",
+    "module": "Module 3: Drone Python",
+    "title": "Python Lesson 12: Reading Flight Logs",
+    "file": "lessons/python/12-flight-logs.md",
+    "language": "python",
+    "starterFile": "lessons/python/starters/12.py",
+    "solutionFile": "lessons/python/solutions/12.py",
+    "stdin": "time,alt,battery\n0,0,100\n10,45,92\n20,118,85\n30,124,78\n40,60,71"
+  },
+  {
+    "id": "py-13-bytes",
+    "track": "Python",
+    "module": "Module 3: Drone Python",
+    "title": "Python Lesson 13: Bytes and Messages",
+    "file": "lessons/python/13-bytes-and-messages.md",
+    "language": "python",
+    "starterFile": "lessons/python/starters/13.py",
+    "solutionFile": "lessons/python/solutions/13.py",
+    "stdin": "07D04074E3"
+  },
+  {
+    "id": "py-14-json",
+    "track": "Python",
+    "module": "Module 3: Drone Python",
+    "title": "Python Lesson 14: JSON and Cloud APIs",
+    "file": "lessons/python/14-json-and-apis.md",
+    "language": "python",
+    "starterFile": "lessons/python/starters/14.py",
+    "solutionFile": "lessons/python/solutions/14.py",
+    "stdin": "{\"flights\": [{\"id\": 101, \"drone\": \"Hawk\", \"minutes\": 22, \"max_alt\": 95}, {\"id\": 102, \"drone\": \"Bolt\", \"minutes\": 31, \"max_alt\": 118}, {\"id\": 103, \"drone\": \"Hawk\", \"minutes\": 18, \"max_alt\": 60}]}"
+  },
+  {
+    "id": "py-15-mission-runner",
+    "track": "Python",
+    "module": "Module 3: Drone Python",
+    "title": "Python Lesson 15: Mission Runner",
+    "file": "lessons/python/15-mission-runner.md",
+    "language": "python",
+    "starterFile": "lessons/python/starters/15.py",
+    "solutionFile": "lessons/python/solutions/15.py",
+    "stdin": ""
   }
 ]

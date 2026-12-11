@@ -33,7 +33,7 @@ What does the compiler do?
 
 | Block | What the learner does | Format |
 | --- | --- | --- |
-| ` ```try ` | Edits and runs a program inside the lesson | A complete program. Add `input=4 8` after `try` to feed it input. |
+| ` ```try ` | Edits and runs a program inside the lesson | A complete program. Add `input=4 8` after `try` to feed it input. Write `\n` between lines for multi-line input (it shows as a bigger box). |
 | ` ```predict ` | Types what a program will print | The program, a line with only `===`, then the exact output. |
 | ` ```blanks ` | Fills in missing pieces of code | Code with `[[answer]]` gaps; `[[a ¦ b]]` accepts either (¦ rather than \|, because \| and \|\| can be answers). |
 | ` ```order ` | Puts scrambled lines back in order | The lines in the correct order (shown shuffled). |

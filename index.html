@@ -128,8 +128,9 @@
   #lessonPane pre.mini-out.ok { border-color: var(--ok); }
   #lessonPane pre.mini-out.bad { border-color: var(--err); color: #f6c1bb; }
   .try-input { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
-  .try-input input { flex: 1; min-width: 0; font-family: var(--mono); font-size: 16px; padding: 7px 10px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px; text-transform: none; letter-spacing: 0; }
-  .try-input input:focus { outline: 2px solid var(--accent); }
+  .try-input textarea { align-self: stretch; resize: vertical; }
+  .try-input .box { flex: 1; min-width: 0; font-family: var(--mono); font-size: 16px; padding: 7px 10px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px; text-transform: none; letter-spacing: 0; }
+  .try-input .box:focus { outline: 2px solid var(--accent); }
   #lessonPane p.act-input { margin: 0 0 10px; color: var(--muted); }
   .predict-in { width: 100%; resize: vertical; font-family: var(--mono); font-size: 16px; padding: 8px 10px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px; }
   .act .feedback { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 6px; font-size: 15px; white-space: pre-wrap; }
@@ -1123,11 +1124,17 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
   }
 
   // ```try  [input=...]  — a runnable program right in the lesson
+  // input=... may hold several lines, written with \n between them
+  const readInput = (extra) => ((extra.match(/input=(.*)$/) || [])[1] || "").replace(/\\n/g, "\n");
   function mountTry(body, src, extra, win) {
-    const stdin = (extra.match(/input=(.*)$/) || [])[1] || "";
+    const stdin = readInput(extra);
     const lang = current ? current.language : langSelect.value;
+    const attrs = `spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"`;
+    const field = stdin.includes("\n")
+      ? `<textarea class="box" rows="${Math.min(stdin.split("\n").length, 8)}" ${attrs}>${escHtml(stdin)}</textarea>`
+      : `<input class="box" type="text" value="${escHtml(stdin)}" ${attrs}>`;
     body.innerHTML = `<div class="mini-editor"></div>
-      ${stdin ? `<label class="try-input">Program input <input type="text" value="${escHtml(stdin)}" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"></label>` : ""}
+      ${stdin ? `<label class="try-input">Program input ${field}</label>` : ""}
       <div class="act-row"><button type="button" class="primary run-it">▶ Run</button><button type="button" class="reset-it">Reset</button></div>
       <pre class="mini-out" hidden></pre>`;
     const v = new EditorView({
@@ -1146,7 +1153,7 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
       out.className = "mini-out";
       out.textContent = "Running…";
       try {
-        const box = body.querySelector(".try-input input");
+        const box = body.querySelector(".try-input .box");
         const d = describeRun(await runCode(lang, v.state.doc.toString(), box ? box.value : ""));
         out.className = "mini-out " + (d.ok ? "ok" : "bad");
         out.textContent = d.text;
@@ -1160,7 +1167,7 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
     });
     body.querySelector(".reset-it").addEventListener("click", () => {
       v.dispatch({ changes: { from: 0, to: v.state.doc.length, insert: src } });
-      const box = body.querySelector(".try-input input");
+      const box = body.querySelector(".try-input .box");
       if (box) box.value = stdin;
     });
   }
@@ -1168,7 +1175,7 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
   // ```predict  — code, then a line "===", then the exact output
   function mountPredict(body, src, extra, win) {
     const [code, answer = ""] = src.split(/\n===\n/);
-    const stdin = (extra.match(/input=(.*)$/) || [])[1] || "";
+    const stdin = readInput(extra);
     const lines = answer.split("\n").length;
     body.innerHTML = `<pre class="act-code"><code>${escHtml(code)}</code></pre>
       ${stdin ? `<p class="act-input">Program input: <code>${escHtml(stdin)}</code></p>` : ""}
