@@ -1,17 +1,17 @@
 #include <stdio.h>
 
 int main(void) {
-    int score;
-    scanf("%d", &score);
+    int signal;
+    scanf("%d", &signal);
 
-    if (score >= 90) {
-        printf("A\n");
-    } else if (score >= 80) {
-        printf("B\n");
-    } else if (score >= 70) {
-        printf("C\n");
+    if (signal >= 90) {
+        printf("Excellent signal\n");
+    } else if (signal >= 80) {
+        printf("Good signal\n");
+    } else if (signal >= 70) {
+        printf("Weak signal\n");
     } else {
-        printf("Keep practicing\n");
+        printf("Return home\n");
     }
 
     return 0;

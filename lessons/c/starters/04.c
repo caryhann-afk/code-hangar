@@ -1,17 +1,17 @@
 #include <stdio.h>
 
 int main(void) {
-    int score = 100;
+    int altitude = 100;
 
-    // 1. Print the score so it shows:
-    //    "Score: 100"
+    // 1. Print the altitude so it shows:
+    //    "Altitude: 100"
 
     // 2. Print this text:
-    //    "Level up!"
+    //    "Climbing!"
 
-    // 3. Change score to 250
+    // 3. Change altitude to 250
 
-    // 4. Print the score again (same printf as step 1)
+    // 4. Print the altitude again (same printf as step 1)
 
     return 0;
 }

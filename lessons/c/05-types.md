@@ -1,6 +1,6 @@
 # Lesson 5: Decimals and Letters 🔢
 
-`int` only holds whole numbers. But your height might be 5.9 feet, and your grade on a test might be an A. C has other types for those.
+`int` only holds whole numbers. But a drone might hover at 5.9 meters, and its compass heading might be the letter N. C has other types for those.
 
 By the end of this lesson, you'll:
 
@@ -14,9 +14,9 @@ By the end of this lesson, you'll:
 
 | Type | Holds | Example |
 | --- | --- | --- |
-| `int` | whole numbers | `int lives = 3;` |
+| `int` | whole numbers | `int motors = 4;` |
 | `double` | numbers with a decimal point | `double height = 5.9;` |
-| `char` | one single character | `char grade = 'A';` |
+| `char` | one single character | `char heading = 'N';` |
 
 Think of each type as a differently shaped box. A `double` box can hold 5.9. An `int` box can't.
 
@@ -26,10 +26,10 @@ Think of each type as a differently shaped box. A `double` box can hold 5.9. An 
 
 ```c
 double height = 5.9;
-double price = 4.99;
+double speed = 4.99;
 ```
 
-The name comes from "double precision," meaning it holds numbers really precisely. Use it for anything that can have a decimal: prices, temperatures, distances, times in a race.
+The name comes from "double precision," meaning it holds numbers really precisely. Use it for anything that can have a decimal: speeds, voltages, distances, flight times.
 
 ---
 
@@ -38,23 +38,23 @@ The name comes from "double precision," meaning it holds numbers really precisel
 Doubles use a different placeholder: **`%f`**.
 
 ```c
-double price = 4.99;
-printf("Price: %f\n", price);
+double speed = 4.99;
+printf("Speed: %f\n", speed);
 ```
 
 Output:
 
 ```text
-Price: 4.990000
+Speed: 4.990000
 ```
 
 Six decimal places is way too many! Add `.1` for one place, or `.2` for two:
 
 ```c
-// Price: 4.99
-printf("Price: %.2f\n", price);
-// Price: 5.0  (rounded)
-printf("Price: %.1f\n", price);
+// Speed: 4.99
+printf("Speed: %.2f\n", speed);
+// Speed: 5.0  (rounded)
+printf("Speed: %.1f\n", speed);
 ```
 
 ---
@@ -64,30 +64,30 @@ printf("Price: %.1f\n", price);
 A `char` holds exactly one character: a letter, a digit, or a symbol. Put it in **single** quotes:
 
 ```c
-char grade = 'A';
-printf("You got an %c\n", grade);
+char heading = 'N';
+printf("Flying %c\n", heading);
 ```
 
 Output:
 
 ```text
-You got an A
+Flying N
 ```
 
 The placeholder for a `char` is **`%c`**.
 
-**Watch the quotes:** single quotes `'A'` are for one character. Double quotes `"Hello"` are for text, which is a different thing you'll meet later.
+**Watch the quotes:** single quotes `'N'` are for one character. Double quotes `"Hello"` are for text, which is a different thing you'll meet later.
 
 ---
 
 ## Quick check
 
 ```quiz
-Which line correctly stores a price of 12.75?
-- int price = 12.75;
-* double price = 12.75;
-- char price = 12.75;
-- double price = "12.75";
+Which line correctly stores a speed of 12.75?
+- int speed = 12.75;
+* double speed = 12.75;
+- char speed = 12.75;
+- double speed = "12.75";
 ? Correct! 12.75 has a decimal, so it needs a double. An int would chop it down to 12, and quote marks would turn it into text instead of a number.
 ```
 
@@ -101,10 +101,10 @@ Play with the number of decimal places: try `%.0f`, `%.3f`, and plain `%f`.
 #include <stdio.h>
 
 int main(void) {
-    double price = 4.99;
-    char grade = 'A';
-    printf("Price: %.2f\n", price);
-    printf("Grade: %c\n", grade);
+    double speed = 4.99;
+    char heading = 'N';
+    printf("Speed: %.2f\n", speed);
+    printf("Heading: %c\n", heading);
     return 0;
 }
 ```
@@ -184,13 +184,13 @@ int main(void) {
 One line uses the wrong placeholder for its variable's type.
 
 ```bug
-double price = 4.99;
-int lives = 3;
-char grade = 'B';
-!printf("Price: %d\n", price);
-printf("Lives: %d\n", lives);
-printf("Grade: %c\n", grade);
-? price is a double, so it needs %f (like %.2f), not %d. With %d you'd get garbage.
+double speed = 4.99;
+int motors = 4;
+char heading = 'E';
+!printf("Speed: %d\n", speed);
+printf("Motors: %d\n", motors);
+printf("Heading: %c\n", heading);
+? speed is a double, so it needs %f (like %.2f), not %d. With %d you'd get garbage.
 ```
 
 ---
@@ -200,16 +200,16 @@ printf("Grade: %c\n", grade);
 Create three variables and display them so the output is exactly:
 
 ```expected
-Lives: 3
-Height: 5.9 feet
-Grade: A
+Motors: 4
+Height: 5.9 meters
+Heading: N
 ```
 
 **How:**
 
-1. Make an `int` called `lives` holding 3.
+1. Make an `int` called `motors` holding 4.
 2. Make a `double` called `height` holding 5.9.
-3. Make a `char` called `grade` holding `'A'`.
+3. Make a `char` called `heading` holding `'N'`.
 4. Display each one with the matching placeholder: `%d`, `%.1f`, and `%c`.
 
 ---
@@ -219,7 +219,7 @@ Grade: A
 New words:
 
 - **`double`:** a number with a decimal point. Placeholder `%f`, or `%.1f` for one decimal place.
-- **`char`:** one character in single quotes, like `'A'`. Placeholder `%c`.
+- **`char`:** one character in single quotes, like `'N'`. Placeholder `%c`.
 - **Whole-number division:** `int / int` drops the remainder. Use a `double` to keep it.
 
 Match each type or placeholder to what it's for:
@@ -227,7 +227,7 @@ Match each type or placeholder to what it's for:
 ```match
 int = Whole numbers like 3 or -40
 double = Numbers with a decimal point like 5.9
-char = One single character like 'A'
+char = One single character like 'N'
 %f = Placeholder for a double
 %c = Placeholder for a char
 ```

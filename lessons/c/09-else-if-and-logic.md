@@ -1,6 +1,6 @@
 # Lesson 9: More Choices 🔀
 
-Some decisions have more than two outcomes. A test score could be an A, a B, a C, or "keep practicing." This lesson covers chains of choices, and how to combine conditions.
+Some decisions have more than two outcomes. A drone's radio signal could be excellent, good, weak, or so bad the drone should come home. This lesson covers chains of choices, and how to combine conditions.
 
 By the end of this lesson, you'll:
 
@@ -12,14 +12,14 @@ By the end of this lesson, you'll:
 ## else if: more than two paths
 
 ```c
-if (score >= 90) {
-    printf("A\n");
-} else if (score >= 80) {
-    printf("B\n");
-} else if (score >= 70) {
-    printf("C\n");
+if (signal >= 90) {
+    printf("Excellent signal\n");
+} else if (signal >= 80) {
+    printf("Good signal\n");
+} else if (signal >= 70) {
+    printf("Weak signal\n");
 } else {
-    printf("Keep practicing\n");
+    printf("Return home\n");
 }
 ```
 
@@ -31,12 +31,12 @@ The final `else` catches everything that didn't match above it.
 
 ## Why the order matters
 
-With score = 84:
+With signal = 84:
 
-1. `score >= 90`? No. Move on.
-2. `score >= 80`? Yes! Display "B" and **stop checking**.
+1. `signal >= 90`? No. Move on.
+2. `signal >= 80`? Yes! Display "Good signal" and **stop checking**.
 
-That's why the B line doesn't need to say "and less than 90." If the score were 90 or higher, the first branch would already have grabbed it.
+That's why the Good signal line doesn't need to say "and less than 90." If the signal were 90 or higher, the first branch would already have grabbed it.
 
 ---
 
@@ -61,20 +61,20 @@ Which branch wins?
 #include <stdio.h>
 
 int main(void) {
-    int score = 72;
-    if (score >= 90) {
-        printf("A\n");
-    } else if (score >= 80) {
-        printf("B\n");
-    } else if (score >= 70) {
-        printf("C\n");
+    int signal = 72;
+    if (signal >= 90) {
+        printf("Excellent signal\n");
+    } else if (signal >= 80) {
+        printf("Good signal\n");
+    } else if (signal >= 70) {
+        printf("Weak signal\n");
     } else {
-        printf("Keep practicing\n");
+        printf("Return home\n");
     }
     return 0;
 }
 ===
-C
+Weak signal
 ```
 
 ---
@@ -96,14 +96,14 @@ The `||` is two "pipe" characters. On most keyboards it's Shift + the backslash 
 ## Examples
 
 ```c
-// You can ride the roller coaster if you're tall enough AND have a ticket
-if (height >= 48 && has_ticket == 1) {
-    printf("Enjoy the ride!\n");
+// Cleared to take off if the battery is high enough AND the GPS is locked
+if (battery >= 30 && gps_lock == 1) {
+    printf("Cleared for takeoff!\n");
 }
 
-// It's the weekend if it's Saturday OR Sunday
-if (day == 6 || day == 7) {
-    printf("Weekend!\n");
+// Stay on the ground if it's too windy OR raining
+if (wind > 25 || raining == 1) {
+    printf("Stay grounded!\n");
 }
 
 // "not" flips a condition
@@ -118,12 +118,12 @@ if (!(battery >= 20)) {
 ## Quick check
 
 ```quiz
-With height = 50 and has_ticket = 0, is (height >= 48 && has_ticket == 1) true?
-- True, because they're tall enough
-* False, because they don't have a ticket
+With battery = 50 and gps_lock = 0, is (battery >= 30 && gps_lock == 1) true?
+- True, because the battery is high enough
+* False, because there's no GPS lock
 - True, because at least one is fine
 - It's an error
-? Correct! && needs both sides to be true. Height passes, but there's no ticket, so the whole thing is false. No ride. 😢
+? Correct! && needs both sides to be true. The battery passes, but there's no GPS lock, so the whole thing is false. No takeoff. 😢
 ```
 
 ---
@@ -131,28 +131,28 @@ With height = 50 and has_ticket = 0, is (height >= 48 && has_ticket == 1) true?
 ## Quick check
 
 ```quiz
-With day = 7, is (day == 6 || day == 7) true?
+With wind = 30 and raining = 0, is (wind > 25 || raining == 1) true?
 * True
 - False
-? Right! || only needs one side to be true. day isn't 6, but it is 7, so the whole condition is true.
+? Right! || only needs one side to be true. It isn't raining, but the wind is over 25, so the whole condition is true. Stay grounded.
 ```
 
 ---
 
 ## Try it: and & or ▶
 
-Change `height` and `has_ticket` and see when you're allowed on the ride.
+Change `battery` and `gps_lock` and see when the drone is cleared to fly.
 
 ```try
 #include <stdio.h>
 
 int main(void) {
-    int height = 50;
-    int has_ticket = 1;
-    if (height >= 48 && has_ticket == 1) {
-        printf("Enjoy the ride!\n");
+    int battery = 50;
+    int gps_lock = 1;
+    if (battery >= 30 && gps_lock == 1) {
+        printf("Cleared for takeoff!\n");
     } else {
-        printf("Sorry, not today\n");
+        printf("Not today\n");
     }
     return 0;
 }
@@ -162,14 +162,14 @@ int main(void) {
 
 ## Fill in the blanks ✏️
 
-It's the weekend if the day is 6 **or** 7. You're allowed in if you're 13 or older **and** have permission.
+Stay grounded if the wind is over 25 **or** it's raining. Ready to fly if the battery is 30 or more **and** the GPS is locked.
 
 ```blanks
-if (day == 6 [[||]] day == 7) {
-    printf("Weekend!\n");
+if (wind > 25 [[||]] raining == 1) {
+    printf("Stay grounded!\n");
 }
-if (age >= 13 [[&&]] permission == 1) {
-    printf("Come on in\n");
+if (battery >= 30 [[&&]] gps_lock == 1) {
+    printf("Ready to fly\n");
 }
 ```
 
@@ -180,36 +180,36 @@ if (age >= 13 [[&&]] permission == 1) {
 Someone who knows another language wrote this. One line isn't C.
 
 ```bug
-if (score >= 90) {
-    printf("A\n");
-!} elif (score >= 80) {
-    printf("B\n");
+if (signal >= 90) {
+    printf("Excellent signal\n");
+!} elif (signal >= 80) {
+    printf("Good signal\n");
 } else {
-    printf("Keep practicing\n");
+    printf("Return home\n");
 }
 ? C spells it else if (two words). elif is how Python says it.
 ```
 
 ---
 
-## Exercise: grade calculator 📝
+## Exercise: signal checker 📶
 
-Write a program that reads a test score and displays the letter grade:
+Write a program that reads the drone's radio signal strength (0 to 100) and displays how good it is:
 
-- 90 or more: `A`
-- 80 to 89: `B`
-- 70 to 79: `C`
-- below 70: `Keep practicing`
+- 90 or more: `Excellent signal`
+- 80 to 89: `Good signal`
+- 70 to 79: `Weak signal`
+- below 70: `Return home`
 
 The input box has `84`. With that input, the output must be exactly:
 
 ```expected
-B
+Good signal
 ```
 
 **How:**
 
-1. The starter code already reads the score for you with `scanf("%d", &score);`. Leave those lines alone.
+1. The starter code already reads the signal for you with `scanf("%d", &signal);`. Leave those lines alone.
 2. Below them, write an `if` / `else if` / `else if` / `else` chain like the one at the start of this lesson.
 
 Then test every path by changing the input: try `95`, `84`, `72`, and `50`. Also try the edges, `90` and `80`, to make sure they land in the right place.

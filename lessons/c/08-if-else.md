@@ -18,7 +18,7 @@ That's a **condition** (is it raining?) and two possible actions. C writes it al
 
 ```c
 if (battery < 20) {
-    printf("Low battery! Plug in.\n");
+    printf("Low battery! Land now.\n");
 } else {
     printf("Battery OK\n");
 }
@@ -34,9 +34,9 @@ A condition is usually a comparison. It's always either **true** or **false**.
 | --- | --- | --- |
 | `<` | less than | `battery < 20` |
 | `>` | greater than | `score > 100` |
-| `<=` | less than or equal to | `age <= 12` |
-| `>=` | greater than or equal to | `age >= 13` |
-| `==` | equal to | `lives == 0` |
+| `<=` | less than or equal to | `altitude <= 121` |
+| `>=` | greater than or equal to | `battery >= 20` |
+| `==` | equal to | `satellites == 0` |
 | `!=` | not equal to | `level != 1` |
 
 **Typing tip ⌨️:** each two-symbol operator is just two normal keys typed together, with no space. `<=` is `<` then `=`. There's no ≤ key in code. Forgot where a symbol is? Open **⌨ Keyboard guide** from the Home screen.
@@ -50,9 +50,9 @@ A condition is usually a comparison. It's always either **true** or **false**.
 A single `=` means "put this value in" (from Lesson 4). So:
 
 ```c
-// asks: are lives equal to 0?
-if (lives == 0)
-if (lives = 0)    // WRONG: sets lives to 0!
+// asks: are satellites equal to 0?
+if (satellites == 0)
+if (satellites = 0)    // WRONG: sets satellites to 0!
 ```
 
 This is one of the most common bugs in all of C. Luckily, the compiler usually warns you if you write `=` inside an `if`.
@@ -96,7 +96,7 @@ Add `else` when there should be exactly one of two outcomes:
 
 ```c
 if (battery < 20) {
-    printf("Low battery! Plug in.\n");
+    printf("Low battery! Land now.\n");
 } else {
     printf("Battery OK\n");
 }
@@ -121,17 +121,17 @@ With score = 85, what does this display?  if (score > 100) { printf("Winner\n");
 
 ## Try it: change the condition ▶
 
-Change `age` to different numbers, or change `>=` to `>`, and see which message shows up.
+Change `altitude` to different numbers, or change `>` to `>=`, and see which message shows up.
 
 ```try
 #include <stdio.h>
 
 int main(void) {
-    int age = 13;
-    if (age >= 13) {
-        printf("You're a teen!\n");
+    int altitude = 130;
+    if (altitude > 121) {
+        printf("Too high! Descend.\n");
     } else {
-        printf("Not a teen yet\n");
+        printf("Altitude OK\n");
     }
     return 0;
 }
@@ -147,32 +147,32 @@ Trace which branch runs.
 #include <stdio.h>
 
 int main(void) {
-    int lives = 0;
-    if (lives == 0) {
-        printf("Game over\n");
+    int satellites = 0;
+    if (satellites == 0) {
+        printf("No GPS lock\n");
     } else {
-        printf("Keep going\n");
+        printf("GPS locked\n");
     }
-    printf("Thanks for playing\n");
+    printf("Check complete\n");
     return 0;
 }
 ===
-Game over
-Thanks for playing
+No GPS lock
+Check complete
 ```
 
 ---
 
 ## Find the bug 🐛
 
-This compiles, but it always says "Game over," even with 3 lives. Why?
+This compiles, but it always says "No GPS lock," even with 3 satellites. Why?
 
 ```bug
-int lives = 3;
-!if (lives = 0) {
-    printf("Game over\n");
+int satellites = 3;
+!if (satellites = 0) {
+    printf("No GPS lock\n");
 }
-? One = puts 0 into lives instead of comparing. Use == to ask "is lives equal to 0?"
+? One = puts 0 into satellites instead of comparing. Use == to ask "is satellites equal to 0?"
 ```
 
 ---
@@ -193,15 +193,15 @@ if (battery < 20) {
 
 ## Exercise: battery check 🔋
 
-Write a program that reads your phone's battery percentage and decides what to say:
+Write a program that reads a drone's battery percentage and decides what to say:
 
 - 20 or more: display `Battery OK`
-- less than 20: display `Low battery! Plug in.`
+- less than 20: display `Low battery! Land now.`
 
 The input box has `15`. With that input, the output must be exactly:
 
 ```expected
-Low battery! Plug in.
+Low battery! Land now.
 ```
 
 **How:**

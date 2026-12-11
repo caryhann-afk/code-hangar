@@ -8,7 +8,7 @@ By the end of this lesson, you'll:
 
 - know what `scanf` does, piece by piece
 - know why it needs that weird `&`
-- build a pizza calculator 🍕
+- build a flight time calculator ⏱️
 
 Take this one slowly. It's a big idea.
 
@@ -209,10 +209,10 @@ One `scanf` can read several values. They fill in **in order**, left to right:
 ```text
 Program input:   4 8
 
-scanf("%d %d", &pizzas, &slices);
+scanf("%d %d", &batteries, &minutes);
         ↓  ↓
-   1st number (4) → goes into pizzas
-   2nd number (8) → goes into slices
+   1st number (4) → goes into batteries
+   2nd number (8) → goes into minutes
 ```
 
 In the input box, separate values with a **space** or put each on a **new line**. Both work.
@@ -306,10 +306,10 @@ printf("You are %d\n", age);
 This compiles, but the number never gets stored. Which line is wrong?
 
 ```bug
-int score;
-!scanf("%d", score);
-printf("Score: %d\n", score);
-? scanf needs the address of the box: &score. Without the &, the delivery driver has no address, and the number has nowhere to go.
+int altitude;
+!scanf("%d", altitude);
+printf("Altitude: %d\n", altitude);
+? scanf needs the address of the box: &altitude. Without the &, the delivery driver has no address, and the number has nowhere to go.
 ```
 
 ---
@@ -344,21 +344,21 @@ int main(void) {
 
 ---
 
-## Exercise: pizza calculator 🍕
+## Exercise: flight time calculator ⏱️
 
-Write a program that reads how many pizzas you ordered and how many slices each one has, then displays the total number of slices.
+Write a program that reads how many batteries you packed and how many minutes of flight each one gives, then displays the total flight time.
 
 The input box already has `4 8`. With that input, the output must be exactly:
 
 ```expected
-Total slices: 32
+Total flight time: 32 minutes
 ```
 
 **How:**
 
-1. Make two empty `int` boxes: `pizzas` and `slices`.
-2. Read both with **one** `scanf`: `"%d %d"`, then `&pizzas, &slices`.
-3. Print the total with `printf`, using `pizzas * slices` to fill the `%d`. (`*` means multiply.)
+1. Make two empty `int` boxes: `batteries` and `minutes`.
+2. Read both with **one** `scanf`: `"%d %d"`, then `&batteries, &minutes`.
+3. Print the total with `printf`, using `batteries * minutes` to fill the `%d`. (`*` means multiply.)
 
 **Don't print a question first.** The answers are already in the input box.
 

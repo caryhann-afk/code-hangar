@@ -66,7 +66,7 @@
     "starterFile": "lessons/c/starters/04.c",
     "solutionFile": "lessons/c/solutions/04.c",
     "stdin": "",
-    "v": 2
+    "v": 3
   },
   {
     "id": "c-05-types",
@@ -78,7 +78,7 @@
     "starterFile": "lessons/c/starters/05.c",
     "solutionFile": "lessons/c/solutions/05.c",
     "stdin": "",
-    "v": 2
+    "v": 3
   },
   {
     "id": "c-06-input",
@@ -90,7 +90,7 @@
     "starterFile": "lessons/c/starters/06.c",
     "solutionFile": "lessons/c/solutions/06.c",
     "stdin": "4 8",
-    "v": 2
+    "v": 3
   },
   {
     "id": "c-07-math",
@@ -114,7 +114,7 @@
     "starterFile": "lessons/c/starters/08.c",
     "solutionFile": "lessons/c/solutions/08.c",
     "stdin": "15",
-    "v": 2
+    "v": 3
   },
   {
     "id": "c-09-else-if-and-logic",
@@ -126,7 +126,7 @@
     "starterFile": "lessons/c/starters/09.c",
     "solutionFile": "lessons/c/solutions/09.c",
     "stdin": "84",
-    "v": 2
+    "v": 3
   },
   {
     "id": "c-10-while-loops",

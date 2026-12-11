@@ -5,7 +5,7 @@ int main(void) {
     scanf("%d", &battery);
 
     if (battery < 20) {
-        printf("Low battery! Plug in.\n");
+        printf("Low battery! Land now.\n");
     } else {
         printf("Battery OK\n");
     }

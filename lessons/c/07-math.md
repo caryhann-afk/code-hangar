@@ -6,7 +6,7 @@ By the end of this lesson, you'll:
 
 - use `+ - * /` in your programs
 - use `%` to get a remainder
-- turn a song's length in seconds into minutes and seconds 🎵
+- turn a flight's length in seconds into minutes and seconds ⏱️
 
 ---
 
@@ -106,7 +106,7 @@ Changing a variable based on its own value happens so often that C has shortcuts
 
 | Shortcut | Same as |
 | --- | --- |
-| `coins -= 5;` | `coins = coins - 5;` |
+| `battery -= 5;` | `battery = battery - 5;` |
 | `score += 10;` | `score = score + 10;` |
 | `count++;` | `count = count + 1;` |
 | `count--;` | `count = count - 1;` |
@@ -158,9 +158,9 @@ int seconds = 135 [[%]] 60;
 
 ---
 
-## Exercise: song length 🎵
+## Exercise: flight timer ⏱️
 
-A song is 215 seconds long. The starter code has a variable `total_seconds` holding 215. Use `/` and `%` to display exactly:
+A drone flight lasted 215 seconds. The starter code has a variable `total_seconds` holding 215. Use `/` and `%` to display exactly:
 
 ```expected
 215 seconds is 3 minutes and 35 seconds
@@ -172,7 +172,7 @@ A song is 215 seconds long. The starter code has a variable `total_seconds` hold
 2. Make an `int` called `seconds` that gets `total_seconds % 60`.
 3. Display all three values in one `printf` with three `%d` placeholders.
 
-Then try your favorite song's length. (Your output won't match the exercise anymore, but you'll see the math work.)
+Then try a longer flight, like 1000 seconds. (Your output won't match the exercise anymore, but you'll see the math work.)
 
 ---
 

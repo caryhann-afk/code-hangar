@@ -42,7 +42,7 @@ Deep down, a computer only understands numbers: long strings of 1s and 0s, like 
 
 Nobody wants to write that. So we write in a **programming language** instead. It uses words and symbols people can read, with strict rules.
 
-**C** is one of those languages. It's been around since the 1970s and still runs inside game consoles, phones, cars, and the operating system on your computer.
+**C** is one of those languages. It's been around since the 1970s and still runs inside drones, game consoles, phones, cars, and the operating system on your computer.
 
 The instructions you write are called **code**.
 
@@ -131,11 +131,11 @@ Here's a challenge before you run anything: look at a program and guess what it'
 #include <stdio.h>
 
 int main(void) {
-    printf("Pizza time!\n");
+    printf("Props spinning!\n");
     return 0;
 }
 ===
-Pizza time!
+Props spinning!
 ```
 
 ---
