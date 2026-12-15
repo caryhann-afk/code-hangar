@@ -10,8 +10,10 @@ A personal site for learning C, C++, and Python by writing and running code in t
 | `vendor/marked.min.js` | Markdown formatter for lesson text (marked 12.0.2). |
 | `vendor/codemirror.js` | The code editor (CodeMirror 6 with C, C++, and Python support), bundled into one file. It works on phones and desktops. |
 | `lessons/index.json` | The lesson list: id, track, module, title, lesson file, language, and starter code. |
-| `lessons/c/*.md` | C track: 20 lessons in 9 modules, in Markdown (format below). |
-| `lessons/c/starters/`, `lessons/c/solutions/` | Starter code each lesson opens with, and a working answer for each exercise. |
+| `lessons/c/*.md` | C track: 26 lessons in 11 modules, in Markdown (format below). |
+| `lessons/cpp/*.md` | C++ track: 16 lessons in 7 modules, ending with PX4-style publish/subscribe and a mini flight controller. |
+| `lessons/python/*.md` | Python track: 15 lessons in 3 modules. |
+| `lessons/<track>/starters/`, `lessons/<track>/solutions/` | Starter code each lesson opens with, and a working answer for each exercise. |
 | `tools/check_lessons.py` | Runs every solution through the Worker and confirms it prints exactly the expected output. Run it after editing lessons. |
 
 ## Writing lessons

@@ -223,3 +223,5 @@ MAVSDK = A library for controlling drones from code
 ```
 
 **What's next?** Try the simulator for real: PX4 and ArduPilot both have free SITL simulators you can run on a computer and control with MAVSDK-Python or pymavlink. That's how professionals start.
+
+Want to see the flight code itself? The **C++ track** teaches the C++ that PX4 is written in, ending with a mini flight controller.
