@@ -16,6 +16,7 @@ A personal site for learning C, C++, and Python by writing and running code in t
 | `lessons/cpp/*.md` | C++ track: 16 lessons in 7 modules, ending with PX4-style publish/subscribe and a mini flight controller. |
 | `lessons/python/*.md` | Python track: 15 lessons in 3 modules. |
 | `lessons/lua/*.md` | Lua track: 9 lessons in 3 modules, ending with ArduPilot scripts run against the built-in simulator. |
+| `lessons/javascript/*.md` | JavaScript track: 9 lessons in 3 modules, ending with a ground station dashboard that replays telemetry. Runs in the browser. |
 | `lessons/<track>/starters/`, `lessons/<track>/solutions/` | Starter code each lesson opens with, and a working answer for each exercise. |
 | `tools/check_lessons.py` | Runs every solution and confirms it prints exactly the expected output. Run it after editing lessons. C, C++, and Python go through the Worker; Lua and JavaScript run in Node through `tools/run_local.js`, so Node has to be installed. |
 

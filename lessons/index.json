@@ -765,5 +765,104 @@
     "starterFile": "lessons/lua/starters/09.lua",
     "solutionFile": "lessons/lua/solutions/09.lua",
     "stdin": ""
+  },
+  {
+    "id": "js-01-hello",
+    "track": "JavaScript",
+    "module": "Module 1: JavaScript basics",
+    "title": "JavaScript Lesson 1: Hello, JavaScript",
+    "file": "lessons/javascript/01-hello-javascript.md",
+    "language": "javascript",
+    "starterFile": "lessons/javascript/starters/01.js",
+    "solutionFile": "lessons/javascript/solutions/01.js",
+    "stdin": ""
+  },
+  {
+    "id": "js-02-decisions-loops",
+    "track": "JavaScript",
+    "module": "Module 1: JavaScript basics",
+    "title": "JavaScript Lesson 2: Decisions and Loops",
+    "file": "lessons/javascript/02-decisions-and-loops.md",
+    "language": "javascript",
+    "starterFile": "lessons/javascript/starters/02.js",
+    "solutionFile": "lessons/javascript/solutions/02.js",
+    "stdin": "92\n71\n48\n33\n19"
+  },
+  {
+    "id": "js-03-functions",
+    "track": "JavaScript",
+    "module": "Module 1: JavaScript basics",
+    "title": "JavaScript Lesson 3: Functions",
+    "file": "lessons/javascript/03-functions.md",
+    "language": "javascript",
+    "starterFile": "lessons/javascript/starters/03.js",
+    "solutionFile": "lessons/javascript/solutions/03.js",
+    "stdin": ""
+  },
+  {
+    "id": "js-04-arrays",
+    "track": "JavaScript",
+    "module": "Module 1: JavaScript basics",
+    "title": "JavaScript Lesson 4: Arrays",
+    "file": "lessons/javascript/04-arrays.md",
+    "language": "javascript",
+    "starterFile": "lessons/javascript/starters/04.js",
+    "solutionFile": "lessons/javascript/solutions/04.js",
+    "stdin": ""
+  },
+  {
+    "id": "js-05-objects-json",
+    "track": "JavaScript",
+    "module": "Module 1: JavaScript basics",
+    "title": "JavaScript Lesson 5: Objects and JSON",
+    "file": "lessons/javascript/05-objects-and-json.md",
+    "language": "javascript",
+    "starterFile": "lessons/javascript/starters/05.js",
+    "solutionFile": "lessons/javascript/solutions/05.js",
+    "stdin": "{\"name\":\"Hawk\",\"battery\":82}\n{\"name\":\"Bolt\",\"battery\":25}\n{\"name\":\"Kite\",\"battery\":18}\n{\"name\":\"Wasp\",\"battery\":91}"
+  },
+  {
+    "id": "js-06-classes",
+    "track": "JavaScript",
+    "module": "Module 2: Ground station JavaScript",
+    "title": "JavaScript Lesson 6: Classes",
+    "file": "lessons/javascript/06-classes.md",
+    "language": "javascript",
+    "starterFile": "lessons/javascript/starters/06.js",
+    "solutionFile": "lessons/javascript/solutions/06.js",
+    "stdin": ""
+  },
+  {
+    "id": "js-07-timers-async",
+    "track": "JavaScript",
+    "module": "Module 2: Ground station JavaScript",
+    "title": "JavaScript Lesson 7: Timers and async",
+    "file": "lessons/javascript/07-timers-and-async.md",
+    "language": "javascript",
+    "starterFile": "lessons/javascript/starters/07.js",
+    "solutionFile": "lessons/javascript/solutions/07.js",
+    "stdin": ""
+  },
+  {
+    "id": "js-08-parsing-telemetry",
+    "track": "JavaScript",
+    "module": "Module 2: Ground station JavaScript",
+    "title": "JavaScript Lesson 8: Parsing telemetry",
+    "file": "lessons/javascript/08-parsing-telemetry.md",
+    "language": "javascript",
+    "starterFile": "lessons/javascript/starters/08.js",
+    "solutionFile": "lessons/javascript/solutions/08.js",
+    "stdin": "{\"type\":\"HEARTBEAT\",\"mode\":\"GUIDED\"}\n{\"type\":\"GPS\",\"lat\":-35.3632,\"lng\":149.1652,\"alt\":0}\n{\"type\":\"BATTERY\",\"pct\":34}\n{\"type\":\"HEARTBEAT\",\"mode\":\"AUTO\"}\n{\"type\":\"STATUSTEXT\",\"text\":\"Mission started\"}\n{\"type\":\"GPS\",\"lat\":-35.3611,\"lng\":149.1657,\"alt\":42}\n{\"type\":\"BATT\n{\"type\":\"BATTERY\",\"pct\":28}\n{\"type\":\"HEARTBEAT\",\"mode\":\"AUTO\"}"
+  },
+  {
+    "id": "js-09-dashboard",
+    "track": "JavaScript",
+    "module": "Module 3: Final project",
+    "title": "JavaScript Lesson 9: Ground station dashboard",
+    "file": "lessons/javascript/09-ground-station-dashboard.md",
+    "language": "javascript",
+    "starterFile": "lessons/javascript/starters/09.js",
+    "solutionFile": "lessons/javascript/solutions/09.js",
+    "stdin": "{\"drone\":\"Hawk\",\"type\":\"HEARTBEAT\",\"mode\":\"AUTO\",\"armed\":true}\n{\"drone\":\"Kite\",\"type\":\"HEARTBEAT\",\"mode\":\"AUTO\",\"armed\":true}\n{\"drone\":\"Bolt\",\"type\":\"HEARTBEAT\",\"mode\":\"LOITER\",\"armed\":true}\n{\"drone\":\"Hawk\",\"type\":\"GPS\",\"alt\":30,\"speed\":5}\n{\"drone\":\"Kite\",\"type\":\"BATTERY\",\"pct\":24}\n{\"drone\":\"Bolt\",\"type\":\"GPS\",\"alt\":8,\"speed\":0}\n{\"drone\":\"Hawk\",\"type\":\"BATT\n{\"drone\":\"Kite\",\"type\":\"HEARTBEAT\",\"mode\":\"RTL\",\"armed\":true}\n{\"drone\":\"Bolt\",\"type\":\"HEARTBEAT\",\"mode\":\"LOITER\",\"armed\":false}\n{\"drone\":\"Kite\",\"type\":\"GPS\",\"alt\":12,\"speed\":3}\n{\"drone\":\"Hawk\",\"type\":\"BATTERY\",\"pct\":64}\n{\"drone\":\"Bolt\",\"type\":\"BATTERY\",\"pct\":71}\n{\"drone\":\"Kite\",\"type\":\"BATTERY\",\"pct\":18}"
   }
 ]
