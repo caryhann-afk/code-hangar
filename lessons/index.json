@@ -864,5 +864,104 @@
     "starterFile": "lessons/javascript/starters/09.js",
     "solutionFile": "lessons/javascript/solutions/09.js",
     "stdin": "{\"drone\":\"Hawk\",\"type\":\"HEARTBEAT\",\"mode\":\"AUTO\",\"armed\":true}\n{\"drone\":\"Kite\",\"type\":\"HEARTBEAT\",\"mode\":\"AUTO\",\"armed\":true}\n{\"drone\":\"Bolt\",\"type\":\"HEARTBEAT\",\"mode\":\"LOITER\",\"armed\":true}\n{\"drone\":\"Hawk\",\"type\":\"GPS\",\"alt\":30,\"speed\":5}\n{\"drone\":\"Kite\",\"type\":\"BATTERY\",\"pct\":24}\n{\"drone\":\"Bolt\",\"type\":\"GPS\",\"alt\":8,\"speed\":0}\n{\"drone\":\"Hawk\",\"type\":\"BATT\n{\"drone\":\"Kite\",\"type\":\"HEARTBEAT\",\"mode\":\"RTL\",\"armed\":true}\n{\"drone\":\"Bolt\",\"type\":\"HEARTBEAT\",\"mode\":\"LOITER\",\"armed\":false}\n{\"drone\":\"Kite\",\"type\":\"GPS\",\"alt\":12,\"speed\":3}\n{\"drone\":\"Hawk\",\"type\":\"BATTERY\",\"pct\":64}\n{\"drone\":\"Bolt\",\"type\":\"BATTERY\",\"pct\":71}\n{\"drone\":\"Kite\",\"type\":\"BATTERY\",\"pct\":18}"
+  },
+  {
+    "id": "rust-01-hello",
+    "track": "Rust",
+    "module": "Module 1: Rust basics",
+    "title": "Rust Lesson 1: Hello, Rust",
+    "file": "lessons/rust/01-hello-rust.md",
+    "language": "rust",
+    "starterFile": "lessons/rust/starters/01.rs",
+    "solutionFile": "lessons/rust/solutions/01.rs",
+    "stdin": ""
+  },
+  {
+    "id": "rust-02-decisions-loops",
+    "track": "Rust",
+    "module": "Module 1: Rust basics",
+    "title": "Rust Lesson 2: Decisions and loops",
+    "file": "lessons/rust/02-decisions-and-loops.md",
+    "language": "rust",
+    "starterFile": "lessons/rust/starters/02.rs",
+    "solutionFile": "lessons/rust/solutions/02.rs",
+    "stdin": ""
+  },
+  {
+    "id": "rust-03-functions-ownership",
+    "track": "Rust",
+    "module": "Module 1: Rust basics",
+    "title": "Rust Lesson 3: Functions and ownership",
+    "file": "lessons/rust/03-functions-and-ownership.md",
+    "language": "rust",
+    "starterFile": "lessons/rust/starters/03.rs",
+    "solutionFile": "lessons/rust/solutions/03.rs",
+    "stdin": ""
+  },
+  {
+    "id": "rust-04-structs-methods",
+    "track": "Rust",
+    "module": "Module 1: Rust basics",
+    "title": "Rust Lesson 4: Structs and methods",
+    "file": "lessons/rust/04-structs-and-methods.md",
+    "language": "rust",
+    "starterFile": "lessons/rust/starters/04.rs",
+    "solutionFile": "lessons/rust/solutions/04.rs",
+    "stdin": ""
+  },
+  {
+    "id": "rust-05-enums-option",
+    "track": "Rust",
+    "module": "Module 1: Rust basics",
+    "title": "Rust Lesson 5: Enums and Option",
+    "file": "lessons/rust/05-enums-and-option.md",
+    "language": "rust",
+    "starterFile": "lessons/rust/starters/05.rs",
+    "solutionFile": "lessons/rust/solutions/05.rs",
+    "stdin": ""
+  },
+  {
+    "id": "rust-06-vectors-iterators",
+    "track": "Rust",
+    "module": "Module 2: Safe drone software",
+    "title": "Rust Lesson 6: Vectors and iterators",
+    "file": "lessons/rust/06-vectors-and-iterators.md",
+    "language": "rust",
+    "starterFile": "lessons/rust/starters/06.rs",
+    "solutionFile": "lessons/rust/solutions/06.rs",
+    "stdin": ""
+  },
+  {
+    "id": "rust-07-errors-input",
+    "track": "Rust",
+    "module": "Module 2: Safe drone software",
+    "title": "Rust Lesson 7: Errors and input",
+    "file": "lessons/rust/07-errors-and-input.md",
+    "language": "rust",
+    "starterFile": "lessons/rust/starters/07.rs",
+    "solutionFile": "lessons/rust/solutions/07.rs",
+    "stdin": "1,12.6,98\n2,12.3,87\n3,12.1\n4,11.9,71\n5,l1.7,64\n6,11.5,52\n7,11.3,140"
+  },
+  {
+    "id": "rust-08-traits",
+    "track": "Rust",
+    "module": "Module 2: Safe drone software",
+    "title": "Rust Lesson 8: Traits",
+    "file": "lessons/rust/08-traits.md",
+    "language": "rust",
+    "starterFile": "lessons/rust/starters/08.rs",
+    "solutionFile": "lessons/rust/solutions/08.rs",
+    "stdin": ""
+  },
+  {
+    "id": "rust-09-safety-monitor",
+    "track": "Rust",
+    "module": "Module 3: Final project",
+    "title": "Rust Lesson 9: Flight safety monitor",
+    "file": "lessons/rust/09-flight-safety-monitor.md",
+    "language": "rust",
+    "starterFile": "lessons/rust/starters/09.rs",
+    "solutionFile": "lessons/rust/solutions/09.rs",
+    "stdin": "0.0,MODE,AUTO\n1.5,BATT,82\n2.0,GPS,12\n4.5,BATT,61\n5.0,GPS,11\n6.0,BATT,x9\n7.5,BATT,29\n8.0,GPS,4\n9.5,BATT,14\n10.0,WIND,7"
   }
 ]

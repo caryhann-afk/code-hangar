@@ -17,8 +17,9 @@ A personal site for learning C, C++, and Python by writing and running code in t
 | `lessons/python/*.md` | Python track: 15 lessons in 3 modules. |
 | `lessons/lua/*.md` | Lua track: 9 lessons in 3 modules, ending with ArduPilot scripts run against the built-in simulator. |
 | `lessons/javascript/*.md` | JavaScript track: 9 lessons in 3 modules, ending with a ground station dashboard that replays telemetry. Runs in the browser. |
+| `lessons/rust/*.md` | Rust track: 9 lessons in 3 modules, ending with a failsafe monitor that reads telemetry. Runs through the Worker. The track shows as "Coming soon" until `soon: true` is removed from its entry in `TRACKS` in `index.html`. |
 | `lessons/<track>/starters/`, `lessons/<track>/solutions/` | Starter code each lesson opens with, and a working answer for each exercise. |
-| `tools/check_lessons.py` | Runs every solution and confirms it prints exactly the expected output. Run it after editing lessons. C, C++, and Python go through the Worker; Lua and JavaScript run in Node through `tools/run_local.js`, so Node has to be installed. |
+| `tools/check_lessons.py` | Runs every solution and confirms it prints exactly the expected output. Run it after editing lessons. C, C++, Python, and Rust go through the Worker; Lua and JavaScript run in Node through `tools/run_local.js`, so Node has to be installed. |
 
 ## Writing lessons
 
@@ -58,9 +59,10 @@ What does the compiler do?
    - C: GCC 15.2, `-std=c17 -Wall`
    - C++: GCC 15.2, `-std=c++20 -Wall`
    - Python: 3.14
+   - Rust: the newest stable rustc Compiler Explorer has, `--edition 2021` (the Worker looks it up once an hour, and falls back to 1.83.0)
 3. The Worker returns `compiled`, `ran`, `exitCode`, `stdout`, `stderr`, and `compilerOutput`.
 
-Opening the Worker address in a browser runs a built-in test program. Add `?lang=cpp` or `?lang=python` to test those languages.
+Opening the Worker address in a browser runs a built-in test program. Add `?lang=cpp`, `?lang=python`, or `?lang=rust` to test those languages.
 
 ## Updating the Worker
 

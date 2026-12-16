@@ -109,7 +109,7 @@ def check_activities(lesson, md):
                     ast.parse(filled)
                 except SyntaxError as e:
                     problems.append(f"{label} answer is not valid Python: {e}")
-            if "int main" in filled or lang in LOCAL_LANGUAGES:
+            if "int main" in filled or "fn main" in filled or lang in LOCAL_LANGUAGES:
                 r = run(lang, filled, "")
                 if not r.get("compiled") or r.get("exitCode") != 0:
                     problems.append(f"{label} answer does not run:\n{r.get('compilerOutput','')}")
