@@ -17,7 +17,7 @@ A personal site for learning C, C++, and Python by writing and running code in t
 | `lessons/python/*.md` | Python track: 15 lessons in 3 modules. |
 | `lessons/lua/*.md` | Lua track: 9 lessons in 3 modules, ending with ArduPilot scripts run against the built-in simulator. |
 | `lessons/javascript/*.md` | JavaScript track: 9 lessons in 3 modules, ending with a ground station dashboard that replays telemetry. Runs in the browser. |
-| `lessons/rust/*.md` | Rust track: 9 lessons in 3 modules, ending with a failsafe monitor that reads telemetry. Runs through the Worker. The track shows as "Coming soon" until `soon: true` is removed from its entry in `TRACKS` in `index.html`. |
+| `lessons/rust/*.md` | Rust track: 9 lessons in 3 modules, ending with a failsafe monitor that reads telemetry. Runs through the Worker. |
 | `lessons/<track>/starters/`, `lessons/<track>/solutions/` | Starter code each lesson opens with, and a working answer for each exercise. |
 | `tools/check_lessons.py` | Runs every solution and confirms it prints exactly the expected output. Run it after editing lessons. C, C++, Python, and Rust go through the Worker; Lua and JavaScript run in Node through `tools/run_local.js`, so Node has to be installed. |
 
