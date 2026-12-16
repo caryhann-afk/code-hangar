@@ -666,5 +666,104 @@
     "starterFile": "lessons/cpp/starters/16.cpp",
     "solutionFile": "lessons/cpp/solutions/16.cpp",
     "stdin": ""
+  },
+  {
+    "id": "lua-01-hello",
+    "track": "Lua",
+    "module": "Module 1: Lua basics",
+    "title": "Lua Lesson 1: Hello, Lua",
+    "file": "lessons/lua/01-hello-lua.md",
+    "language": "lua",
+    "starterFile": "lessons/lua/starters/01.lua",
+    "solutionFile": "lessons/lua/solutions/01.lua",
+    "stdin": ""
+  },
+  {
+    "id": "lua-02-decisions-loops",
+    "track": "Lua",
+    "module": "Module 1: Lua basics",
+    "title": "Lua Lesson 2: Decisions and Loops",
+    "file": "lessons/lua/02-decisions-and-loops.md",
+    "language": "lua",
+    "starterFile": "lessons/lua/starters/02.lua",
+    "solutionFile": "lessons/lua/solutions/02.lua",
+    "stdin": "92 71 48 33 19"
+  },
+  {
+    "id": "lua-03-functions",
+    "track": "Lua",
+    "module": "Module 1: Lua basics",
+    "title": "Lua Lesson 3: Functions",
+    "file": "lessons/lua/03-functions.md",
+    "language": "lua",
+    "starterFile": "lessons/lua/starters/03.lua",
+    "solutionFile": "lessons/lua/solutions/03.lua",
+    "stdin": ""
+  },
+  {
+    "id": "lua-04-tables",
+    "track": "Lua",
+    "module": "Module 1: Lua basics",
+    "title": "Lua Lesson 4: Tables",
+    "file": "lessons/lua/04-tables.md",
+    "language": "lua",
+    "starterFile": "lessons/lua/starters/04.lua",
+    "solutionFile": "lessons/lua/solutions/04.lua",
+    "stdin": ""
+  },
+  {
+    "id": "lua-05-methods",
+    "track": "Lua",
+    "module": "Module 1: Lua basics",
+    "title": "Lua Lesson 5: Methods and the Colon",
+    "file": "lessons/lua/05-methods.md",
+    "language": "lua",
+    "starterFile": "lessons/lua/starters/05.lua",
+    "solutionFile": "lessons/lua/solutions/05.lua",
+    "stdin": ""
+  },
+  {
+    "id": "lua-06-update-loop",
+    "track": "Lua",
+    "module": "Module 2: ArduPilot scripts",
+    "title": "Lua Lesson 6: How ArduPilot Runs a Script",
+    "file": "lessons/lua/06-the-update-loop.md",
+    "language": "lua",
+    "starterFile": "lessons/lua/starters/06.lua",
+    "solutionFile": "lessons/lua/solutions/06.lua",
+    "stdin": ""
+  },
+  {
+    "id": "lua-07-reading-vehicle",
+    "track": "Lua",
+    "module": "Module 2: ArduPilot scripts",
+    "title": "Lua Lesson 7: Reading the Vehicle",
+    "file": "lessons/lua/07-reading-the-vehicle.md",
+    "language": "lua",
+    "starterFile": "lessons/lua/starters/07.lua",
+    "solutionFile": "lessons/lua/solutions/07.lua",
+    "stdin": ""
+  },
+  {
+    "id": "lua-08-taking-action",
+    "track": "Lua",
+    "module": "Module 2: ArduPilot scripts",
+    "title": "Lua Lesson 8: Taking Action",
+    "file": "lessons/lua/08-taking-action.md",
+    "language": "lua",
+    "starterFile": "lessons/lua/starters/08.lua",
+    "solutionFile": "lessons/lua/solutions/08.lua",
+    "stdin": ""
+  },
+  {
+    "id": "lua-09-battery-watchdog",
+    "track": "Lua",
+    "module": "Module 3: Final project",
+    "title": "Lua Lesson 9: A Battery Watchdog",
+    "file": "lessons/lua/09-battery-watchdog.md",
+    "language": "lua",
+    "starterFile": "lessons/lua/starters/09.lua",
+    "solutionFile": "lessons/lua/solutions/09.lua",
+    "stdin": ""
   }
 ]

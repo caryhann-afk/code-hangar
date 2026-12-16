@@ -495,6 +495,9 @@
       <option value="c">C (C17)</option>
       <option value="cpp">C++ (C++20)</option>
       <option value="python">Python 3.14</option>
+      <option value="lua">Lua 5.3</option>
+      <option value="javascript">JavaScript</option>
+      <option value="rust">Rust</option>
     </select>
     <button id="syncBtn" type="button" title="Sync progress across your devices"><span class="cloud">&#9729;</span><span class="sync-label"> Sync</span><span class="dot" id="syncDot"></span></button>
     <button id="resetBtn" type="button" title="Put the starter code back">Reset</button>
@@ -581,7 +584,7 @@
 <script src="vendor/marked.min.js"></script>
 <script type="module">
   // The code editor (CodeMirror 6) is bundled into one file in this repo: vendor/codemirror.js
-  import { EditorView, basicSetup, EditorState, Prec, keymap, indentUnit, indentWithTab, cpp, python, oneDark } from "./vendor/codemirror.js";
+  import { EditorView, basicSetup, EditorState, Prec, keymap, indentUnit, StreamLanguage, indentWithTab, cpp, python, javascript, rust, luaMode, oneDark } from "./vendor/codemirror.js";
 
   // The Cloudflare Worker that compiles and runs code through Compiler Explorer.
   const RUN_URL = "https://code-hangar-run.caryhann.workers.dev/";
@@ -617,12 +620,32 @@ int main() {
 print()
 print(f"Hello, {name}! Welcome to Code Hangar.")
 `,
+    lua: `io.write("What is your name? ")
+local name = io.read("l")
+print()
+print("Hello, " .. name .. "! Welcome to Code Hangar.")
+`,
+    javascript: `const name = prompt("What is your name?");
+console.log(\`Hello, \${name}! Welcome to Code Hangar.\`);
+`,
+    rust: `use std::io;
+
+fn main() {
+    println!("What is your name? ");
+    let mut name = String::new();
+    io::stdin().read_line(&mut name).expect("could not read input");
+    println!("\\nHello, {}! Welcome to Code Hangar.", name.trim());
+}
+`,
   };
-  const LANG_EXT = { c: cpp, cpp: cpp, python: python };
+  const LANG_EXT = { c: cpp, cpp: cpp, python: python, javascript: javascript, rust: rust, lua: () => StreamLanguage.define(luaMode) };
   const SYMBOLS = {
     c:      ["{", "}", "(", ")", ";", "\"", "&", "%", "\\n", ",", "<", ">", "=", "<=", ">=", "==", "!=", "&&", "||", "++", "#", "*", "[", "]", "+", "-", "/", "_", "'", "|", "!"],
     cpp:    ["{", "}", "(", ")", ";", "\"", "<<", ">>", "&", "::", ",", "<", ">", "=", "<=", ">=", "==", "!=", "&&", "||", "++", "#", "*", "[", "]", "+", "-", "/", "_", "'", "!"],
     python: ["(", ")", ":", "\"", "'", "[", "]", "{", "}", "=", "<=", ">=", "==", "!=", "+", "-", "*", "/", "#", "_", "<", ">", ",", ".", "!", "    "],
+    lua:    ["(", ")", "\"", "{", "}", "[", "]", "=", "==", "~=", "<=", ">=", "<", ">", "..", ":", ".", ",", "#", "+", "-", "*", "/", "%", "_", "--", "'", "    "],
+    javascript: ["{", "}", "(", ")", ";", "\"", "'", "`", "${", "=", "===", "!==", "=>", "<=", ">=", "<", ">", "&&", "||", "[", "]", ".", ",", ":", "+", "-", "*", "/", "!", "_"],
+    rust:   ["{", "}", "(", ")", ";", "\"", "&", "::", "->", "=>", "!", "=", "==", "!=", "<=", ">=", "<", ">", "&&", "||", "[", "]", ".", ",", ":", "+", "-", "*", "/", "_", "'", "|", "?"],
   };
 
   const $ = (id) => document.getElementById(id);
@@ -1089,7 +1112,23 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
     box.textContent = text;
   }
 
+  // Lua and JavaScript run right in the browser (runner/), in a Web Worker
+  // that is stopped if the program hangs. Everything else goes to the Worker.
+  const LOCAL_LANGS = new Set(["lua", "javascript"]);
+  function runLocal(language, source, stdin) {
+    return new Promise((resolve) => {
+      const w = new Worker("runner/worker.js");
+      const timer = setTimeout(() => {
+        w.terminate();
+        resolve({ compiled: true, ran: true, exitCode: 1, stdout: "", stderr: "The program ran too long (more than 6 seconds). Check for a loop that never ends." });
+      }, 6000);
+      w.onmessage = (e) => { clearTimeout(timer); w.terminate(); resolve(e.data); };
+      w.onerror = (e) => { clearTimeout(timer); w.terminate(); resolve({ error: "Could not start the runner: " + (e.message || "unknown problem") }); };
+      w.postMessage({ language, source, stdin });
+    });
+  }
   async function runCode(language, source, stdin) {
+    if (LOCAL_LANGS.has(language)) return runLocal(language, source, stdin);
     const res = await fetch(RUN_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -1408,12 +1447,7 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
 
     let good = false;
     try {
-      const res = await fetch(RUN_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ language: langSelect.value, source: getCode(), stdin: stdinBox.value }),
-      });
-      const r = await res.json();
+      const r = await runCode(langSelect.value, getCode(), stdinBox.value);
 
       if (r.error) {
         setStatus("ERROR", "err");
@@ -1464,6 +1498,9 @@ print(f"Hello, {name}! Welcome to Code Hangar.")
     { track: "C", blurb: "The foundation: how programs and memory really work, and the language that flies the drone." },
     { track: "Python", blurb: "Mission planning, flight logs, and drone messages: the work that happens on the ground." },
     { track: "C++", blurb: "Classes, the standard library, and modern C++, the way PX4 flight software uses them." },
+    { track: "Lua", blurb: "Scripts that run on the flight controller itself, the way ArduPilot uses them." },
+    { track: "JavaScript", blurb: "The language of web ground stations: telemetry, dashboards, and live data." },
+    { track: "Rust", blurb: "Fast, memory-safe code for the next generation of drone software.", soon: true },
     
   ];
   const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

@@ -6,7 +6,7 @@
 //   bump VERSION when they do).
 // - Running code and sync go to the Worker on another address and are never cached.
 
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = "code-hangar-" + VERSION;
 const PRECACHE = [
   "./",
@@ -15,6 +15,9 @@ const PRECACHE = [
   "lessons/index.json",
   "vendor/codemirror.js",
   "vendor/marked.min.js",
+  "vendor/fengari.js",
+  "runner/core.js",
+  "runner/worker.js",
   "icons/icon-192.png",
   "icons/icon-512.png",
   "icons/apple-touch-icon.png",

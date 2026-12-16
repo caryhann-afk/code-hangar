@@ -8,17 +8,24 @@ For each lesson this:
   - runs the solution through the Worker and confirms its output matches
     the lesson's ```expected block exactly (same rules as the site)
 
+Lua and JavaScript run in the browser on the site, so the checker runs them
+the same way with Node (tools/run_local.js) instead of the Worker.
+
 Run from the repo folder:  python3 tools/check_lessons.py
 """
 import ast
 import json
+import os
 import re
+import subprocess
 import sys
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 RUN_URL = "https://code-hangar-run.caryhann.workers.dev/"
+LOCAL_LANGUAGES = ("lua", "javascript")
+RUN_LOCAL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "run_local.js")
 
 
 def normalize(text):
@@ -26,7 +33,18 @@ def normalize(text):
     return "\n".join(lines).rstrip("\n")
 
 
+def run_local(language, source, stdin):
+    body = json.dumps({"language": language, "source": source, "stdin": stdin})
+    try:
+        r = subprocess.run(["node", RUN_LOCAL], input=body, capture_output=True, text=True, timeout=30)
+        return json.loads(r.stdout)
+    except Exception as e:
+        return {"compiled": False, "compilerOutput": f"Could not run Node: {e}"}
+
+
 def run(language, source, stdin):
+    if language in LOCAL_LANGUAGES:
+        return run_local(language, source, stdin)
     body = json.dumps({"language": language, "source": source, "stdin": stdin}).encode()
     headers = {
         "Content-Type": "application/json",
@@ -91,7 +109,7 @@ def check_activities(lesson, md):
                     ast.parse(filled)
                 except SyntaxError as e:
                     problems.append(f"{label} answer is not valid Python: {e}")
-            if "int main" in filled:
+            if "int main" in filled or lang in LOCAL_LANGUAGES:
                 r = run(lang, filled, "")
                 if not r.get("compiled") or r.get("exitCode") != 0:
                     problems.append(f"{label} answer does not run:\n{r.get('compilerOutput','')}")

@@ -8,13 +8,16 @@ A personal site for learning C, C++, and Python by writing and running code in t
 | --- | --- |
 | `index.html` | The site: lesson panel, code editor (Monaco), program input, and output with automatic exercise checking. Served by Cloudflare Pages. |
 | `vendor/marked.min.js` | Markdown formatter for lesson text (marked 12.0.2). |
-| `vendor/codemirror.js` | The code editor (CodeMirror 6 with C, C++, and Python support), bundled into one file. It works on phones and desktops. |
+| `vendor/codemirror.js` | The code editor (CodeMirror 6 with C, C++, Python, Lua, JavaScript, and Rust support), bundled into one file. It works on phones and desktops. |
+| `vendor/fengari.js` | Fengari 0.1.5, Lua 5.3 written in JavaScript (MIT license), so Lua runs in the browser. |
+| `runner/core.js`, `runner/worker.js` | Runs Lua and JavaScript right in the browser, in a Web Worker, with no trip to the Worker. `core.js` also holds the small ArduPilot simulator that Lua lessons use (`gcs`, `battery`, `ahrs`, `vehicle`, `arming`, `param`, `millis`, and the `sim` settings table). |
 | `lessons/index.json` | The lesson list: id, track, module, title, lesson file, language, and starter code. |
 | `lessons/c/*.md` | C track: 26 lessons in 11 modules, in Markdown (format below). |
 | `lessons/cpp/*.md` | C++ track: 16 lessons in 7 modules, ending with PX4-style publish/subscribe and a mini flight controller. |
 | `lessons/python/*.md` | Python track: 15 lessons in 3 modules. |
+| `lessons/lua/*.md` | Lua track: 9 lessons in 3 modules, ending with ArduPilot scripts run against the built-in simulator. |
 | `lessons/<track>/starters/`, `lessons/<track>/solutions/` | Starter code each lesson opens with, and a working answer for each exercise. |
-| `tools/check_lessons.py` | Runs every solution through the Worker and confirms it prints exactly the expected output. Run it after editing lessons. |
+| `tools/check_lessons.py` | Runs every solution and confirms it prints exactly the expected output. Run it after editing lessons. C, C++, and Python go through the Worker; Lua and JavaScript run in Node through `tools/run_local.js`, so Node has to be installed. |
 
 ## Writing lessons
 
@@ -98,8 +101,16 @@ On screens narrower than 800 px, the site switches to three tabs (Lesson, Code, 
 Only needed to update CodeMirror. In an empty folder:
 
 ```
-npm install codemirror @codemirror/lang-cpp @codemirror/lang-python @codemirror/theme-one-dark @codemirror/state @codemirror/view @codemirror/language @codemirror/commands esbuild
+npm install codemirror @codemirror/lang-cpp @codemirror/lang-python @codemirror/lang-javascript @codemirror/lang-rust @codemirror/legacy-modes @codemirror/theme-one-dark @codemirror/state @codemirror/view @codemirror/language @codemirror/commands esbuild
 npx esbuild entry.js --bundle --minify --format=esm --outfile=vendor/codemirror.js
 ```
 
-`entry.js` re-exports: `EditorView, basicSetup` (codemirror), `EditorState, Prec` (state), `keymap` (view), `indentUnit` (language), `indentWithTab` (commands), `cpp`, `python`, `oneDark`.
+`entry.js` re-exports: `EditorView, basicSetup` (codemirror), `EditorState, Prec` (state), `keymap` (view), `indentUnit, StreamLanguage` (language), `indentWithTab` (commands), `cpp`, `python`, `javascript`, `rust`, `lua as luaMode` (from `@codemirror/legacy-modes/mode/lua`), `oneDark`.
+
+`vendor/fengari.js` is built the same way from `npm install fengari`, with an `entry` file of `module.exports = require("fengari");`:
+
+```
+npx esbuild fen-entry.js --bundle --minify --format=iife --global-name=fengari --platform=browser --define:process.env.FENGARICONF=undefined --external:fs --external:os --external:path --external:crypto --external:readline --external:child_process --external:tmp --outfile=fen-inner.js
+```
+
+then wrapped in `(function (process) { ... globalThis.fengari = fengari; })(undefined);` so it behaves the same in a browser and in Node.
