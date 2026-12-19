@@ -106,7 +106,9 @@ The site is a PWA (`manifest.webmanifest`, `sw.js`, `icons/`), so it can be inst
 
 ## Phones
 
-On screens narrower than 800 px, the site switches to three tabs (Lesson, Code, Run). The Code tab has a row of one-tap symbol keys (`{ } ( ) ; " < > #` and more) that phone keyboards hide. Pressing Run jumps to the Run tab.
+On screens narrower than 800 px, lessons work like Coddy: one scrolling column with a slim top bar (✕ back to the map, level progress, battery, XP) and one big button at the bottom. On the challenge screen, the code editor, its row of one-tap symbol keys (`{ } ( ) ; " < > #` and more, which phone keyboards hide), the input box (only for lessons that read input), and the output all sit right under the instructions, and the big button runs the code until it passes. `layoutPhone()` moves those panels into the lesson and back.
+
+Free practice on a phone still uses three tabs (Lesson, Code, Run).
 
 ## Rebuilding the editor bundle
 
