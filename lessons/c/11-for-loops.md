@@ -194,6 +194,132 @@ This loop won't compile. What's wrong?
 
 ---
 
+## Your turn, step 1: write a loop ✍️
+
+So far you've read loops. Now you'll write them. These three steps each build one piece of the challenge at the end of this lesson, so by the time you get there, you'll have done every part of it once already.
+
+Type your code in the box, then press **Run & check**. Stuck? **💡 Hint** shows the next line to type.
+
+```write
+Write a `for` loop that shows the numbers **1 to 5**, one per line.
+
+1. Start the loop with: `for (int i = 1; i <= 5; i++) {`
+2. Inside it, show `i` with: `printf("%d\n", i);`
+3. Close the loop with `}`.
+=== starter
+#include <stdio.h>
+
+int main(void) {
+    // Write your for loop here.
+
+    return 0;
+}
+=== expected
+1
+2
+3
+4
+5
+=== solution
+#include <stdio.h>
+
+int main(void) {
+    for (int i = 1; i <= 5; i++) {
+        printf("%d\n", i);
+    }
+
+    return 0;
+}
+```
+
+---
+
+## Two numbers in one printf
+
+Remember `printf("Motors: %d, Satellites: %d\n", motors, satellites);` from Lesson 4? Each `%d` is a slot, and the values after the comma fill the slots **in order**.
+
+```c
+int i = 2;
+// Second 2: 6 m
+printf("Second %d: %d m\n", i, 3 * i);
+```
+
+- The first `%d` gets `i`, which is 2.
+- The second `%d` gets `3 * i`, which is 6. You can do math right in the list.
+
+## Your turn, step 2 ✍️
+
+```write
+The starter sets `i` to 2. Show exactly `Second 2: 6 m`, using `i` for the first number and `3 * i` for the second.
+
+Use the pattern `"Second %d: %d m\n"`.
+=== starter
+#include <stdio.h>
+
+int main(void) {
+    int i = 2;
+    // Show:  Second 2: 6 m
+
+    return 0;
+}
+=== expected
+Second 2: 6 m
+=== solution
+#include <stdio.h>
+
+int main(void) {
+    int i = 2;
+    printf("Second %d: %d m\n", i, 3 * i);
+
+    return 0;
+}
+```
+
+---
+
+## Your turn, step 3: put them together ✍️
+
+Now combine steps 1 and 2: put the `printf` from step 2 **inside** a loop, so it runs once for each second.
+
+This drone is slower. It climbs **2 meters** every second, and we want the first **3** seconds.
+
+```write
+Show exactly these three lines, using a `for` loop:
+
+- `Second 1: 2 m`
+- `Second 2: 4 m`
+- `Second 3: 6 m`
+
+Loop `i` from 1 to 3. Inside, use the `printf` from step 2, but with `2 * i`.
+=== starter
+#include <stdio.h>
+
+int main(void) {
+    // Loop i from 1 to 3.
+    // Inside the loop, show:  Second i: (2 * i) m
+
+    return 0;
+}
+=== expected
+Second 1: 2 m
+Second 2: 4 m
+Second 3: 6 m
+=== solution
+#include <stdio.h>
+
+int main(void) {
+    for (int i = 1; i <= 3; i++) {
+        printf("Second %d: %d m\n", i, 2 * i);
+    }
+
+    return 0;
+}
+```
+
+That's the whole challenge in miniature. The real one is the same idea with a faster drone and more seconds. You've got this. 🚀
+
+---
+
 ## Exercise: climb table 📈
 
 A drone climbs 3 meters every second. Use a `for` loop to display its altitude for the first 5 seconds. The output must be exactly:

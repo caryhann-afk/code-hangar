@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ACTS = re.compile(r"```(quiz|try|predict|blanks|order|bug|match)\b")
+ACTS = re.compile(r"```(quiz|try|write|predict|blanks|order|bug|match)\b")
 PER_LEVEL = 3   # about this many screens per level
 
 

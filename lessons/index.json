@@ -495,7 +495,12 @@
       },
       {
         "s": 12,
-        "e": 13,
+        "e": 14,
+        "title": "Your turn, step 1: write a loop"
+      },
+      {
+        "s": 15,
+        "e": 16,
         "title": "Climb table",
         "challenge": true
       }

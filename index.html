@@ -686,6 +686,10 @@
   .hint-box pre { margin: 6px 0 10px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--mono); font-size: 14px; }
   .hint-box .hb-note { color: var(--muted); font-size: 13px; }
   .hint-box .hb-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .write-task { margin-bottom: 10px; }
+  .write-task p { margin: 0 0 8px; }
+  .write-input { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .act .hint-box { margin-top: 10px; }
 </style>
 </head>
 <body data-tab="lesson">
@@ -1198,7 +1202,7 @@ fn main() {
   // Interactive blocks in lesson Markdown (see README "Writing lessons"):
   //   quiz, try, predict, blanks, order, bug, match
   // Each becomes a placeholder <div class="act"> that mountActivities() brings to life.
-  const ACTIVITIES = ["try", "predict", "blanks", "order", "bug", "match"];
+  const ACTIVITIES = ["try", "write", "predict", "blanks", "order", "bug", "match"];
   marked.use({
     renderer: {
       code(code, lang) {
@@ -1384,7 +1388,7 @@ fn main() {
       const extra = decodeURIComponent(el.dataset.extra || "");
       const done = !opts.onWin && store.get(starKey(el)) === "1";
       if (done) el.dataset.done = "1";
-      const label = { try: "▶ Try it", predict: "🔮 Predict the output", blanks: "✏️ Fill in the blanks",
+      const label = { try: "▶ Try it", write: "✍️ Write it", predict: "🔮 Predict the output", blanks: "✏️ Fill in the blanks",
                       order: "🧩 Put it in order", bug: "🐛 Find the bug", match: "🔗 Match them up" }[el.dataset.kind];
       el.innerHTML = `<div class="act-head"><span>${label}</span><span class="act-star">${done ? "⭐" : ""}</span></div>`;
       const body = document.createElement("div");
@@ -1396,7 +1400,78 @@ fn main() {
         else { award(el); el.querySelector(".act-star").textContent = "⭐"; updateNav(); }
         return msg;
       };
-      ({ try: mountTry, predict: mountPredict, blanks: mountBlanks, order: mountOrder, bug: mountBug, match: mountMatch })[el.dataset.kind](body, src, extra, win);
+      ({ try: mountTry, write: mountWrite, predict: mountPredict, blanks: mountBlanks, order: mountOrder, bug: mountBug, match: mountMatch })[el.dataset.kind](body, src, extra, win);
+    });
+  }
+
+  // ```write [input=...] — a small coding task: write it yourself, then Run & check.
+  //   The task in words, then "=== starter", "=== expected" and "=== solution" sections.
+  function mountWrite(body, src, extra, win) {
+    const stdin = readInput(extra);
+    const lang = current ? current.language : langSelect.value;
+    const sec = { task: "" };
+    let name = "task";
+    for (const line of src.split("\n")) {
+      const m = line.match(/^=== (starter|expected|solution)\s*$/);
+      if (m) { name = m[1]; sec[name] = ""; continue; }
+      sec[name] += line + "\n";
+    }
+    const starter = (sec.starter || "").replace(/\n+$/, "\n"), want = sec.expected || "", solution = sec.solution || "";
+    body.innerHTML = `<div class="write-task">${marked.parse(sec.task.trim())}</div>
+      <div class="mini-editor"></div>
+      ${stdin ? `<p class="write-input">Program input: <code>${escHtml(stdin)}</code></p>` : ""}
+      <div class="act-row"><button type="button" class="primary run-it">▶ Run &amp; check</button>
+        <button type="button" class="hint-btn">💡 Hint</button><button type="button" class="answer-btn">👀 Answer</button>
+        <button type="button" class="reset-it">Reset</button></div>
+      <div class="hint-box" aria-live="polite"></div>
+      <pre class="mini-out" hidden></pre>`;
+    const v = new EditorView({
+      parent: body.querySelector(".mini-editor"),
+      state: EditorState.create({
+        doc: starter,
+        extensions: [basicSetup, LANG_EXT[lang](), oneDark, indentUnit.of("    "), EditorView.lineWrapping,
+          EditorView.contentAttributes.of({ autocapitalize: "off", autocorrect: "off", spellcheck: "false" })],
+      }),
+    });
+    inlineEditors.push(v);
+    const out = body.querySelector(".mini-out"), hint = body.querySelector(".hint-box"), btn = body.querySelector(".run-it");
+    let hints = 0;
+    btn.addEventListener("click", async () => {
+      btn.disabled = true;
+      out.hidden = false;
+      out.className = "mini-out";
+      out.textContent = "Running…";
+      try {
+        const r = await runCode(lang, v.state.doc.toString(), stdin);
+        const d = describeRun(r);
+        if (r.compiled && normalize(r.stdout || "") === normalize(want)) {
+          out.className = "mini-out ok";
+          out.textContent = d.text + "\n\n✓ " + pick(WINS) + " That's exactly right.";
+          hint.innerHTML = "";
+          win();
+        } else {
+          out.className = "mini-out bad";
+          out.textContent = d.text + (r.compiled ? "\n\n" + compareOutput(want, r.stdout || "") : "\n\nStuck? Press 💡 Hint.");
+        }
+      } catch {
+        out.className = "mini-out bad";
+        out.textContent = "Couldn't reach the run service. Check your internet connection.";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+    body.querySelector(".hint-btn").addEventListener("click", () => {
+      hints++;
+      hint.innerHTML = fixHtml(nextFix(v.state.doc.toString(), solution, lang), hints, "Run &amp; check");
+    });
+    body.querySelector(".answer-btn").addEventListener("click", () => {
+      hint.innerHTML = `<div class="hb-title">👀 The answer</div><pre>${escHtml(solution.replace(/\s+$/, ""))}</pre>
+        <p class="hb-note">Compare it with yours line by line. Then type the fix yourself and press Run &amp; check.</p>`;
+    });
+    body.querySelector(".reset-it").addEventListener("click", () => {
+      v.dispatch({ changes: { from: 0, to: v.state.doc.length, insert: starter } });
+      hint.innerHTML = "";
+      out.hidden = true;
     });
   }
 
@@ -1876,6 +1951,15 @@ fn main() {
     if (k >= 0) return { kind: "delete", at: C[k].n, old: C[k].raw.trim() };
     return null;
   }
+  function fixHtml(fix, count, runWord) {
+    const note = `<p class="hb-note">Type it yourself so it sticks, then press Hint again for the next step. Line numbers are on the left side of the code.</p>`;
+    if (!fix) return `<div class="hb-title">💡 Hint ${count}</div><p>Your code has every line of the answer. Press <b>${runWord}</b> and check the results line by line.</p>`;
+    if (fix.kind === "add") return `<div class="hb-title">💡 Hint ${count}: add this line</div><pre>${escHtml(fix.line)}</pre>
+      <p>${fix.at ? `Put it on a new line <b>right after line ${fix.at}</b>:</p><pre>${escHtml(fix.after)}</pre>` : `Put it at the very top of your code.</p>`}${note}`;
+    if (fix.kind === "change") return `<div class="hb-title">💡 Hint ${count}: change line ${fix.at}</div>
+      <p>Line ${fix.at} is:</p><pre>${escHtml(fix.old)}</pre><p>Change it to:</p><pre>${escHtml(fix.line)}</pre>${note}`;
+    return `<div class="hb-title">💡 Hint ${count}: delete line ${fix.at}</div><pre>${escHtml(fix.old)}</pre><p>The answer doesn't need this line.</p>${note}`;
+  }
   function addStuckPanel() {
     const box = document.createElement("div");
     box.className = "stuck";
@@ -1888,21 +1972,8 @@ fn main() {
     box.querySelector(".hint-btn").addEventListener("click", async () => {
       const sol = await solutionText();
       if (!sol) { out.innerHTML = `<p class="hb-note">No hint is available for this one.</p>`; return; }
-      const fix = nextFix(getCode(), sol, current.language);
       count++;
-      const note = `<p class="hb-note">Type it yourself so it sticks, then press Hint again for the next step. Line numbers are on the left side of the code.</p>`;
-      if (!fix) {
-        out.innerHTML = `<div class="hb-title">💡 Hint ${count}</div><p>Your code has every line of the answer. Press <b>Run</b> and check the results line by line.</p>`;
-      } else if (fix.kind === "add") {
-        out.innerHTML = `<div class="hb-title">💡 Hint ${count}: add this line</div><pre>${escHtml(fix.line)}</pre>
-          <p>${fix.at ? `Put it on a new line <b>right after line ${fix.at}</b>:</p><pre>${escHtml(fix.after)}</pre>` : `Put it at the very top of your code.</p>`}${note}`;
-      } else if (fix.kind === "change") {
-        out.innerHTML = `<div class="hb-title">💡 Hint ${count}: change line ${fix.at}</div>
-          <p>Line ${fix.at} is:</p><pre>${escHtml(fix.old)}</pre><p>Change it to:</p><pre>${escHtml(fix.line)}</pre>${note}`;
-      } else {
-        out.innerHTML = `<div class="hb-title">💡 Hint ${count}: delete line ${fix.at}</div><pre>${escHtml(fix.old)}</pre>
-          <p>The answer doesn't need this line.</p>${note}`;
-      }
+      out.innerHTML = fixHtml(nextFix(getCode(), sol, current.language), count, "Run");
     });
     box.querySelector(".answer-btn").addEventListener("click", async () => {
       const sol = await solutionText();
@@ -1955,7 +2026,7 @@ fn main() {
       rows.push(`  yours is:        ${b === undefined ? "(missing)" : b === "" ? "(blank line)" : b}`);
       if (b !== undefined && b !== "") rows.push(`  → ${whatDiffers(a, b)}`);
     }
-    rows.push("", "Stuck? Press 💡 Hint in the lesson.");
+    rows.push("", "Stuck? Press 💡 Hint.");
     return rows.join("\n");
   }
 

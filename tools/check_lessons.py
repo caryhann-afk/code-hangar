@@ -73,7 +73,7 @@ def check_activities(lesson, md):
     problems = []
     lang = lesson["language"]
     counts = {}
-    for kind, info, body in re.findall(r"```(try|predict|blanks|order|bug|match)([^\n]*)\n(.*?)```", md, re.S):
+    for kind, info, body in re.findall(r"```(try|write|predict|blanks|order|bug|match)([^\n]*)\n(.*?)```", md, re.S):
         counts[kind] = counts.get(kind, 0) + 1
         body = body.rstrip("\n")
         label = f"{kind}: {body.splitlines()[0][:50] if body else ''}"
@@ -84,6 +84,25 @@ def check_activities(lesson, md):
                 problems.append(f"{label} does not run cleanly:\n{r.get('compilerOutput','')}{r.get('stderr','')}")
             elif r.get("compilerOutput"):
                 problems.append(f"{label} has warnings:\n{r['compilerOutput']}")
+        elif kind == "write":
+            sec, name = {"task": []}, "task"
+            for line in body.split("\n"):
+                m = re.match(r"^=== (starter|expected|solution)\s*$", line)
+                if m:
+                    name = m.group(1); sec[name] = []; continue
+                sec[name].append(line)
+            if not all(k in sec for k in ("starter", "expected", "solution")):
+                problems.append(f"{label} needs === starter, === expected and === solution sections"); continue
+            m = re.search(r"input=(.*)$", info.strip())
+            stdin = m.group(1).replace("\\n", "\n") if m else ""
+            r = run(lang, "\n".join(sec["solution"]), stdin)
+            if not r.get("compiled") or normalize(r.get("stdout", "")) != normalize("\n".join(sec["expected"])):
+                problems.append(f"{label} solution output doesn't match expected:\n{r.get('compilerOutput','')}{r.get('stdout','')}")
+            elif r.get("compilerOutput"):
+                problems.append(f"{label} solution has warnings:\n{r['compilerOutput']}")
+            r = run(lang, "\n".join(sec["starter"]), stdin)
+            if not r.get("compiled"):
+                problems.append(f"{label} starter does not compile:\n{r.get('compilerOutput','')}")
         elif kind == "predict":
             if "\n===\n" not in body:
                 problems.append(f"{label} has no === line"); continue
