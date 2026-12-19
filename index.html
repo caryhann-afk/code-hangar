@@ -658,6 +658,8 @@
     #pwInput section[hidden] { display: none; }
   }
   .act-q .optional { display: block; font-weight: 400; font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .feedback .ans-label { display: block; font-size: 13px; margin-bottom: 6px; }
+  .feedback pre.ans-out { margin: 0; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; color: var(--text); font-family: var(--mono); white-space: pre-wrap; }
 </style>
 </head>
 <body data-tab="lesson">
@@ -1356,7 +1358,7 @@ fn main() {
       const extra = decodeURIComponent(el.dataset.extra || "");
       const done = !opts.onWin && store.get(starKey(el)) === "1";
       if (done) el.dataset.done = "1";
-      const label = { try: "▶ Try it", predict: "🔮 Predict the output (optional)", blanks: "✏️ Fill in the blanks",
+      const label = { try: "▶ Try it", predict: "🔮 Predict the output", blanks: "✏️ Fill in the blanks",
                       order: "🧩 Put it in order", bug: "🐛 Find the bug", match: "🔗 Match them up" }[el.dataset.kind];
       el.innerHTML = `<div class="act-head"><span>${label}</span><span class="act-star">${done ? "⭐" : ""}</span></div>`;
       const body = document.createElement("div");
@@ -1428,7 +1430,7 @@ fn main() {
     const lines = answer.split("\n").length;
     body.innerHTML = `<pre class="act-code"><code>${escHtml(code)}</code></pre>
       ${stdin ? `<p class="act-input">Program input: <code>${escHtml(stdin)}</code></p>` : ""}
-      <p class="act-q">What do you think this prints? <span class="optional">Optional: try it for a star, or skip it.</span></p>
+      <p class="act-q">What will this show on the screen? <span class="optional">Type only the lines that appear on the screen. Spaces and capital letters don't matter.</span></p>
       <textarea class="predict-in" rows="${Math.max(1, lines)}" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Your prediction"></textarea>
       <div class="act-row"><button type="button" class="primary check">Check</button><button type="button" class="show" hidden>Show answer</button><button type="button" class="run-real" hidden>▶ Run it for real</button></div>
       <div class="feedback"></div><pre class="mini-out" hidden></pre>`;
@@ -1442,11 +1444,13 @@ fn main() {
         reveal();
       } else {
         feedback(fb, false, "Not quite. Read it line by line and try again, or tap Show answer.");
+        oops(body);
         body.querySelector(".show").hidden = false;
       }
     });
     body.querySelector(".show").addEventListener("click", () => {
-      feedback(fb, true, "It prints:\n" + answer);
+      fb.className = "feedback show right";
+      fb.innerHTML = `<span class="ans-label">The screen shows:</span><pre class="ans-out">${escHtml(answer)}</pre>`;
       reveal();
       revealed(body);
     });
@@ -1662,8 +1666,7 @@ fn main() {
   // You can't skip ahead: every activity on a screen needs an answer, and the challenge needs to pass.
   function pendingOnStep() {
     if (!current || !lvl) return "";
-    // Predict-the-output boxes are optional, so they never block Continue.
-    if ([...lessonBody.querySelectorAll(".act:not(.act-predict), .quiz")].some((el) => el.dataset.done !== "1")) return "activity";
+    if ([...lessonBody.querySelectorAll(".act, .quiz")].some((el) => el.dataset.done !== "1")) return "activity";
     if (steps[stepIndex].includes("```expected") && !isDone(current.id)) return "challenge";
     return "";
   }
