@@ -2,11 +2,21 @@
 
 Welcome to Code Hangar! This lesson starts from absolute zero. If you've never written a single line of code, you're in the right place.
 
-By the end of it, you'll:
+## 🎯 What you'll learn
 
-- know what a program actually is
-- know what happens when you press **Run**
-- run a real program and make it say what *you* want
+By the end of this lesson, you'll run a real program and change it so it says what **you** want:
+
+```text
+Hello, Coder!
+```
+
+The plan:
+
+1. Learn what a program actually is.
+2. Learn what happens when you press **Run**.
+3. Meet your first program, and the one line that makes it show text.
+4. Change the text yourself.
+5. Make it say "Hello, Coder!"
 
 Each screen is one small idea. Hit **Next** when you're ready.
 
@@ -98,7 +108,7 @@ You press Run and see a red error message. What does that mean?
 
 ---
 
-## Meet your first program
+## 🎯 Goal: meet your first program
 
 Here's a complete C program. It's already in the code editor for you.
 
@@ -140,47 +150,6 @@ Props spinning!
 
 ---
 
-## Run it
-
-Time to run your very first program!
-
-**On a computer:** press the orange **▶ Run** button at the top right.
-
-**On a phone:** tap the orange **▶ Run** button at the top.
-
-Look at the **Output** panel. You should see:
-
-```text
-Hello, World!
-```
-
-You'll also see a line saying the program **exited with code 0**. That just means "finished with no problems."
-
-It'll also say the exercise isn't passed yet. That's fine. The exercise is on the next screen.
-
----
-
-## Make it yours
-
-Now make the program say something different.
-
-1. Go to the code editor. (On a phone, tap the **Code** tab at the bottom.)
-2. Find the word `World` inside the quote marks.
-3. Change `World` to `Coder`. Leave everything else exactly as it is: the quote marks, the `\n`, the `)` and the `;`.
-4. Press **Run**.
-
-Your output needs to be exactly:
-
-```expected
-Hello, Coder!
-```
-
-When it matches, you'll get a celebration. 🎉
-
-**Got a red error?** You probably deleted a quote mark, the `)`, or the `;` by accident. Press **Reset** at the top to get the original program back and try again.
-
----
-
 ## Spot the mistake
 
 Every program needs its symbols in exactly the right place. One line below is broken. Can you find it?
@@ -209,6 +178,57 @@ int main(void) {
 ```
 
 **Hint:** the toolbox comes first, then `main` opens, then the instructions, then it closes.
+
+---
+
+## 🎯 Your turn: change the message ✍️
+
+Before the challenge, practice on this little box. It has its own **Run & check** button.
+
+```write
+Change the text inside the quote marks so the program shows `Ready for takeoff!`
+
+Change only the words between the `"` marks. Keep the `\n`, the `"`, the `)`, and the `;` exactly where they are.
+=== starter
+#include <stdio.h>
+
+int main(void) {
+    printf("Props spinning!\n");
+    return 0;
+}
+=== expected
+Ready for takeoff!
+=== solution
+#include <stdio.h>
+
+int main(void) {
+    printf("Ready for takeoff!\n");
+    return 0;
+}
+```
+
+Stuck? **💡 Hint** shows what to change. **Reset** puts the box back the way it started.
+
+---
+
+## Exercise: make it yours 👋
+
+Now the real program. The Hello program is already in the code box (below on a phone, on the right on a computer).
+
+1. Press the orange **▶ Run** button. The **Output** box shows `Hello, World!` and a line saying the program **exited with code 0**, which just means "finished with no problems." It also says the challenge isn't passed yet. That's expected.
+2. In the code, find the word `World` inside the quote marks.
+3. Change `World` to `Coder`. Leave everything else exactly as it is: the quote marks, the `\n`, the `)` and the `;`.
+4. Press **Run** again.
+
+Your output needs to be exactly:
+
+```expected
+Hello, Coder!
+```
+
+When it matches, you'll get a celebration. 🎉
+
+**Got a red error?** You probably deleted a quote mark, the `)`, or the `;` by accident. Press **Reset** to get the original program back and try again.
 
 ---
 

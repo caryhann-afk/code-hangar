@@ -1,14 +1,16 @@
 # Start Here: The Code Inside a Drone 🚁
 
+## 🎯 What you'll learn
+
 A drone is a flying computer. The propellers and the battery get the attention, but **code** is what keeps it level, holds it steady in the wind, and brings it home when the battery runs low.
 
-This course teaches you programming from the ground up, and every example comes from the drone world. By the end of this lesson, you'll know:
+This course teaches programming from the ground up, and every example comes from the drone world. This first lesson is the big picture, with no real coding yet. By the end, you'll know:
 
 - what jobs the code on and around a drone does
 - which programming languages do each job
 - why this course starts with **C**
 
-No coding yet. Just the big picture.
+And at the end, you'll change one word in a real C program and run it, so you see how that works before Lesson 1.
 
 ---
 
@@ -140,9 +142,21 @@ Ready for takeoff!
 
 ---
 
+## How a challenge works
+
+Every lesson ends with a **🏁 challenge**: a small program you finish yourself. Here's what that looks like:
+
+1. There's a box with code in it (below on a phone, on the right on a computer). You can type in it.
+2. **▶ Run** sends the code to a computer that builds it and runs it. What it shows appears in the **Output** box.
+3. The challenge tells you exactly what the output must be. When your output matches, you pass.
+
+This first one only asks you to change one word. Later challenges ask more, and every lesson walks you through each piece first.
+
+---
+
 ## Exercise: wake up the drone ⚡
 
-The code is already written for you (below on a phone, on the right on a computer). It shows that the drone is offline.
+The code is already written for you. It shows that the drone is offline.
 
 1. Press **▶ Run** to see what it shows now.
 2. In the code, find the word `offline` and change it to `ready`.

@@ -1,11 +1,28 @@
 # Lesson 9: More Choices 🔀
 
-Some decisions have more than two outcomes. A drone's radio signal could be excellent, good, weak, or so bad the drone should come home. This lesson covers chains of choices, and how to combine conditions.
+## 🎯 What you'll learn
 
-By the end of this lesson, you'll:
+A drone's radio signal could be excellent, good, weak, or so bad the drone should come home. By the end of this lesson, you'll write a signal checker that reads the signal strength and picks the right one of **four** messages. With a signal of 84, it shows:
 
-- pick between three or more paths with `else if`
-- combine conditions with **and**, **or**, and **not**
+```text
+Good signal
+```
+
+The plan:
+
+1. See why `if`/`else` alone isn't enough for four choices.
+2. Meet `else if`, which chains choices together.
+3. Step through a chain to see which branch wins.
+4. Write a chain yourself.
+5. Learn to combine questions with **and**/**or**, then do the signal checker.
+
+---
+
+## The problem: more than two paths
+
+`if`/`else` from Lesson 8 picks between **two** paths: yes or no. But the signal checker has **four** possible answers.
+
+You need a way to say: "If this... **otherwise, if** that... **otherwise, if** something else... otherwise, the last option."
 
 ---
 
@@ -92,6 +109,92 @@ int main(void) {
 ===
 Weak signal
 ```
+
+---
+
+## 🎯 Goal: a chain of choices
+
+Let's watch a chain decide. With `battery` at 35, we want:
+
+```text
+Half
+```
+
+The plan in plain English:
+
+1. **If** the battery is 70 or more, say "Full."
+2. **Otherwise, if** it's 30 or more, say "Half."
+3. **Otherwise,** say "Low."
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+int battery = 35;
+if (battery >= 70) {
+    printf("Full\n");
+} else if (battery >= 30) {
+    printf("Half\n");
+} else {
+    printf("Low\n");
+}
+===
+1 | The battery is at 35. | battery = 35 |
+2 | First question: is 35 >= 70? **No.** Skip this block and move to the next question. | battery = 35 |
+4 | Next question: is 35 >= 30? **Yes!** | battery = 35 |
+5 | Run this block. | battery = 35 | Half
+6 | A block already ran, so the rest of the chain (including `else`) is **skipped**. | battery = 35 | Half
+```
+
+C checks from the top down, runs the **first** block whose answer is yes, and skips the rest.
+
+---
+
+## 🎯 Your turn: a three-way chain ✍️
+
+The input for this one is `15`.
+
+```write input=15
+Read the wind speed and show the right message. With `15`, it should show `Breezy`.
+
+- more than 25: `Too windy`
+- more than 10: `Breezy`
+- otherwise: `Calm`
+
+1. `if (wind > 25) {` then `printf("Too windy\n");`
+2. `} else if (wind > 10) {` then `printf("Breezy\n");`
+3. `} else {` then `printf("Calm\n");` then `}`
+=== starter
+#include <stdio.h>
+
+int main(void) {
+    int wind;
+    scanf("%d", &wind);
+
+    return 0;
+}
+=== expected
+Breezy
+=== solution
+#include <stdio.h>
+
+int main(void) {
+    int wind;
+    scanf("%d", &wind);
+    if (wind > 25) {
+        printf("Too windy\n");
+    } else if (wind > 10) {
+        printf("Breezy\n");
+    } else {
+        printf("Calm\n");
+    }
+
+    return 0;
+}
+```
+
+The challenge is a four-way chain: one more `else if` in the middle.
 
 ---
 
@@ -229,6 +332,8 @@ Good signal
 2. Below them, write an `if` / `else if` / `else if` / `else` chain like the one at the start of this lesson.
 
 Then test every path by changing the input: try `95`, `84`, `72`, and `50`. Also try the edges, `90` and `80`, to make sure they land in the right place.
+
+Stuck? Press **💡 Hint** for the next line to type.
 
 ---
 

@@ -1,12 +1,24 @@
 # Lesson 7: Doing Math ➗
 
-Computers are basically super-fast calculators. This lesson covers C's math operators, including one you might not have used before: the remainder.
+Computers are basically super-fast calculators.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- use `+ - * /` in your programs
-- use `%` to get a remainder
-- turn a flight's length in seconds into minutes and seconds ⏱️
+A drone flight lasted 215 seconds. That's hard to picture. By the end of this lesson, you'll write a program that turns it into minutes and seconds:
+
+```text
+215 seconds is 3 minutes and 35 seconds
+```
+
+To do it, you'll learn C's math symbols, including one you might not have used before: `%`, the **remainder**.
+
+The plan:
+
+1. Learn the math symbols: `+ - * /`.
+2. Meet `%`, which gives the remainder.
+3. Step through splitting seconds into minutes and seconds.
+4. Practice dividing and finding remainders.
+5. Do the challenge.
 
 ---
 
@@ -100,6 +112,109 @@ int main(void) {
 
 ---
 
+## 🎯 Goal: split seconds into minutes and seconds
+
+How would you do it by hand? 60 seconds make a minute. So:
+
+1. **How many whole minutes?** Divide by 60. `/` with whole numbers drops the leftover, which is exactly what you want here.
+2. **How many seconds are left over?** That's the remainder: `% 60`.
+
+Let's try it with 135 seconds. We want:
+
+```text
+2 min 15 sec
+```
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+int total = 135;
+int minutes = total / 60;
+int seconds = total % 60;
+printf("%d min %d sec\n", minutes, seconds);
+===
+1 | The flight lasted 135 seconds. | total = 135 |
+2 | 135 ÷ 60 = 2.25, but whole-number division drops the .25. So 2 whole minutes. | total = 135, minutes = 2 |
+3 | The remainder: 2 minutes is 120 seconds, and 135 − 120 = 15 left over. | total = 135, minutes = 2, seconds = 15 |
+4 | Fill the two placeholders in order. | total = 135, minutes = 2, seconds = 15 | 2 min 15 sec
+```
+
+`/` gives the whole part, `%` gives what's left over. They're a team.
+
+---
+
+## 🎯 Your turn, step 1: divide and remainder ✍️
+
+```write
+Split 100 seconds into minutes and seconds, so the screen shows `1 min 40 sec`.
+
+1. `int minutes = total / 60;`
+2. `int seconds = total % 60;`
+3. `printf("%d min %d sec\n", minutes, seconds);`
+=== starter
+#include <stdio.h>
+
+int main(void) {
+    int total = 100;
+
+    return 0;
+}
+=== expected
+1 min 40 sec
+=== solution
+#include <stdio.h>
+
+int main(void) {
+    int total = 100;
+    int minutes = total / 60;
+    int seconds = total % 60;
+    printf("%d min %d sec\n", minutes, seconds);
+
+    return 0;
+}
+```
+
+---
+
+## 🎯 Your turn, step 2: three numbers in one line ✍️
+
+The challenge shows **three** numbers in one sentence. Practice that first.
+
+```write
+Show the total, the minutes, and the seconds in one sentence, so the screen shows `100 seconds is 1 min 40 sec`.
+
+Use one `printf` with **three** `%d` placeholders: `printf("%d seconds is %d min %d sec\n", total, minutes, seconds);`
+=== starter
+#include <stdio.h>
+
+int main(void) {
+    int total = 100;
+    int minutes = total / 60;
+    int seconds = total % 60;
+
+    return 0;
+}
+=== expected
+100 seconds is 1 min 40 sec
+=== solution
+#include <stdio.h>
+
+int main(void) {
+    int total = 100;
+    int minutes = total / 60;
+    int seconds = total % 60;
+    printf("%d seconds is %d min %d sec\n", total, minutes, seconds);
+
+    return 0;
+}
+```
+
+The placeholders fill **in order**: the first `%d` gets `total`, the second gets `minutes`, the third gets `seconds`.
+
+---
+
 ## Shortcuts for updating a variable
 
 Changing a variable based on its own value happens so often that C has shortcuts:
@@ -173,6 +288,8 @@ A drone flight lasted 215 seconds. The starter code has a variable `total_second
 3. Display all three values in one `printf` with three `%d` placeholders.
 
 Then try a longer flight, like 1000 seconds. (Your output won't match the exercise anymore, but you'll see the math work.)
+
+Stuck? Press **💡 Hint** for the next line to type.
 
 ---
 

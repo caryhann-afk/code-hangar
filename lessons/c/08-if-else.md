@@ -1,12 +1,30 @@
 # Lesson 8: Making Decisions 🤔
 
-So far, every program ran every line, top to bottom, every single time. But real programs make choices: *if* your phone's battery is low, *then* show a warning. That's what `if` does.
+## 🎯 What you'll learn
 
-By the end of this lesson, you'll:
+By the end of this lesson, you'll write a battery check: the program reads the battery level and decides what to say. With 15% battery, it shows:
 
-- compare two values
-- run code only when something is true, using `if`
-- pick between two paths with `if` / `else`
+```text
+Low battery! Land now.
+```
+
+With 80%, the same program shows `Battery OK` instead.
+
+The plan:
+
+1. See why programs need to make choices.
+2. Meet `if` and `else`.
+3. Learn the comparison symbols, like `<` and `==`.
+4. Step through an `if`/`else` choosing a path.
+5. Write decisions yourself, then the battery check.
+
+---
+
+## The problem: every line, every time
+
+So far, every program ran every line, top to bottom, every single time. That's fine for showing a fixed message. But a drone has to behave **differently** depending on what's happening: land when the battery is low, keep flying when it isn't.
+
+A program needs a way to **choose** which lines to run.
 
 ---
 
@@ -140,6 +158,119 @@ With score = 85, what does this display?  if (score > 100) { printf("Winner\n");
 
 ---
 
+## 🎯 Goal: choose one of two messages
+
+Let's watch a decision happen. With `altitude` at 130, we want:
+
+```text
+Too high! Descend.
+Check complete
+```
+
+The plan in plain English:
+
+1. **If** the altitude is more than 121:
+    - say "Too high! Descend."
+2. **Otherwise:**
+    - say "Altitude OK"
+3. Either way, say "Check complete."
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+int altitude = 130;
+if (altitude > 121) {
+    printf("Too high! Descend.\n");
+} else {
+    printf("Altitude OK\n");
+}
+printf("Check complete\n");
+===
+1 | The drone is at 130 meters. | altitude = 130 |
+2 | The question: is 130 more than 121? **Yes**, so the answer is true. | altitude = 130 |
+3 | True, so run the first block. | altitude = 130 | Too high! Descend.
+4 | The `else` block is **skipped**. Only one of the two ever runs. | altitude = 130 | Too high! Descend.
+7 | This line is outside both blocks, so it always runs. | altitude = 130 | Too high! Descend.\nCheck complete
+```
+
+If `altitude` had been 50, line 2's answer would be false: line 3 would be skipped and line 5 would run instead.
+
+---
+
+## 🎯 Your turn, step 1: just an `if` ✍️
+
+```write
+The starter has `satellites` set to 0. Add an `if` that shows `No GPS lock` when `satellites` equals 0.
+
+1. `if (satellites == 0) {` (two equals signs!)
+2. `printf("No GPS lock\n");`
+3. `}`
+=== starter
+#include <stdio.h>
+
+int main(void) {
+    int satellites = 0;
+
+    return 0;
+}
+=== expected
+No GPS lock
+=== solution
+#include <stdio.h>
+
+int main(void) {
+    int satellites = 0;
+    if (satellites == 0) {
+        printf("No GPS lock\n");
+    }
+
+    return 0;
+}
+```
+
+---
+
+## 🎯 Your turn, step 2: add an `else` ✍️
+
+```write
+The starter has `speed` set to 30. Show `Too fast` if `speed` is more than 25, or `Speed OK` otherwise. With 30, it should show `Too fast`.
+
+1. `if (speed > 25) {`
+2. `printf("Too fast\n");`
+3. `} else {`
+4. `printf("Speed OK\n");`
+5. `}`
+=== starter
+#include <stdio.h>
+
+int main(void) {
+    int speed = 30;
+
+    return 0;
+}
+=== expected
+Too fast
+=== solution
+#include <stdio.h>
+
+int main(void) {
+    int speed = 30;
+    if (speed > 25) {
+        printf("Too fast\n");
+    } else {
+        printf("Speed OK\n");
+    }
+
+    return 0;
+}
+```
+
+The challenge is this, with `battery`, `< 20`, and the battery read from the input.
+
+---
+
 ## Try it: change the condition ▶
 
 Change `altitude` to different numbers, or change `>` to `>=`, and see which message shows up.
@@ -232,6 +363,8 @@ Low battery! Land now.
 3. Put the matching `printf` in each block.
 
 Then change the input to `80` and run it again. You should see `Battery OK`.
+
+Stuck? Press **💡 Hint** for the next line to type.
 
 ---
 

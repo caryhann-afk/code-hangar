@@ -1,12 +1,23 @@
 # Lesson 2: Reading Your First Program 🔍
 
-In Lesson 1 you ran a program and changed what it said. Now let's crack it open and see what every line does.
+## 🎯 What you'll learn
 
-By the end of this lesson, you'll:
+In Lesson 1 you ran a program and changed what it said. By the end of this lesson, you'll make it show **two** lines:
 
-- know what each of the six lines does
-- know why `\n` matters
-- make a program display two lines
+```text
+Hello, World!
+I am learning C.
+```
+
+To do that, you need to know what every line of the program does, so you know which line to copy and where to put it.
+
+The plan:
+
+1. Learn where the words in code come from.
+2. Read the program one line at a time.
+3. Learn why `\n` matters.
+4. Step through the program as it runs.
+5. Add a line yourself, then do the challenge.
 
 ---
 
@@ -204,6 +215,80 @@ What would this display?  printf("Ready\n"); printf("Set\n");
 
 ---
 
+## Step through it 👣
+
+Here's how the computer runs a program with two `printf` lines. Tap **Next**.
+
+```walk
+#include <stdio.h>
+
+int main(void) {
+    printf("Hello, World!\n");
+    printf("Bye!\n");
+    return 0;
+}
+===
+1 | Before running, the compiler grabs the `stdio.h` toolbox, so it knows what `printf` means. | |
+3 | The program starts at `main`. Its instructions are between `{` and `}`. | |
+4 | Show Hello, World! Then `\n` moves to a new line. | | Hello, World!
+5 | Instructions run **in order**, top to bottom, so this one comes next. Show Bye! on the new line. | | Hello, World!\nBye!
+6 | `return 0;` ends `main` and reports "everything went fine." | | Hello, World!\nBye!
+```
+
+Each `printf` is one instruction, and they run in the order they're written. To show another line, add another `printf`.
+
+---
+
+## 🎯 Your turn: add a line ✍️
+
+```write
+The program shows `Battery OK`. Add a second `printf` right under the first one, so it also shows `GPS OK` on the next line.
+
+Copy the pattern of the first line exactly: `printf("GPS OK\n");`
+=== starter
+#include <stdio.h>
+
+int main(void) {
+    printf("Battery OK\n");
+    return 0;
+}
+=== expected
+Battery OK
+GPS OK
+=== solution
+#include <stdio.h>
+
+int main(void) {
+    printf("Battery OK\n");
+    printf("GPS OK\n");
+    return 0;
+}
+```
+
+---
+
+## Try breaking it 💥
+
+The fastest way to stop being scared of errors is to cause some on purpose. In the box below, try each one, press **Run**, read the message, then put it back:
+
+1. **Delete a semicolon.** The compiler says something like *expected ';' before 'return'*.
+2. **Change `printf` to `print`.** The compiler says it has no idea what `print` is.
+3. **Delete the `\n`** from the first line. No error this time, but the two lines get smooshed together.
+
+Notice the error messages include a **line number**. That's the compiler pointing at where it got confused.
+
+```try
+#include <stdio.h>
+
+int main(void) {
+    printf("Battery OK\n");
+    printf("GPS OK\n");
+    return 0;
+}
+```
+
+---
+
 ## Predict it 🔮
 
 Watch where the `\n`s are... and where they aren't.
@@ -239,7 +324,7 @@ int [[main]](void) {
 
 ---
 
-## Exercise
+## Exercise: two lines ✌️
 
 Make the program display **exactly** these two lines:
 
@@ -256,17 +341,7 @@ I am learning C.
 
 **Hint:** your new line should look almost identical to the one above it, just with different words in the quotes.
 
----
-
-## Try breaking it 💥
-
-The fastest way to stop being scared of errors is to cause some on purpose. Try each one, press **Run**, read the red message, then undo it:
-
-1. **Delete a semicolon.** The compiler says something like *expected ';' before 'return'*.
-2. **Change `printf` to `print`.** The compiler says it has no idea what `print` is.
-3. **Delete the `\n`** from the first line. No error this time, but the two lines get smooshed together.
-
-Notice the error messages include a **line number**. That's the compiler pointing at where it got confused.
+Stuck? Press **💡 Hint** for the next line to type.
 
 ---
 

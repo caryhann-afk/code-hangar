@@ -1,12 +1,32 @@
 # Lesson 4: Variables 📦
 
-So far your programs have only shown fixed text. But real programs need to **remember** stuff: a drone's altitude, its battery level, how many GPS satellites it can see. That's what variables are for.
+## 🎯 What you'll learn
 
-By the end of this lesson, you'll:
+So far your programs have only shown fixed text. By the end of this lesson, you'll write a program that **remembers** a drone's altitude, shows it, changes it, and shows it again:
 
-- create a variable and put a number in it
-- display a variable with `printf`
-- change a variable's value
+```text
+Altitude: 100
+Climbing!
+Altitude: 250
+```
+
+To do it, you'll learn **variables**: named boxes that hold a value.
+
+The plan:
+
+1. Meet `int` and make your first variable.
+2. Show a variable with `printf`.
+3. Change what's in it.
+4. Step through a variable changing.
+5. Practice, then the challenge.
+
+---
+
+## The problem: programs that forget
+
+Every program so far showed text that you typed right into the `printf`. But real programs need to **remember** things that change: a drone's altitude, its battery level, how many GPS satellites it can see.
+
+You need a place to keep a number, look at it later, and swap it for a new one.
 
 ---
 
@@ -186,6 +206,107 @@ What's in count after this?  int count = 10;  count = count + 5;
 
 ---
 
+## 🎯 Goal: show, change, show again
+
+The challenge in a smaller version. We want:
+
+```text
+Battery: 90
+Battery: 75
+```
+
+The plan in plain English:
+
+1. Make a box called `battery` holding 90.
+2. Show it.
+3. Put 75 in the box (no `int` this time; the box already exists).
+4. Show it again, with the **exact same** `printf`.
+
+## Step through it 👣
+
+Watch the box. Tap **Next**.
+
+```walk
+int battery = 90;
+printf("Battery: %d\n", battery);
+battery = 75;
+printf("Battery: %d\n", battery);
+===
+1 | Make a box named `battery` and put 90 in it. | battery = 90 |
+2 | `%d` is swapped for what's in the box right now: 90. | battery = 90 | Battery: 90
+3 | Put 75 in the box. The 90 is gone, replaced. | battery = 75 | Battery: 90
+4 | The same `printf` again, but the box now holds 75, so it shows 75. | battery = 75 | Battery: 90\nBattery: 75
+```
+
+The two `printf` lines are identical, but they show different numbers, because the box changed in between.
+
+---
+
+## 🎯 Your turn, step 1: show a variable ✍️
+
+```write
+The starter makes a box `motors` holding 4. Show it, so the screen shows `Motors: 4`.
+
+Use `printf("Motors: %d\n", motors);`
+=== starter
+#include <stdio.h>
+
+int main(void) {
+    int motors = 4;
+
+    return 0;
+}
+=== expected
+Motors: 4
+=== solution
+#include <stdio.h>
+
+int main(void) {
+    int motors = 4;
+    printf("Motors: %d\n", motors);
+
+    return 0;
+}
+```
+
+---
+
+## 🎯 Your turn, step 2: change it ✍️
+
+```write
+The program shows `Speed: 10`. Underneath, change `speed` to 15, then show it again with the same `printf`. The screen should show `Speed: 10`, then `Speed: 15`.
+
+1. `speed = 15;` (no `int`!)
+2. `printf("Speed: %d\n", speed);`
+=== starter
+#include <stdio.h>
+
+int main(void) {
+    int speed = 10;
+    printf("Speed: %d\n", speed);
+
+    return 0;
+}
+=== expected
+Speed: 10
+Speed: 15
+=== solution
+#include <stdio.h>
+
+int main(void) {
+    int speed = 10;
+    printf("Speed: %d\n", speed);
+    speed = 15;
+    printf("Speed: %d\n", speed);
+
+    return 0;
+}
+```
+
+The challenge is this with one more line (`Climbing!`) in the middle.
+
+---
+
 ## Predict it 🔮
 
 Follow the box as its value changes.
@@ -231,9 +352,9 @@ int satellites_left = 12;
 
 ---
 
-## Exercise
+## Exercise: climbing 📈
 
-The starter code creates a `altitude` variable. Finish the program so it displays exactly:
+The starter code creates an `altitude` variable. Finish the program so it displays exactly:
 
 ```expected
 Altitude: 100
@@ -247,6 +368,8 @@ Altitude: 250
 2. Display `Climbing!`.
 3. Change `altitude` to 250. (No `int` this time!)
 4. Display the altitude again with the same `printf` as step 1.
+
+Stuck? Press **💡 Hint** for the next line to type.
 
 ---
 

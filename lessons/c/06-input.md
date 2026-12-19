@@ -4,11 +4,23 @@ So far your programs only talk. They print things, but they never listen. This l
 
 That's what turns a program into an app. A game asking your name, a calculator taking your numbers, a quiz checking your answer: they all read input.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- know what `scanf` does, piece by piece
-- know why it needs that weird `&`
-- build a flight time calculator ⏱️
+By the end of this lesson, you'll write a flight time calculator. It reads how many batteries you packed and how many minutes each one lasts, and works out the total:
+
+```text
+Total flight time: 32 minutes
+```
+
+The numbers aren't written in the code. They're **typed in**, so the same program works for any numbers.
+
+The plan:
+
+1. Meet `scanf`, the command that listens.
+2. Take it apart, piece by piece, including that weird `&`.
+3. Learn where the typed numbers come from in Code Hangar.
+4. Step through a program reading two numbers.
+5. Read one number, then two, then do the challenge.
 
 Take this one slowly. It's a big idea.
 
@@ -248,6 +260,110 @@ int main(void) {
 
 ---
 
+## 🎯 Goal: read two numbers and add them
+
+Here's the challenge's pattern, with adding instead of multiplying. The input box has `4 8`, and we want:
+
+```text
+4 + 8 = 12
+```
+
+The plan in plain English:
+
+1. Make two empty boxes, `a` and `b`.
+2. Read two whole numbers from the input, the first into `a` and the second into `b`.
+3. Show them, and their sum.
+
+## Step through it 👣
+
+The input is `4 8`. Tap **Next**.
+
+```walk
+int a;
+int b;
+scanf("%d %d", &a, &b);
+printf("%d + %d = %d\n", a, b, a + b);
+===
+1 | Make an empty box `a`. Nothing in it yet. | a = ? |
+2 | Make an empty box `b`. | a = ?, b = ? |
+3 | `scanf` listens for two whole numbers (`%d %d`). It takes the first value waiting in the input, **4**, and delivers it to the address of `a`. | a = 4, b = ? |
+3 | Then it takes the next value, **8**, and delivers it to the address of `b`. | a = 4, b = 8 |
+4 | Fill the three placeholders in order: `a`, `b`, and `a + b` (12). | a = 4, b = 8 | 4 + 8 = 12
+```
+
+Notice the input numbers **don't** show up on screen by themselves. Only `printf` puts things on the screen.
+
+---
+
+## 🎯 Your turn, step 1: read one number ✍️
+
+The input for this one is `25`.
+
+```write input=25
+Read one number into `speed`, then show it, so the screen shows `Speed: 25`.
+
+1. `int speed;`
+2. `scanf("%d", &speed);` (don't forget the `&`)
+3. `printf("Speed: %d\n", speed);`
+=== starter
+#include <stdio.h>
+
+int main(void) {
+
+    return 0;
+}
+=== expected
+Speed: 25
+=== solution
+#include <stdio.h>
+
+int main(void) {
+    int speed;
+    scanf("%d", &speed);
+    printf("Speed: %d\n", speed);
+
+    return 0;
+}
+```
+
+---
+
+## 🎯 Your turn, step 2: read two numbers ✍️
+
+The input for this one is `3 5`.
+
+```write input=3 5
+Read two numbers and show their sum, so the screen shows `Total: 8`.
+
+1. `int a;` and `int b;`
+2. `scanf("%d %d", &a, &b);`
+3. `printf("Total: %d\n", a + b);`
+=== starter
+#include <stdio.h>
+
+int main(void) {
+
+    return 0;
+}
+=== expected
+Total: 8
+=== solution
+#include <stdio.h>
+
+int main(void) {
+    int a;
+    int b;
+    scanf("%d %d", &a, &b);
+    printf("Total: %d\n", a + b);
+
+    return 0;
+}
+```
+
+The challenge is this with different names and `*` (multiply) instead of `+`.
+
+---
+
 ## Predict it 🔮
 
 Here's the input, and here's the program. Which number goes where?
@@ -374,6 +490,8 @@ Total flight time: 32 minutes
 **Don't print a question first.** The answers are already in the input box.
 
 When it passes, change the input to `3 10` and run it again. You should get 30.
+
+Stuck? Press **💡 Hint** for the next line to type.
 
 ---
 

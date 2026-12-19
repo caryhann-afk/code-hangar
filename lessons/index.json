@@ -17,17 +17,17 @@
       },
       {
         "s": 3,
-        "e": 6,
+        "e": 7,
         "title": "Which languages do which job?"
       },
       {
-        "s": 7,
-        "e": 9,
+        "s": 8,
+        "e": 10,
         "title": "The plan for this course"
       },
       {
-        "s": 10,
-        "e": 11,
+        "s": 11,
+        "e": 12,
         "title": "Wake up the drone",
         "challenge": true
       }
@@ -56,16 +56,16 @@
       },
       {
         "s": 6,
-        "e": 7,
+        "e": 9,
         "title": "What happens when you press Run"
       },
       {
-        "s": 8,
-        "e": 10,
-        "title": "Meet your first program"
+        "s": 10,
+        "e": 12,
+        "title": "Spot the mistake"
       },
       {
-        "s": 11,
+        "s": 13,
         "e": 14,
         "title": "Make it yours",
         "challenge": true
@@ -140,12 +140,17 @@
       {
         "s": 12,
         "e": 13,
-        "title": "Practice: Line 5: reporting back"
+        "title": "Add a line"
       },
       {
         "s": 14,
         "e": 16,
-        "title": "Challenge",
+        "title": "Try breaking it"
+      },
+      {
+        "s": 17,
+        "e": 18,
+        "title": "Two lines",
         "challenge": true
       }
     ]
@@ -165,22 +170,27 @@
     "levels": [
       {
         "s": 0,
-        "e": 4,
+        "e": 3,
         "title": "Notes and Errors"
       },
       {
-        "s": 5,
-        "e": 7,
-        "title": "Reading an error message"
+        "s": 4,
+        "e": 5,
+        "title": "Practice: Comments"
       },
       {
-        "s": 8,
-        "e": 10,
+        "s": 6,
+        "e": 9,
+        "title": "Comment it out"
+      },
+      {
+        "s": 10,
+        "e": 12,
         "title": "Errors vs warnings"
       },
       {
-        "s": 11,
-        "e": 12,
+        "s": 13,
+        "e": 14,
         "title": "Squash the bugs",
         "challenge": true
       }
@@ -205,23 +215,33 @@
       },
       {
         "s": 3,
-        "e": 7,
-        "title": "Breaking down that line"
+        "e": 5,
+        "title": "A variable is a labeled box"
       },
       {
-        "s": 8,
-        "e": 11,
+        "s": 6,
+        "e": 9,
+        "title": "Displaying a variable"
+      },
+      {
+        "s": 10,
+        "e": 12,
         "title": "Changing a value"
       },
       {
-        "s": 12,
-        "e": 14,
-        "title": "Practice: Math with variables"
+        "s": 13,
+        "e": 15,
+        "title": "Show, change, show again"
       },
       {
-        "s": 15,
-        "e": 16,
-        "title": "Challenge",
+        "s": 16,
+        "e": 18,
+        "title": "Practice: Change it"
+      },
+      {
+        "s": 19,
+        "e": 20,
+        "title": "Climbing",
         "challenge": true
       }
     ]
@@ -245,23 +265,28 @@
       },
       {
         "s": 3,
-        "e": 6,
-        "title": "Double: decimal numbers"
+        "e": 7,
+        "title": "Meet the words: `double` and `char`"
       },
       {
-        "s": 7,
+        "s": 8,
         "e": 10,
-        "title": "A sneaky trap: dividing whole numbers"
+        "title": "One of each"
       },
       {
         "s": 11,
-        "e": 12,
+        "e": 14,
+        "title": "A decimal"
+      },
+      {
+        "s": 15,
+        "e": 16,
         "title": "Practice: A sneaky trap: dividing whole numbers"
       },
       {
-        "s": 13,
-        "e": 14,
-        "title": "Challenge",
+        "s": 17,
+        "e": 18,
+        "title": "Drone facts",
         "challenge": true
       }
     ]
@@ -306,16 +331,21 @@
       {
         "s": 16,
         "e": 18,
-        "title": "Asking a question first"
+        "title": "Read one number"
       },
       {
         "s": 19,
         "e": 21,
-        "title": "Practice: Asking a question first"
+        "title": "Asking a question first"
       },
       {
         "s": 22,
-        "e": 23,
+        "e": 24,
+        "title": "Practice: Asking a question first"
+      },
+      {
+        "s": 25,
+        "e": 26,
         "title": "Flight time calculator",
         "challenge": true
       }
@@ -345,17 +375,22 @@
       },
       {
         "s": 6,
-        "e": 8,
-        "title": "Shortcuts for updating a variable"
+        "e": 7,
+        "title": "Split seconds into minutes and seconds"
       },
       {
-        "s": 9,
-        "e": 10,
+        "s": 8,
+        "e": 11,
+        "title": "Divide and remainder"
+      },
+      {
+        "s": 12,
+        "e": 13,
         "title": "Practice: Even or odd?"
       },
       {
-        "s": 11,
-        "e": 12,
+        "s": 14,
+        "e": 15,
         "title": "Flight timer",
         "challenge": true
       }
@@ -380,22 +415,27 @@
       },
       {
         "s": 3,
-        "e": 5,
-        "title": "Comparisons"
+        "e": 6,
+        "title": "Meet the words: `if` and `else`"
       },
       {
-        "s": 6,
-        "e": 9,
+        "s": 7,
+        "e": 10,
         "title": "If on its own"
       },
       {
-        "s": 10,
-        "e": 12,
+        "s": 11,
+        "e": 13,
+        "title": "Just an `if`"
+      },
+      {
+        "s": 14,
+        "e": 16,
         "title": "Practice: Change the condition"
       },
       {
-        "s": 13,
-        "e": 14,
+        "s": 17,
+        "e": 18,
         "title": "Battery check",
         "challenge": true
       }
@@ -415,22 +455,32 @@
     "levels": [
       {
         "s": 0,
-        "e": 4,
+        "e": 2,
         "title": "More Choices"
       },
       {
-        "s": 5,
-        "e": 9,
+        "s": 3,
+        "e": 5,
+        "title": "Else if: more than two paths"
+      },
+      {
+        "s": 6,
+        "e": 8,
+        "title": "A chain of choices"
+      },
+      {
+        "s": 9,
+        "e": 12,
         "title": "Combining conditions: and, or, not"
       },
       {
-        "s": 10,
-        "e": 12,
+        "s": 13,
+        "e": 15,
         "title": "Practice: And & or"
       },
       {
-        "s": 13,
-        "e": 14,
+        "s": 16,
+        "e": 17,
         "title": "Signal checker",
         "challenge": true
       }

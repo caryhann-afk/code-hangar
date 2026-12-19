@@ -52,6 +52,16 @@ What does the compiler do?
 - Each activity done right earns a star, saved as `ch-star-<lesson>-<hash>` and counted on Home. The checker runs every `try`, `predict`, and complete `blanks`/`order` program through the Worker.
 - Bump a lesson's `v` in `lessons/index.json` when you rewrite its starter code, so devices load the new starter instead of old saved code.
 - Lesson ids in `lessons/index.json` are permanent. Progress and saved code are stored under them, so changing an id resets that lesson.
+
+### Lesson template (every C lesson follows it)
+
+1. `## 🎯 What you'll learn`: show the challenge's exact output first, say in one line what new idea makes it possible, then a numbered plan.
+2. **The problem**: what goes wrong without the new idea, before the idea appears.
+3. `## 🆕 Meet the word` card for each new keyword or symbol, then a quiz. Show code inside quizzes with `> ` lines.
+4. `## 🎯 Goal: …`: a smaller version of the challenge, its plan in plain English (and a Plan → Code table when it helps), then `## Step through it 👣` with a `walk` block.
+5. `## 🎯 Your turn, step N: …` with `write` blocks, each practicing one piece of the challenge, ending with a line that says how the challenge differs.
+6. Predict / bug / blanks / order for review, then `## Exercise: <name> <emoji>` (unchanged `expected`), ending "Stuck? Press **💡 Hint**". Nothing but the complete screen comes after the exercise.
+7. Use only ideas taught in earlier lessons. A `write` starter must build (no deliberate errors).
 | `worker/worker.js` | Copy of the `code-hangar-run` Cloudflare Worker. It compiles and runs code through the free Compiler Explorer (godbolt.org) API, and stores synced progress (`/sync`). |
 
 ## How running code works

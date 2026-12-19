@@ -1,12 +1,26 @@
 # Lesson 3: Notes and Errors 🐛
 
-Here's a secret: programmers spend a LOT of time reading error messages. It's part of the job, not a sign you're bad at it. This lesson shows you how to read them without panicking, and how to leave notes in your code.
+Here's a secret: programmers spend a LOT of time reading error messages. It's part of the job, not a sign you're bad at it.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- write **comments**, notes the compiler ignores
-- read an error message and find the line it's talking about
-- fix a program with two bugs in it
+This lesson's challenge hands you a program with **two bugs** in it. When you press Run, you'll get a red error instead of output. By the end, you'll be able to read those errors, find the broken lines, and fix them so it shows:
+
+```text
+Ready
+Set
+Go!
+```
+
+You'll also learn to leave **comments**: notes in your code that the computer skips.
+
+The plan:
+
+1. Write comments, and see that the computer skips them.
+2. Learn to read an error message: what it says and which line it means.
+3. Learn the "one line late" trick.
+4. Practice finding bugs.
+5. Squash both bugs in the challenge.
 
 ---
 
@@ -70,6 +84,62 @@ int main(void) {
     printf("You can see me\n");
     // printf("I'm hiding in a comment\n");
     printf("Me too\n");
+    return 0;
+}
+```
+
+---
+
+## Step through it 👣
+
+Watch the computer run a program with comments in it. Tap **Next**.
+
+```walk
+#include <stdio.h>
+
+int main(void) {
+    // Say hi first
+    printf("Hi\n");
+    // printf("Hidden\n");
+    printf("Bye\n");
+    return 0;
+}
+===
+3 | The program starts at `main`. | |
+4 | This line starts with `//`, so it's a comment. The computer **skips** it. | |
+5 | Show Hi. | | Hi
+6 | Another comment. Even though it looks like a `printf`, the `//` in front means it's skipped. | | Hi
+7 | Show Bye. | | Hi\nBye
+8 | Done. | | Hi\nBye
+```
+
+Putting `//` in front of a line to switch it off is called **commenting it out**. Programmers do it all the time to test things.
+
+---
+
+## 🎯 Your turn: comment it out ✍️
+
+```write
+This program shows three lines, but the middle one shouldn't be there. **Don't delete it.** Instead, put `//` at the start of the `printf("Motors off\n");` line, so the screen shows only `Takeoff` and `Landing`.
+=== starter
+#include <stdio.h>
+
+int main(void) {
+    printf("Takeoff\n");
+    printf("Motors off\n");
+    printf("Landing\n");
+    return 0;
+}
+=== expected
+Takeoff
+Landing
+=== solution
+#include <stdio.h>
+
+int main(void) {
+    printf("Takeoff\n");
+    // printf("Motors off\n");
+    printf("Landing\n");
     return 0;
 }
 ```
@@ -169,7 +239,7 @@ int main(void) {
 
 ---
 
-## Exercise: squash the bugs
+## Exercise: squash the bugs 🐛
 
 The program in the editor has **two bugs**. Press **Run** and read the error.
 
@@ -188,6 +258,8 @@ Go!
 3. A new error might pop up for the second bug. Same thing again.
 
 **Hints:** one line is missing its semicolon. One word is misspelled. Compare each `printf` line with the others.
+
+Still stuck? **💡 Hint** points at the line to change.
 
 ---
 

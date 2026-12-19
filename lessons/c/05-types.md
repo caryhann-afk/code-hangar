@@ -1,12 +1,32 @@
 # Lesson 5: Decimals and Letters 🔢
 
-`int` only holds whole numbers. But a drone might hover at 5.9 meters, and its compass heading might be the letter N. C has other types for those.
+## 🎯 What you'll learn
 
-By the end of this lesson, you'll:
+By the end of this lesson, you'll show three facts about a drone, each a different kind of value:
 
-- store numbers with a decimal point using `double`
-- store a single letter using `char`
-- know which `printf` placeholder goes with which type
+```text
+Motors: 4
+Height: 5.9 meters
+Heading: N
+```
+
+4 is a whole number, which `int` handles. But 5.9 has a decimal point, and N is a letter. `int` can't hold either. C has other types for those.
+
+The plan:
+
+1. Meet `double` (decimals) and `char` (one letter).
+2. Learn which `printf` placeholder goes with which type.
+3. Step through a program that uses all three.
+4. Practice each one.
+5. Do the challenge.
+
+---
+
+## The problem: not everything is a whole number
+
+Try `int height = 5.9;` and C quietly **chops** it to 5. The .9 is just gone. And a compass heading like N isn't a number at all.
+
+You need differently shaped boxes for different kinds of values.
 
 ---
 
@@ -143,6 +163,103 @@ Mix them up and you'll get garbage output, plus a compiler **warning** saying th
 
 ---
 
+## 🎯 Goal: one of each
+
+Here's a small program with all three types. We want:
+
+```text
+Motors: 4
+Speed: 4.99
+Heading: E
+```
+
+The plan in plain English:
+
+1. Make an `int` box for the motors, a `double` box for the speed, and a `char` box for the heading.
+2. Show each one, using the placeholder that **matches** its type.
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+int motors = 4;
+double speed = 4.99;
+char heading = 'E';
+printf("Motors: %d\n", motors);
+printf("Speed: %.2f\n", speed);
+printf("Heading: %c\n", heading);
+===
+1 | An `int` box: whole number 4. | motors = 4 |
+2 | A `double` box: decimal number 4.99. | motors = 4, speed = 4.99 |
+3 | A `char` box: the single letter E, in **single** quotes. | motors = 4, speed = 4.99, heading = 'E' |
+4 | `%d` is for an `int`. | motors = 4, speed = 4.99, heading = 'E' | Motors: 4
+5 | `%.2f` is for a `double`, with 2 decimal places. | motors = 4, speed = 4.99, heading = 'E' | Motors: 4\nSpeed: 4.99
+6 | `%c` is for a `char`. | motors = 4, speed = 4.99, heading = 'E' | Motors: 4\nSpeed: 4.99\nHeading: E
+```
+
+---
+
+## 🎯 Your turn, step 1: a decimal ✍️
+
+```write
+Make a `double` called `voltage` holding `16.8`, and show it with one decimal place, so the screen shows `Voltage: 16.8`.
+
+1. `double voltage = 16.8;`
+2. `printf("Voltage: %.1f\n", voltage);`
+=== starter
+#include <stdio.h>
+
+int main(void) {
+
+    return 0;
+}
+=== expected
+Voltage: 16.8
+=== solution
+#include <stdio.h>
+
+int main(void) {
+    double voltage = 16.8;
+    printf("Voltage: %.1f\n", voltage);
+
+    return 0;
+}
+```
+
+---
+
+## 🎯 Your turn, step 2: a letter ✍️
+
+```write
+Make a `char` called `mode` holding the letter `'H'` (for Hover), and show it, so the screen shows `Mode: H`.
+
+1. `char mode = 'H';` (single quotes!)
+2. `printf("Mode: %c\n", mode);`
+=== starter
+#include <stdio.h>
+
+int main(void) {
+
+    return 0;
+}
+=== expected
+Mode: H
+=== solution
+#include <stdio.h>
+
+int main(void) {
+    char mode = 'H';
+    printf("Mode: %c\n", mode);
+
+    return 0;
+}
+```
+
+The challenge uses all three types, like the step-through.
+
+---
+
 ## A sneaky trap: dividing whole numbers
 
 When you divide two `int`s, C throws away the remainder:
@@ -213,7 +330,7 @@ printf("Heading: %c\n", heading);
 
 ---
 
-## Exercise
+## Exercise: drone facts 🧾
 
 Create three variables and display them so the output is exactly:
 
@@ -229,6 +346,8 @@ Heading: N
 2. Make a `double` called `height` holding 5.9.
 3. Make a `char` called `heading` holding `'N'`.
 4. Display each one with the matching placeholder: `%d`, `%.1f`, and `%c`.
+
+Stuck? Press **💡 Hint** for the next line to type.
 
 ---
 

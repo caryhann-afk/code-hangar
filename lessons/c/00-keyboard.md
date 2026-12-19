@@ -2,11 +2,20 @@
 
 Code uses a lot of symbols you rarely type in a text message: `{ } ; & % < > | #`. This guide shows exactly where to find every one, on a computer and on an iPhone.
 
-By the end, you'll:
+## 🎯 What you'll learn
 
-- know where every coding symbol lives on your keyboard
-- know the big secret: **"special" symbols like ≤ are typed with two normal keys**
-- be able to type any line of code without hunting
+By the end of this guide, you'll type this line of code yourself, finding every symbol on your own keyboard:
+
+```c
+if (5 >= 3 && 2 != 4) { printf("Symbols mastered!\n"); }
+```
+
+The plan:
+
+1. Learn the big secret: **"special" symbols like ≤ are typed with two normal keys**.
+2. See where every coding symbol lives, on a computer and on an iPhone.
+3. Practice spotting and typing symbols.
+4. Type the line above.
 
 Come back to this guide anytime. It's on the Home screen under **⌨ Keyboard guide**.
 
