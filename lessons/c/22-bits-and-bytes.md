@@ -40,6 +40,14 @@ What's the biggest number one byte can hold?
 
 ---
 
+## 🆕 Meet the word: `uint8_t`
+
+- **What it means:** **u**nsigned (no negative numbers) **int**eger, **8** bits, **_t** for "type." In short: a whole number from 0 to 255 that takes exactly one byte.
+- **Kind of word:** a type name from the library toolbox `stdint.h`, so you borrow it with `#include <stdint.h>`.
+- **Why it exists:** a plain `int` can be different sizes on different chips. Flight code talks to hardware that sends exactly one byte at a time, so it needs a type that's exactly one byte everywhere.
+
+---
+
 ## A type that's exactly one byte
 
 An `int` is usually 4 bytes. When flight code means "exactly one byte," it uses **`uint8_t`** from `<stdint.h>`:

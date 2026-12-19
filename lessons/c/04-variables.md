@@ -10,6 +10,17 @@ By the end of this lesson, you'll:
 
 ---
 
+## 🆕 Meet the word: `int`
+
+- **What it means:** short for **integer**, the math word for a whole number (no decimal point): 0, 7, 120, -3.
+- **Kind of word:** a C keyword. It's built in; you don't make it or `#include` it.
+- **Why it exists:** C wants to know what kind of thing goes in each box before it makes the box, so it can save the right amount of memory. `int` says "this box holds a whole number."
+- **Read it out loud:** `int altitude = 100;` → "Make a box for a whole number, call it altitude, and put 100 in it."
+
+You've actually seen `int` already, in `int main(void)`. There it means "main hands back a whole number when it finishes" (that's the `return 0`).
+
+---
+
 ## A variable is a labeled box
 
 Picture a box with a label on it. You can put something in it, check what's inside, or swap it for something new.

@@ -27,6 +27,31 @@ We'll go top to bottom, one piece per screen.
 
 ---
 
+## Where do the words in code come from? 🗂️
+
+Before we read the program line by line: you might wonder where words like `printf` or `return` come from, and how you'd ever know to type them. Every word in code is one of three kinds:
+
+| Kind | What it is | Examples |
+| --- | --- | --- |
+| **Keyword** | A word built into C itself. C already knows what it means. There are only about 40 of them. | `int`, `return`, `if`, `while`, `for` |
+| **Library tool** | A ready-made tool someone else wrote. You borrow it with `#include`. | `printf`, `scanf` |
+| **Your own names** | Names you make up for your own things. | `battery`, `altitude` |
+
+So you never have to invent `while` or `printf`. They're C's vocabulary, the same way "if" and "while" are English words you didn't invent. You learn them a few at a time, like new words in any language.
+
+Every time a lesson brings in a new word, you'll get a **🆕 Meet the word** card that says what it means in plain English, why it exists, and how to read it out loud.
+
+Tip: the code editor colors keywords differently from your own names, so you can spot them.
+
+```match
+int = A keyword built into C
+printf = A tool borrowed from a library
+battery = A name you made up
+#include = Borrows a library's tools
+```
+
+---
+
 ## Line 1: grabbing a toolbox 🧰
 
 ```c

@@ -9,6 +9,22 @@ By the end of this lesson, you'll:
 
 ---
 
+## 🆕 Meet the words: `else if`, `&&`, `||`
+
+- **`else if`** means "otherwise, if…". It's just `else` and `if` from Lesson 8 used together, so you can check a second question when the first one is no.
+- **`&&`** means **and**: both questions must be yes.
+- **`||`** means **or**: at least one must be yes.
+
+These come straight from English decisions you already make:
+
+- "**If** the signal is excellent, fly far. **Otherwise, if** it's good, stay closer." → `if` … `else if`
+- "Take off only if the battery is charged **and** GPS is locked." → `&&`
+- "Stay grounded if it's windy **or** raining." → `||`
+
+The symbols look strange because C was invented in the 1970s, when keyboards and computers were tiny and short symbols saved space.
+
+---
+
 ## else if: more than two paths
 
 ```c

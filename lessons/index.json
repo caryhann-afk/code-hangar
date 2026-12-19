@@ -124,22 +124,27 @@
       },
       {
         "s": 3,
-        "e": 5,
-        "title": "Line 3: where the program starts"
+        "e": 6,
+        "title": "Line 1: grabbing a toolbox"
       },
       {
-        "s": 6,
-        "e": 10,
+        "s": 7,
+        "e": 9,
         "title": "Line 4: displaying text"
       },
       {
-        "s": 11,
-        "e": 12,
+        "s": 10,
+        "e": 11,
+        "title": "Line 5: reporting back"
+      },
+      {
+        "s": 12,
+        "e": 13,
         "title": "Practice: Line 5: reporting back"
       },
       {
-        "s": 13,
-        "e": 15,
+        "s": 14,
+        "e": 16,
         "title": "Challenge",
         "challenge": true
       }
@@ -201,21 +206,21 @@
       {
         "s": 3,
         "e": 7,
-        "title": "Naming rules"
+        "title": "Breaking down that line"
       },
       {
         "s": 8,
-        "e": 10,
+        "e": 11,
         "title": "Changing a value"
       },
       {
-        "s": 11,
-        "e": 13,
+        "s": 12,
+        "e": 14,
         "title": "Practice: Math with variables"
       },
       {
-        "s": 14,
-        "e": 15,
+        "s": 15,
+        "e": 16,
         "title": "Challenge",
         "challenge": true
       }
@@ -240,22 +245,22 @@
       },
       {
         "s": 3,
-        "e": 5,
-        "title": "Displaying a double"
+        "e": 6,
+        "title": "Double: decimal numbers"
       },
       {
-        "s": 6,
-        "e": 9,
+        "s": 7,
+        "e": 10,
         "title": "A sneaky trap: dividing whole numbers"
       },
       {
-        "s": 10,
-        "e": 11,
+        "s": 11,
+        "e": 12,
         "title": "Practice: A sneaky trap: dividing whole numbers"
       },
       {
-        "s": 12,
-        "e": 13,
+        "s": 13,
+        "e": 14,
         "title": "Challenge",
         "challenge": true
       }
@@ -281,36 +286,36 @@
       {
         "s": 3,
         "e": 5,
-        "title": "Piece 1: an empty box first"
+        "title": "The whole thing in one line"
       },
       {
         "s": 6,
-        "e": 8,
-        "title": "Why printf doesn't need the &"
+        "e": 9,
+        "title": "Piece 3: \"&age\" means WHERE to put it"
       },
       {
-        "s": 9,
-        "e": 11,
+        "s": 10,
+        "e": 12,
         "title": "Where does the typing come from?"
       },
       {
-        "s": 12,
-        "e": 14,
+        "s": 13,
+        "e": 15,
         "title": "Reading two values"
       },
       {
-        "s": 15,
-        "e": 17,
+        "s": 16,
+        "e": 18,
         "title": "Asking a question first"
       },
       {
-        "s": 18,
-        "e": 20,
+        "s": 19,
+        "e": 21,
         "title": "Practice: Asking a question first"
       },
       {
-        "s": 21,
-        "e": 22,
+        "s": 22,
+        "e": 23,
         "title": "Flight time calculator",
         "challenge": true
       }
@@ -370,22 +375,27 @@
     "levels": [
       {
         "s": 0,
-        "e": 4,
+        "e": 2,
         "title": "Making Decisions"
       },
       {
-        "s": 5,
-        "e": 8,
+        "s": 3,
+        "e": 5,
+        "title": "Comparisons"
+      },
+      {
+        "s": 6,
+        "e": 9,
         "title": "If on its own"
       },
       {
-        "s": 9,
-        "e": 11,
+        "s": 10,
+        "e": 12,
         "title": "Practice: Change the condition"
       },
       {
-        "s": 12,
-        "e": 13,
+        "s": 13,
+        "e": 14,
         "title": "Battery check",
         "challenge": true
       }
@@ -410,17 +420,17 @@
       },
       {
         "s": 5,
-        "e": 8,
+        "e": 9,
         "title": "Combining conditions: and, or, not"
       },
       {
-        "s": 9,
-        "e": 11,
+        "s": 10,
+        "e": 12,
         "title": "Practice: And & or"
       },
       {
-        "s": 12,
-        "e": 13,
+        "s": 13,
+        "e": 14,
         "title": "Signal checker",
         "challenge": true
       }
@@ -440,22 +450,27 @@
     "levels": [
       {
         "s": 0,
-        "e": 4,
+        "e": 2,
         "title": "Repeating with while"
       },
       {
-        "s": 5,
-        "e": 8,
+        "s": 3,
+        "e": 5,
+        "title": "Counting down"
+      },
+      {
+        "s": 6,
+        "e": 9,
         "title": "The loop that never ends"
       },
       {
-        "s": 9,
-        "e": 11,
+        "s": 10,
+        "e": 12,
         "title": "Practice: Counting up"
       },
       {
-        "s": 12,
-        "e": 13,
+        "s": 13,
+        "e": 14,
         "title": "Takeoff countdown",
         "challenge": true
       }
@@ -475,32 +490,32 @@
     "levels": [
       {
         "s": 0,
-        "e": 4,
+        "e": 2,
         "title": "Counting with for"
       },
       {
-        "s": 5,
-        "e": 6,
+        "s": 3,
+        "e": 5,
+        "title": "Reading a for loop"
+      },
+      {
+        "s": 6,
+        "e": 9,
         "title": "Adding things up"
       },
       {
-        "s": 7,
-        "e": 8,
-        "title": "Counting by other steps"
-      },
-      {
-        "s": 9,
-        "e": 11,
+        "s": 10,
+        "e": 12,
         "title": "Practice: Counting by other steps"
       },
       {
-        "s": 12,
-        "e": 14,
+        "s": 13,
+        "e": 15,
         "title": "Your turn, step 1: write a loop"
       },
       {
-        "s": 15,
-        "e": 16,
+        "s": 16,
+        "e": 17,
         "title": "Climb table",
         "challenge": true
       }
@@ -525,17 +540,17 @@
       },
       {
         "s": 5,
-        "e": 7,
+        "e": 8,
         "title": "Loops that run \"until\""
       },
       {
-        "s": 8,
-        "e": 10,
+        "s": 9,
+        "e": 11,
         "title": "Practice: Stop value"
       },
       {
-        "s": 11,
-        "e": 12,
+        "s": 12,
+        "e": 13,
         "title": "Total flight distance",
         "challenge": true
       }
@@ -560,22 +575,22 @@
       },
       {
         "s": 3,
-        "e": 5,
-        "title": "Calling a function"
+        "e": 6,
+        "title": "Writing a function"
       },
       {
-        "s": 6,
-        "e": 8,
+        "s": 7,
+        "e": 9,
         "title": "Why bother?"
       },
       {
-        "s": 9,
-        "e": 11,
+        "s": 10,
+        "e": 12,
         "title": "Practice: Why bother?"
       },
       {
-        "s": 12,
-        "e": 13,
+        "s": 13,
+        "e": 14,
         "title": "Preflight checklist",
         "challenge": true
       }
@@ -600,22 +615,27 @@
       },
       {
         "s": 3,
-        "e": 5,
-        "title": "Return: an answer coming back"
+        "e": 6,
+        "title": "🆕 Meet the word: `return`"
       },
       {
-        "s": 6,
-        "e": 9,
+        "s": 7,
+        "e": 8,
         "title": "Returning a double"
       },
       {
-        "s": 10,
-        "e": 12,
+        "s": 9,
+        "e": 10,
+        "title": "Variables stay inside their function"
+      },
+      {
+        "s": 11,
+        "e": 13,
         "title": "Practice: Variables stay inside their function"
       },
       {
-        "s": 13,
-        "e": 14,
+        "s": 14,
+        "e": 15,
         "title": "Meters to feet",
         "challenge": true
       }
@@ -680,22 +700,22 @@
       },
       {
         "s": 4,
-        "e": 6,
+        "e": 7,
         "title": "Reading a word with scanf"
       },
       {
-        "s": 7,
-        "e": 8,
+        "s": 8,
+        "e": 9,
         "title": "You can't use = or == on strings"
       },
       {
-        "s": 9,
-        "e": 11,
+        "s": 10,
+        "e": 12,
         "title": "Practice: You can't use = or == on strings"
       },
       {
-        "s": 12,
-        "e": 13,
+        "s": 13,
+        "e": 14,
         "title": "Name that drone",
         "challenge": true
       }
@@ -715,27 +735,32 @@
     "levels": [
       {
         "s": 0,
-        "e": 4,
+        "e": 2,
         "title": "Pointers"
       },
       {
-        "s": 5,
-        "e": 6,
+        "s": 3,
+        "e": 5,
+        "title": "& gives you the address"
+      },
+      {
+        "s": 6,
+        "e": 7,
         "title": "* follows the pointer"
       },
       {
-        "s": 7,
-        "e": 10,
+        "s": 8,
+        "e": 11,
         "title": "The * symbol has two jobs"
       },
       {
-        "s": 11,
-        "e": 12,
+        "s": 12,
+        "e": 13,
         "title": "Practice: So THAT'S why scanf needs &"
       },
       {
-        "s": 13,
-        "e": 14,
+        "s": 14,
+        "e": 15,
         "title": "Challenge",
         "challenge": true
       }
@@ -800,22 +825,22 @@
       },
       {
         "s": 3,
-        "e": 5,
-        "title": "Always check for NULL"
+        "e": 6,
+        "title": "Malloc: ask for memory"
       },
       {
-        "s": 6,
-        "e": 9,
+        "s": 7,
+        "e": 10,
         "title": "A complete example"
       },
       {
-        "s": 10,
-        "e": 11,
+        "s": 11,
+        "e": 12,
         "title": "Practice: Malloc in action"
       },
       {
-        "s": 12,
-        "e": 13,
+        "s": 13,
+        "e": 14,
         "title": "Fly it back home",
         "challenge": true
       }
@@ -835,27 +860,27 @@
     "levels": [
       {
         "s": 0,
-        "e": 3,
+        "e": 4,
         "title": "Structs"
       },
       {
-        "s": 4,
-        "e": 5,
+        "s": 5,
+        "e": 6,
         "title": "Typedef: a shorter name"
       },
       {
-        "s": 6,
-        "e": 8,
+        "s": 7,
+        "e": 9,
         "title": "Arrays of structs"
       },
       {
-        "s": 9,
-        "e": 11,
+        "s": 10,
+        "e": 12,
         "title": "Practice: Structs and functions"
       },
       {
-        "s": 12,
-        "e": 13,
+        "s": 13,
+        "e": 14,
         "title": "Fleet roster",
         "challenge": true
       }
@@ -879,17 +904,22 @@
       },
       {
         "s": 3,
-        "e": 6,
-        "title": "Naming numbers with #define"
+        "e": 5,
+        "title": "🆕 Meet the word: `#define`"
       },
       {
-        "s": 7,
-        "e": 9,
+        "s": 6,
+        "e": 7,
+        "title": "A failsafe"
+      },
+      {
+        "s": 8,
+        "e": 10,
         "title": "Practice: A short flight"
       },
       {
-        "s": 10,
-        "e": 11,
+        "s": 11,
+        "e": 12,
         "title": "Battery failsafe",
         "challenge": true
       }
@@ -913,22 +943,22 @@
       },
       {
         "s": 3,
-        "e": 5,
-        "title": "A type that's exactly one byte"
+        "e": 6,
+        "title": "🆕 Meet the word: `uint8_t`"
       },
       {
-        "s": 6,
-        "e": 9,
+        "s": 7,
+        "e": 10,
         "title": "Bit flags: 8 answers in one byte"
       },
       {
-        "s": 10,
-        "e": 11,
+        "s": 11,
+        "e": 12,
         "title": "Practice: Flip some flags"
       },
       {
-        "s": 12,
-        "e": 13,
+        "s": 13,
+        "e": 14,
         "title": "Read the status byte",
         "challenge": true
       }

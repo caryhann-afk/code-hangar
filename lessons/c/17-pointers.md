@@ -22,6 +22,17 @@ This variable has a value (40) **and** an address (some house number, like 7,340
 
 ---
 
+## 🆕 Meet the symbols: `&` and `*`
+
+Pointers use two symbols, not words:
+
+- **`&`** means "**the address of**": where a box lives in memory. You've used it since `scanf("%d", &battery)`.
+- **`*`** means "**follow the address**" to the box it points at. (Yes, it's also multiply. C figures out which one you mean from where it sits.)
+- **Why they exist:** sometimes one part of a program needs to change a box that belongs to another part. Instead of copying the value, you hand over its address, like giving someone your street address instead of a photo of your house.
+- **Read it out loud:** `int *p = &altitude;` → "p holds the address of altitude." And `*p = 25;` → "Go to the address in p and put 25 there."
+
+---
+
 ## & gives you the address
 
 Put `&` in front of a variable to get its address:

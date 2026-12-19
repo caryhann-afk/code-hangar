@@ -10,6 +10,15 @@ By the end of this lesson, you'll:
 
 ---
 
+## 🆕 Meet the words: `struct` and `typedef`
+
+- **`struct`** is short for **structure**: one box that holds several related values together, like a drone's name, battery, and altitude.
+- **`typedef`** means "**type definition**": give a type a shorter name of your own, so you can write `Drone` instead of `struct Drone`.
+- **Kind of word:** both are C keywords. The names you give your structs (like `Drone`) are your own names.
+- **Why they exist:** keeping a drone's name in one variable, its battery in another, and its altitude in a third gets messy fast, especially for a whole fleet. A struct keeps each drone's facts together.
+
+---
+
 ## A struct is a status card
 
 Think of a struct like a blank status card for a drone: it has spots for name, battery, and altitude. You design the card once, then fill out one for every drone in the fleet.

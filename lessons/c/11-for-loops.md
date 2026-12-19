@@ -10,6 +10,17 @@ By the end of this lesson, you'll:
 
 ---
 
+## 🆕 Meet the word: `for`
+
+- **What it means:** "**for** each count from here to there." Like "do 10 push-ups: *for* each number from 1 to 10, do one."
+- **Kind of word:** a C keyword, built in like `while`.
+- **Why it exists:** in Lesson 10, counting with `while` took three separate lines (make the counter, check it, change it), and it was easy to forget one and get a loop that never ends. Counting is so common that C has a special word that keeps all three parts in **one line**.
+- **Read it out loud:** `for (int i = 1; i <= 5; i++)` → "**For** `i` starting at 1, as long as `i` is 5 or less, adding 1 each time…"
+
+`for` doesn't do anything `while` can't. It's a tidier way to write a counting loop.
+
+---
+
 ## The three parts of counting
 
 Every counting loop needs three things:
@@ -18,7 +29,20 @@ Every counting loop needs three things:
 2. **Keep going while:** the condition (`i <= 5`)
 3. **Step:** how the counter changes each time (`i++`)
 
-With `while`, those are spread over three lines. With `for`, they're all together:
+Here's counting from 1 to 5 the Lesson 10 way, with `while`. The three parts are on three separate lines:
+
+```c
+// 1. start
+int i = 1;
+// 2. keep going while
+while (i <= 5) {
+    printf("%d\n", i);
+    // 3. step
+    i++;
+}
+```
+
+And here's the exact same loop with `for`. The same three parts, squeezed into one line, separated by semicolons:
 
 ```c
 for (int i = 1; i <= 5; i++) {
@@ -26,7 +50,7 @@ for (int i = 1; i <= 5; i++) {
 }
 ```
 
-This displays 1 through 5, each on its own line.
+Both show 1 through 5, each on its own line. Match them up: `int i = 1` is the start, `i <= 5` is keep-going-while, `i++` is the step.
 
 ---
 

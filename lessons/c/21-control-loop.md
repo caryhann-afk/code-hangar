@@ -45,6 +45,14 @@ In the control loop, what happens in the "decide" step?
 
 ---
 
+## 🆕 Meet the word: `#define`
+
+- **What it means:** "**define** a name for this value." `#define LOW_BATTERY 30` means "everywhere I write LOW_BATTERY, use 30."
+- **Kind of word:** an instruction to the compiler, like `#include`. Lines that start with `#` are handled **before** your program is built, which is why they have no semicolon.
+- **Why it exists:** a bare `30` in the middle of code doesn't say what it means. `LOW_BATTERY` does, and if the limit changes, you change one line.
+
+---
+
 ## Naming numbers with #define
 
 Flight code is full of important numbers: the lowest safe battery level, the highest allowed altitude. Typing `30` all over the place is risky. What does it mean? What if you need to change it?

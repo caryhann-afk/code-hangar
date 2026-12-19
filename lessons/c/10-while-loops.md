@@ -10,6 +10,25 @@ By the end of this lesson, you'll:
 
 ---
 
+## 🆕 Meet the word: `while`
+
+- **What it means:** "**as long as**." It's the same *while* as in English: "*while* the light is green, keep driving."
+- **Kind of word:** a C keyword. Built in, like `if`.
+- **Why it exists:** some jobs repeat. A flight controller checks its sensors over and over for the whole flight. Without a way to repeat, you'd have to type the same lines thousands of times.
+- **Read it out loud:**
+
+```c
+while (battery > 20) {
+    printf("Hovering\n");
+}
+```
+
+→ "**As long as** the battery is above 20, keep showing *Hovering*."
+
+It looks a lot like `if`, and that's on purpose. `if` asks its question **once**. `while` asks it **again and again**, running the braces each time the answer is yes, and stops the first time the answer is no.
+
+---
+
 ## A loop is like a drone hovering
 
 A hovering drone holds its spot again and again, **while** the battery has charge left. When the battery gets low, it stops hovering and lands.

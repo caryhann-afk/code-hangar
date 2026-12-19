@@ -26,6 +26,27 @@ if (battery < 20) {
 
 ---
 
+## 🆕 Meet the words: `if` and `else`
+
+- **What they mean:** exactly what they mean in English. `if` = "only when this is true." `else` = "otherwise."
+- **Kind of word:** C keywords, built in.
+- **Why they exist:** without them, a program does every line, every time. `if` lets it *choose*: a drone has to do something different when its battery is low.
+- **Read it out loud:**
+
+```c
+if (battery < 20) {
+    printf("Land now\n");
+} else {
+    printf("Keep flying\n");
+}
+```
+
+→ "**If** the battery is below 20, show *Land now*. **Otherwise**, show *Keep flying*."
+
+The part in parentheses is the **condition**: a yes-or-no question. The code in the braces only runs when the answer is yes.
+
+---
+
 ## Comparisons
 
 A condition is usually a comparison. It's always either **true** or **false**.

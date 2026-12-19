@@ -74,6 +74,14 @@ Two things are different from reading a number:
 
 ---
 
+## 🆕 Meet the words: `strlen`, `strcpy`, `strcmp`
+
+- **What they mean:** **str**ing **len**gth, **str**ing **c**o**py**, and **str**ing **c**o**mp**are. C names are short because of the tiny computers of the 1970s.
+- **Kind of word:** library tools, like `printf`. They live in a different toolbox, `string.h`, so you borrow them with `#include <string.h>`.
+- **Why they exist:** C can't copy or compare a whole string with `=` or `==` the way it does with numbers. These tools do it letter by letter for you.
+
+---
+
 ## The string toolbox
 
 `#include <string.h>` brings in a toolbox of string functions. The most useful one:

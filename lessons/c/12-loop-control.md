@@ -10,6 +10,16 @@ By the end of this lesson, you'll:
 
 ---
 
+## 🆕 Meet the words: `break` and `continue`
+
+- **`break`** means "**stop the loop right now**," like breaking out of a line you were standing in.
+- **`continue`** means "**skip the rest of this round and continue with the next one**."
+- **Kind of word:** C keywords, built in.
+- **Why they exist:** sometimes you find out partway through a loop that you're done early (the battery hit the failsafe level), or that this one round should be skipped (a waypoint is blocked). These two words let you steer a loop from the inside.
+- **Read it out loud:** `if (battery < 20) { break; }` → "If the battery is below 20, stop looping."
+
+---
+
 ## break: get out of the loop now
 
 `break` jumps straight out of the loop, no matter what the condition says.

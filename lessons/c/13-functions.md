@@ -20,6 +20,19 @@ You've already written one: `main`. Now you'll write others.
 
 ---
 
+## 🆕 Meet the word: `void`
+
+You're about to write your own functions, and the first word you'll see is `void`.
+
+- **What it means:** "**nothing**." A *void* is an empty space.
+- **Kind of word:** a C keyword.
+- **Why it exists:** every function in C has to say what it hands back when it finishes. Some functions just *do* something (like show a line) and hand back nothing. `void` says so.
+- **Read it out loud:** `void print_divider(void)` → "A function called print_divider that hands back **nothing** and needs **nothing** given to it."
+
+The name, `print_divider`, is **your own name**, like a variable name. You make up function names yourself.
+
+---
+
 ## Writing a function
 
 ```c

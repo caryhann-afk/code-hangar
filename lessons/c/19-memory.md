@@ -20,6 +20,16 @@ Think of the stack like your school locker: assigned to you automatically, a fix
 
 ---
 
+## 🆕 Meet the words: `malloc`, `free`, `NULL`
+
+- **`malloc`** means "**m**emory **alloc**ate": ask the computer for a chunk of memory while the program runs.
+- **`free`** means "give that memory back."
+- **`NULL`** means "an address that points to nothing." `malloc` gives back `NULL` if it couldn't find memory.
+- **Kind of word:** `malloc` and `free` are library tools from `stdlib.h` (the "standard library" toolbox). `NULL` is a name that toolbox defines.
+- **Why they exist:** a regular array's size is fixed when you write the code. But you often don't know the size until the program runs, like how many waypoints a pilot will plan.
+
+---
+
 ## malloc: ask for memory
 
 `malloc` ("memory allocate") lives in `<stdlib.h>`:

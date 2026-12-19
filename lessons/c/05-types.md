@@ -22,6 +22,24 @@ Think of each type as a differently shaped box. A `double` box can hold 5.9. An 
 
 ---
 
+## 🆕 Meet the words: `double` and `char`
+
+**`double`**
+
+- **What it means:** a number with a decimal point, like 16.8 or 0.5. The name is short for "double precision": it stores about twice as many digits as C's older decimal type.
+- **Why it exists:** `int` can't hold 16.8 volts. It would chop it to 16.
+- **Read it out loud:** `double voltage = 16.8;` → "Make a box for a decimal number, call it voltage, put 16.8 in it."
+
+**`char`**
+
+- **What it means:** short for **character**: one single letter, digit, or symbol, like `'N'` or `'7'`.
+- **Why it exists:** sometimes you only need one letter, like a compass heading (N, E, S, W).
+- **Read it out loud:** `char heading = 'N';` → "Make a box for one character, call it heading, put N in it."
+
+Both are C keywords, built in like `int`.
+
+---
+
 ## double: decimal numbers
 
 ```c

@@ -14,6 +14,17 @@ Take this one slowly. It's a big idea.
 
 ---
 
+## 🆕 Meet the word: `scanf`
+
+- **What it means:** "**scan** **f**ormatted": read what the person types, in the format you ask for (like a whole number).
+- **Kind of word:** a library tool, from the same toolbox as `printf` (`stdio.h`). That's why `#include <stdio.h>` is at the top: it borrows both.
+- **Why it exists:** `printf` lets a program *talk*. `scanf` lets it *listen*, so the same program can work with different numbers each time it runs.
+- **Read it out loud:** `scanf("%d", &battery);` → "Read a whole number from the input and put it into the battery box."
+
+`printf` and `scanf` are partners: the **f** in both means "formatted," which is why they both use `%d`.
+
+---
+
 ## Talking vs listening
 
 You already know the program's mouth. Now meet its ears.

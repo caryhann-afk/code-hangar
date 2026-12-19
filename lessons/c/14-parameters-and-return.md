@@ -48,6 +48,17 @@ Arguments match up with parameters **in order**: 2 goes into `motor`, 5400 into 
 
 ---
 
+## 🆕 Meet the word: `return`
+
+- **What it means:** "**hand this answer back** to whoever asked," like returning a library book.
+- **Kind of word:** a C keyword. You've typed it since Lesson 1 in `return 0;`.
+- **Why it exists:** a function that works something out (like converting meters to feet) needs a way to give the answer back to the code that called it.
+- **Read it out loud:** `return m * 3.28084;` → "Work out m times 3.28084 and hand that back."
+
+The word in front of the function name says what kind of answer comes back: `double m_to_ft(...)` hands back a decimal number, `int main(...)` hands back a whole number, and `void` hands back nothing.
+
+---
+
 ## return: an answer coming back
 
 ```c
