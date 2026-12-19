@@ -110,6 +110,8 @@ On screens narrower than 800 px, lessons work like Coddy: one scrolling column w
 
 Free practice on a phone still uses three tabs (Lesson, Code, Run).
 
+On a computer, reading screens show only the lesson in one centered column; the code editor and output panels appear on the challenge screen, and the input box only for lessons that read input (`reading` and `challenge-desk` classes on `body`).
+
 ## Rebuilding the editor bundle
 
 Only needed to update CodeMirror. In an empty folder:

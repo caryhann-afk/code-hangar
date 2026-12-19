@@ -660,6 +660,17 @@
   .act-q .optional { display: block; font-weight: 400; font-size: 13px; color: var(--muted); margin-top: 2px; }
   .feedback .ans-label { display: block; font-size: 13px; margin-bottom: 6px; }
   .feedback pre.ans-out { margin: 0; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; color: var(--text); font-family: var(--mono); white-space: pre-wrap; }
+
+  /* ---------- Computer lessons: only show the code and output panels when a screen uses them ---------- */
+  @media (min-width: 801px) {
+    body.reading main { grid-template-columns: minmax(0, 1fr); }
+    body.reading #codePane, body.reading #runPane, body.reading header .controls.right { display: none; }
+    body.reading #lessonScroll { padding-left: max(24px, calc((100% - 760px) / 2)); padding-right: max(24px, calc((100% - 760px) / 2)); }
+    body.reading .step-nav { padding-left: max(16px, calc((100% - 760px) / 2)); padding-right: max(16px, calc((100% - 760px) / 2)); }
+    body.reading #lessonPane { font-size: 16px; }
+    body.challenge-desk main { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 0.9fr); }
+    #runPane section[hidden] { display: none; }
+  }
 </style>
 </head>
 <body data-tab="lesson">
@@ -1635,6 +1646,16 @@ fn main() {
   function layoutPhone() {
     const on = phoneLesson();
     document.body.classList.toggle("phone-lesson", on);
+    // Computers: reading screens show only the lesson; the challenge screen brings back the code and output.
+    const desk = !phone.matches && !!current && !!lvl && !isHome();
+    const deskChallenge = desk && !!steps[stepIndex] && steps[stepIndex].includes("```expected");
+    document.body.classList.toggle("reading", desk && !deskChallenge);
+    document.body.classList.toggle("challenge-desk", deskChallenge);
+    if (desk) {
+      stdinBox.closest("section").hidden = deskChallenge && !stdinBox.value;   // input box only for lessons that read input
+      view.requestMeasure();
+      return;
+    }
     const challenge = on && !!steps[stepIndex] && steps[stepIndex].includes("```expected");
     const ed = $("editor"), bar = $("symbolBar"), inSec = stdinBox.closest("section"), outSec = $("output").closest("section");
     if (challenge) {
