@@ -673,6 +673,19 @@
   }
   dialog.game-dialog.wide { overflow-x: hidden; }
   #dailyBody { min-width: 0; overflow-wrap: anywhere; }
+
+  /* ---------- Challenge help: hints, answer, line-by-line check ---------- */
+  .stuck { margin-top: 18px; border: 1px dashed var(--line); border-radius: 12px; padding: 12px 14px; background: var(--panel); }
+  .stuck-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .stuck-head .stuck-q { flex: 1; min-width: 140px; color: var(--muted); font-size: 14px; }
+  .stuck-head button { padding: 8px 14px; font-size: 14px; }
+  .stuck-head .hint-btn { background: #2b2410; border-color: #ffe066; color: #ffe066; font-weight: 700; }
+  .hint-box { margin-top: 12px; font-size: 15px; }
+  .hint-box:empty { display: none; }
+  .hint-box .hb-title { font-weight: 700; color: #ffe066; margin-bottom: 6px; }
+  .hint-box pre { margin: 6px 0 10px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--mono); font-size: 14px; }
+  .hint-box .hb-note { color: var(--muted); font-size: 13px; }
+  .hint-box .hb-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
 </style>
 </head>
 <body data-tab="lesson">
@@ -1625,6 +1638,7 @@ fn main() {
 
     lessonBody.querySelectorAll(".quiz").forEach((q) => { if (store.get(starKey(q)) === "1") q.dataset.done = "1"; });
     const hasExercise = md.includes("```expected");
+    if (hasExercise) addStuckPanel();
     // Phones: offer a jump to the editor on steps that ask you to run or change code.
     $("goCode").classList.toggle("show", hasExercise || md.includes("▶ Run"));
     passBadge.classList.toggle("show", hasExercise && isDone(current.id));
@@ -1790,8 +1804,7 @@ fn main() {
             lessonSelect.value = current.id;
           } else {
             good = false;
-            parts.push(["\n\nExercise not passed yet. The output should be exactly:\n", "fail"]);
-            parts.push([expected, "note"]);
+            parts.push(["\n\n" + compareOutput(expected, r.stdout || ""), "fail"]);
           }
         }
       }
@@ -1807,6 +1820,143 @@ fn main() {
       }
       if (document.body.dataset.tab !== "run") runDot.className = "dot " + (good ? "ok" : "err");
     }
+  }
+
+
+  // ---------- Challenge help ----------
+  // Hint looks at what you've typed so far and shows the next line of the answer you're missing,
+  // and where it goes. Press it again after typing that line to get the next one.
+  async function solutionText() {
+    if (!current) return null;
+    if (current.solution == null && current.solutionFile) {
+      try { current.solution = await (await fetch(current.solutionFile, { cache: "no-cache" })).text(); }
+      catch { return null; }
+    }
+    return current.solution || null;
+  }
+  function codeKeys(text, lang) {
+    return text.replace(/\r/g, "").split("\n").map((raw, i) => {
+      let t = raw;
+      if (lang === "python") t = t.replace(/^\s*#.*$/, "");
+      else if (lang === "lua") t = t.replace(/--.*$/, "");
+      else t = t.replace(/\/\/.*$/, "");
+      return { raw: raw.replace(/\s+$/, ""), key: t.replace(/\s+/g, ""), n: i + 1 };
+    });
+  }
+  // Line up your code with the answer (longest common run of lines), ignoring comments and spacing.
+  function alignLines(a, b) {
+    const n = a.length, m = b.length;
+    const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+    for (let i = n - 1; i >= 0; i--)
+      for (let j = m - 1; j >= 0; j--)
+        dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    const mA = new Array(n).fill(-1), mB = new Array(m).fill(-1);
+    let i = 0, j = 0;
+    while (i < n && j < m) {
+      if (a[i] === b[j]) { mA[i] = j; mB[j] = i; i++; j++; }
+      else if (dp[i + 1][j] >= dp[i][j + 1]) i++;
+      else j++;
+    }
+    return { mA, mB };
+  }
+  // The next fix: add a line (after line N), change line N, or delete line N.
+  function nextFix(code, solution, lang) {
+    const C = codeKeys(code, lang).filter((l) => l.key), S = codeKeys(solution, lang).filter((l) => l.key);
+    const { mA, mB } = alignLines(C.map((x) => x.key), S.map((x) => x.key));
+    for (let j = 0; j < S.length; j++) {
+      if (mB[j] >= 0) continue;
+      let pj = j - 1; while (pj >= 0 && mB[pj] < 0) pj--;
+      let nj = j + 1; while (nj < S.length && mB[nj] < 0) nj++;
+      const lo = pj >= 0 ? mB[pj] : -1, hi = nj < S.length ? mB[nj] : C.length;
+      for (let k = lo + 1; k < hi; k++)
+        if (mA[k] < 0) return { kind: "change", line: S[j].raw.trim(), at: C[k].n, old: C[k].raw.trim() };
+      return { kind: "add", line: S[j].raw.trim(), at: lo >= 0 ? C[lo].n : 0, after: lo >= 0 ? C[lo].raw.trim() : null };
+    }
+    const k = mA.findIndex((x) => x < 0);
+    if (k >= 0) return { kind: "delete", at: C[k].n, old: C[k].raw.trim() };
+    return null;
+  }
+  function addStuckPanel() {
+    const box = document.createElement("div");
+    box.className = "stuck";
+    box.innerHTML = `<div class="stuck-head"><span class="stuck-q">Stuck? Get help one line at a time.</span>
+      <button type="button" class="hint-btn">💡 Hint</button><button type="button" class="answer-btn">👀 Show answer</button></div>
+      <div class="hint-box" aria-live="polite"></div>`;
+    lessonBody.appendChild(box);
+    const out = box.querySelector(".hint-box");
+    let count = 0;
+    box.querySelector(".hint-btn").addEventListener("click", async () => {
+      const sol = await solutionText();
+      if (!sol) { out.innerHTML = `<p class="hb-note">No hint is available for this one.</p>`; return; }
+      const fix = nextFix(getCode(), sol, current.language);
+      count++;
+      const note = `<p class="hb-note">Type it yourself so it sticks, then press Hint again for the next step. Line numbers are on the left side of the code.</p>`;
+      if (!fix) {
+        out.innerHTML = `<div class="hb-title">💡 Hint ${count}</div><p>Your code has every line of the answer. Press <b>Run</b> and check the results line by line.</p>`;
+      } else if (fix.kind === "add") {
+        out.innerHTML = `<div class="hb-title">💡 Hint ${count}: add this line</div><pre>${escHtml(fix.line)}</pre>
+          <p>${fix.at ? `Put it on a new line <b>right after line ${fix.at}</b>:</p><pre>${escHtml(fix.after)}</pre>` : `Put it at the very top of your code.</p>`}${note}`;
+      } else if (fix.kind === "change") {
+        out.innerHTML = `<div class="hb-title">💡 Hint ${count}: change line ${fix.at}</div>
+          <p>Line ${fix.at} is:</p><pre>${escHtml(fix.old)}</pre><p>Change it to:</p><pre>${escHtml(fix.line)}</pre>${note}`;
+      } else {
+        out.innerHTML = `<div class="hb-title">💡 Hint ${count}: delete line ${fix.at}</div><pre>${escHtml(fix.old)}</pre>
+          <p>The answer doesn't need this line.</p>${note}`;
+      }
+    });
+    box.querySelector(".answer-btn").addEventListener("click", async () => {
+      const sol = await solutionText();
+      if (!sol) { out.innerHTML = `<p class="hb-note">No answer is available for this one.</p>`; return; }
+      if (lvl && !lvl.review) lvl.mistakes++;   // no perfect-level bonus after peeking
+      out.innerHTML = `<div class="hb-title">👀 The full answer</div>
+        <pre>${escHtml(sol.replace(/\s+$/, ""))}</pre>
+        <p class="hb-note">Read it line by line and compare it with yours. Putting it in your editor replaces your code.</p>
+        <div class="hb-actions"><button type="button" class="use-answer">Put it in my editor</button></div>`;
+      out.querySelector(".use-answer").addEventListener("click", () => {
+        setCode(sol);
+        toast("Answer is in your editor. Press Run.");
+      });
+    });
+  }
+
+  // After a failed run: compare the output line by line and name the first difference.
+  function whatDiffers(a, b) {
+    let i = 0;
+    while (i < a.length && i < b.length && a[i] === b[i]) i++;
+    const show = (c) => (c === " " ? "a space" : `"${c}"`);
+    const wordAt = (t, k) => {          // the whole word around position k
+      let s0 = k, e0 = k;
+      while (s0 > 0 && t[s0 - 1] !== " ") s0--;
+      while (e0 < t.length && t[e0] !== " ") e0++;
+      return t.slice(s0, e0);
+    };
+    const nextWord = (t) => t.trimStart().split(" ")[0];
+    if (i >= b.length) return `missing "${a.slice(i).trim() || a.slice(i)}" at the end`;
+    if (i >= a.length) return `extra "${b.slice(i)}" at the end`;
+    if (a.slice(i + 1) === b.slice(i)) {
+      const w = nextWord(a.slice(i + 1));
+      return `missing ${show(a[i])}${w ? ` before "${w}"` : " at the end"}`;
+    }
+    if (a.slice(i) === b.slice(i + 1)) {
+      const w = nextWord(a.slice(i));
+      return `extra ${show(b[i])}${w ? ` before "${w}"` : " at the end"}`;
+    }
+    if (a.toLowerCase() === b.toLowerCase()) return `a capital letter is different in "${wordAt(a, i)}"`;
+    return `"${wordAt(b, i)}" should be "${wordAt(a, i)}"`;
+  }
+  function compareOutput(exp, got) {
+    const e = normalize(exp).split("\n"), g = got.trim() === "" ? [] : normalize(got).split("\n");
+    const rows = ["Not passed yet. Here's each line compared with what it should be:", ""];
+    for (let i = 0; i < Math.max(e.length, g.length); i++) {
+      const a = e[i], b = g[i];
+      if (a === b) { rows.push(`✓ Line ${i + 1}: ${a}`); continue; }
+      if (a === undefined) { rows.push(`✗ Line ${i + 1}: extra line that shouldn't be there: ${b}`); continue; }
+      rows.push(`✗ Line ${i + 1} should be:  ${a}`);
+      rows.push(`  yours is:        ${b === undefined ? "(missing)" : b === "" ? "(blank line)" : b}`);
+      if (b !== undefined && b !== "") rows.push(`  → ${whatDiffers(a, b)}`);
+    }
+    rows.push("", "Stuck? Press 💡 Hint in the lesson.");
+    return rows.join("\n");
   }
 
   // ---------- Game: levels, XP, ranks, batteries, badges, daily challenge ----------
