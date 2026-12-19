@@ -1,38 +1,38 @@
 # Lesson 21: The Control Loop 🔄🚁
 
-Remember the loop from the very first lesson? **Read the sensors, decide, act, repeat.** Every flight controller is built around that loop. Now you know enough C to write one.
+## 🎯 What you'll learn
 
-By the end of this lesson, you'll:
+Real drones have a **battery failsafe**: when the battery gets too low, the drone stops its mission and flies home on its own. By the end of this lesson, you'll write one:
 
-- name important numbers with `#define`
-- write a read → decide → act loop
-- build a **battery failsafe**, like the ones real drones use
+```text
+Minute 1: battery 88
+Minute 2: battery 76
+...
+Minute 6: battery 28
+Low battery! Returning home.
+```
+
+You already know every piece: loops, `if`, and `break`. This lesson puts them together the way real flight code does, and adds one new tool, `#define`, for naming important numbers.
+
+The plan:
+
+1. Learn the **control loop**: read, decide, act, repeat.
+2. Meet `#define` for naming limits like "low battery."
+3. Step through a short flight with a failsafe.
+4. Build the failsafe in two small steps.
+5. Write the full failsafe.
 
 ---
 
 ## Read, decide, act
 
-A flight controller does the same three things, over and over, the whole time it's powered on:
+Remember the loop from the very first lesson? A flight controller does the same three things, over and over, the whole time it's powered on:
 
 1. **Read:** get the latest numbers from the sensors (altitude, battery, tilt).
 2. **Decide:** compare them to what *should* be happening.
 3. **Act:** change the motors, or switch to a safer mode.
 
-In C, that's a loop with some `if` statements inside:
-
-```c
-while (1) {
-    // read
-    // decide (if ...)
-    // act
-}
-```
-
-A real flight controller repeats this hundreds of times per second. In this lesson, one trip around the loop will stand for one minute of flight, so the output stays short.
-
----
-
-## Quick check
+In C, that's a loop with `if` statements inside. Real flight controllers go around hundreds of times per second. In this lesson, one trip around the loop stands for **one minute** of flight, so the output stays short.
 
 ```quiz
 In the control loop, what happens in the "decide" step?
@@ -45,36 +45,40 @@ In the control loop, what happens in the "decide" step?
 
 ---
 
+## The problem: mystery numbers
+
+A failsafe needs a limit, like "30 percent." You could write:
+
+```c
+if (battery <= 30) {
+```
+
+But in a big program, a bare `30` doesn't say what it means. Is it a battery level? A speed? An altitude? And if the limit changes to 25, you have to hunt down every `30` that means "low battery" (and not touch the ones that mean something else).
+
+---
+
 ## 🆕 Meet the word: `#define`
 
 - **What it means:** "**define** a name for this value." `#define LOW_BATTERY 30` means "everywhere I write LOW_BATTERY, use 30."
-- **Kind of word:** an instruction to the compiler, like `#include`. Lines that start with `#` are handled **before** your program is built, which is why they have no semicolon.
-- **Why it exists:** a bare `30` in the middle of code doesn't say what it means. `LOW_BATTERY` does, and if the limit changes, you change one line.
-
----
-
-## Naming numbers with #define
-
-Flight code is full of important numbers: the lowest safe battery level, the highest allowed altitude. Typing `30` all over the place is risky. What does it mean? What if you need to change it?
-
-`#define` gives a number a name:
+- **Kind of word:** an instruction to the compiler, like `#include`. Lines that start with `#` are handled **before** your program is built.
+- **Why it exists:** `LOW_BATTERY` explains itself, and to change the limit, you change one line at the top.
 
 ```c
 #define LOW_BATTERY 30
-#define MAX_ALTITUDE 120
+#define DRAIN 12
 ```
 
-Now you can write `if (battery <= LOW_BATTERY)`, which explains itself. To change the limit, you change one line at the top.
+Rules:
 
 - `#define` lines go at the top, under the `#include` lines.
-- **No `=` and no semicolon.** It's an instruction to the compiler, not a variable.
+- **No `=` and no semicolon.** It's not a variable; it's a find-and-replace instruction.
 - By tradition, the names are ALL CAPS so they stand out.
 
----
+Now `if (battery <= LOW_BATTERY)` reads like English.
 
 ## Find the bug 🐛
 
-This won't compile. Which line breaks the `#define` rules?
+This won't build. Which line breaks the `#define` rules?
 
 ```bug
 #include <stdio.h>
@@ -87,46 +91,154 @@ int main(void) {
 
 ---
 
-## A failsafe
+## 🎯 Goal: a short flight with a failsafe
 
-A **failsafe** is what a drone does on its own when something goes wrong. Real flight software like PX4 and ArduPilot has a battery failsafe: when the battery gets too low, the drone stops what it's doing and flies home.
+Here's a tiny version of the challenge: the battery starts at 100, drains **25** each minute, and the failsafe kicks in at **50** or below.
 
-Here's the idea in C:
+The plan in plain English (read, decide, act):
 
-```c
-if (battery <= LOW_BATTERY) {
-    printf("Low battery! Returning home.\n");
-    break;
+1. **For** each minute from 1 to 20:
+    - **Read:** the battery drains, so subtract the drain.
+    - Show the minute and battery.
+    - **Decide:** **if** the battery is at or below the limit:
+        - **Act:** say "Returning home," and **stop the loop** (`break`).
+
+The loop is set to go to 20 minutes, but the failsafe will end it much sooner. That's the point: the `break` is the real exit.
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+#define LOW_BATTERY 50
+#define DRAIN 25
+
+int battery = 100;
+for (int minute = 1; minute <= 20; minute++) {
+    battery -= DRAIN;
+    printf("Minute %d: battery %d\n", minute, battery);
+    if (battery <= LOW_BATTERY) {
+        printf("Returning home.\n");
+        break;
+    }
 }
+===
+1 | Before building, C swaps every `LOW_BATTERY` for 50 and every `DRAIN` for 25. | |
+4 | Start with a full battery. | battery = 100 |
+5 | Minute 1. Is 1 <= 20? Yes. | battery = 100, minute = 1 |
+6 | **Read:** drain 25. (`-=` means "subtract from.") | battery = 75, minute = 1 |
+7 | Show it. | battery = 75, minute = 1 | Minute 1: battery 75
+8 | **Decide:** is 75 <= 50? No. Skip the failsafe. | battery = 75, minute = 1 | Minute 1: battery 75
+5 | Minute 2. Is 2 <= 20? Yes. | battery = 75, minute = 2 | Minute 1: battery 75
+6 | **Read:** drain 25. | battery = 50, minute = 2 | Minute 1: battery 75
+7 | Show it. | battery = 50, minute = 2 | Minute 1: battery 75\nMinute 2: battery 50
+8 | **Decide:** is 50 <= 50? **Yes!** | battery = 50, minute = 2 | Minute 1: battery 75\nMinute 2: battery 50
+9 | **Act:** announce it. | battery = 50, minute = 2 | Minute 1: battery 75\nMinute 2: battery 50\nReturning home.
+10 | `break`: the mission loop ends. Minutes 3 through 20 never happen. | battery = 50 | Minute 1: battery 75\nMinute 2: battery 50\nReturning home.
 ```
-
-The `break` ends the mission loop, because the mission is over.
 
 ---
 
-## Try it: a short flight ▶
+## 🎯 Your turn, step 1: drain the battery ✍️
 
-Each trip around the loop is one minute. Run it, then try changing `DRAIN` to 20, or `LOW_BATTERY` to 50. See how the flight gets shorter.
+First, just the "read" part: a loop that drains the battery and shows it each minute.
 
-```try
+```write
+The battery starts at 100 and `DRAIN` is 10. Show the battery for minutes 1 to 3:
+
+`Minute 1: battery 90`, then 80, then 70.
+
+1. `for (int minute = 1; minute <= 3; minute++) {`
+2. Inside: `battery -= DRAIN;`
+3. Inside: `printf("Minute %d: battery %d\n", minute, battery);`
+4. Close the loop with `}`
+=== starter
 #include <stdio.h>
 
-#define LOW_BATTERY 30
 #define DRAIN 10
+
+int main(void) {
+    int battery = 100;
+
+    return 0;
+}
+=== expected
+Minute 1: battery 90
+Minute 2: battery 80
+Minute 3: battery 70
+=== solution
+#include <stdio.h>
+
+#define DRAIN 10
+
+int main(void) {
+    int battery = 100;
+    for (int minute = 1; minute <= 3; minute++) {
+        battery -= DRAIN;
+        printf("Minute %d: battery %d\n", minute, battery);
+    }
+
+    return 0;
+}
+```
+
+---
+
+## 🎯 Your turn, step 2: add the failsafe ✍️
+
+Now add the "decide" and "act" parts. The loop is already written; it's set to go up to 20 minutes, which would drain the battery way below zero without a failsafe.
+
+```write
+Add the failsafe inside the loop, right after the `printf`, so the flight stops once the battery is at or below `LOW_BATTERY` (50).
+
+1. `if (battery <= LOW_BATTERY) {`
+2. `printf("Returning home.\n");`
+3. `break;`
+4. `}`
+
+The screen should show minutes 1 and 2 (75, then 50), then `Returning home.`
+=== starter
+#include <stdio.h>
+
+#define LOW_BATTERY 50
+#define DRAIN 25
 
 int main(void) {
     int battery = 100;
     for (int minute = 1; minute <= 20; minute++) {
         battery -= DRAIN;
         printf("Minute %d: battery %d\n", minute, battery);
+        // Add the failsafe here.
+
+    }
+    return 0;
+}
+=== expected
+Minute 1: battery 75
+Minute 2: battery 50
+Returning home.
+=== solution
+#include <stdio.h>
+
+#define LOW_BATTERY 50
+#define DRAIN 25
+
+int main(void) {
+    int battery = 100;
+    for (int minute = 1; minute <= 20; minute++) {
+        battery -= DRAIN;
+        printf("Minute %d: battery %d\n", minute, battery);
+        // Add the failsafe here.
         if (battery <= LOW_BATTERY) {
-            printf("Low battery! Returning home.\n");
+            printf("Returning home.\n");
             break;
         }
     }
     return 0;
 }
 ```
+
+That's the whole challenge. The real one just uses different numbers and a longer message.
 
 ---
 
@@ -161,20 +273,7 @@ int main(void) {
 Too high at 120 m
 ```
 
----
-
-## Put it in order 🧩
-
-Arrange one trip around the control loop: read, then decide, then act.
-
-```order
-battery -= DRAIN;
-printf("Battery: %d\n", battery);
-if (battery <= LOW_BATTERY) {
-    printf("Returning home\n");
-    break;
-}
-```
+(After 4 trips: altitude 120, battery 40. The altitude check comes first in the loop, so it wins.)
 
 ---
 
@@ -215,15 +314,17 @@ Low battery! Returning home.
 
 Then change `DRAIN` to 8 and watch the flight get longer.
 
+Stuck? Press **💡 Hint** for the next line to type.
+
 ---
 
 ## Lesson 21 complete! 🎉
 
-New words:
+What you learned:
 
-- **Control loop:** read the sensors, decide, act, repeat.
-- **`#define`:** gives a number a name. No `=`, no semicolon.
-- **Failsafe:** an automatic safety action, like flying home on low battery.
+- **Control loop:** read the sensors, decide, act, repeat. Every flight controller is built on it.
+- **`#define`** gives a number a name. No `=`, no semicolon, ALL CAPS by tradition.
+- **Failsafe:** an automatic safety action. A `break` inside the loop is its exit.
 
 Match them up:
 

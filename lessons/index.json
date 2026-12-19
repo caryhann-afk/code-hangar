@@ -859,27 +859,22 @@
     "levels": [
       {
         "s": 0,
-        "e": 2,
+        "e": 3,
         "title": "The Control Loop"
       },
       {
-        "s": 3,
+        "s": 4,
         "e": 5,
-        "title": "Meet the word: `#define`"
+        "title": "A short flight with a failsafe"
       },
       {
         "s": 6,
-        "e": 7,
-        "title": "A failsafe"
+        "e": 8,
+        "title": "Add the failsafe"
       },
       {
-        "s": 8,
+        "s": 9,
         "e": 10,
-        "title": "Practice: A short flight"
-      },
-      {
-        "s": 11,
-        "e": 12,
         "title": "Battery failsafe",
         "challenge": true
       }
@@ -903,22 +898,17 @@
       },
       {
         "s": 3,
-        "e": 6,
+        "e": 7,
         "title": "Meet the word: `uint8_t`"
       },
       {
-        "s": 7,
+        "s": 8,
         "e": 10,
-        "title": "Bit flags: 8 answers in one byte"
+        "title": "Check one flag"
       },
       {
         "s": 11,
         "e": 12,
-        "title": "Practice: Flip some flags"
-      },
-      {
-        "s": 13,
-        "e": 14,
         "title": "Read the status byte",
         "challenge": true
       }
@@ -937,22 +927,22 @@
     "levels": [
       {
         "s": 0,
-        "e": 4,
+        "e": 2,
         "title": "Decoding Sensor Data"
       },
       {
-        "s": 5,
-        "e": 7,
+        "s": 3,
+        "e": 5,
         "title": "A message is an array of bytes"
       },
       {
-        "s": 8,
-        "e": 10,
-        "title": "Practice: Your own packet"
+        "s": 6,
+        "e": 8,
+        "title": "Join two bytes"
       },
       {
-        "s": 11,
-        "e": 12,
+        "s": 9,
+        "e": 10,
         "title": "Decode the telemetry",
         "challenge": true
       }
@@ -976,17 +966,17 @@
       },
       {
         "s": 3,
-        "e": 6,
-        "title": "XOR: the \"different?\" operator"
+        "e": 5,
+        "title": "Meet the symbol: `^` (XOR)"
       },
       {
-        "s": 7,
-        "e": 9,
-        "title": "Practice: Break a packet"
+        "s": 6,
+        "e": 8,
+        "title": "Compare and decide"
       },
       {
-        "s": 10,
-        "e": 11,
+        "s": 9,
+        "e": 10,
         "title": "Good packet, bad packet",
         "challenge": true
       }
@@ -1010,17 +1000,22 @@
       },
       {
         "s": 3,
-        "e": 6,
-        "title": "The P controller: correct a fraction of the error"
+        "e": 5,
+        "title": "The P controller: close a fraction of the gap"
       },
       {
-        "s": 7,
-        "e": 9,
+        "s": 6,
+        "e": 8,
+        "title": "Put it in a loop"
+      },
+      {
+        "s": 9,
+        "e": 11,
         "title": "What about the I and D?"
       },
       {
-        "s": 10,
-        "e": 11,
+        "s": 12,
+        "e": 13,
         "title": "Altitude hold",
         "challenge": true
       }
@@ -1039,27 +1034,22 @@
     "levels": [
       {
         "s": 0,
-        "e": 3,
+        "e": 2,
         "title": "Flight Log Analyzer"
       },
       {
-        "s": 4,
-        "e": 5,
-        "title": "Reading into a struct"
+        "s": 3,
+        "e": 6,
+        "title": "Reading the log"
       },
       {
-        "s": 6,
+        "s": 7,
         "e": 9,
-        "title": "Scanning for problems"
+        "title": "The first and the last"
       },
       {
         "s": 10,
         "e": 11,
-        "title": "Practice: Your own flight"
-      },
-      {
-        "s": 12,
-        "e": 13,
         "title": "Analyze the flight",
         "challenge": true
       }

@@ -1,31 +1,44 @@
 # Lesson 24: Catching Radio Errors ✅❌
 
-Radio signals get messy. A motor, a power line, or just distance can flip a bit in a message. If the wrong bit of an altitude reading flips, 20 meters could suddenly read as 348 meters. A drone acting on a scrambled message could do something dangerous.
+## 🎯 What you'll learn
 
-So drones and ground stations add a tiny "proof" to every message, called a **checksum**.
+Two packets arrive over the radio. One of them got scrambled on the way. By the end of this lesson, you'll write code that tells which is which:
 
-By the end of this lesson, you'll:
+```text
+Packet 1: OK
+Packet 2: damaged
+```
 
-- know how a checksum catches errors
-- use the **XOR** operator, `^`
-- write a function that checks whether a packet arrived safely
+The trick is a **checksum**: a tiny "proof" number sent along with every message.
+
+The plan:
+
+1. See why scrambled messages are dangerous.
+2. Learn the checksum idea: do the math, compare, keep or drop.
+3. Meet **XOR** (`^`), the math behind the simplest checksum.
+4. Step through a checksum function.
+5. Work out and compare checksums yourself, then the challenge.
 
 ---
 
-## The idea
+## The problem: radio signals get messy
+
+A motor, a power line, or just distance can flip a switch (a bit) in a message as it flies through the air. If the wrong bit of an altitude reading flips, 20 meters could suddenly read as 348 meters. A drone acting on a scrambled message could do something dangerous.
+
+The receiver needs a way to ask: "did this message arrive exactly as it was sent?"
+
+---
+
+## The idea: a checksum
 
 Before sending, the sender works out a small summary number from all the bytes, and tacks it on the end. That's the **checksum**.
 
-The receiver does the exact same math on the bytes it got. Then it compares:
+The receiver does the **exact same math** on the bytes it got. Then it compares:
 
 - **Same answer?** The message is almost certainly fine. Use it.
 - **Different?** Something got scrambled. Throw the message away.
 
 It's like a friend texting you a list of numbers, then texting "they add up to 47." If your numbers don't add up to 47, you know something went wrong.
-
----
-
-## Quick check
 
 ```quiz
 The receiver's checksum doesn't match the one in the message. What should it do?
@@ -38,32 +51,27 @@ The receiver's checksum doesn't match the one in the message. What should it do?
 
 ---
 
-## XOR: the "different?" operator
+## 🆕 Meet the symbol: `^` (XOR)
 
-The simplest checksum uses **XOR**, written `^` in C. XOR compares two numbers bit by bit, and a result bit is on only when the two bits are **different**:
+- **What it means:** **XOR**, short for "e**x**clusive **or**." Say it "ex-or."
+- **What it does:** compares two numbers switch by switch. A switch in the answer is on only when the two switches are **different**.
+- **Why it exists:** if any single switch in a message flips, the XOR of all the bytes changes too. That makes it a simple, fast error catcher.
+- **Careful:** in C, `^` is **not** "to the power of."
 
-| bit A | bit B | A ^ B |
+| switch A | switch B | A ^ B |
 | --- | --- | --- |
 | 0 | 0 | 0 |
 | 0 | 1 | 1 |
 | 1 | 0 | 1 |
 | 1 | 1 | 0 |
 
-Example:
+Example: 6 is `0110` and 3 is `0011`. They differ in the 4 spot and the 1 spot, so the answer has those on: `0101`, which is **5**.
 
-```text
-  0 1 1 0   (6)
-^ 0 0 1 1   (3)
-= 0 1 0 1   (5)
-```
-
-If any single bit in the message flips, the XOR of all the bytes changes too. That's what makes it a good error catcher.
-
----
+Two handy facts: anything `^` itself is **0**, and anything `^ 0` stays the **same**.
 
 ## Predict it 🔮
 
-XOR the bits: on only where they're different.
+XOR the switches: on only where they're different.
 
 ```predict
 #include <stdio.h>
@@ -80,15 +88,33 @@ int main(void) {
 8
 ```
 
-(Anything XOR itself is 0. Anything XOR 0 stays the same.)
-
 ---
 
-## Checksum over a whole packet
+## 🎯 Goal: a checksum for a whole packet
 
-Start at 0, then XOR in each byte, one at a time:
+To get one checksum for a whole packet, XOR all the bytes together, one at a time. It's the **running total** pattern from Lesson 12, but with `^` instead of `+`.
+
+The plan in plain English:
+
+1. Start a box `sum` at 0.
+2. **For** each byte in the packet: XOR it into `sum` (`sum ^= data[i];`, short for `sum = sum ^ data[i];`).
+3. Hand back `sum`.
+
+As a function, it takes the packet and how many bytes are in it:
 
 ```c
+uint8_t checksum(uint8_t data[], int n)
+```
+
+→ "A function named `checksum` that's given an array of bytes called `data` and a count `n`, and hands back one byte."
+
+`uint8_t data[]` with empty brackets means "an array of bytes, any length." That's why it also needs `n`: an array doesn't know its own length.
+
+## Step through it 👣
+
+Small numbers, so you can follow the switches. Tap **Next**.
+
+```walk
 uint8_t checksum(uint8_t data[], int n) {
     uint8_t sum = 0;
     for (int i = 0; i < n; i++) {
@@ -96,32 +122,79 @@ uint8_t checksum(uint8_t data[], int n) {
     }
     return sum;
 }
+
+uint8_t packet[3] = {6, 3, 1};
+uint8_t got = checksum(packet, 3);
+===
+9 | A 3-byte packet: 6, 3, 1. | |
+10 | Call `checksum` with the packet and its length, 3. Jump in: `data` is the packet, `n` is 3. | n = 3 |
+2 | Start the running result at 0. | sum = 0 |
+4 | `i` is 0: `sum ^= 6`. 0000 ^ 0110 = 0110. Anything `^ 0` stays the same. | sum = 6, i = 0 |
+4 | `i` is 1: `sum ^= 3`. 0110 ^ 0011 = 0101. | sum = 5, i = 1 |
+4 | `i` is 2: `sum ^= 1`. 0101 ^ 0001 = 0100. | sum = 4, i = 2 |
+3 | `i` is 3. Is 3 < 3? No. Loop over. | sum = 4 |
+6 | Hand back 4. | sum = 4 |
+10 | Back in `main`, `got` is 4. If the sender also said 4, the packet is OK. | got = 4 |
 ```
 
-`sum ^= data[i];` is short for `sum = sum ^ data[i];`, the same shortcut as `+=`.
-
-GPS receivers use exactly this XOR checksum on their messages. MAVLink uses a stronger one called a **CRC**, which catches even more kinds of damage, but the idea is the same: do the math, compare, keep or drop.
+If the 3 had been scrambled into a 2 on the way, the answer would have been 5 instead of 4, and the mismatch would catch it.
 
 ---
 
-## Quick check
+## 🎯 Your turn, step 1: XOR a packet ✍️
 
-```quiz
-What does sum ^= data[i]; do?
-- Raises sum to a power
-* XORs data[i] into sum
-- Adds data[i] to sum
-- Compares sum and data[i]
-? Correct! In C, ^ is XOR, not "to the power of." sum ^= x is short for sum = sum ^ x.
+```write
+XOR all 3 bytes of the packet together and show the answer in hex. The screen should show `Checksum: 70`.
+
+1. `uint8_t sum = 0;`
+2. `for (int i = 0; i < 3; i++) {`
+3. Inside: `sum ^= data[i];`
+4. Close the loop with `}`
+5. `printf("Checksum: %02X\n", sum);`
+=== starter
+#include <stdio.h>
+#include <stdint.h>
+
+int main(void) {
+    uint8_t data[3] = {0x12, 0x34, 0x56};
+
+    return 0;
+}
+=== expected
+Checksum: 70
+=== solution
+#include <stdio.h>
+#include <stdint.h>
+
+int main(void) {
+    uint8_t data[3] = {0x12, 0x34, 0x56};
+    uint8_t sum = 0;
+    for (int i = 0; i < 3; i++) {
+        sum ^= data[i];
+    }
+    printf("Checksum: %02X\n", sum);
+
+    return 0;
+}
 ```
 
 ---
 
-## Try it: break a packet ▶
+## 🎯 Your turn, step 2: compare and decide ✍️
 
-This packet arrives safely. Now change one byte, like `0x34` to `0x35`, and run it again. The checksum catches it.
+The `checksum` function is written for you this time. Your job is the compare-and-decide part.
 
-```try
+```write
+The packet arrived with the checksum `0x70`. Check whether it's OK.
+
+1. `if (checksum(data, 3) == 0x70) {`
+2. `printf("Packet OK\n");`
+3. `} else {`
+4. `printf("Packet damaged\n");`
+5. `}`
+
+Then try changing a byte in `data` and run it again.
+=== starter
 #include <stdio.h>
 #include <stdint.h>
 
@@ -135,17 +208,36 @@ uint8_t checksum(uint8_t data[], int n) {
 
 int main(void) {
     uint8_t data[3] = {0x12, 0x34, 0x56};
-    uint8_t sent = 0x70;
-    uint8_t got = checksum(data, 3);
-    printf("Sent %02X, worked out %02X\n", sent, got);
-    if (got == sent) {
+
+    return 0;
+}
+=== expected
+Packet OK
+=== solution
+#include <stdio.h>
+#include <stdint.h>
+
+uint8_t checksum(uint8_t data[], int n) {
+    uint8_t sum = 0;
+    for (int i = 0; i < n; i++) {
+        sum ^= data[i];
+    }
+    return sum;
+}
+
+int main(void) {
+    uint8_t data[3] = {0x12, 0x34, 0x56};
+    if (checksum(data, 3) == 0x70) {
         printf("Packet OK\n");
     } else {
         printf("Packet damaged\n");
     }
+
     return 0;
 }
 ```
+
+In the challenge, you'll write the inside of `checksum` yourself (like step 1, but using `n`), then compare **two** packets (like this step, twice).
 
 ---
 
@@ -164,7 +256,22 @@ uint8_t checksum(uint8_t data[], int n) {
 ? sum = data[i] throws away everything before and just keeps the last byte. It needs to combine them: sum ^= data[i];
 ```
 
+## Quick check
+
+```quiz
+What does `sum ^= data[i];` do?
+- Raises sum to a power
+* XORs `data[i]` into `sum`
+- Adds `data[i]` to `sum`
+- Compares `sum` and `data[i]`
+? Correct! In C, ^ is XOR, not "to the power of." sum ^= x is short for sum = sum ^ x.
+```
+
 ---
+
+## Real drones do this
+
+GPS receivers use exactly this XOR checksum on their messages. MAVLink uses a stronger one called a **CRC**, which catches even more kinds of damage, but the idea is the same: do the math, compare, keep or drop.
 
 ## Put it in order 🧩
 
@@ -199,15 +306,18 @@ Packet 2: damaged
 
 Can you spot which byte got scrambled in packet 2?
 
+Stuck? Press **💡 Hint** for the next line to type.
+
 ---
 
 ## Lesson 24 complete! 🎉
 
-New words:
+What you learned:
 
-- **Checksum:** a summary number sent with a message, so the receiver can check it.
-- **XOR (`^`):** a bit is on only where the two bits are different.
-- **CRC:** a stronger kind of checksum. MAVLink uses one.
+- A **checksum** is a summary number sent with a message. The receiver works it out again and compares.
+- **XOR (`^`)** turns a switch on only where the two switches differ.
+- XOR-ing every byte is the running-total pattern with `^` instead of `+`.
+- A function can take an array (`uint8_t data[]`), plus its length.
 
 Match them up:
 

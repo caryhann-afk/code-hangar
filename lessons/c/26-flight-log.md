@@ -1,18 +1,30 @@
 # Lesson 26: Flight Log Analyzer 📊
 
-Every drone keeps a **flight log**: a record of its altitude, battery, and position, saved over and over during the flight. After landing, pilots and engineers read the log to spot problems. Did it fly too high? How much battery did it use?
+## 🎯 What you'll learn
 
-This is the final C lesson. You'll write a log analyzer that uses almost everything you've learned: structs, arrays, loops, decisions, input, and `#define`.
+Every drone keeps a **flight log**: a record of its altitude and battery, saved over and over during the flight. After landing, pilots read the log to spot problems. By the end of this lesson, you'll write an analyzer that reads a log and reports:
 
-By the end of this lesson, you'll:
+```text
+Warning at 30 s: 124 m is above 121 m
+Max altitude: 124 m
+Battery used: 29 percent
+```
 
-- read a whole table of numbers into an array of structs
-- scan the log for safety problems
-- work out a flight summary
+This is the final C lesson, and it's mostly things you already know: structs (Lesson 20), arrays and "biggest so far" (Lesson 15), loops, `if`, and `#define`. The new part is putting them together.
+
+The plan:
+
+1. See what a log looks like.
+2. Store it as an array of structs.
+3. Step through scanning the log for problems.
+4. Build each of the three reports, one at a time.
+5. Put them together.
 
 ---
 
-## What a log looks like
+## The problem: too much data to read by eye
+
+Real logs from PX4 and ArduPilot hold **thousands** of entries per minute. Nobody reads that by eye. You write code that reads it for you and reports only what matters.
 
 Our log is simple. The first number says how many entries there are. Then each line is one moment in the flight: **time** (seconds), **altitude** (meters), **battery** (percent).
 
@@ -26,8 +38,6 @@ Our log is simple. The first number says how many entries there are. Then each l
 ```
 
 So at 30 seconds, the drone was at 124 meters with 78% battery.
-
-Real logs from PX4 and ArduPilot hold thousands of entries per minute and dozens of values each, but they're read exactly the same way: one entry at a time, into a struct.
 
 ---
 
@@ -43,22 +53,12 @@ typedef struct {
 } Entry;
 ```
 
-And the whole log is an array of them:
+And the whole log is an array of them: `Entry log[50];` has room for 50 entries, and a box `n` says how many are actually used.
 
-```c
-#define MAX_ENTRIES 50
-
-Entry log[MAX_ENTRIES];
-```
-
-The array has room for 50 entries. `n` says how many we actually use.
-
----
-
-## Quick check
+To reach one value, give the index, then the dot: `log[2].altitude` → "entry 2's altitude."
 
 ```quiz
-In the log above, what is log[2].altitude?
+In the log above, what is `log[2].altitude`?
 - 45
 * 118
 - 20
@@ -68,22 +68,18 @@ In the log above, what is log[2].altitude?
 
 ---
 
-## Reading into a struct
+## Reading the log
 
-`scanf` can read straight into a field. It needs the **address** of the field, so put `&` in front:
+The starter for the challenge already reads the log for you, but here's how it works. `scanf` can read straight into a field. It needs the **address** of the field, so put `&` in front:
 
 ```c
-int n;
 scanf("%d", &n);
-
 for (int i = 0; i < n; i++) {
     scanf("%d %d %d", &log[i].time, &log[i].altitude, &log[i].battery);
 }
 ```
 
-`%d %d %d` reads three numbers in a row. Spaces and line breaks between them don't matter.
-
----
+→ "Read how many entries. Then for each entry, read three numbers into its time, altitude, and battery."
 
 ## Fill in the blanks ✏️
 
@@ -95,28 +91,235 @@ scanf("%d %d %d", [[&]]log[i].time, &log[i].[[altitude]], &log[i].battery);
 
 ---
 
-## Scanning for problems
+## 🎯 Goal: three reports
 
-In the US, most drones must stay at or below 400 feet, which is about 121 meters. A loop can check every entry:
+The analyzer has three jobs. In plain English:
 
-```c
+1. **Warnings:** **for** each entry, **if** its altitude is above the limit (121 m, about the 400-foot rule), show a warning.
+2. **Max altitude:** find the highest altitude, the "biggest so far" trick from Lesson 15.
+3. **Battery used:** the first entry's battery minus the last entry's battery.
+
+Let's step through job 1 on a short, 3-entry log.
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
 #define MAX_ALTITUDE 121
 
-for (int i = 0; i < n; i++) {
+Entry log[3] = {{0, 0, 100}, {10, 130, 90}, {20, 50, 82}};
+for (int i = 0; i < 3; i++) {
     if (log[i].altitude > MAX_ALTITUDE) {
-        printf("Warning at %d s: %d m is above %d m\n",
-               log[i].time, log[i].altitude, MAX_ALTITUDE);
+        printf("Warning at %d s: %d m\n", log[i].time, log[i].altitude);
     }
 }
+===
+1 | Name the limit: 121 meters. | |
+3 | A 3-entry log. Entry 0: 0 s, 0 m. Entry 1: 10 s, 130 m. Entry 2: 20 s, 50 m. | |
+4 | `i` is 0. | i = 0 |
+5 | Is entry 0's altitude (0) above 121? No. Skip. | i = 0 |
+4 | `i` is 1. | i = 1 |
+5 | Is entry 1's altitude (130) above 121? **Yes!** | i = 1 |
+6 | Show a warning with entry 1's time and altitude. | i = 1 | Warning at 10 s: 130 m
+4 | `i` is 2. | i = 2 | Warning at 10 s: 130 m
+5 | Is entry 2's altitude (50) above 121? No. Skip. | i = 2 | Warning at 10 s: 130 m
+4 | `i` is 3. Is 3 < 3? No. The scan is done. Only the one problem was reported. | | Warning at 10 s: 130 m
 ```
-
-A long `printf` can be split across lines like this. C doesn't care, as long as the commas are right.
 
 ---
 
+## 🎯 Your turn, step 1: the warnings ✍️
+
+```write
+Scan the log and warn about any entry above `MAX_ALTITUDE`. The screen should show `Warning at 10 s: 130 m is above 121 m`.
+
+1. `for (int i = 0; i < n; i++) {`
+2. Inside: `if (log[i].altitude > MAX_ALTITUDE) {`
+3. Inside that: `printf("Warning at %d s: %d m is above %d m\n", log[i].time, log[i].altitude, MAX_ALTITUDE);`
+4. Close both with `}` and `}`
+=== starter
+#include <stdio.h>
+
+#define MAX_ALTITUDE 121
+
+typedef struct {
+    int time;
+    int altitude;
+    int battery;
+} Entry;
+
+int main(void) {
+    Entry log[3] = {{0, 0, 100}, {10, 130, 90}, {20, 50, 82}};
+    int n = 3;
+
+    return 0;
+}
+=== expected
+Warning at 10 s: 130 m is above 121 m
+=== solution
+#include <stdio.h>
+
+#define MAX_ALTITUDE 121
+
+typedef struct {
+    int time;
+    int altitude;
+    int battery;
+} Entry;
+
+int main(void) {
+    Entry log[3] = {{0, 0, 100}, {10, 130, 90}, {20, 50, 82}};
+    int n = 3;
+    for (int i = 0; i < n; i++) {
+        if (log[i].altitude > MAX_ALTITUDE) {
+            printf("Warning at %d s: %d m is above %d m\n", log[i].time, log[i].altitude, MAX_ALTITUDE);
+        }
+    }
+
+    return 0;
+}
+```
+
+---
+
+## 🎯 Your turn, step 2: the highest altitude ✍️
+
+The "biggest so far" trick from Lesson 15, with structs.
+
+```write
+Find the highest altitude in the log and show `Max altitude: 130 m`.
+
+1. `int max = log[0].altitude;`
+2. `for (int i = 1; i < n; i++) {`
+3. Inside: `if (log[i].altitude > max) {` then `max = log[i].altitude;` then `}`
+4. Close the loop with `}`
+5. `printf("Max altitude: %d m\n", max);`
+=== starter
+#include <stdio.h>
+
+typedef struct {
+    int time;
+    int altitude;
+    int battery;
+} Entry;
+
+int main(void) {
+    Entry log[3] = {{0, 0, 100}, {10, 130, 90}, {20, 50, 82}};
+    int n = 3;
+
+    return 0;
+}
+=== expected
+Max altitude: 130 m
+=== solution
+#include <stdio.h>
+
+typedef struct {
+    int time;
+    int altitude;
+    int battery;
+} Entry;
+
+int main(void) {
+    Entry log[3] = {{0, 0, 100}, {10, 130, 90}, {20, 50, 82}};
+    int n = 3;
+    int max = log[0].altitude;
+    for (int i = 1; i < n; i++) {
+        if (log[i].altitude > max) {
+            max = log[i].altitude;
+        }
+    }
+    printf("Max altitude: %d m\n", max);
+
+    return 0;
+}
+```
+
+---
+
+## The first and the last
+
+To find how much battery the flight used, you only need two entries: the first and the last.
+
+- The first entry is `log[0]`.
+- The last entry is `log[n - 1]`. (3 entries use indexes 0, 1, 2. So the last is 3 − 1 = 2.)
+
+```c
+int used = log[0].battery - log[n - 1].battery;
+```
+
+```quiz
+A log has `n = 8` entries. Which one is the last?
+- `log[8]`
+* `log[7]`
+- `log[n]`
+- `log[1]`
+? Correct! 8 entries use indexes 0 to 7, so the last is log[n - 1], which is log[7]. log[8] would be past the end.
+```
+
+---
+
+## 🎯 Your turn, step 3: battery used ✍️
+
+```write
+Work out how much battery the flight used and show `Battery used: 18 percent`. (It started at 100 and ended at 82.)
+
+1. `int used = log[0].battery - log[n - 1].battery;`
+2. `printf("Battery used: %d percent\n", used);`
+=== starter
+#include <stdio.h>
+
+typedef struct {
+    int time;
+    int altitude;
+    int battery;
+} Entry;
+
+int main(void) {
+    Entry log[3] = {{0, 0, 100}, {10, 130, 90}, {20, 50, 82}};
+    int n = 3;
+
+    return 0;
+}
+=== expected
+Battery used: 18 percent
+=== solution
+#include <stdio.h>
+
+typedef struct {
+    int time;
+    int altitude;
+    int battery;
+} Entry;
+
+int main(void) {
+    Entry log[3] = {{0, 0, 100}, {10, 130, 90}, {20, 50, 82}};
+    int n = 3;
+    int used = log[0].battery - log[n - 1].battery;
+    printf("Battery used: %d percent\n", used);
+
+    return 0;
+}
+```
+
+You've now written all three parts of the analyzer. The challenge puts them in one program, in this same order.
+
+---
+
+## Find the bug 🐛
+
+This line shows junk for "battery used." Which line, and why?
+
+```bug
+int n = 5;
+!int used = log[0].battery - log[n].battery;
+? log[n] is one past the end. With 5 entries, the last one is log[n - 1], which is log[4].
+```
+
 ## Predict it 🔮
 
-Find the biggest value, the same pattern as the highest altitude in Lesson 15, but with structs.
+"Biggest so far" again, but this time it remembers **when** it happened, too.
 
 ```predict
 #include <stdio.h>
@@ -145,73 +348,6 @@ Highest: 90 m at 30 s
 
 ---
 
-## The first and the last
-
-To find how much battery the flight used, you only need two entries: the first and the last.
-
-- The first entry is `log[0]`.
-- The last entry is `log[n - 1]`. (5 entries use indexes 0 through 4.)
-
-```c
-int used = log[0].battery - log[n - 1].battery;
-```
-
----
-
-## Quick check
-
-```quiz
-A log has n = 8 entries. Which one is the last?
-- log[8]
-* log[7]
-- log[n]
-- log[1]
-? Correct! 8 entries use indexes 0 to 7, so the last is log[n - 1], which is log[7]. log[8] would be past the end.
-```
-
----
-
-## Find the bug 🐛
-
-This line crashes or shows junk for "battery used." Why?
-
-```bug
-int n = 5;
-!int used = log[0].battery - log[n].battery;
-? log[n] is one past the end. With 5 entries, the last one is log[n - 1], which is log[4].
-```
-
----
-
-## Try it: your own flight ▶
-
-The input box holds a short log. Change the numbers: make the drone climb higher, or land with less battery.
-
-```try input=3 0 0 100 30 80 90 60 0 75
-#include <stdio.h>
-
-typedef struct {
-    int time;
-    int altitude;
-    int battery;
-} Entry;
-
-int main(void) {
-    Entry log[50];
-    int n;
-    scanf("%d", &n);
-    for (int i = 0; i < n; i++) {
-        scanf("%d %d %d", &log[i].time, &log[i].altitude, &log[i].battery);
-    }
-    for (int i = 0; i < n; i++) {
-        printf("%d s: %d m, %d percent\n", log[i].time, log[i].altitude, log[i].battery);
-    }
-    return 0;
-}
-```
-
----
-
 ## Exercise: analyze the flight 🛬
 
 The input box holds the 5-entry log from the top of this lesson. The starter code already reads it into `log`. Analyze it so the output is exactly:
@@ -229,6 +365,8 @@ Battery used: 29 percent
 3. Work out `log[0].battery - log[n - 1].battery` and display it with `"Battery used: %d percent\n"`.
 
 Then change the input so the drone stays below 121 m the whole time. The warning should disappear.
+
+Stuck? Press **💡 Hint** for the next line to type.
 
 ---
 

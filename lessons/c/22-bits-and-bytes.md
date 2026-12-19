@@ -1,33 +1,48 @@
 # Lesson 22: Bits and Bytes 💡
 
-Deep down, everything in a computer is just **on** and **off**. Sensors and radios send their numbers as tiny on/off patterns, and flight code reads those patterns directly. This lesson shows you how.
+## 🎯 What you'll learn
 
-By the end of this lesson, you'll:
+A drone constantly radios back a tiny **status byte** that answers several yes/no questions at once. By the end of this lesson, you'll decode one:
 
-- know what a **bit** and a **byte** are
-- read numbers written in **hexadecimal**
-- pack eight yes/no answers into one byte with **bit flags**
+```text
+Armed: yes
+GPS fix: no
+Low battery: yes
+```
+
+All three answers come from **one number**: `0x05`. To read it, you'll learn how computers store numbers as on/off switches, and how to check one switch at a time.
+
+The plan:
+
+1. Learn what **bits** and **bytes** are.
+2. Read numbers written in **hexadecimal**, like `0x05`.
+3. Learn **bit flags**: one yes/no answer per switch.
+4. Step through checking flags with `&`.
+5. Check flags yourself, then decode the status byte.
 
 ---
 
-## Bits: the tiniest piece
+## The problem: radio messages must be tiny
 
-A **bit** is a single on/off switch: `1` for on, `0` for off.
+A drone's radio link is slow, and it sends status updates many times a second. Sending the words "armed: yes, GPS: no, battery low: yes" every time would waste most of the link.
 
-One bit can only answer a yes/no question. Is the drone armed? `1` or `0`. That's it.
+Each answer is just **yes or no**. What's the smallest thing that can hold a yes or no? A single on/off switch. Flight code packs many of those switches into one number.
+
+---
+
+## Bits and bytes
+
+A **bit** is a single on/off switch: `1` for on, `0` for off. One bit answers one yes/no question.
 
 Line up 8 bits and you get a **byte**. With 8 switches there are 256 different on/off patterns, so one byte can hold any whole number from **0 to 255**.
 
-```text
-bits:    0 0 0 0 0 1 0 1
-value:   5
-```
+Each switch is worth double the one to its right: 1, 2, 4, 8, 16, 32, 64, 128 (reading right to left). Add up the ones that are on:
 
-Each switch is worth double the one to its right: 1, 2, 4, 8, 16, 32, 64, 128 (reading right to left). Add up the ones that are on. Above, the 4 and the 1 are on, so the value is 5.
+| Switch worth | 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| On/off | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 |
 
----
-
-## Quick check
+The 4 and the 1 are on, so this byte is **5**.
 
 ```quiz
 What's the biggest number one byte can hold?
@@ -46,22 +61,11 @@ What's the biggest number one byte can hold?
 - **Kind of word:** a type name from the library toolbox `stdint.h`, so you borrow it with `#include <stdint.h>`.
 - **Why it exists:** a plain `int` can be different sizes on different chips. Flight code talks to hardware that sends exactly one byte at a time, so it needs a type that's exactly one byte everywhere.
 
----
-
-## A type that's exactly one byte
-
-An `int` is usually 4 bytes. When flight code means "exactly one byte," it uses **`uint8_t`** from `<stdint.h>`:
-
 ```c
-#include <stdint.h>
-
-// a whole number from 0 to 255
-uint8_t throttle = 200;
+uint8_t status = 5;
 ```
 
-Read the name like this: **u**nsigned (no negative numbers), **int**, **8** bits, **_t** for "type." You'll also see `uint16_t` (2 bytes, 0 to 65,535) and `int32_t` (4 bytes, can be negative).
-
-Display a `uint8_t` with `%d`, like any small number.
+You show a `uint8_t` with `%d`, like any small number. (You'll also see `uint16_t`, 2 bytes, and `int32_t`, 4 bytes that can be negative.)
 
 ---
 
@@ -78,9 +82,9 @@ In C, hex numbers start with **`0x`**:
 | `0x10` | 16 |
 | `0xFF` | 255 |
 
-Every byte fits in exactly two hex digits, from `0x00` to `0xFF`. That's why drone radio messages are almost always shown in hex. Display hex with **`%X`**, or **`%02X`** to always show two digits.
+Every byte fits in exactly two hex digits, from `0x00` to `0xFF`. That's why drone radio messages are almost always shown in hex. To show a number in hex, use **`%02X`** (always two digits).
 
----
+So the status byte `0x05` from the challenge is just **5**.
 
 ## Predict it 🔮
 
@@ -105,76 +109,118 @@ FF
 
 ---
 
-## Bit flags: 8 answers in one byte
+## Bit flags: one answer per switch
 
-A drone constantly reports its **status**: Is it armed? Does the GPS have a fix? Is the battery low? Each answer is just yes or no, so each one gets its own bit in a single status byte:
+Now the trick. Give each yes/no question its own switch in the status byte, and a name with `#define`:
 
 ```c
-#define ARMED     1    // bit 0
-#define GPS_FIX   2    // bit 1
-#define LOW_BATT  4    // bit 2
+#define ARMED     1
+#define GPS_FIX   2
+#define LOW_BATT  4
 ```
 
-Each flag is a number with exactly **one** bit on (1, 2, 4, 8, and so on). A status of `5` means bits 0 and 2 are on: armed, and low battery. Packing flags like this keeps radio messages tiny.
+Each flag is a number with exactly **one** switch on: 1 is the first switch, 2 is the second, 4 is the third.
+
+| Status | Switches on (4, 2, 1) | Means |
+| --- | --- | --- |
+| 1 | 0 0 1 | armed |
+| 3 | 0 1 1 | armed, GPS fix |
+| 5 | 1 0 1 | armed, low battery |
+
+So `0x05` means "armed and low battery, no GPS fix," which is exactly the challenge's answer. Now you need code to check each switch.
 
 ---
 
-## Checking a flag with &
+## Checking a flag with `&`
 
-The **`&`** operator (one ampersand, not two) compares two numbers bit by bit. A result bit is on only if it's on in **both**:
+The **`&`** symbol (one ampersand) compares two numbers **switch by switch**. A switch in the answer is on only if it's on in **both**:
 
-```text
-status     0 0 0 0 0 1 0 1   (5)
-GPS_FIX    0 0 0 0 0 0 1 0   (2)
-& result   0 0 0 0 0 0 0 0   (0, so no GPS fix)
-```
+| | 4 | 2 | 1 | |
+| --- | --- | --- | --- | --- |
+| status (5) | 1 | 0 | 1 | |
+| GPS_FIX (2) | 0 | 1 | 0 | |
+| status & GPS_FIX | 0 | 0 | 0 | = 0, so **no** GPS fix |
 
-If the result isn't 0, the flag is on:
+| | 4 | 2 | 1 | |
+| --- | --- | --- | --- | --- |
+| status (5) | 1 | 0 | 1 | |
+| ARMED (1) | 0 | 0 | 1 | |
+| status & ARMED | 0 | 0 | 1 | = 1, so **yes**, armed |
+
+Remember from Lesson 12: in C, 0 is false and anything else is true. So you can drop `status & FLAG` straight into an `if`:
 
 ```c
-if (status & GPS_FIX) {
-    printf("GPS fix: yes\n");
+if (status & ARMED) {
+    printf("Armed: yes\n");
+} else {
+    printf("Armed: no\n");
 }
 ```
 
-Careful: `&&` means "and" for conditions. A single `&` works on bits. (And yes, `&` also means "address of" before a variable. C reuses symbols a lot.)
-
----
-
-## Turning a flag on with |
-
-The **`|`** operator turns a bit on wherever **either** number has it on:
-
-```c
-uint8_t status = 0;
-// arm the drone: status is now 1
-status = status | ARMED;
-// GPS locks on: status is now 3
-status = status | GPS_FIX;
-```
-
-You can also write it shorter: `status |= ARMED;`
-
----
-
-## Quick check
+Careful: `&&` (two) means "and" for questions. A single `&` works on switches. (And `&` before a variable means "address of." C reuses symbols a lot.)
 
 ```quiz
-status is 6 (binary 110). Is the ARMED flag (1, binary 001) on?
+`status` is 6 (switches 1 1 0). Is the ARMED flag (1, switches 0 0 1) on?
 - Yes, because 6 is bigger than 1
-* No, because 6 & 1 is 0
-- Yes, because 6 | 1 is 7
+* No, because `6 & 1` is 0
+- Yes, because 6 is an even number
 - It can't be checked
-? Exactly. 110 & 001 = 000. Bit 0 is off, so the drone isn't armed. (6 means GPS fix and low battery.)
+? Exactly. 110 & 001 = 000. The first switch is off, so the drone isn't armed. (6 means GPS fix and low battery.)
 ```
 
 ---
 
-## Try it: flip some flags ▶
+## 🎯 Goal: decode two flags
 
-Change the starting `status`, or add another `|=` line, and watch the answers change.
+Let's watch the checks run. The status is 5, and we'll check two flags:
 
-```try
+```text
+Armed: yes
+GPS fix: no
+```
+
+The plan in plain English:
+
+1. **If** the ARMED switch is on, say yes; **otherwise**, say no.
+2. **If** the GPS_FIX switch is on, say yes; **otherwise**, say no.
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+uint8_t status = 0x05;
+if (status & ARMED) {
+    printf("Armed: yes\n");
+} else {
+    printf("Armed: no\n");
+}
+if (status & GPS_FIX) {
+    printf("GPS fix: yes\n");
+} else {
+    printf("GPS fix: no\n");
+}
+===
+1 | The status byte is `0x05`, which is 5: switches 1 0 1. | status = 5 |
+2 | Work out `status & ARMED`: 101 & 001 = 001, which is **1**. Not 0, so it counts as true. | status = 5 |
+3 | Take the "yes" path. | status = 5 | Armed: yes
+7 | Work out `status & GPS_FIX`: 101 & 010 = 000, which is **0**. That counts as false. | status = 5 | Armed: yes
+10 | Take the `else` path. | status = 5 | Armed: yes\nGPS fix: no
+```
+
+---
+
+## 🎯 Your turn, step 1: check one flag ✍️
+
+```write
+The status is `0x02`. Check the `GPS_FIX` flag and show `GPS fix: yes` or `GPS fix: no`. (0x02 has the GPS switch on, so it should say yes.)
+
+1. `if (status & GPS_FIX) {`
+2. `printf("GPS fix: yes\n");`
+3. `} else {`
+4. `printf("GPS fix: no\n");`
+5. `}`
+=== starter
 #include <stdio.h>
 #include <stdint.h>
 
@@ -183,20 +229,99 @@ Change the starting `status`, or add another `|=` line, and watch the answers ch
 #define LOW_BATT 4
 
 int main(void) {
-    uint8_t status = 0;
-    status |= ARMED;
-    status |= GPS_FIX;
-    printf("Status byte: %d (hex %02X)\n", status, status);
-    if (status & LOW_BATT) {
-        printf("Low battery!\n");
+    uint8_t status = 0x02;
+
+    return 0;
+}
+=== expected
+GPS fix: yes
+=== solution
+#include <stdio.h>
+#include <stdint.h>
+
+#define ARMED    1
+#define GPS_FIX  2
+#define LOW_BATT 4
+
+int main(void) {
+    uint8_t status = 0x02;
+    if (status & GPS_FIX) {
+        printf("GPS fix: yes\n");
     } else {
-        printf("Battery fine\n");
+        printf("GPS fix: no\n");
     }
+
     return 0;
 }
 ```
 
 ---
+
+## 🎯 Your turn, step 2: check two flags ✍️
+
+```write
+The status is `0x04` (only the low-battery switch is on). Check **two** flags, one after the other:
+
+- `ARMED`: show `Armed: yes` or `Armed: no`
+- `LOW_BATT`: show `Low battery: yes` or `Low battery: no`
+
+The screen should show `Armed: no`, then `Low battery: yes`.
+=== starter
+#include <stdio.h>
+#include <stdint.h>
+
+#define ARMED    1
+#define GPS_FIX  2
+#define LOW_BATT 4
+
+int main(void) {
+    uint8_t status = 0x04;
+
+    return 0;
+}
+=== expected
+Armed: no
+Low battery: yes
+=== solution
+#include <stdio.h>
+#include <stdint.h>
+
+#define ARMED    1
+#define GPS_FIX  2
+#define LOW_BATT 4
+
+int main(void) {
+    uint8_t status = 0x04;
+    if (status & ARMED) {
+        printf("Armed: yes\n");
+    } else {
+        printf("Armed: no\n");
+    }
+    if (status & LOW_BATT) {
+        printf("Low battery: yes\n");
+    } else {
+        printf("Low battery: no\n");
+    }
+
+    return 0;
+}
+```
+
+The challenge is the same, with three flags instead of two.
+
+---
+
+## Turning a flag on with `|`
+
+One more symbol, for **setting** flags instead of checking them. The **`|`** symbol turns a switch on wherever **either** number has it on:
+
+```c
+uint8_t status = 0;
+status |= ARMED;
+status |= GPS_FIX;
+```
+
+After the first line, `status` is 1 (armed). After the second, it's 3 (armed and GPS fix). The drone's own code does this before sending the byte.
 
 ## Fill in the blanks ✏️
 
@@ -230,17 +355,19 @@ Low battery: yes
 
 Then change the status to `0x03` and run it again. What changed?
 
+Stuck? Press **💡 Hint** for the next line to type.
+
 ---
 
 ## Lesson 22 complete! 🎉
 
-New words:
+What you learned:
 
-- **Bit:** one on/off switch. **Byte:** 8 bits, holding 0 to 255.
-- **`uint8_t`:** a type that's exactly one byte, from `<stdint.h>`.
-- **Hexadecimal:** base 16, written like `0xFF`. Two digits per byte.
-- **Bit flag:** one bit in a byte that answers a yes/no question.
-- **`&` and `|`:** check a bit, and turn a bit on.
+- A **bit** is one on/off switch. A **byte** is 8 bits, holding 0 to 255.
+- **`uint8_t`** is a type that's exactly one byte, from `<stdint.h>`.
+- **Hexadecimal** writes a byte in two digits, like `0x05` or `0xFF`.
+- A **bit flag** is one switch that answers one yes/no question.
+- **`status & FLAG`** checks a switch (not 0 means on). **`status |= FLAG`** turns one on.
 
 Match them up:
 
