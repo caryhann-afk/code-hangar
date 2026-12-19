@@ -73,7 +73,7 @@ def check_activities(lesson, md):
     problems = []
     lang = lesson["language"]
     counts = {}
-    for kind, info, body in re.findall(r"```(try|write|predict|blanks|order|bug|match)([^\n]*)\n(.*?)```", md, re.S):
+    for kind, info, body in re.findall(r"```(try|write|walk|predict|blanks|order|bug|match)([^\n]*)\n(.*?)```", md, re.S):
         counts[kind] = counts.get(kind, 0) + 1
         body = body.rstrip("\n")
         label = f"{kind}: {body.splitlines()[0][:50] if body else ''}"
@@ -103,6 +103,18 @@ def check_activities(lesson, md):
             r = run(lang, "\n".join(sec["starter"]), stdin)
             if not r.get("compiled"):
                 problems.append(f"{label} starter does not compile:\n{r.get('compilerOutput','')}")
+        elif kind == "walk":
+            if "\n===\n" not in body:
+                problems.append(f"{label} has no === line"); continue
+            code, st = body.split("\n===\n", 1)
+            n = len(code.split("\n"))
+            rows = [r for r in st.split("\n") if r.strip()]
+            if len(rows) < 2:
+                problems.append(f"{label} needs at least 2 steps")
+            for r in rows:
+                parts = [x.strip() for x in r.split("|")]
+                if not parts[0].isdigit() or not 1 <= int(parts[0]) <= n or len(parts) < 2 or not parts[1]:
+                    problems.append(f"{label} bad step (line number 1-{n} | text | vars | screen): {r[:60]}")
         elif kind == "predict":
             if "\n===\n" not in body:
                 problems.append(f"{label} has no === line"); continue

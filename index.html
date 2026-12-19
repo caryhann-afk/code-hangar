@@ -690,6 +690,21 @@
   .write-task p { margin: 0 0 8px; }
   .write-input { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
   .act .hint-box { margin-top: 10px; }
+  /* Step-through walkthroughs */
+  .walk-code { margin: 0 0 10px; padding: 8px 0 !important; background: var(--bg) !important; white-space: pre-wrap; font-family: var(--mono); font-size: 14px; }
+  .walk-code .wl { display: block; padding: 2px 12px 2px 0; border-left: 3px solid transparent; }
+  .walk-code .wn { display: inline-block; width: 2.2em; text-align: right; margin-right: 12px; color: var(--muted); user-select: none; }
+  .walk-code .wl.on { background: rgba(90, 169, 255, 0.16); border-left-color: #5aa9ff; }
+  .walk-count { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+  .walk-what { margin: 6px 0 10px; font-size: 16px; min-height: 3em; }
+  .walk-state { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ws-label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 4px; }
+  .wv { display: inline-block; font-family: var(--mono); font-size: 14px; background: #2b2410; border: 1px solid #5a4320; color: #ffe066; border-radius: 6px; padding: 3px 8px; margin: 0 6px 6px 0; }
+  .ws-none { font-size: 13px; color: var(--muted); }
+  .walk-screen { margin: 0 !important; min-height: 2.4em; padding: 8px 10px !important; background: var(--bg) !important; font-family: var(--mono); font-size: 14px; white-space: pre-wrap; }
+  .quiz .q code { font-size: 0.92em; }
+  .quiz pre.quiz-code { margin: 0 0 12px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; font-family: var(--mono); font-size: 14px; white-space: pre-wrap; }
+  @media (max-width: 500px) { .walk-state { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body data-tab="lesson">
@@ -1202,7 +1217,7 @@ fn main() {
   // Interactive blocks in lesson Markdown (see README "Writing lessons"):
   //   quiz, try, predict, blanks, order, bug, match
   // Each becomes a placeholder <div class="act"> that mountActivities() brings to life.
-  const ACTIVITIES = ["try", "write", "predict", "blanks", "order", "bug", "match"];
+  const ACTIVITIES = ["try", "write", "walk", "predict", "blanks", "order", "bug", "match"];
   marked.use({
     renderer: {
       code(code, lang) {
@@ -1214,16 +1229,21 @@ fn main() {
           return `<div class="act act-${language}" data-kind="${language}" data-extra="${encodeURIComponent(extra)}" data-src="${encodeURIComponent(text)}"></div>`;
         }
         if (language !== "quiz") return false;
-        const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);
         const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-        let q = "", why = "", choices = "";
-        for (const l of lines) {
-          if (l.startsWith("* ")) choices += `<button type="button" class="choice" data-right="1">${esc(l.slice(2))}</button>`;
-          else if (l.startsWith("- ")) choices += `<button type="button" class="choice">${esc(l.slice(2))}</button>`;
+        // `backticks` show as code; lines starting with "> " form a code block under the question
+        const inline = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+        let q = "", why = "", choices = "", qcode = [];
+        for (const raw of text.split("\n")) {
+          const l = raw.trim();
+          if (!l) continue;
+          if (raw.startsWith("> ") || raw === ">") qcode.push(raw.slice(2));
+          else if (l.startsWith("* ")) choices += `<button type="button" class="choice" data-right="1">${inline(l.slice(2))}</button>`;
+          else if (l.startsWith("- ")) choices += `<button type="button" class="choice">${inline(l.slice(2))}</button>`;
           else if (l.startsWith("? ")) why = l.slice(2);
           else q += (q ? " " : "") + l;
         }
-        return `<div class="quiz" data-src="${encodeURIComponent(text)}"><p class="q">${esc(q)}</p>${choices}<div class="feedback" data-why="${esc(why)}"></div></div>`;
+        const block = qcode.length ? `<pre class="quiz-code"><code>${esc(qcode.join("\n"))}</code></pre>` : "";
+        return `<div class="quiz" data-src="${encodeURIComponent(text)}"><p class="q">${inline(q)}</p>${block}${choices}<div class="feedback" data-why="${esc(why)}"></div></div>`;
       },
     },
   });
@@ -1388,7 +1408,7 @@ fn main() {
       const extra = decodeURIComponent(el.dataset.extra || "");
       const done = !opts.onWin && store.get(starKey(el)) === "1";
       if (done) el.dataset.done = "1";
-      const label = { try: "▶ Try it", write: "✍️ Write it", predict: "🔮 Predict the output", blanks: "✏️ Fill in the blanks",
+      const label = { try: "▶ Try it", write: "✍️ Write it", walk: "👣 Step through it", predict: "🔮 Predict the output", blanks: "✏️ Fill in the blanks",
                       order: "🧩 Put it in order", bug: "🐛 Find the bug", match: "🔗 Match them up" }[el.dataset.kind];
       el.innerHTML = `<div class="act-head"><span>${label}</span><span class="act-star">${done ? "⭐" : ""}</span></div>`;
       const body = document.createElement("div");
@@ -1400,8 +1420,49 @@ fn main() {
         else { award(el); el.querySelector(".act-star").textContent = "⭐"; updateNav(); }
         return msg;
       };
-      ({ try: mountTry, write: mountWrite, predict: mountPredict, blanks: mountBlanks, order: mountOrder, bug: mountBug, match: mountMatch })[el.dataset.kind](body, src, extra, win);
+      ({ try: mountTry, write: mountWrite, walk: mountWalk, predict: mountPredict, blanks: mountBlanks, order: mountOrder, bug: mountBug, match: mountMatch })[el.dataset.kind](body, src, extra, win);
     });
+  }
+
+  // ```walk — step through code one line at a time.
+  //   The code, then "===", then one step per line:  line number | what happens | variables | screen so far
+  //   (use \n in "screen so far" for new lines). Reaching the last step completes it.
+  function mountWalk(body, src, extra, win) {
+    const [code, stepText = ""] = src.split(/\n===\n/);
+    const lines = code.split("\n");
+    const stepsW = stepText.split("\n").filter((l) => l.trim()).map((l) => {
+      const [n, what = "", vars = "", screen = ""] = l.split("|").map((x) => x.trim());
+      return { n: parseInt(n, 10), what, vars, screen: screen.replace(/\\n/g, "\n") };
+    });
+    const inline = (t) => marked.parseInline(t);
+    body.innerHTML = `<pre class="walk-code">${lines.map((l, i) => `<span class="wl" data-n="${i + 1}"><span class="wn">${i + 1}</span>${escHtml(l) || " "}</span>`).join("")}</pre>
+      <div class="walk-panel">
+        <div class="walk-count"></div>
+        <p class="walk-what"></p>
+        <div class="walk-state"><div><span class="ws-label">Boxes (variables)</span><div class="walk-vars"></div></div>
+          <div><span class="ws-label">Screen so far</span><pre class="walk-screen"></pre></div></div>
+        <div class="act-row"><button type="button" class="walk-back">◀ Back</button><button type="button" class="primary walk-next">Next ▶</button></div>
+      </div>`;
+    let k = 0;
+    const draw = () => {
+      const st = stepsW[k];
+      body.querySelectorAll(".wl").forEach((el) => el.classList.toggle("on", +el.dataset.n === st.n));
+      body.querySelector(".walk-count").textContent = `Step ${k + 1} of ${stepsW.length} · line ${st.n}`;
+      body.querySelector(".walk-what").innerHTML = inline(st.what);
+      body.querySelector(".walk-vars").innerHTML = st.vars
+        ? st.vars.split(",").map((v) => `<span class="wv">${escHtml(v.trim())}</span>`).join("") : `<span class="ws-none">none yet</span>`;
+      body.querySelector(".walk-screen").textContent = st.screen || " ";
+      body.querySelector(".walk-back").disabled = k === 0;
+      body.querySelector(".walk-next").textContent = k === stepsW.length - 1 ? "Done ✓" : "Next ▶";
+      const on = body.querySelector(".wl.on");
+      if (on) on.scrollIntoView({ block: "nearest" });
+    };
+    body.querySelector(".walk-back").addEventListener("click", () => { if (k > 0) { k--; draw(); } });
+    body.querySelector(".walk-next").addEventListener("click", () => {
+      if (k < stepsW.length - 1) { k++; draw(); }
+      else if (body.closest(".act").dataset.done !== "1") win();
+    });
+    draw();
   }
 
   // ```write [input=...] — a small coding task: write it yourself, then Run & check.

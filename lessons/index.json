@@ -456,21 +456,21 @@
       {
         "s": 3,
         "e": 5,
-        "title": "Counting down"
+        "title": "A takeoff countdown"
       },
       {
         "s": 6,
-        "e": 9,
-        "title": "The loop that never ends"
+        "e": 7,
+        "title": "A small loop"
       },
       {
-        "s": 10,
+        "s": 8,
+        "e": 10,
+        "title": "The one mistake to avoid: a loop that never ends"
+      },
+      {
+        "s": 11,
         "e": 12,
-        "title": "Practice: Counting up"
-      },
-      {
-        "s": 13,
-        "e": 14,
         "title": "Takeoff countdown",
         "challenge": true
       }
@@ -616,7 +616,7 @@
       {
         "s": 3,
         "e": 6,
-        "title": "🆕 Meet the word: `return`"
+        "title": "Meet the word: `return`"
       },
       {
         "s": 7,
@@ -905,7 +905,7 @@
       {
         "s": 3,
         "e": 5,
-        "title": "🆕 Meet the word: `#define`"
+        "title": "Meet the word: `#define`"
       },
       {
         "s": 6,
@@ -944,7 +944,7 @@
       {
         "s": 3,
         "e": 6,
-        "title": "🆕 Meet the word: `uint8_t`"
+        "title": "Meet the word: `uint8_t`"
       },
       {
         "s": 7,

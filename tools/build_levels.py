@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ACTS = re.compile(r"```(quiz|try|write|predict|blanks|order|bug|match)\b")
+ACTS = re.compile(r"```(quiz|try|write|walk|predict|blanks|order|bug|match)\b")
 PER_LEVEL = 3   # about this many screens per level
 
 
@@ -42,6 +42,8 @@ def headings(screen):
 
 
 def tidy(t):
+    t = re.sub(r"^[\u2600-\u27BF\U0001F000-\U0001FFFF\uFE0F]+\s*", "", t)   # leading emoji like 🎯
+    t = re.sub(r"^(Goal|Your turn):\s*", "", t)
     t = re.sub(r"[\s\u2300-\u23FF\u25A0-\u25FF\u2600-\u27BF\U0001F000-\U0001FFFF\uFE0F\u2190-\u21FF\u3030]+$", "", t).strip()
     return t[:1].upper() + t[1:]
 
