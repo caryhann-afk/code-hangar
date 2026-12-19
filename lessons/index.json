@@ -506,7 +506,7 @@
       {
         "s": 8,
         "e": 10,
-        "title": "Your turn, step 1: write a loop"
+        "title": "Write a loop"
       },
       {
         "s": 11,
@@ -536,12 +536,12 @@
       {
         "s": 3,
         "e": 6,
-        "title": "Step through it: `break`"
+        "title": "Add up numbers as they come in"
       },
       {
         "s": 7,
         "e": 9,
-        "title": "Your turn, step 1: a running total"
+        "title": "A running total"
       },
       {
         "s": 10,
@@ -576,12 +576,12 @@
       {
         "s": 6,
         "e": 7,
-        "title": "Your turn, step 1: call a function"
+        "title": "Call a function"
       },
       {
         "s": 8,
         "e": 10,
-        "title": "Your turn, step 2: write a function"
+        "title": "Write a function"
       },
       {
         "s": 11,
@@ -616,7 +616,7 @@
       {
         "s": 6,
         "e": 9,
-        "title": "Your turn, step 1: a function that returns"
+        "title": "A function that returns"
       },
       {
         "s": 10,
@@ -655,17 +655,17 @@
       },
       {
         "s": 6,
-        "e": 8,
-        "title": "Going past the end"
+        "e": 7,
+        "title": "Find the highest number"
       },
       {
-        "s": 9,
-        "e": 11,
-        "title": "Practice: Finding the highest"
+        "s": 8,
+        "e": 10,
+        "title": "Find the lowest"
       },
       {
-        "s": 12,
-        "e": 13,
+        "s": 11,
+        "e": 12,
         "title": "Highest altitude",
         "challenge": true
       }
@@ -690,22 +690,17 @@
       },
       {
         "s": 4,
-        "e": 7,
+        "e": 6,
         "title": "Reading a word with scanf"
       },
       {
-        "s": 8,
+        "s": 7,
         "e": 9,
-        "title": "You can't use = or == on strings"
+        "title": "Count the letters"
       },
       {
         "s": 10,
-        "e": 12,
-        "title": "Practice: You can't use = or == on strings"
-      },
-      {
-        "s": 13,
-        "e": 14,
+        "e": 11,
         "title": "Name that drone",
         "challenge": true
       }
@@ -730,28 +725,18 @@
       },
       {
         "s": 3,
-        "e": 5,
-        "title": "& gives you the address"
+        "e": 6,
+        "title": "The `*` symbol has two jobs"
       },
       {
-        "s": 6,
-        "e": 7,
-        "title": "* follows the pointer"
+        "s": 7,
+        "e": 9,
+        "title": "Change through a pointer"
       },
       {
-        "s": 8,
+        "s": 10,
         "e": 11,
-        "title": "The * symbol has two jobs"
-      },
-      {
-        "s": 12,
-        "e": 13,
-        "title": "Practice: So THAT'S why scanf needs &"
-      },
-      {
-        "s": 14,
-        "e": 15,
-        "title": "Challenge",
+        "title": "Descend by pointer",
         "challenge": true
       }
     ]
@@ -775,22 +760,17 @@
       },
       {
         "s": 3,
-        "e": 4,
-        "title": "Pass the address instead"
+        "e": 5,
+        "title": "A function that changes your box"
       },
       {
-        "s": 5,
+        "s": 6,
         "e": 7,
-        "title": "The swap problem"
+        "title": "Practice: Swap two boxes"
       },
       {
         "s": 8,
-        "e": 10,
-        "title": "Practice: Climb"
-      },
-      {
-        "s": 11,
-        "e": 12,
+        "e": 9,
         "title": "Write swap",
         "challenge": true
       }
@@ -810,27 +790,22 @@
     "levels": [
       {
         "s": 0,
-        "e": 2,
+        "e": 3,
         "title": "Asking for Memory"
       },
       {
-        "s": 3,
-        "e": 6,
-        "title": "Malloc: ask for memory"
+        "s": 4,
+        "e": 5,
+        "title": "Check for NULL, then free when done"
       },
       {
-        "s": 7,
+        "s": 6,
+        "e": 8,
+        "title": "Read a list of any length"
+      },
+      {
+        "s": 9,
         "e": 10,
-        "title": "A complete example"
-      },
-      {
-        "s": 11,
-        "e": 12,
-        "title": "Practice: Malloc in action"
-      },
-      {
-        "s": 13,
-        "e": 14,
         "title": "Fly it back home",
         "challenge": true
       }
@@ -850,27 +825,22 @@
     "levels": [
       {
         "s": 0,
-        "e": 4,
+        "e": 3,
         "title": "Structs"
       },
       {
-        "s": 5,
+        "s": 4,
         "e": 6,
-        "title": "Typedef: a shorter name"
+        "title": "Use the dot"
       },
       {
         "s": 7,
         "e": 9,
-        "title": "Arrays of structs"
+        "title": "A function that takes a struct"
       },
       {
         "s": 10,
-        "e": 12,
-        "title": "Practice: Structs and functions"
-      },
-      {
-        "s": 13,
-        "e": 14,
+        "e": 11,
         "title": "Fleet roster",
         "challenge": true
       }

@@ -1,16 +1,29 @@
 # Lesson 17: Pointers 👉
 
-Pointers have a reputation as the "hard part" of C. Honestly? They're just one idea: **a variable that holds the location of another variable.** Take this one slow, and use Back as much as you want.
+## 🎯 What you'll learn
 
-By the end of this lesson, you'll:
+The starter for this lesson's challenge has an `altitude` of 40. Your job: make it 25, **without ever writing `altitude =`**.
 
-- know what a memory address is
-- make a pointer and use it to read and change another variable
-- finally understand why `scanf` needs `&`
+```text
+Altitude before: 40
+Altitude after: 25
+```
+
+That sounds impossible. The trick is a **pointer**: a box that holds the **location** of another box. With it, you can reach in and change a box from somewhere else.
+
+Pointers have a reputation as "the hard part" of C. Honestly? They're just that one idea. Take this lesson slow, and use Back as much as you want.
+
+The plan:
+
+1. Learn that every box lives at an **address**.
+2. Meet `&` (where is it?) and `*` (go there).
+3. Step through a pointer changing a box.
+4. Practice reading and changing through a pointer.
+5. Do the challenge.
 
 ---
 
-## Every variable lives somewhere 🏠
+## Every box lives somewhere 🏠
 
 The computer's memory is like a giant street with millions of houses, and every house has a number. Every variable lives in one house, and that house number is its **address**.
 
@@ -18,7 +31,9 @@ The computer's memory is like a giant street with millions of houses, and every 
 int altitude = 40;
 ```
 
-This variable has a value (40) **and** an address (some house number, like 7,340,112). Up to now, you've only used the value.
+This box has a **value** (40) **and** an **address** (some house number, like 7,340,112). Up to now, you've only used the value.
+
+Why care about the address? Sometimes one part of a program needs to change a box that belongs to another part. Instead of handing over a copy of the value, you hand over the address, like giving someone your street address instead of a photo of your house.
 
 ---
 
@@ -26,128 +41,197 @@ This variable has a value (40) **and** an address (some house number, like 7,340
 
 Pointers use two symbols, not words:
 
-- **`&`** means "**the address of**": where a box lives in memory. You've used it since `scanf("%d", &battery)`.
-- **`*`** means "**follow the address**" to the box it points at. (Yes, it's also multiply. C figures out which one you mean from where it sits.)
-- **Why they exist:** sometimes one part of a program needs to change a box that belongs to another part. Instead of copying the value, you hand over its address, like giving someone your street address instead of a photo of your house.
-- **Read it out loud:** `int *p = &altitude;` → "p holds the address of altitude." And `*p = 25;` → "Go to the address in p and put 25 there."
+- **`&`** means "**the address of**": where a box lives. You've typed it since `scanf("%d", &battery)`.
+- **`*`** means "**go to the address**" and use the box that's there. (Yes, it's also multiply. C figures out which one you mean from where it sits.)
 
----
+They're opposites: `&` asks "**where is it?**" and `*` asks "**what's there?**"
 
-## & gives you the address
-
-Put `&` in front of a variable to get its address:
-
-```c
-int altitude = 40;
-printf("Value: %d\n", altitude);
-printf("Address: %p\n", (void *)&altitude);
-```
-
-Output (the address changes every run):
-
-```text
-Value: 40
-Address: 0x7ffd5e8c3a4c
-```
-
-`%p` displays an address, usually in hexadecimal (base 16, using 0–9 and a–f). The `(void *)` part just keeps `printf` happy. You'll rarely care about the actual number. The idea is what matters.
-
----
-
-## A pointer holds an address
-
-A **pointer** is a variable whose value is an address.
+To **make** a pointer, you also use `*`, in the line that creates it:
 
 ```c
 int altitude = 40;
 int *p = &altitude;
 ```
 
-- **`int *p`** means "p is a pointer to an int." The `*` marks it as a pointer.
-- **`= &altitude`** stores altitude' address in p.
+→ "`p` is a pointer to an int, and it holds **the address of** `altitude`."
 
-Now `p` **points to** `altitude`. It's like writing your friend's address on a piece of paper. The paper isn't your friend's house, but it tells you exactly how to get there.
+Now `p` **points to** `altitude`. It's like writing a friend's address on a piece of paper. The paper isn't the house, but it tells you exactly how to get there.
+
+```quiz
+After these lines, what does `p` hold?
+> int lives = 3;
+> int *p = &lives;
+- 3
+* The address of `lives`
+- A copy of `lives`
+- The letter p
+? Right! p holds where lives is kept (its address). To get to the 3, you follow the pointer with *. That's next.
+```
+
+---
+
+## The `*` symbol has two jobs
+
+This confuses everyone, so here it is plainly:
+
+| Where you see it | What it means |
+| --- | --- |
+| In the line that **makes** the pointer: `int *p = ...;` | "p is a pointer" |
+| **Anywhere else**: `*p` | "go to where p points" |
+
+So:
+
+- `printf("%d\n", *p);` → "go to where p points, and show what's there."
+- `*p = 25;` → "go to where p points, and put 25 **there**."
+
+`*p = 25` doesn't change `p`. It goes to the house `p` points at, and changes what's inside. Following a pointer like this is called **dereferencing**.
+
+---
+
+## 🎯 Goal: change a box through a pointer
+
+Let's watch it happen. We want:
+
+```text
+40
+25
+```
+
+The plan in plain English:
+
+1. Make a box `altitude` holding 40.
+2. Make a pointer `p` holding the **address of** `altitude`.
+3. Show what `p` points at (40).
+4. **Go to** where `p` points, and put 25 there.
+5. Show `altitude` itself. It should be 25, even though we never wrote `altitude =`.
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+int altitude = 40;
+int *p = &altitude;
+printf("%d\n", *p);
+*p = 25;
+printf("%d\n", altitude);
+===
+1 | Make a box `altitude` holding 40. Say it lives at house number 5000. | altitude = 40 |
+2 | `&altitude` means "the address of altitude": 5000. Store that in the pointer `p`. Now `p` points at `altitude`. | altitude = 40, p = (address of altitude) |
+3 | `*p`: go to the address in `p` (house 5000) and read what's there: 40. | altitude = 40, p = (address of altitude) | 40
+4 | `*p = 25`: go to the address in `p`, and put 25 **there**. That's `altitude`'s house, so `altitude` changes! `p` itself still holds the same address. | altitude = 25, p = (address of altitude) | 40
+5 | Show `altitude`. It's 25, though the code never said `altitude =` after the start. | altitude = 25, p = (address of altitude) | 40\n25
+```
+
+That's the whole trick of pointers: **changing a box from somewhere else.**
 
 ---
 
 ## Quick check
 
 ```quiz
-After  int lives = 3;  int *p = &lives;  what does p hold?
-- 3
-* The address of lives
-- A copy of lives
-- The letter p
-? Right! p holds where lives lives (its address). To get to the 3, you follow the pointer. That's next.
+What is `score` now?
+> int score = 300;
+> int *p = &score;
+> *p = *p + 50;
+- 300
+* 350
+- 50
+- The address plus 50
+? Correct! *p means "the box at score's address," so *p = *p + 50 reads 300, adds 50, and stores 350 back into score.
 ```
 
 ---
 
-## * follows the pointer
+## 🎯 Your turn, step 1: read through a pointer ✍️
 
-Put `*` in front of a pointer to **go to** that address and use what's there. This is called **dereferencing**.
+```write
+The starter has a box `lives` and a pointer `p` pointing at it. **Using `*p`** (not `lives`), show the value, so the screen shows `Lives: 3`.
 
-```c
-int altitude = 40;
-int *p = &altitude;
-
-// 40: follow p to altitude, read the value
-printf("%d\n", *p);
-
-// follow p to altitude, and change it
-*p = 25;
-// 25: altitude itself changed!
-printf("%d\n", altitude);
-```
-
-`*p = 25` didn't change `p`. It went to the house `p` points at, and changed what's inside.
-
----
-
-## Try it: pointer playground ▶
-
-Run it, then change `*p = 99;` to a different number. Notice `altitude` changes even though the code never says `altitude =` after the start.
-
-```try
+Use `printf("Lives: %d\n", *p);`
+=== starter
 #include <stdio.h>
 
 int main(void) {
-    int altitude = 40;
-    int *p = &altitude;
-    printf("altitude = %d, *p = %d\n", altitude, *p);
-    *p = 99;
-    printf("altitude = %d, *p = %d\n", altitude, *p);
+    int lives = 3;
+    int *p = &lives;
+
+    return 0;
+}
+=== expected
+Lives: 3
+=== solution
+#include <stdio.h>
+
+int main(void) {
+    int lives = 3;
+    int *p = &lives;
+    printf("Lives: %d\n", *p);
+
     return 0;
 }
 ```
 
 ---
 
-## The * symbol has two jobs
+## 🎯 Your turn, step 2: change through a pointer ✍️
 
-This confuses everyone, so here it is plainly:
+This is the challenge's twin, going **up** instead of down.
 
-- **In a declaration**, `int *p` means "p is a pointer."
-- **Everywhere else**, `*p` means "go to where p points."
+```write
+Using only the pointer `p`, add 10 to `speed`. Don't write `speed =` anywhere. The last line already shows `speed`, and it should show `Speed: 30`.
 
-And remember:
+On the marked line, write `*p = *p + 10;`
+=== starter
+#include <stdio.h>
 
-- **`&x`**: the address of x. ("Where is it?")
-- **`*p`**: the value at the address in p. ("What's there?")
+int main(void) {
+    int speed = 20;
+    int *p = &speed;
 
-They're opposites. `*&altitude` is just `altitude`.
+    // Add 10 using only p:
+
+    printf("Speed: %d\n", speed);
+    return 0;
+}
+=== expected
+Speed: 30
+=== solution
+#include <stdio.h>
+
+int main(void) {
+    int speed = 20;
+    int *p = &speed;
+
+    // Add 10 using only p:
+    *p = *p + 10;
+
+    printf("Speed: %d\n", speed);
+    return 0;
+}
+```
 
 ---
 
-## Quick check
+## Find the bug 🐛
 
-```quiz
-int score = 300;  int *p = &score;  *p = *p + 50;  What is score now?
-- 300
-* 350
-- 50
-- The address plus 50
-? Correct! *p means "the value at score's address," so *p = *p + 50 reads 300, adds 50, and stores 350 back into score.
+The compiler warns about one of these lines. Which one?
+
+```bug
+int lives = 3;
+!int *p = lives;
+*p = 5;
+? A pointer needs an address, so it should be int *p = &lives; Without the &, p gets the number 3 instead of a location.
+```
+
+## Fill in the blanks ✏️
+
+Make `p` point to `score`, then use it to set score to 99.
+
+```blanks
+int score = 0;
+int *p = [[&]]score;
+[[*]]p = 99;
 ```
 
 ---
@@ -158,13 +242,11 @@ int score = 300;  int *p = &score;  *p = *p + 50;  What is score now?
 scanf("%d", &age);
 ```
 
-`scanf` has to put a value **into** your variable. If you passed `age`, it would only get a copy of what's in there now, with nowhere to put the new value.
+`scanf` has to put a value **into** your box. If you passed `age`, it would only get a copy of what's in there now, with nowhere to put the new value.
 
-Passing `&age` gives it the **address**, so it can follow the pointer and change the real thing.
+Passing `&age` gives it the **address**, so it can go there and change the real box. Exactly what you just did with `*p`.
 
 And strings don't need `&` because an array's name already works like the address of its first box. Mystery solved. 🕵️
-
----
 
 ## Predict it 🔮
 
@@ -185,36 +267,13 @@ int main(void) {
 30 30
 ```
 
----
-
-## Fill in the blanks ✏️
-
-Make `p` point to `score`, then use it to set score to 99.
-
-```blanks
-int score = 0;
-int *p = [[&]]score;
-[[*]]p = 99;
-```
+(`*p = *p + 5` makes x 15. Then x doubles to 30. `*p` is just x, so it's 30 too.)
 
 ---
 
-## Find the bug 🐛
+## Exercise: descend by pointer 👉
 
-The compiler warns about one of these lines. Which one?
-
-```bug
-int lives = 3;
-!int *p = lives;
-*p = 5;
-? A pointer needs an address, so it should be int *p = &lives; Without the &, p gets the number 3 instead of a location.
-```
-
----
-
-## Exercise
-
-The starter code has a `altitude` variable and a pointer `p` pointing to it. **Without** writing `altitude =` anywhere, use only the pointer to descend 15 meters, so the output is exactly:
+The starter code has an `altitude` variable and a pointer `p` pointing to it. **Without** writing `altitude =` anywhere, use only the pointer to descend 15 meters, so the output is exactly:
 
 ```expected
 Altitude before: 40
@@ -228,24 +287,27 @@ Altitude after: 25
 
 That's the whole trick of pointers: changing something from somewhere else. Flight code does this constantly: one part of the program reads a sensor and updates a value, and every other part sees the new number.
 
+Stuck? Press **💡 Hint** for the next line to type.
+
 ---
 
 ## Lesson 17 complete! 🎉
 
-New words:
+What you learned:
 
-- **Address:** where a variable lives in memory.
-- **`&x`:** the address of x.
-- **Pointer:** a variable that holds an address, declared like `int *p`.
-- **Dereference, `*p`:** follow the pointer to read or change the value there.
+- Every box lives at an **address** in memory.
+- **`&x`** is the address of x ("where is it?").
+- A **pointer** holds an address. Make one with `int *p = &x;`
+- **`*p`** goes to that address ("what's there?"), to read or change the box.
+- That's why `scanf` needs `&`: it needs to know where to put the value.
 
 Match them up:
 
 ```match
 address = Where a variable lives in memory
 &x = The address of x
-int *p = Declares p as a pointer
-*p = The value at the address in p
+int *p = Makes p a pointer
+*p = The box at the address in p
 ```
 
 **Next up:** using pointers to let a function change your variables.

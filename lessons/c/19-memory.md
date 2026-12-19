@@ -1,89 +1,75 @@
 # Lesson 19: Asking for Memory 🧠
 
-Every array so far had a size baked into the code, like `int altitudes[5]`. But often you don't know the size until the program runs: how many waypoints are in the mission the pilot just planned? This lesson shows how to ask for exactly the memory you need, and how to give it back.
+## 🎯 What you'll learn
 
-By the end of this lesson, you'll:
+A drone flew through some waypoints, and now it should retrace its route to fly home. By the end of this lesson, you'll read a list of waypoints and show them **backwards**:
 
-- know the difference between the **stack** and the **heap**
-- request memory with `malloc` and return it with `free`
-- read a list when you don't know how long it'll be
+```text
+40 30 20 10
+```
+
+The catch: you don't know **how many** waypoints there will be until the program runs. The first number typed in tells you. So you can't write `int values[4]`, because you don't know it's 4.
+
+The fix is to **ask the computer for memory while the program runs**, exactly as much as you need.
+
+The plan:
+
+1. See why a fixed-size array doesn't work here.
+2. Learn the two kinds of memory: the **stack** and the **heap**.
+3. Meet `malloc` (ask for memory) and `free` (give it back).
+4. Step through reading a list into memory you asked for.
+5. Practice, then the challenge.
+
+---
+
+## The problem: a size baked into the code
+
+Every array so far had its size typed right into the code, like `int altitudes[5]`. That size is locked in before the program ever runs.
+
+But real programs often don't know the size ahead of time:
+
+- How many waypoints are in the mission the pilot **just** planned?
+- How many readings are in a flight log that's still being written?
+
+You could guess big (`int values[10000]`), but that wastes memory, and still breaks if someone needs 10,001.
 
 ---
 
 ## Two kinds of memory
 
-**The stack:** where normal variables live. It's automatic. A function's variables appear when it's called and disappear when it ends. Fast and tidy, but sizes have to be known ahead of time.
+**The stack:** where normal variables live. It's automatic: a function's boxes appear when it's called and disappear when it ends. Fast and tidy, but sizes have to be known ahead of time.
 
-**The heap:** a big pool of memory you ask for by hand while the program runs. You can request any amount. But it never cleans up after itself: you have to give it back.
+**The heap:** a big pool of memory you ask for **by hand while the program runs**. You can request any amount. But it never cleans up after itself: you have to give it back.
 
-Think of the stack like your school locker: assigned to you automatically, a fixed size. The heap is like renting a storage unit: get exactly the size you need, but you have to return the key when you're done. 🔑
+Think of the stack like your school locker: assigned to you automatically, a fixed size. The heap is like renting a storage unit: you get exactly the size you need, but you have to return the key when you're done. 🔑
 
 ---
 
-## 🆕 Meet the words: `malloc`, `free`, `NULL`
+## 🆕 Meet the words: `malloc`, `free`, `NULL`, `sizeof`
 
-- **`malloc`** means "**m**emory **alloc**ate": ask the computer for a chunk of memory while the program runs.
+- **`malloc`** means "**m**emory **alloc**ate": ask for a chunk of heap memory.
 - **`free`** means "give that memory back."
-- **`NULL`** means "an address that points to nothing." `malloc` gives back `NULL` if it couldn't find memory.
-- **Kind of word:** `malloc` and `free` are library tools from `stdlib.h` (the "standard library" toolbox). `NULL` is a name that toolbox defines.
-- **Why they exist:** a regular array's size is fixed when you write the code. But you often don't know the size until the program runs, like how many waypoints a pilot will plan.
+- **`NULL`** means "an address that points to nothing." `malloc` hands back `NULL` if it couldn't find memory.
+- **`sizeof`** tells you how many bytes something takes up. One `int` is usually 4 bytes.
+- **Kind of word:** `malloc` and `free` are library tools from `stdlib.h` (the "standard library" toolbox), so you need `#include <stdlib.h>`. `NULL` is a name that toolbox defines. `sizeof` is a C keyword.
 
----
-
-## malloc: ask for memory
-
-`malloc` ("memory allocate") lives in `<stdlib.h>`:
+Putting them together:
 
 ```c
-#include <stdlib.h>
-
-int n = 4;
-int *nums = malloc(n * sizeof(int));
+int *nums = malloc(4 * sizeof(int));
 ```
 
-- **`sizeof(int)`** is how many bytes one `int` takes up (usually 4).
-- **`n * sizeof(int)`** is room for n of them.
-- `malloc` returns the **address** of the new memory, so it goes in a pointer.
+→ "Ask for room for **4 ints**, and put the address of that memory in the pointer `nums`."
 
-Now `nums` works just like an array: `nums[0]`, `nums[1]`, … `nums[3]`.
+- `sizeof(int)` is the size of one int, so `4 * sizeof(int)` is room for four.
+- `malloc` hands back an **address** (Lesson 17), so it goes in a pointer.
 
----
-
-## Always check for NULL
-
-If the computer can't give you the memory, `malloc` returns **`NULL`**, a special address that means "points to nothing."
-
-```c
-if (nums == NULL) {
-    printf("Out of memory\n");
-    return 1;
-}
-```
-
-Using a `NULL` pointer crashes the program, so check before you use it. (Returning 1 from `main` means something went wrong.)
-
----
-
-## free: give it back
-
-When you're done with heap memory, return it:
-
-```c
-free(nums);
-```
-
-Forgetting to `free` is called a **memory leak**. In a tiny program, it doesn't matter much, because everything gets returned when the program ends. But in an app that runs for days (like a flight controller during a long flight, or a server), leaks pile up until the memory runs out and things slow down or crash.
-
-After `free`, don't touch that pointer again. The memory isn't yours anymore.
-
----
-
-## Quick check
+Here's the nice part: after that, `nums` works **just like an array**: `nums[0]`, `nums[1]`, `nums[2]`, `nums[3]`. And the 4 can be a variable, like `n`, that you read in.
 
 ```quiz
-What does malloc give back?
+What does `malloc` hand back?
 - The values stored in the new memory
-* The address of the new memory, or NULL if it failed
+* The address of the new memory, or `NULL` if it failed
 - The number of bytes reserved
 - A new variable name
 ? Right! malloc returns an address, which you store in a pointer. If it can't get the memory, it returns NULL instead.
@@ -91,91 +77,174 @@ What does malloc give back?
 
 ---
 
-## Quick check
+## Check for NULL, then free when done
 
-```quiz
-What's a memory leak?
-- Reading past the end of an array
-- Using a variable before giving it a value
-* Asking for heap memory and never freeing it
-- A pointer that holds NULL
-? Correct! Heap memory stays reserved until you free it. Memory that's never freed is "leaked" and can't be used for the rest of the program.
-```
+Two rules for every `malloc`:
 
----
-
-## Predict it 🔮
-
-How many bytes does each type take up? (On this computer, it's the usual answer.)
-
-```predict
-#include <stdio.h>
-
-int main(void) {
-    printf("%zu\n", sizeof(int));
-    printf("%zu\n", sizeof(double));
-    printf("%zu\n", sizeof(char));
-    return 0;
-}
-===
-4
-8
-1
-```
-
----
-
-## A complete example
-
-Read how many numbers are coming, then the numbers themselves:
+**1. Check for `NULL` before using it.** Using a `NULL` pointer crashes the program.
 
 ```c
-int n;
-scanf("%d", &n);
-
-int *values = malloc(n * sizeof(int));
-if (values == NULL) {
+if (nums == NULL) {
     return 1;
 }
-
-for (int i = 0; i < n; i++) {
-    scanf("%d", &values[i]);
-}
-
-// ... use values[0] through values[n - 1] ...
-
-free(values);
 ```
 
-`&values[i]` is the address of box i, which is what `scanf` needs.
+(Returning 1 from `main` means "something went wrong.")
+
+**2. `free` it when you're done.**
+
+```c
+free(nums);
+```
+
+Forgetting to `free` is called a **memory leak**. In a tiny program it doesn't matter much, because everything is returned when the program ends. But in something that runs for hours (like a flight controller on a long flight), leaks pile up until memory runs out.
+
+After `free`, don't touch that memory again. It isn't yours anymore.
+
+## Find the bug 🐛
+
+One line uses memory after it was given back.
+
+```bug
+int *nums = malloc(3 * sizeof(int));
+nums[0] = 7;
+free(nums);
+!printf("%d\n", nums[0]);
+? After free, that memory isn't yours anymore. Use it before you free it, never after.
+```
 
 ---
 
-## Try it: malloc in action ▶
+## 🎯 Your turn, step 1: ask for memory ✍️
 
-This asks for room for 5 numbers, fills them in, and frees the memory. Change `n` to 10.
+```write
+Ask for room for 3 ints, fill them, show them, and free them. The screen should show `5 6 7`.
 
-```try
+1. `int *nums = malloc(3 * sizeof(int));`
+2. `if (nums == NULL) { return 1; }`
+3. Fill the boxes: `nums[0] = 5;` then `nums[1] = 6;` then `nums[2] = 7;`
+4. `printf("%d %d %d\n", nums[0], nums[1], nums[2]);`
+5. `free(nums);`
+=== starter
 #include <stdio.h>
 #include <stdlib.h>
 
 int main(void) {
-    int n = 5;
-    int *nums = malloc(n * sizeof(int));
+
+    return 0;
+}
+=== expected
+5 6 7
+=== solution
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void) {
+    int *nums = malloc(3 * sizeof(int));
     if (nums == NULL) {
         return 1;
     }
-    for (int i = 0; i < n; i++) {
-        nums[i] = i * i;
-    }
-    for (int i = 0; i < n; i++) {
-        printf("%d ", nums[i]);
-    }
-    printf("\n");
+    nums[0] = 5;
+    nums[1] = 6;
+    nums[2] = 7;
+    printf("%d %d %d\n", nums[0], nums[1], nums[2]);
     free(nums);
+
     return 0;
 }
 ```
+
+---
+
+## 🎯 Goal: read a list of any length
+
+Now the real pattern: the first number typed in says how many come next. With the input `3 5 6 7`, the program should read 3, then make room for 3 numbers, then read 5, 6, and 7 into them.
+
+The plan in plain English:
+
+1. Read how many numbers are coming, into `n`.
+2. Ask for room for `n` ints. Check for `NULL`.
+3. **For** each box from 0 to `n - 1`: read a number into it.
+4. (Use the numbers.)
+5. Give the memory back.
+
+To read into box `i`, `scanf` needs its address: `&values[i]`.
+
+## Step through it 👣
+
+The input is `3 5 6 7`. Tap **Next**.
+
+```walk
+int n;
+scanf("%d", &n);
+int *values = malloc(n * sizeof(int));
+if (values == NULL) {
+    return 1;
+}
+for (int i = 0; i < n; i++) {
+    scanf("%d", &values[i]);
+}
+free(values);
+===
+2 | Read the first number: **3**. That's how many waypoints are coming. | n = 3 |
+3 | Ask the heap for room for 3 ints (3 × 4 = 12 bytes). `values` now holds that memory's address. | n = 3, values = [?, ?, ?] |
+4 | Did it work? `values` isn't `NULL`, so carry on. | n = 3, values = [?, ?, ?] |
+7 | Loop: `i` is 0. Is 0 < 3? Yes. | n = 3, values = [?, ?, ?], i = 0 |
+8 | Read the next number, **5**, into box 0. | n = 3, values = [5, ?, ?], i = 0 |
+8 | `i` is 1: read **6** into box 1. | n = 3, values = [5, 6, ?], i = 1 |
+8 | `i` is 2: read **7** into box 2. | n = 3, values = [5, 6, 7], i = 2 |
+7 | `i` is 3. Is 3 < 3? No. The loop is over. All 3 numbers are stored. | n = 3, values = [5, 6, 7] |
+10 | Done with the memory, so give it back. | n = 3 |
+```
+
+If the input had been `5 …`, the very same code would have made room for 5. That's the whole point.
+
+---
+
+## 🎯 Your turn, step 2: show a list backwards ✍️
+
+The last piece of the challenge: showing numbers in **reverse**, with spaces **between** them (but not after the last one).
+
+To go backwards, count down: start at the last index (`n - 1`), keep going while `i >= 0`, and step with `i--`.
+
+To put spaces only **between** numbers: after showing each number, show a space **if `i > 0`** (meaning there's still another one coming).
+
+```write
+The starter has 3 numbers. Show them backwards on one line, so the screen shows `3 2 1`.
+
+1. `for (int i = 2; i >= 0; i--) {`
+2. Inside: `printf("%d", nums[i]);`
+3. Inside: `if (i > 0) { printf(" "); }`
+4. Close the loop with `}`
+5. After the loop: `printf("\n");`
+=== starter
+#include <stdio.h>
+
+int main(void) {
+    int nums[3] = {1, 2, 3};
+
+    return 0;
+}
+=== expected
+3 2 1
+=== solution
+#include <stdio.h>
+
+int main(void) {
+    int nums[3] = {1, 2, 3};
+    for (int i = 2; i >= 0; i--) {
+        printf("%d", nums[i]);
+        if (i > 0) {
+            printf(" ");
+        }
+    }
+    printf("\n");
+
+    return 0;
+}
+```
+
+Put the step-through and step 2 together, and you have the challenge. (In the challenge, the last index is `n - 1` instead of 2.)
 
 ---
 
@@ -191,18 +260,15 @@ if (nums == [[NULL]]) {
 [[free]](nums);
 ```
 
----
+## Quick check
 
-## Find the bug 🐛
-
-One line uses memory after it was given back.
-
-```bug
-int *nums = malloc(3 * sizeof(int));
-nums[0] = 7;
-free(nums);
-!printf("%d\n", nums[0]);
-? After free, that memory isn't yours anymore. Use it before you free it, never after.
+```quiz
+What's a memory leak?
+- Reading past the end of an array
+- Using a variable before giving it a value
+* Asking for heap memory and never freeing it
+- A pointer that holds `NULL`
+? Correct! Heap memory stays reserved until you free it. Memory that's never freed is "leaked" and can't be used for the rest of the program.
 ```
 
 ---
@@ -227,17 +293,19 @@ The input box has `4 10 20 30 40` (the 4 means four waypoints follow). The outpu
 
 **Hint for step 4:** display the number with `%d`, then, if `i > 0`, display a space.
 
+Stuck? Press **💡 Hint** for the next line to type.
+
 ---
 
 ## Lesson 19 complete! 🎉
 
-New words:
+What you learned:
 
-- **Stack:** automatic memory for normal variables.
-- **Heap:** memory you ask for with `malloc` and return with `free`.
-- **`sizeof`:** how many bytes a type uses.
-- **`NULL`:** an address that means "nothing." `malloc` returns it if it fails.
-- **Memory leak:** heap memory that never gets freed.
+- **Stack:** automatic memory for normal boxes. Sizes are fixed ahead of time.
+- **Heap:** memory you ask for while the program runs, any size you need.
+- **`malloc(n * sizeof(int))`** asks for room for n ints and hands back its address.
+- Always check for **`NULL`**, and **`free`** the memory when you're done.
+- Count **backwards** with `i = n - 1; i >= 0; i--`.
 
 Match them up:
 

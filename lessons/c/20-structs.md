@@ -1,64 +1,93 @@
 # Lesson 20: Structs 🎮
 
-A drone in a fleet has a name, a battery level, and an altitude. Keeping those in three separate variables (or three separate arrays for a whole fleet) gets confusing fast. A **struct** bundles related info into one thing.
+## 🎯 What you'll learn
 
-By the end of this lesson, you'll:
+A fleet has several drones, and each one has a **name**, a **battery** level, and an **altitude**. By the end of this lesson, you'll show a roster of the fleet, one line per drone:
 
-- create your own type with `struct`
-- make variables of that type and use their fields
-- write a function that takes a struct
+```text
+Hawk: battery 82, 53.0 m
+Bolt: battery 47, 24.5 m
+```
+
+To do it, you'll make your **own type** of box, called a **struct**, that holds all three facts about one drone together.
+
+The plan:
+
+1. See why separate boxes get messy.
+2. Design a struct and fill one in.
+3. Reach each fact with a dot.
+4. Step through an array of structs.
+5. Pass a struct to a function, then do the challenge.
+
+---
+
+## The problem: facts that belong together
+
+One drone has three facts. With what you know, that's three boxes:
+
+```c
+char name[10] = "Hawk";
+int battery = 82;
+double altitude = 53.0;
+```
+
+Now a fleet of 2. Six boxes? Or three separate arrays: `names[]`, `batteries[]`, `altitudes[]`? It works, but nothing ties Hawk's name to Hawk's battery except that they happen to be at the same index. Mix one up, and Hawk gets Bolt's battery.
+
+It'd be much better to keep **each drone's facts in one bundle**.
 
 ---
 
 ## 🆕 Meet the words: `struct` and `typedef`
 
-- **`struct`** is short for **structure**: one box that holds several related values together, like a drone's name, battery, and altitude.
-- **`typedef`** means "**type definition**": give a type a shorter name of your own, so you can write `Drone` instead of `struct Drone`.
-- **Kind of word:** both are C keywords. The names you give your structs (like `Drone`) are your own names.
-- **Why they exist:** keeping a drone's name in one variable, its battery in another, and its altitude in a third gets messy fast, especially for a whole fleet. A struct keeps each drone's facts together.
+- **`struct`** is short for **structure**: one box that holds several related values together.
+- **`typedef`** means "**type definition**": it gives a type a name of your own, so you can write `Drone` like you write `int`.
+- **Kind of word:** both are C keywords. The names you give (like `Drone`) are your own.
+- **Why they exist:** to keep facts that belong together, together.
 
----
+Think of a struct like a blank **status card** for a drone, with spots for name, battery, and altitude. You design the card once, then fill one out for every drone.
 
-## A struct is a status card
-
-Think of a struct like a blank status card for a drone: it has spots for name, battery, and altitude. You design the card once, then fill out one for every drone in the fleet.
+Designing the card:
 
 ```c
-struct Drone {
+typedef struct {
     char name[10];
     int battery;
     double altitude;
-};
+} Drone;
 ```
 
-This doesn't create any drones yet. It defines a new **type** called `struct Drone`, with three **fields** (also called members). Note the semicolon after the closing brace. It's required, and super easy to forget.
+→ "Make a new type called `Drone`. Every `Drone` has a name, a battery, and an altitude."
+
+- Each line inside is a **field**: one spot on the card.
+- This doesn't make any drones yet. It just designs the card.
+- Note the **semicolon** at the very end. It's required, and super easy to forget.
+
+(Without `typedef`, you'd write `struct Drone { ... };` and then have to type `struct Drone` every time. Most C code uses the `typedef` style.)
 
 ---
 
-## Filling one out
+## Filling out a card, and reading it
+
+Make a drone by listing its values **in the same order** as the fields:
 
 ```c
-struct Drone scout = {"Hawk", 82, 53.0};
+Drone scout = {"Hawk", 82, 53.0};
 ```
 
-The values go into the fields in the order they were defined: name, battery, altitude.
+→ "Make a `Drone` named `scout`: name Hawk, battery 82, altitude 53.0."
 
-Use a **dot** to reach a field:
+Use a **dot** to reach one field. Read `scout.battery` as "scout's battery":
 
 ```c
-printf("%s has %d percent battery\n", scout.name, scout.battery);
-// descend 8.5 meters
+printf("%s has %d percent\n", scout.name, scout.battery);
 scout.altitude = scout.altitude - 8.5;
 ```
 
-Read `scout.altitude` as "scout's altitude."
-
----
-
-## Quick check
+The first line shows `Hawk has 82 percent`. The second makes scout descend 8.5 meters.
 
 ```quiz
-Given struct Drone p = {"Bolt", 47, 24.5}; what is p.battery?
+What is `p.battery`?
+> Drone p = {"Bolt", 47, 24.5};
 - "Bolt"
 * 47
 - 24.5
@@ -68,30 +97,13 @@ Given struct Drone p = {"Bolt", 47, 24.5}; what is p.battery?
 
 ---
 
-## typedef: a shorter name
+## 🎯 Your turn, step 1: use the dot ✍️
 
-Typing `struct Drone` every time is a lot. `typedef` gives a type a new, shorter name:
+```write
+The starter makes a drone named `scout`. Show its name and altitude, so the screen shows `Hawk at 53.0 m`.
 
-```c
-typedef struct {
-    char name[10];
-    int battery;
-    double altitude;
-} Drone;
-
-// no "struct" needed
-Drone scout = {"Hawk", 82, 53.0};
-```
-
-Most C code uses this style.
-
----
-
-## Try it: make a drone ▶
-
-Change the name, battery, and altitude. Then try making it descend: `scout.altitude = scout.altitude - 20;`
-
-```try
+Use `printf("%s at %.1f m\n", scout.name, scout.altitude);`
+=== starter
 #include <stdio.h>
 
 typedef struct {
@@ -102,58 +114,149 @@ typedef struct {
 
 int main(void) {
     Drone scout = {"Hawk", 82, 53.0};
-    printf("%s has battery %d at %.1f m\n", scout.name, scout.battery, scout.altitude);
+
+    return 0;
+}
+=== expected
+Hawk at 53.0 m
+=== solution
+#include <stdio.h>
+
+typedef struct {
+    char name[10];
+    int battery;
+    double altitude;
+} Drone;
+
+int main(void) {
+    Drone scout = {"Hawk", 82, 53.0};
+    printf("%s at %.1f m\n", scout.name, scout.altitude);
+
     return 0;
 }
 ```
 
 ---
 
-## Arrays of structs
+## 🎯 Goal: show every drone in a fleet
 
-A fleet is just an array of drones:
+A fleet is just an **array of drones** (Lesson 15):
 
 ```c
 Drone fleet[2] = {
     {"Hawk", 82, 53.0},
     {"Bolt", 47, 24.5}
 };
+```
 
+Each `{...}` inside is one drone's card. `fleet[0]` is Hawk, `fleet[1]` is Bolt.
+
+To reach a field of one drone in the array, put the index first, then the dot: `fleet[1].name` → "drone number 1's name" → Bolt.
+
+The plan in plain English:
+
+1. **For** each drone `i` in the fleet:
+    - show drone `i`'s name
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+Drone fleet[2] = {
+    {"Hawk", 82, 53.0},
+    {"Bolt", 47, 24.5}
+};
 for (int i = 0; i < 2; i++) {
     printf("%s\n", fleet[i].name);
 }
+===
+1 | Make an array of 2 drone cards. Card 0 is Hawk, card 1 is Bolt. | fleet[0] = Hawk, fleet[1] = Bolt |
+5 | Loop: `i` is 0. Is 0 < 2? Yes. | i = 0 |
+6 | `fleet[0].name`: card 0's name. Show Hawk. | i = 0 | Hawk
+5 | Step: `i` is 1. Is 1 < 2? Yes. | i = 1 | Hawk
+6 | `fleet[1].name`: card 1's name. Show Bolt. | i = 1 | Hawk\nBolt
+5 | Step: `i` is 2. Is 2 < 2? No. Done. | | Hawk\nBolt
 ```
-
-`fleet[i].name` reads as "drone number i's name."
 
 ---
 
 ## Structs and functions
 
-You can pass a struct to a function like any other value:
+You can hand a whole struct to a function, like any other value:
 
 ```c
 void show(Drone p) {
-    printf("%s: battery %d, %.1f m\n", p.name, p.battery, p.altitude);
+    printf("%s has %d percent\n", p.name, p.battery);
 }
-
-show(fleet[0]);
 ```
 
-Like any parameter, the function gets a **copy**. To change the original (say, to land a drone), you'd pass a pointer, and use an arrow instead of a dot: `p->altitude`. The arrow means "follow the pointer, then get the field."
+→ "A function `show` that's given a `Drone` (called `p` inside), and shows its name and battery."
+
+Call it with one drone: `show(fleet[0]);` Inside, `p` is a copy of Hawk's card.
+
+Like any parameter (Lesson 18), the function gets a **copy**. To change the original, you'd pass a pointer, and use an **arrow** instead of a dot: `p->altitude`. The arrow means "follow the pointer, then get the field."
+
+```quiz
+In a function given `Drone *p` (a pointer), how do you read the altitude?
+- `p.altitude`
+* `p->altitude`
+- `*p.altitude`
+- `p[altitude]`
+? Correct! With a pointer to a struct, use the arrow: p->altitude means "follow p, then get its altitude."
+```
 
 ---
 
-## Quick check
+## 🎯 Your turn, step 2: a function that takes a struct ✍️
 
-```quiz
-In a function with parameter Drone *p (a pointer), how do you read the altitude field?
-- p.altitude
-* p->altitude
-- *p.altitude
-- p[altitude]
-? Correct! With a pointer to a struct, use the arrow: p->altitude means "follow p, then get its altitude."
+This is the challenge's twin with only one drone.
+
+```write
+Fill in `show` so it shows the drone's name and battery. `main` already calls `show(scout);`, and the screen should show `Hawk: battery 82`.
+
+Inside `show`: `printf("%s: battery %d\n", p.name, p.battery);`
+=== starter
+#include <stdio.h>
+
+typedef struct {
+    char name[10];
+    int battery;
+    double altitude;
+} Drone;
+
+void show(Drone p) {
+    // Show p's name and battery here.
+}
+
+int main(void) {
+    Drone scout = {"Hawk", 82, 53.0};
+    show(scout);
+    return 0;
+}
+=== expected
+Hawk: battery 82
+=== solution
+#include <stdio.h>
+
+typedef struct {
+    char name[10];
+    int battery;
+    double altitude;
+} Drone;
+
+void show(Drone p) {
+    printf("%s: battery %d\n", p.name, p.battery);
+}
+
+int main(void) {
+    Drone scout = {"Hawk", 82, 53.0};
+    show(scout);
+    return 0;
+}
 ```
+
+In the challenge, you'll add the altitude, and call `show(fleet[i])` inside a loop like the step-through.
 
 ---
 
@@ -182,6 +285,18 @@ Kite 80
 99.5
 ```
 
+## Find the bug 🐛
+
+This struct design won't build. Which line?
+
+```bug
+struct Drone {
+    char name[10];
+    int battery;
+!}
+? The closing brace of a struct design needs a semicolon after it: };
+```
+
 ---
 
 ## Fill in the blanks ✏️
@@ -193,20 +308,6 @@ Drone scout = {"Hawk", 82, 53.0};
 Drone *p = &scout;
 printf("%d\n", scout[[.]]battery);
 printf("%.1f\n", p[[->]]altitude);
-```
-
----
-
-## Find the bug 🐛
-
-This struct definition won't compile. Which line?
-
-```bug
-struct Drone {
-    char name[10];
-    int battery;
-!}
-? The closing brace of a struct definition needs a semicolon after it: };
 ```
 
 ---
@@ -224,6 +325,8 @@ Bolt: battery 47, 24.5 m
 
 1. Fill in `show` with one `printf` using `"%s: battery %d, %.1f m\n"` and `p.name`, `p.battery`, `p.altitude`.
 2. In `main`, loop over the fleet and call `show(fleet[i])`.
+
+Stuck? Press **💡 Hint** for the next line to type.
 
 ---
 

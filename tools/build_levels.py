@@ -25,7 +25,7 @@ def screens(md):
 
 
 ACTIVITY_HEADINGS = re.compile(
-    r"^(Quick check|Find the bug|Fill in|Predict|Try it|Put it in order|Match|Type it|Type the|Exercise|Ready|"
+    r"^(Quick check|Step through|Find the bug|Fill in|Predict|Try it|Put it in order|Match|Type it|Type the|Exercise|Ready|"
     r"(\S+ )?Lesson \d+ complete|Module \d+|Core C|\S+ track)", re.I)
 
 
@@ -43,7 +43,7 @@ def headings(screen):
 
 def tidy(t):
     t = re.sub(r"^[\u2600-\u27BF\U0001F000-\U0001FFFF\uFE0F]+\s*", "", t)   # leading emoji like 🎯
-    t = re.sub(r"^(Goal|Your turn):\s*", "", t)
+    t = re.sub(r"^(Goal|Your turn)(,\s*step \d+)?:\s*", "", t)
     t = re.sub(r"[\s\u2300-\u23FF\u25A0-\u25FF\u2600-\u27BF\U0001F000-\U0001FFFF\uFE0F\u2190-\u21FF\u3030]+$", "", t).strip()
     return t[:1].upper() + t[1:]
 
