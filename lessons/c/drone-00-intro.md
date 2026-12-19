@@ -142,9 +142,9 @@ Ready for takeoff!
 
 ## Exercise: wake up the drone ⚡
 
-The code on the right is already written. It shows that the drone is offline.
+The code is already written for you (below on a phone, on the right on a computer). It shows that the drone is offline.
 
-1. Press **Run** to see what it shows now.
+1. Press **▶ Run** to see what it shows now.
 2. In the code, find the word `offline` and change it to `ready`.
 3. Press **Run** again.
 

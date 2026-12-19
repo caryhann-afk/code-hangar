@@ -174,7 +174,7 @@ On a normal computer, the program would pause, you'd type a number, and press En
 Code Hangar runs your program on a computer somewhere else, so you can't type while it runs. Instead, you type your answers **ahead of time** in the **Program input** box:
 
 - **On a computer:** the box on the right, above Output.
-- **On a phone:** at the top of the **Run** tab.
+- **On a phone:** right under your code on the challenge screen.
 
 When the program reaches a `scanf`, it takes the **next value** from that box. Think of the box as a stack of answers waiting to be picked up, in order.
 

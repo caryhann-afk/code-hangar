@@ -645,7 +645,9 @@
     #phoneWork[hidden] { display: none !important; }
     .pw-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
               font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
-    .pw-bar button { padding: 6px 12px; font-size: 13px; text-transform: none; letter-spacing: 0; }
+    .pw-bar button { padding: 7px 14px; font-size: 14px; text-transform: none; letter-spacing: 0; }
+    .pw-btns { display: flex; gap: 8px; }
+    .pw-bar .pw-run { background: #5aa9ff; border-color: #5aa9ff; color: #06121f; font-weight: 700; }
     #pwEditor { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel-2); }
     #pwEditor #editor { height: min(48vh, 420px); }
     #pwEditor #symbolBar { display: flex; position: sticky; bottom: 0; z-index: 3; }
@@ -655,6 +657,7 @@
     #pwOut #output { min-height: 90px; max-height: none; overflow: visible; white-space: pre-wrap; }
     #pwInput section[hidden] { display: none; }
   }
+  .act-q .optional { display: block; font-weight: 400; font-size: 13px; color: var(--muted); margin-top: 2px; }
 </style>
 </head>
 <body data-tab="lesson">
@@ -692,7 +695,7 @@
       <div class="lesson-top"><div class="lesson-meta" id="lessonMeta"></div><div class="hud" id="hud"></div></div>
       <div id="lessonBody"><p class="hint">Loading lesson…</p></div>
       <div id="phoneWork" hidden>
-        <div class="pw-bar"><span>Your code</span><button id="pwReset" type="button">&#8634; Reset code</button></div>
+        <div class="pw-bar"><span>Your code</span><span class="pw-btns"><button id="pwReset" type="button">&#8634; Reset</button><button id="pwRun" type="button" class="pw-run">&#9654; Run</button></span></div>
         <div id="pwEditor"></div>
         <div id="pwInput"></div>
         <div id="pwOut"></div>
@@ -1353,7 +1356,7 @@ fn main() {
       const extra = decodeURIComponent(el.dataset.extra || "");
       const done = !opts.onWin && store.get(starKey(el)) === "1";
       if (done) el.dataset.done = "1";
-      const label = { try: "▶ Try it", predict: "🔮 Predict the output", blanks: "✏️ Fill in the blanks",
+      const label = { try: "▶ Try it", predict: "🔮 Predict the output (optional)", blanks: "✏️ Fill in the blanks",
                       order: "🧩 Put it in order", bug: "🐛 Find the bug", match: "🔗 Match them up" }[el.dataset.kind];
       el.innerHTML = `<div class="act-head"><span>${label}</span><span class="act-star">${done ? "⭐" : ""}</span></div>`;
       const body = document.createElement("div");
@@ -1425,19 +1428,20 @@ fn main() {
     const lines = answer.split("\n").length;
     body.innerHTML = `<pre class="act-code"><code>${escHtml(code)}</code></pre>
       ${stdin ? `<p class="act-input">Program input: <code>${escHtml(stdin)}</code></p>` : ""}
-      <p class="act-q">What will this print? Type it exactly.</p>
+      <p class="act-q">What do you think this prints? <span class="optional">Optional: try it for a star, or skip it.</span></p>
       <textarea class="predict-in" rows="${Math.max(1, lines)}" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Your prediction"></textarea>
       <div class="act-row"><button type="button" class="primary check">Check</button><button type="button" class="show" hidden>Show answer</button><button type="button" class="run-real" hidden>▶ Run it for real</button></div>
       <div class="feedback"></div><pre class="mini-out" hidden></pre>`;
     const inp = body.querySelector("textarea"), fb = body.querySelector(".feedback");
     const reveal = () => { body.querySelector(".run-real").hidden = false; };
     body.querySelector(".check").addEventListener("click", () => {
-      if (normalize(inp.value) === normalize(answer)) {
+      // Forgiving: spaces and capital letters don't count, so "take off" matches "takeoff".
+      const loose = (t) => normalize(t).toLowerCase().replace(/\s+/g, "");
+      if (loose(inp.value) === loose(answer)) {
         feedback(fb, true, win(pick(CHEERS) + " That's exactly what it prints."));
         reveal();
       } else {
-        feedback(fb, false, "Not quite. Read it line by line and try again.");
-        oops(body);
+        feedback(fb, false, "Not quite. Read it line by line and try again, or tap Show answer.");
         body.querySelector(".show").hidden = false;
       }
     });
@@ -1653,11 +1657,13 @@ fn main() {
   phone.addEventListener("change", () => { layoutPhone(); updateNav(); });
   $("lessonClose").addEventListener("click", () => showHome());
   $("pwReset").addEventListener("click", () => resetBtn.click());
+  $("pwRun").addEventListener("click", () => run());
 
   // You can't skip ahead: every activity on a screen needs an answer, and the challenge needs to pass.
   function pendingOnStep() {
     if (!current || !lvl) return "";
-    if ([...lessonBody.querySelectorAll(".act, .quiz")].some((el) => el.dataset.done !== "1")) return "activity";
+    // Predict-the-output boxes are optional, so they never block Continue.
+    if ([...lessonBody.querySelectorAll(".act:not(.act-predict), .quiz")].some((el) => el.dataset.done !== "1")) return "activity";
     if (steps[stepIndex].includes("```expected") && !isDone(current.id)) return "challenge";
     return "";
   }
