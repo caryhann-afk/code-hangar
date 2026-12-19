@@ -1,39 +1,75 @@
 # Lesson 13: Your Own Functions 🛠️
 
-You've been using `printf` and `scanf` without knowing what's inside them. Someone wrote them once, gave them names, and now anyone can use them. You can do the same with your own code.
+## 🎯 What you'll learn
 
-By the end of this lesson, you'll:
+Before every flight, a pilot runs a checklist. By the end of this lesson, you'll write a program that shows one, with a divider line between each item:
 
-- write your own function
-- **call** it from `main`
-- know why functions make programs way easier to manage
+```text
+----------
+Motors: OK
+----------
+GPS: OK
+----------
+```
+
+You *could* type the divider `printf` three times. Instead, you'll make your **own command** called `print_divider`, and use it three times.
+
+The plan:
+
+1. See why repeating the same code is a problem.
+2. Learn what a **function** is: your own named command.
+3. Meet `void`, the first word of most simple functions.
+4. Step through a program as it jumps into a function and back.
+5. Write functions yourself, then the checklist.
 
 ---
 
-## A function is a shortcut you create
+## The problem: the same lines over and over
+
+Imagine a flight log that needs a divider line in 10 places. You'd type `printf("----------\n");` 10 times.
+
+Then your boss says: "Make the dividers `==========` instead." Now you have to find and fix all 10, and if you miss one, the log looks wrong.
+
+Wouldn't it be nicer to write the divider **once**, give it a name, and just use the name everywhere?
+
+---
+
+## A function is a command you create
 
 Most drone apps have a **Return to Home** button. One tap, and the drone does a bunch of steps for you: climb to a safe height, turn toward home, fly back, and land. Someone wrote those steps once, gave them a name, and now one tap runs them all.
 
 A **function** is exactly that: a named chunk of code. You write the steps once, then run them anytime just by using the name.
 
-You've already written one: `main`. Now you'll write others.
+You already use functions other people wrote: `printf` and `scanf`. And you've written one yourself every time: `main`. Now you'll make others.
+
+There are two parts to using a function:
+
+| Step | What it's called | What it looks like |
+| --- | --- | --- |
+| Write the steps, once | **Defining** the function | `void print_divider(void) { ... }` |
+| Run the steps, anytime | **Calling** the function | `print_divider();` |
+
+```quiz
+Which line **calls** (runs) a function?
+- `void beep(void) {`
+* `beep();`
+- `#include <stdio.h>`
+- `}`
+? Right! The name, then parentheses, then a semicolon: that runs the function. The line with void at the start is the definition, which only describes it.
+```
 
 ---
 
 ## 🆕 Meet the word: `void`
 
-You're about to write your own functions, and the first word you'll see is `void`.
+The first word you'll see when defining a simple function is `void`.
 
 - **What it means:** "**nothing**." A *void* is an empty space.
 - **Kind of word:** a C keyword.
 - **Why it exists:** every function in C has to say what it hands back when it finishes. Some functions just *do* something (like show a line) and hand back nothing. `void` says so.
 - **Read it out loud:** `void print_divider(void)` → "A function called print_divider that hands back **nothing** and needs **nothing** given to it."
 
-The name, `print_divider`, is **your own name**, like a variable name. You make up function names yourself.
-
----
-
-## Writing a function
+Here's the whole definition, piece by piece:
 
 ```c
 void print_divider(void) {
@@ -41,30 +77,38 @@ void print_divider(void) {
 }
 ```
 
-- **`void`** at the start means this function doesn't hand back an answer. (More on answers next lesson.)
-- **`print_divider`** is the name you pick.
-- **`(void)`** means it doesn't need any information to do its job.
-- The braces hold the steps.
-
-Writing a function is called **defining** it. Defining it doesn't run it.
+- **`void`** at the start: it hands back nothing. (Next lesson, you'll make functions that hand back answers.)
+- **`print_divider`**: the name. **You make it up**, just like a variable name.
+- **`(void)`**: it doesn't need any information to do its job.
+- **The braces** hold the steps.
 
 ---
 
-## Calling a function
+## 🎯 Goal: use a function twice
 
-To run a function, write its name with parentheses and a semicolon:
+Let's watch a program that uses a function. We want the screen to show:
 
-```c
-print_divider();
+```text
+----------
+Flight Log
+----------
 ```
 
-That's called **calling** the function. The program jumps into the function, runs its steps, then comes right back to where it left off.
+The plan in plain English:
+
+1. **Define** a function named `print_divider` that shows ten dashes. (Above `main`, because C reads top to bottom and has to learn the name before anything uses it.)
+2. In `main`:
+    - call `print_divider`
+    - show **Flight Log**
+    - call `print_divider` again
 
 ---
 
-## A complete example
+## Step through it 👣
 
-```c
+Watch how the program **jumps into** the function and **comes back**. Tap **Next**.
+
+```walk
 #include <stdio.h>
 
 void print_divider(void) {
@@ -77,38 +121,69 @@ int main(void) {
     print_divider();
     return 0;
 }
+===
+3 | C reads the definition of `print_divider` and **learns** what it means. Nothing runs yet. | |
+7 | Every program starts running at `main`. | |
+8 | Call `print_divider`: jump up into the function. | |
+4 | Run its step: show ten dashes. | | ----------
+5 | End of the function's braces. Jump **back** to the line right after the call. | | ----------
+9 | Show Flight Log. | | ----------\nFlight Log
+10 | Call `print_divider` again: jump back up into the function. | | ----------\nFlight Log
+4 | Run its step again: show ten more dashes. | | ----------\nFlight Log\n----------
+11 | Back in `main`. `return 0;` ends the program. | | ----------\nFlight Log\n----------
 ```
 
-Output:
-
-```text
-----------
-Flight Log
-----------
-```
-
-The function is defined **above** `main`. C reads top to bottom, so it has to see a function before anything uses it.
+The definition ran **zero** times on its own. Each **call** ran it once.
 
 ---
 
 ## Quick check
 
 ```quiz
-What happens when the compiler reaches the definition of print_divider, above main?
-- It displays the dashes right away
-* Nothing runs yet. It just learns what print_divider means
-- It calls main
-- It shows an error
-? Correct! Defining a function just teaches the compiler what the name means. Nothing runs until something calls it.
+How many lines does this show?
+> void beep(void) {
+>     printf("Beep!\n");
+> }
+>
+> int main(void) {
+>     beep();
+>     beep();
+>     beep();
+>     return 0;
+> }
+- 1
+* 3
+- 4
+- 0
+? Right! Defining beep doesn't run it. Each of the three calls runs it once, so you see Beep! three times.
 ```
 
 ---
 
-## Try it: your own function ▶
+## 🎯 Your turn, step 1: call a function ✍️
 
-Change what `arm_motors` displays, then call it a few more times from `main`.
+The function is already written for you. Your job is to **call** it.
 
-```try
+```write
+The starter has a function named `arm_motors`. In `main`, call it **two times**, so the screen shows `Motors armed!` on two lines.
+
+To call it, type its name, then `();`
+=== starter
+#include <stdio.h>
+
+void arm_motors(void) {
+    printf("Motors armed!\n");
+}
+
+int main(void) {
+    // Call arm_motors two times here.
+
+    return 0;
+}
+=== expected
+Motors armed!
+Motors armed!
+=== solution
 #include <stdio.h>
 
 void arm_motors(void) {
@@ -118,32 +193,63 @@ void arm_motors(void) {
 int main(void) {
     arm_motors();
     arm_motors();
+
     return 0;
 }
 ```
 
 ---
 
-## Why bother?
+## 🎯 Your turn, step 2: write a function ✍️
 
-- **Write once, use everywhere.** Want the divider to be `==========` instead? Change it in one spot, and every use updates.
-- **Readable names.** `return_to_home();` explains itself. Fifty lines of code don't.
-- **Smaller pieces.** Big programs (like PX4, which flies real drones) are built from thousands of small functions that each do one job, like a team where everyone has a role.
+Now write the inside of a function yourself.
 
----
+```write
+The function `beep` is empty. Put a `printf` inside its braces that shows `Beep!` and a new line. `main` already calls it once.
+=== starter
+#include <stdio.h>
 
-## Quick check
+void beep(void) {
+    // Put a printf here.
+}
 
-```quiz
-You call the same function 3 times, and it displays one line each time. How many lines show up?
-- 1
-* 3
-- 0, functions can't display anything
-- It depends on the function's name
-? Right! Every call runs the function's steps again, so three calls give you three lines.
+int main(void) {
+    beep();
+    return 0;
+}
+=== expected
+Beep!
+=== solution
+#include <stdio.h>
+
+void beep(void) {
+    printf("Beep!\n");
+}
+
+int main(void) {
+    beep();
+    return 0;
+}
 ```
 
+You've now done both halves of the challenge: filling in a function, and calling it.
+
 ---
+
+## Find the bug 🐛
+
+This builds, but the function never actually runs. Which line?
+
+```bug
+void say_hi(void) {
+    printf("Hi!\n");
+}
+int main(void) {
+!    say_hi;
+    return 0;
+}
+? To call a function you need the parentheses: say_hi(); Without them, the name just sits there and nothing runs.
+```
 
 ## Predict it 🔮
 
@@ -166,23 +272,6 @@ int main(void) {
 Hi!
 Middle
 Hi!
-```
-
----
-
-## Find the bug 🐛
-
-This compiles, but the function never actually runs. Why?
-
-```bug
-void say_hi(void) {
-    printf("Hi!\n");
-}
-int main(void) {
-!    say_hi;
-    return 0;
-}
-? To call a function you need the parentheses: say_hi(); Without them, the name just sits there and nothing runs.
 ```
 
 ---
@@ -223,16 +312,20 @@ GPS: OK
 
 Count the dashes: exactly 10.
 
+Stuck? Press **💡 Hint** for the next line to type.
+
 ---
 
 ## Lesson 13 complete! 🎉
 
-New words:
+What you learned:
 
-- **Function:** a named chunk of code you can run by name.
-- **Define:** write the function's steps. This doesn't run it.
-- **Call:** run a function, like `print_divider();`.
-- **`void`:** "nothing." No answer handed back, or no information needed.
+- A **function** is your own named command: write the steps once, use them anywhere.
+- **Defining** writes the steps; it doesn't run them. **Calling** (`name();`) runs them.
+- When a function is called, the program jumps in, runs its steps, then comes back.
+- **`void`** means "nothing": nothing handed back, or nothing needed.
+
+Why this matters: big programs (like PX4, which flies real drones) are built from thousands of small functions that each do one job.
 
 Match them up:
 

@@ -1,35 +1,38 @@
 # Lesson 11: Counting with for 🔢
 
-Most loops count: 1 to 10, every motor on a drone, every waypoint on a route. The `for` loop puts all the counting pieces on one line, so they're harder to forget.
+## 🎯 What you'll learn
 
-By the end of this lesson, you'll:
+A drone climbs 3 meters every second. By the end of this lesson, you'll write a program that shows its altitude for each of the first 5 seconds:
 
-- write a `for` loop
-- add up numbers with a loop
-- print a climb table for a drone
+```text
+Second 1: 3 m
+Second 2: 6 m
+Second 3: 9 m
+Second 4: 12 m
+Second 5: 15 m
+```
+
+To do it, you'll learn `for`, the loop programmers use most when they need to **count**.
+
+The plan:
+
+1. See why counting with `while` is easy to mess up.
+2. Meet `for`, which fixes that.
+3. Step through a `for` loop one line at a time.
+4. Write small counting loops yourself.
+5. Write the climb table.
 
 ---
 
-## 🆕 Meet the word: `for`
+## The problem: three parts, three places
 
-- **What it means:** "**for** each count from here to there." Like "do 10 push-ups: *for* each number from 1 to 10, do one."
-- **Kind of word:** a C keyword, built in like `while`.
-- **Why it exists:** in Lesson 10, counting with `while` took three separate lines (make the counter, check it, change it), and it was easy to forget one and get a loop that never ends. Counting is so common that C has a special word that keeps all three parts in **one line**.
-- **Read it out loud:** `for (int i = 1; i <= 5; i++)` → "**For** `i` starting at 1, as long as `i` is 5 or less, adding 1 each time…"
+In Lesson 10 you counted with `while`. Every counting loop needs three parts:
 
-`for` doesn't do anything `while` can't. It's a tidier way to write a counting loop.
+1. **Start:** make the counter (`int i = 1;`)
+2. **Keep going while:** the question (`i <= 5`)
+3. **Step:** change the counter each time (`i++`)
 
----
-
-## The three parts of counting
-
-Every counting loop needs three things:
-
-1. **Start:** where the counter begins (`int i = 1`)
-2. **Keep going while:** the condition (`i <= 5`)
-3. **Step:** how the counter changes each time (`i++`)
-
-Here's counting from 1 to 5 the Lesson 10 way, with `while`. The three parts are on three separate lines:
+With `while`, those three parts end up in three different places:
 
 ```c
 // 1. start
@@ -42,7 +45,16 @@ while (i <= 5) {
 }
 ```
 
-And here's the exact same loop with `for`. The same three parts, squeezed into one line, separated by semicolons:
+The step is down at the bottom of the loop, far from the question. Forget it, and you get the loop that never ends from Lesson 10. Counting is so common that C has a better way.
+
+---
+
+## 🆕 Meet the word: `for`
+
+- **What it means:** "**for** each count from here to there." Like "do 10 push-ups: *for* each number from 1 to 10, do one."
+- **Kind of word:** a C keyword, built in like `while`.
+- **Why it exists:** it puts all three parts of a counting loop on **one line**, so you can't forget one.
+- **Read it out loud:**
 
 ```c
 for (int i = 1; i <= 5; i++) {
@@ -50,35 +62,94 @@ for (int i = 1; i <= 5; i++) {
 }
 ```
 
-Both show 1 through 5, each on its own line. Match them up: `int i = 1` is the start, `i <= 5` is keep-going-while, `i++` is the step.
+→ "**For** `i` starting at 1, as long as `i` is 5 or less, adding 1 each time: show `i`."
 
----
+Same three parts as the `while` version, in the same order, separated by **semicolons**:
 
-## Reading a for loop
+| Part | `while` version | In the `for` line |
+| --- | --- | --- |
+| Start | `int i = 1;` above the loop | `int i = 1;` |
+| Keep going while | `while (i <= 5)` | `i <= 5;` |
+| Step | `i++;` at the bottom | `i++` |
 
-```c
-for (start; keep going while; step) {
-    body
-}
+`for` doesn't do anything `while` can't. It's just a tidier way to write a counting loop.
+
+```quiz
+In `for (int i = 1; i <= 5; i++)`, which part is the step?
+- `int i = 1`
+- `i <= 5`
+* `i++`
+- `for`
+? Right! i++ is the step: it runs after each trip around the loop and adds 1 to i.
 ```
 
-What happens, in order:
+---
 
-1. Run **start** once.
-2. Check **keep going while**. If it's false, the loop is over.
-3. Run the **body**.
-4. Run **step**.
-5. Go back to 2.
+## 🎯 Goal: count from 1 to 3
 
-The two semicolons inside the parentheses separate the three parts. They're required.
+Let's watch a small `for` loop run. We want the screen to show:
+
+```text
+1
+2
+3
+Done
+```
+
+The plan in plain English:
+
+1. **For** a counter `i` that starts at 1, as long as `i` is 3 or less, adding 1 each time:
+    - show `i`
+2. Then show **Done**.
+
+The order is the tricky part, so watch it closely in the next step: the **start** happens once, then it's **question → inside → step**, over and over.
 
 ---
 
-## Why i?
+## Step through it 👣
 
-`i` is the classic name for a loop counter (short for "index"). You'll see it everywhere. You can use any name, like `motor` or `waypoint`, if that's clearer.
+Tap **Next** to run the loop one step at a time.
 
-A quadcopter has 4 motors, so checking each one is a perfect `for` loop:
+```walk
+for (int i = 1; i <= 3; i++) {
+    printf("%d\n", i);
+}
+printf("Done\n");
+===
+1 | First, the **start** part runs, just once: make a box named `i` and put 1 in it. | i = 1 |
+1 | Now the **question**: is `i <= 3`? 1 is, so **yes**. Go inside the braces. | i = 1 |
+2 | Show `i`. | i = 1 | 1
+1 | At the end of the braces, the **step** runs: `i++` adds 1. Then it asks the question again: is 2 <= 3? **Yes**. | i = 2 | 1
+2 | Show 2. | i = 2 | 1\n2
+1 | Step: `i` becomes 3. Question: is 3 <= 3? **Yes** (3 equals 3, and `<=` means "less than or equal to"). | i = 3 | 1\n2
+2 | Show 3. | i = 3 | 1\n2\n3
+1 | Step: `i` becomes 4. Question: is 4 <= 3? **No!** The loop is over. | i = 4 | 1\n2\n3
+4 | The program carries on after the loop. (The `i` box was made in the `for` line, so it only exists inside the loop. It's gone now.) | | 1\n2\n3\nDone
+```
+
+So the order is: **start** once, then **question → inside → step**, repeat, until the question says no.
+
+---
+
+## Quick check
+
+```quiz
+What does this show?
+> for (int i = 0; i < 3; i++) {
+>     printf("%d ", i);
+> }
+- 1 2 3
+* 0 1 2
+- 0 1 2 3
+- 3 2 1
+? Right! i starts at 0, and the loop keeps going while i < 3, so i is 0, 1, then 2. When i hits 3, the question is no, and it stops.
+```
+
+---
+
+## Counters can have any name
+
+`i` is the classic name for a counter (short for "index"). But you can use any name that makes the code clearer. A quadcopter has 4 motors, so checking each one could look like this:
 
 ```c
 for (int motor = 1; motor <= 4; motor++) {
@@ -86,96 +157,27 @@ for (int motor = 1; motor <= 4; motor++) {
 }
 ```
 
-The counter made in the `for` line only exists inside the loop. Once the loop ends, `i` is gone.
+→ "For each motor from 1 to 4, show *Motor (number): OK*."
 
----
+## Find the bug 🐛
 
-## Quick check
+This loop won't build. What's wrong?
 
-```quiz
-What does this display?  for (int i = 0; i < 3; i++) { printf("%d ", i); }
-- 1 2 3
-* 0 1 2
-- 0 1 2 3
-- 3 2 1
-? Right! i starts at 0 and the loop runs while i < 3, so i is 0, 1, then 2. When i hits 3, the condition is false and the loop stops.
-```
-
----
-
-## Adding things up
-
-A super common pattern: keep a running **total** and add to it each time around.
-
-```c
-int total = 0;
-
-for (int i = 1; i <= 4; i++) {
-    // add i to the total
-    total += i;
+```bug
+!for (int i = 1, i <= 5, i++) {
+    printf("%d\n", i);
 }
-printf("Total: %d\n", total);
-```
-
-Each trip adds the next number: 0+1 = 1, then 3, then 6, then 10. It displays `Total: 10`.
-
-Always start the total at 0. A variable you forget to set starts with random leftover junk in it.
-
----
-
-## Try it: running total ▶
-
-This adds up 1 through 5. Change the 5 to 100 and see how fast the computer does it.
-
-```try
-#include <stdio.h>
-
-int main(void) {
-    int total = 0;
-    for (int i = 1; i <= 5; i++) {
-        total += i;
-    }
-    printf("Total: %d\n", total);
-    return 0;
-}
+? The three parts of a for loop are separated by semicolons, not commas: for (int i = 1; i <= 5; i++)
 ```
 
 ---
 
 ## Counting by other steps
 
-The step doesn't have to be `i++`:
+The step doesn't have to be `i++`. It can be any change:
 
-```c
-for (int n = 10; n <= 50; n += 10) {
-    // altitude checkpoints: 10, 20, 30, 40, 50
-    printf("%d\n", n);
-}
-
-for (int i = 10; i > 0; i--) {
-    // counts down from 10
-    printf("%d\n", i);
-}
-```
-
----
-
-## Quick check
-
-```quiz
-What's in total afterward?  int total = 0; for (int i = 1; i <= 3; i++) { total += i * 2; }
-- 6
-* 12
-- 3
-- 18
-? Correct! It adds 1×2, then 2×2, then 3×2: 2 + 4 + 6 = 12.
-```
-
----
-
-## Predict it 🔮
-
-Look closely at the start, the condition, and the step.
+- `n += 10` counts by tens: 10, 20, 30…
+- `i--` counts **down**: 10, 9, 8…
 
 ```predict
 #include <stdio.h>
@@ -191,7 +193,7 @@ int main(void) {
 2 4 6 8
 ```
 
----
+(Start at 2. Each step adds 2. It stops after 8, because 10 <= 8 is no.)
 
 ## Fill in the blanks ✏️
 
@@ -201,19 +203,6 @@ Make the loop count from 1 up to 5.
 for (int i = [[1]]; i [[<=]] 5; i[[++]]) {
     printf("%d\n", i);
 }
-```
-
----
-
-## Find the bug 🐛
-
-This loop won't compile. What's wrong?
-
-```bug
-!for (int i = 1, i <= 5, i++) {
-    printf("%d\n", i);
-}
-? The three parts of a for loop are separated by semicolons, not commas: for (int i = 1; i <= 5; i++)
 ```
 
 ---
@@ -369,19 +358,20 @@ Then try a faster climb, like 5 meters per second, or go all the way to 20 secon
 
 ## Lesson 11 complete! 🎉
 
-New words:
+What you learned:
 
-- **`for` loop:** a loop with start, condition, and step on one line.
-- **Counter:** the variable that changes each trip, often named `i`.
-- **Running total:** a variable that starts at 0 and gets added to each trip.
+- **`for`** puts the three parts of a counting loop on one line: start; keep going while; step.
+- The order it runs in: **start** once, then **question → inside → step**, over and over.
+- A counter can have any name. `i` is the classic one.
+- You can show two numbers with one `printf`, and do math right in the list, like `3 * i`.
 
 Match the parts of a for loop:
 
 ```match
 int i = 1 = The start: runs once at the beginning
-i <= 5 = The condition: keep going while true
+i <= 5 = The question: keep going while it's true
 i++ = The step: runs after each trip
-total = 0 = Starting a running total
+3 * i = Math worked out right inside printf
 ```
 
-**Next up:** stopping a loop early, and adding up a list of numbers.
+**Next up:** stopping a loop early, and adding up numbers as they come in.

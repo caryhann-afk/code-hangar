@@ -496,26 +496,21 @@
       {
         "s": 3,
         "e": 5,
-        "title": "Reading a for loop"
+        "title": "Count from 1 to 3"
       },
       {
         "s": 6,
-        "e": 9,
-        "title": "Adding things up"
+        "e": 7,
+        "title": "Counters can have any name"
       },
       {
-        "s": 10,
-        "e": 12,
-        "title": "Practice: Counting by other steps"
-      },
-      {
-        "s": 13,
-        "e": 15,
+        "s": 8,
+        "e": 10,
         "title": "Your turn, step 1: write a loop"
       },
       {
-        "s": 16,
-        "e": 17,
+        "s": 11,
+        "e": 12,
         "title": "Climb table",
         "challenge": true
       }
@@ -535,22 +530,22 @@
     "levels": [
       {
         "s": 0,
-        "e": 4,
+        "e": 2,
         "title": "Steering Loops"
       },
       {
-        "s": 5,
-        "e": 8,
-        "title": "Loops that run \"until\""
+        "s": 3,
+        "e": 6,
+        "title": "Step through it: `break`"
       },
       {
-        "s": 9,
+        "s": 7,
+        "e": 9,
+        "title": "Your turn, step 1: a running total"
+      },
+      {
+        "s": 10,
         "e": 11,
-        "title": "Practice: Stop value"
-      },
-      {
-        "s": 12,
-        "e": 13,
         "title": "Total flight distance",
         "challenge": true
       }
@@ -575,22 +570,22 @@
       },
       {
         "s": 3,
-        "e": 6,
-        "title": "Writing a function"
+        "e": 5,
+        "title": "Meet the word: `void`"
       },
       {
-        "s": 7,
-        "e": 9,
-        "title": "Why bother?"
+        "s": 6,
+        "e": 7,
+        "title": "Your turn, step 1: call a function"
       },
       {
-        "s": 10,
+        "s": 8,
+        "e": 10,
+        "title": "Your turn, step 2: write a function"
+      },
+      {
+        "s": 11,
         "e": 12,
-        "title": "Practice: Why bother?"
-      },
-      {
-        "s": 13,
-        "e": 14,
         "title": "Preflight checklist",
         "challenge": true
       }
@@ -615,27 +610,22 @@
       },
       {
         "s": 3,
-        "e": 6,
+        "e": 5,
         "title": "Meet the word: `return`"
       },
       {
-        "s": 7,
-        "e": 8,
-        "title": "Returning a double"
+        "s": 6,
+        "e": 9,
+        "title": "Your turn, step 1: a function that returns"
       },
       {
-        "s": 9,
-        "e": 10,
+        "s": 10,
+        "e": 11,
         "title": "Variables stay inside their function"
       },
       {
-        "s": 11,
+        "s": 12,
         "e": 13,
-        "title": "Practice: Variables stay inside their function"
-      },
-      {
-        "s": 14,
-        "e": 15,
         "title": "Meters to feet",
         "challenge": true
       }
