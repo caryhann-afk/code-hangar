@@ -612,6 +612,49 @@
   @media (prefers-reduced-motion: reduce) {
     .rotor, .rotor .prop, .node.current { animation: none; }
   }
+
+  /* ---------- Phone lessons: one column, like Coddy ---------- */
+  .phone-top, #phoneWork, .lesson-close { display: none; }
+  @media (max-width: 800px) {
+    body.phone-lesson header, body.phone-lesson #tabBar, body.phone-lesson #goCode,
+    body.phone-lesson #lessonPane > .progress, body.phone-lesson .lesson-top .hud,
+    body.phone-lesson .step-nav .count { display: none !important; }
+    body.phone-lesson .phone-top {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 14px; padding-top: max(10px, env(safe-area-inset-top));
+      border-bottom: 1px solid var(--line); background: var(--panel);
+    }
+    .lesson-close { display: grid !important; place-items: center; width: 38px; height: 38px; padding: 0; font-size: 20px;
+                    border-radius: 10px; background: var(--panel-2); color: var(--muted); flex-shrink: 0; }
+    .pt-progress { flex: 1; height: 12px; border-radius: 6px; background: var(--line); overflow: hidden; }
+    .pt-progress > div { height: 100%; width: 0; border-radius: 6px; background: var(--ok); transition: width 0.3s ease; }
+    .pt-hud { display: flex; align-items: center; gap: 8px; font-size: 13px; flex-shrink: 0; }
+    .pt-hud .cells i { width: 6px; height: 14px; }
+
+    body.phone-lesson .step-nav { gap: 10px; padding: 10px 14px; padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+    body.phone-lesson #nextBtn { flex: 1; min-height: 50px; font-size: 17px; border-radius: 14px; box-shadow: 0 4px 0 #a3661a; }
+    body.phone-lesson #nextBtn.finish { box-shadow: 0 4px 0 #2f8a5f; }
+    body.phone-lesson #nextBtn.run { background: #5aa9ff; border-color: #5aa9ff; color: #06121f; box-shadow: 0 4px 0 #2c6fb8; }
+    body.phone-lesson #nextBtn:disabled { visibility: visible; opacity: 0.45; box-shadow: none; }
+    body.phone-lesson #backBtn { min-width: 0; width: 50px; min-height: 50px; padding: 0; font-size: 0; border-radius: 14px; }
+    body.phone-lesson #backBtn::before { content: "←"; font-size: 20px; }
+    body.phone-lesson #backBtn:disabled { display: none; }
+    body.phone-lesson #lessonScroll { padding: 16px 16px 28px; }
+
+    body.phone-lesson #phoneWork { display: block; margin-top: 18px; }
+    #phoneWork[hidden] { display: none !important; }
+    .pw-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
+              font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+    .pw-bar button { padding: 6px 12px; font-size: 13px; text-transform: none; letter-spacing: 0; }
+    #pwEditor { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel-2); }
+    #pwEditor #editor { height: min(48vh, 420px); }
+    #pwEditor #symbolBar { display: flex; position: sticky; bottom: 0; z-index: 3; }
+    #pwInput section, #pwOut section { border: 1px solid var(--line); border-radius: 12px; margin-top: 12px; overflow: hidden; background: var(--panel); }
+    #pwInput #stdin { width: 100%; box-sizing: border-box; height: 96px; border: 0; resize: vertical; }
+    .toast.big { font-size: 14px; padding: 10px 14px; max-width: 80vw; }
+    #pwOut #output { min-height: 90px; max-height: none; overflow: visible; white-space: pre-wrap; }
+    #pwInput section[hidden] { display: none; }
+  }
 </style>
 </head>
 <body data-tab="lesson">
@@ -639,10 +682,21 @@
 
 <main id="main">
   <article id="lessonPane" class="pane">
+    <div class="phone-top">
+      <button id="lessonClose" class="lesson-close" type="button" aria-label="Back to the map">&times;</button>
+      <div class="pt-progress"><div id="ptBar"></div></div>
+      <div class="pt-hud" id="ptHud"></div>
+    </div>
     <div class="progress"><div id="progressBar"></div></div>
     <div id="lessonScroll">
       <div class="lesson-top"><div class="lesson-meta" id="lessonMeta"></div><div class="hud" id="hud"></div></div>
       <div id="lessonBody"><p class="hint">Loading lesson…</p></div>
+      <div id="phoneWork" hidden>
+        <div class="pw-bar"><span>Your code</span><button id="pwReset" type="button">&#8634; Reset code</button></div>
+        <div id="pwEditor"></div>
+        <div id="pwInput"></div>
+        <div id="pwOut"></div>
+      </div>
       <div class="badge" id="passBadge">&#10003; Exercise complete</div>
       <button class="go-code" id="goCode" type="button" data-goto="code">Open the code editor &rarr;</button>
     </div>
@@ -974,6 +1028,8 @@ fn main() {
         Prec.highest(keymap.of([{ key: "Mod-Enter", run: () => { run(); return true; } }])),
         keymap.of([indentWithTab]),
         EditorView.contentAttributes.of({ autocapitalize: "off", autocorrect: "off", spellcheck: "false" }),
+        // Long lines wrap instead of running off the side (matters most on phones).
+        EditorView.lineWrapping,
         EditorView.updateListener.of((u) => { if (u.docChanged) store.set("ch-code-" + key, u.state.doc.toString()); }),
       ],
     });
@@ -1051,6 +1107,7 @@ fn main() {
     runDot.className = "dot";
     if (id === FREE) {
       current = null; expected = null; lvl = null;
+      layoutPhone();
       mainEl.classList.add("no-lesson");
       $("tabLesson").hidden = true;
       langSelect.disabled = false;
@@ -1554,13 +1611,48 @@ fn main() {
     const L = lvl, size = L.e - L.s + 1;
     $("stepCount").textContent = "Step " + (i - L.s + 1) + " of " + size;
     $("progressBar").style.width = ((i - L.s + 1) / size) * 100 + "%";
+    $("ptBar").style.width = ((i - L.s + (isDone(current.id) || !hasExercise ? 1 : 0.5)) / size) * 100 + "%";
     $("backBtn").disabled = i <= L.s;
     lessonMeta.innerHTML = `<span>${escHtml(current.title)}</span><span class="lvl-tag">${
       L.challenge ? "🏁 Challenge" : "Level " + (L.n + 1) + " of " + L.total}${L.review ? " · Review" : ""}</span>`;
     renderHud();
+    layoutPhone();
     updateNav();
     $("lessonScroll").scrollTop = 0;
   }
+
+  // Phones: a lesson is one scrolling column. On the challenge screen the code editor,
+  // the input box and the output move into the lesson, right under the instructions.
+  const phoneLesson = () => phone.matches && !!current && !!lvl && !isHome();
+  function layoutPhone() {
+    const on = phoneLesson();
+    document.body.classList.toggle("phone-lesson", on);
+    const challenge = on && !!steps[stepIndex] && steps[stepIndex].includes("```expected");
+    const ed = $("editor"), bar = $("symbolBar"), inSec = stdinBox.closest("section"), outSec = $("output").closest("section");
+    if (challenge) {
+      if (ed.parentNode !== $("pwEditor")) {
+        $("pwEditor").append(ed, bar);
+        $("pwInput").append(inSec);
+        $("pwOut").append(outSec);
+      }
+      inSec.hidden = !stdinBox.value;   // only lessons that read input show the input box
+      $("phoneWork").hidden = false;
+      showTab("lesson");
+      view.requestMeasure();
+    } else {
+      if (ed.parentNode !== $("codePane")) {
+        $("codePane").append(ed, bar);
+        $("runPane").append(inSec, outSec);
+        view.requestMeasure();
+      }
+      inSec.hidden = false;
+      $("phoneWork").hidden = true;
+      if (on) showTab("lesson");
+    }
+  }
+  phone.addEventListener("change", () => { layoutPhone(); updateNav(); });
+  $("lessonClose").addEventListener("click", () => showHome());
+  $("pwReset").addEventListener("click", () => resetBtn.click());
 
   // You can't skip ahead: every activity on a screen needs an answer, and the challenge needs to pass.
   function pendingOnStep() {
@@ -1572,15 +1664,19 @@ fn main() {
   function updateNav() {
     if (!current || !lvl) return;
     const block = pendingOnStep(), atEnd = stepIndex >= lvl.e, nb = $("nextBtn");
-    nb.disabled = !!block;
+    const runIt = block === "challenge" && phoneLesson();
+    nb.disabled = !!block && !runIt;
     nb.classList.toggle("finish", atEnd && !block);
+    nb.classList.toggle("run", runIt);
     nb.innerHTML = block === "activity" ? "Answer to continue"
+      : runIt ? "&#9654; Run code"
       : block === "challenge" ? "Pass the challenge"
       : atEnd ? (lvl.challenge ? "Finish lesson 🏁" : "Finish level ✓") : "Continue &rarr;";
   }
 
   $("backBtn").addEventListener("click", () => { if (lvl && stepIndex > lvl.s) showStep(stepIndex - 1); });
   $("nextBtn").addEventListener("click", () => {
+    if (lvl && pendingOnStep() === "challenge" && phoneLesson()) return run();
     if (!lvl || pendingOnStep()) return;
     if (stepIndex < lvl.e) return showStep(stepIndex + 1);
     finishLevel();
@@ -1620,7 +1716,7 @@ fn main() {
     runBtn.disabled = true;
     if (phone.matches) {
       view.contentDOM.blur();    // closes the phone keyboard
-      showTab("run");
+      if (!phoneLesson()) showTab("run");
     }
     setStatus("RUNNING…");
     showOutput([["Compiling and running…", "note"]]);
@@ -1673,6 +1769,10 @@ fn main() {
       showOutput([["Could not reach the run service. Check your internet connection and try again.\n\n" + e, "err"]]);
     } finally {
       runBtn.disabled = false;
+      if (phoneLesson()) {
+        updateNav();
+        $("output").closest("section").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
       if (document.body.dataset.tab !== "run") runDot.className = "dot " + (good ? "ok" : "err");
     }
   }
@@ -1842,6 +1942,7 @@ fn main() {
     if (!hud || !lessons.length) return;
     const b = battery();
     hud.innerHTML = `<span title="Battery: ${b.n} of ${MAX_BATT}">${cells(b.n)}</span><span class="hud-xp" title="Total XP">⚡ ${totalXP()}</span>`;
+    $("ptHud").innerHTML = hud.innerHTML;
   }
 
   let battTimer = null;
@@ -2022,6 +2123,7 @@ fn main() {
   function isHome() { return document.body.classList.contains("home"); }
   function showHome() {
     document.body.classList.add("home");
+    setTimeout(layoutPhone);
     $("homePane").hidden = false;
     renderHome();
     $("homePane").scrollTop = 0;
@@ -2029,6 +2131,7 @@ fn main() {
   function hideHome() {
     document.body.classList.remove("home");
     $("homePane").hidden = true;
+    setTimeout(layoutPhone);
   }
   async function goLesson(id) {
     hideHome();

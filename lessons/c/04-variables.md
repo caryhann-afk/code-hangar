@@ -44,7 +44,7 @@ Creating a variable is called **declaring** it.
 
 You can name variables almost anything, with a few rules:
 
-- Letters, numbers, and underaltitudes (`_`) only. No spaces.
+- Letters, numbers, and underscores (`_`) only. No spaces.
 - Can't start with a number.
 - Capitals matter: `altitude` and `Altitude` are two different variables.
 - Can't be a word C already uses, like `int` or `return`.
@@ -215,7 +215,7 @@ int altitude = 100;
 !int max altitude = 500;
 int motors = 4;
 int satellites_left = 12;
-? Variable names can't have spaces. Use an underaltitude instead: max_altitude.
+? Variable names can't have spaces. Use an underscore instead: max_altitude.
 ```
 
 ---
