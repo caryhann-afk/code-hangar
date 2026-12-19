@@ -481,6 +481,137 @@
     #tabBar .dot.ok { background: var(--ok); }
     #tabBar .dot.err { background: var(--err); }
   }
+
+  /* ---------- Game: map, HUD, buddy, dialogs ---------- */
+  .lesson-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+  .lesson-top .lesson-meta { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+  .lvl-tag { color: var(--accent); }
+  .hud { display: flex; align-items: center; gap: 10px; flex-shrink: 0; font-size: 13px; color: var(--muted); }
+  .hud-xp { color: #ffe066; font-weight: 700; white-space: nowrap; }
+  .cells { display: inline-flex; gap: 3px; vertical-align: middle; }
+  .cells i { width: 7px; height: 13px; border-radius: 2px; background: var(--line); display: block; }
+  .cells i.on { background: var(--ok); box-shadow: 0 0 6px rgba(76, 195, 138, 0.5); }
+  .batt-big .cells i { width: 16px; height: 30px; border-radius: 4px; }
+  .batt-big { margin: 14px 0; }
+
+  #nextBtn.finish { background: var(--ok); border-color: var(--ok); color: #0b1a12; font-weight: 700; }
+  #nextBtn:disabled { opacity: 0.6; }
+
+  .toast.xp { background: #2b2410; border-color: #ffe066; color: #ffe066; }
+  .toast.batt { background: #10241a; border-color: var(--ok); color: var(--ok); }
+  .toast.big { font-size: 16px; padding: 12px 18px; border-color: var(--accent); }
+
+  /* Rotor, the drone buddy */
+  .rotor { width: 72px; height: 60px; flex-shrink: 0; overflow: visible; animation: hover 2.6s ease-in-out infinite; }
+  .rotor .body { fill: var(--accent); }
+  .rotor .face { fill: #1a1206; }
+  .rotor .eye { fill: #9fe3ff; }
+  .rotor .glint { fill: #fff; }
+  .rotor .lid, .rotor .mouth { stroke: #9fe3ff; stroke-width: 3; fill: none; stroke-linecap: round; }
+  .rotor .mouth { stroke-width: 2.2; }
+  .rotor .arm, .rotor .leg { stroke: #8b96a3; stroke-width: 3; stroke-linecap: round; }
+  .rotor .hub { fill: #8b96a3; }
+  .rotor .prop { fill: rgba(230, 233, 236, 0.6); transform-box: fill-box; transform-origin: center; animation: prop 0.22s linear infinite; }
+  .rotor.sleepy { animation: none; }
+  .rotor.sleepy .prop { animation: none; }
+  .rotor.sleepy .body { fill: #8b6a3a; }
+  @keyframes hover { 50% { transform: translateY(-4px); } }
+  @keyframes prop { 50% { transform: scaleX(0.2); } }
+  .buddy { display: flex; align-items: center; gap: 10px; }
+  .bubble { position: relative; background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: 14px; max-width: 220px; text-align: left; }
+  .bubble::before { content: ""; position: absolute; left: -7px; top: 50%; margin-top: -6px; border: 6px solid transparent; border-right-color: var(--line); border-left: 0; }
+
+  /* Home: stats */
+  .hud-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+  .stat-card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; gap: 10px; align-items: center; min-width: 0; }
+  .stat-card.hot { border-color: var(--accent); }
+  .sc-icon { font-size: 26px; flex-shrink: 0; }
+  .sc-main { min-width: 0; flex: 1; }
+  .sc-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+  .sc-val { font-weight: 700; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sc-sub { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stat-card .bar.small { margin: 5px 0 3px; height: 6px; }
+  .ring { --p: 0; width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center;
+          background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--line) 0); }
+  .ring span { width: 32px; height: 32px; border-radius: 50%; background: var(--panel); display: grid; place-items: center; font-size: 11px; font-weight: 700; }
+  .continue .rotor { width: 64px; height: 54px; }
+
+  .card.daily { width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; color: var(--text); font: inherit; cursor: pointer; border-color: #ffe066; }
+  .card.daily:hover { background: var(--panel-2); }
+  .card.daily.done { border-color: var(--line); }
+  .daily-icon { font-size: 30px; }
+  .card.daily .what { flex: 1; display: flex; flex-direction: column; }
+  .card.daily .eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: #ffe066; }
+  .card.daily .title { font-weight: 700; }
+  .card.daily .go { color: #ffe066; font-weight: 700; white-space: nowrap; }
+
+  /* Home: track tabs and the map */
+  .track-tabs { display: flex; gap: 8px; margin: 24px 0 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+  .track-tab { flex: 1 0 auto; white-space: nowrap; padding: 11px; border-radius: 12px; border: 2px solid var(--line); background: var(--panel); font-weight: 700; font-size: 16px; color: var(--text); }
+  .track-tab.on { border-color: var(--accent); color: var(--accent); background: #2b2410; }
+  .track-tab small { color: var(--muted); font-weight: 400; font-size: 11px; }
+  .track-blurb b { color: var(--text); white-space: nowrap; }
+  .map { display: flex; flex-direction: column; align-items: center; padding-bottom: 20px; }
+  .module-banner { align-self: stretch; background: linear-gradient(135deg, #3a2a12, #1d252e 70%); border: 1px solid #5a4320; border-radius: 14px;
+                   padding: 14px 16px; margin: 28px 0 6px; font-weight: 700; font-size: 15px; color: var(--accent); }
+  .unit { display: flex; gap: 8px; align-items: baseline; justify-content: center; margin: 22px 0 10px; color: var(--text); font-weight: 600; font-size: 14px; text-align: center; }
+  .unit small { color: var(--muted); font-weight: 400; }
+  .unit.done small { color: var(--ok); }
+  .node-wrap { position: relative; transform: translateX(var(--x)); display: flex; flex-direction: column; align-items: center; margin: 6px 0; }
+  .node { width: 64px; height: 64px; border-radius: 50%; border: none; font-size: 24px; font-weight: 800; display: grid; place-items: center; cursor: pointer;
+          background: var(--panel-2); color: var(--muted); box-shadow: 0 6px 0 #0a0e12; transition: transform 0.08s; padding: 0; }
+  .node:active { transform: translateY(4px); box-shadow: 0 2px 0 #0a0e12; }
+  .node.done { background: var(--accent); color: var(--accent-ink); box-shadow: 0 6px 0 #a3661a; }
+  .node.current { background: #5aa9ff; color: #06121f; box-shadow: 0 6px 0 #2c6fb8, 0 0 0 6px rgba(90, 169, 255, 0.25); animation: pulse 1.8s ease-in-out infinite; }
+  .node.avail { background: var(--panel); color: var(--accent); box-shadow: 0 6px 0 #0a0e12, inset 0 0 0 3px var(--accent); }
+  .node.locked { opacity: 0.5; font-size: 20px; }
+  .node.challenge { width: 76px; height: 76px; border-radius: 22px; font-size: 30px; }
+  @keyframes pulse { 50% { box-shadow: 0 6px 0 #2c6fb8, 0 0 0 12px rgba(90, 169, 255, 0.12); } }
+  .node-label { font-size: 12px; color: var(--muted); margin-top: 10px; max-width: 160px; text-align: center; line-height: 1.3; }
+  .map-buddy { position: absolute; top: -4px; }
+  .map-buddy.right { left: calc(50% + 46px); }
+  .map-buddy.left { right: calc(50% + 46px); flex-direction: row-reverse; }
+  .map-buddy .buddy { white-space: nowrap; }
+  .map-buddy.left .buddy { flex-direction: row-reverse; }
+  .map-buddy.left .bubble::before { left: auto; right: -7px; border-right: 0; border-left: 6px solid var(--line); border-top-color: transparent; border-bottom-color: transparent; }
+  .map-buddy .rotor { width: 54px; height: 46px; }
+  .map-buddy .bubble { font-size: 13px; padding: 6px 10px; }
+
+  .badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin-top: 12px; }
+  .bdg { border: 1px solid var(--line); border-radius: 12px; padding: 10px; text-align: center; opacity: 0.55; display: flex; flex-direction: column; gap: 3px; }
+  .bdg.got { opacity: 1; border-color: var(--accent); background: #221c10; }
+  .bdg-icon { font-size: 28px; }
+  .bdg-name { font-weight: 700; font-size: 13px; }
+  .bdg-desc { font-size: 11px; color: var(--muted); }
+
+  /* Game dialogs */
+  dialog.game-dialog { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 18px; padding: 22px; width: min(420px, 92vw); text-align: center; }
+  dialog.game-dialog.wide { width: min(640px, 94vw); text-align: left; max-height: 88vh; }
+  dialog.game-dialog::backdrop { background: rgba(5, 8, 12, 0.75); }
+  dialog.game-dialog h2 { margin: 12px 0 4px; font-size: 24px; }
+  dialog.game-dialog .buddy { justify-content: center; }
+  .lvl-name { color: var(--muted); margin: 0 0 10px; }
+  .xp-big { font-size: 20px; color: #ffe066; font-weight: 700; margin: 6px 0 10px; }
+  .xp-big span { font-size: 44px; }
+  .gains { list-style: none; padding: 0; margin: 0 0 14px; text-align: left; }
+  .gains li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .gains b { color: #ffe066; white-space: nowrap; }
+  .rank-line { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+  .dlg-actions { display: flex; gap: 10px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+  .dlg-actions button { padding: 11px 18px; font-size: 15px; }
+  .dlg-actions button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+  .batt-next b { color: var(--ok); font-variant-numeric: tabular-nums; }
+  .daily-from { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+
+  @media (max-width: 760px) {
+    .hud-row { grid-template-columns: 1fr 1fr; }
+    .map-buddy .bubble { display: none; }
+    .continue .rotor { display: none; }
+    .node-wrap { transform: translateX(calc(var(--x) * 0.75)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rotor, .rotor .prop, .node.current { animation: none; }
+  }
 </style>
 </head>
 <body data-tab="lesson">
@@ -510,7 +641,7 @@
   <article id="lessonPane" class="pane">
     <div class="progress"><div id="progressBar"></div></div>
     <div id="lessonScroll">
-      <div class="lesson-meta" id="lessonMeta"></div>
+      <div class="lesson-top"><div class="lesson-meta" id="lessonMeta"></div><div class="hud" id="hud"></div></div>
       <div id="lessonBody"><p class="hint">Loading lesson…</p></div>
       <div class="badge" id="passBadge">&#10003; Exercise complete</div>
       <button class="go-code" id="goCode" type="button" data-goto="code">Open the code editor &rarr;</button>
@@ -569,6 +700,14 @@
   </div>
 
   <p id="syncMsg" class="sync-msg" role="status"></p>
+</dialog>
+
+<dialog id="levelDialog" class="game-dialog" aria-labelledby="levelTitle"><div id="levelInner"></div></dialog>
+<dialog id="battDialog" class="game-dialog" aria-labelledby="battTitle"><div id="battInner"></div></dialog>
+<dialog id="dailyDialog" class="game-dialog wide" aria-labelledby="dailyTitle">
+  <div class="sync-head"><h2 id="dailyTitle">&#9728;&#65039; Daily challenge</h2><button id="dailyClose" type="button" aria-label="Close">&times;</button></div>
+  <p class="small" id="dailySub"></p>
+  <div id="dailyBody"></div>
 </dialog>
 
 <section id="homePane" hidden aria-label="Home">
@@ -907,11 +1046,11 @@ fn main() {
   }
 
   // ---------- Opening a lesson ----------
-  async function openLesson(id) {
+  async function openLesson(id, levelN) {
     store.set("ch-lesson", id);
     runDot.className = "dot";
     if (id === FREE) {
-      current = null; expected = null;
+      current = null; expected = null; lvl = null;
       mainEl.classList.add("no-lesson");
       $("tabLesson").hidden = true;
       langSelect.disabled = false;
@@ -958,7 +1097,7 @@ fn main() {
       // A line with only --- splits the lesson into steps (one screen each).
       steps = md.split(/\n---\s*\n/).map((s) => s.trim()).filter(Boolean);
       const saved = parseInt(store.get("ch-step-" + current.id) || "0", 10);
-      showStep(Math.min(Math.max(saved, 0), steps.length - 1));
+      startLevel(levelN, Math.min(Math.max(saved, 0), steps.length - 1));
     } catch (e) {
       lessonBody.innerHTML = '<p class="hint">This lesson could not load. Refresh the page to try again.</p>';
     }
@@ -1098,14 +1237,17 @@ fn main() {
     const key = starKey(el);
     if (store.get(key) === "1") return;
     store.set(key, "1");
-    toast("+1 ⭐");
+    gainXP(XP.star, "⭐");
   }
-  function toast(text) {
+  function toast(text, kind) {
     const t = document.createElement("div");
-    t.className = "toast";
+    t.className = "toast" + (kind ? " " + kind : "");
+    const up = document.querySelectorAll(".toast").length;
+    if (up) t.style.marginBottom = up * 52 + "px";
     t.textContent = text;
-    document.body.appendChild(t);
-    setTimeout(() => t.remove(), 1600);
+    // Inside an open pop-up window, so it isn't hidden behind the dimmed background.
+    (document.querySelector("dialog[open]") || document.body).appendChild(t);
+    setTimeout(() => t.remove(), kind === "big" ? 2600 : 1700);
   }
   function feedback(box, ok, text) {
     box.className = "feedback show " + (ok ? "right" : "wrong");
@@ -1144,20 +1286,28 @@ fn main() {
     return { ok: r.exitCode === 0, text: stripColors(text) };
   }
 
-  function mountActivities(root) {
-    inlineEditors.forEach((v) => v.destroy());
-    inlineEditors = [];
+  function mountActivities(root, opts = {}) {
+    if (!opts.keep) {
+      inlineEditors.forEach((v) => v.destroy());
+      inlineEditors = [];
+    }
     root.querySelectorAll(".act").forEach((el) => {
       const src = decodeURIComponent(el.dataset.src).replace(/\n$/, "");
       const extra = decodeURIComponent(el.dataset.extra || "");
-      const done = store.get(starKey(el)) === "1";
+      const done = !opts.onWin && store.get(starKey(el)) === "1";
+      if (done) el.dataset.done = "1";
       const label = { try: "▶ Try it", predict: "🔮 Predict the output", blanks: "✏️ Fill in the blanks",
                       order: "🧩 Put it in order", bug: "🐛 Find the bug", match: "🔗 Match them up" }[el.dataset.kind];
       el.innerHTML = `<div class="act-head"><span>${label}</span><span class="act-star">${done ? "⭐" : ""}</span></div>`;
       const body = document.createElement("div");
       body.className = "act-body";
       el.appendChild(body);
-      const win = (msg) => { award(el); el.querySelector(".act-star").textContent = "⭐"; return msg; };
+      const win = (msg) => {
+        el.dataset.done = "1";
+        if (opts.onWin) opts.onWin(el);
+        else { award(el); el.querySelector(".act-star").textContent = "⭐"; updateNav(); }
+        return msg;
+      };
       ({ try: mountTry, predict: mountPredict, blanks: mountBlanks, order: mountOrder, bug: mountBug, match: mountMatch })[el.dataset.kind](body, src, extra, win);
     });
   }
@@ -1230,19 +1380,21 @@ fn main() {
         reveal();
       } else {
         feedback(fb, false, "Not quite. Read it line by line and try again.");
+        oops(body);
         body.querySelector(".show").hidden = false;
       }
     });
     body.querySelector(".show").addEventListener("click", () => {
       feedback(fb, true, "It prints:\n" + answer);
       reveal();
+      revealed(body);
     });
     body.querySelector(".run-real").addEventListener("click", async (e) => {
       const out = body.querySelector(".mini-out");
       e.target.disabled = true;
       out.hidden = false;
       out.textContent = "Running…";
-      try { out.textContent = describeRun(await runCode(current.language, code, stdin)).text; }
+      try { out.textContent = describeRun(await runCode(body.closest("#dailyBody") ? dailyLang : current ? current.language : "c", code, stdin)).text; }
       catch { out.textContent = "Couldn't reach the run service."; }
       e.target.disabled = false;
     });
@@ -1277,12 +1429,14 @@ fn main() {
       if (right === inputs.length) feedback(fb, true, win(pick(CHEERS) + " All blanks are right."));
       else {
         feedback(fb, false, `${right} of ${inputs.length} right. Fix the red ones and check again.`);
+        oops(body);
         body.querySelector(".show").hidden = false;
       }
     });
     body.querySelector(".show").addEventListener("click", () => {
       inputs.forEach((i) => { i.value = altAnswers(i.dataset.ans)[0]; i.classList.remove("wrong"); i.classList.add("right"); });
       feedback(fb, true, "Here are the answers. Read through them, then try typing one yourself.");
+      revealed(body);
     });
   }
 
@@ -1311,7 +1465,7 @@ fn main() {
       const right = order.filter((x, n) => x.t === answer[n]).length;
       draw(true);
       if (right === answer.length) feedback(fb, true, win(pick(CHEERS) + " Perfect order."));
-      else feedback(fb, false, `${right} of ${answer.length} lines are in the right spot (green). Keep moving the red ones.`);
+      else { feedback(fb, false, `${right} of ${answer.length} lines are in the right spot (green). Keep moving the red ones.`); oops(body); }
     });
   }
 
@@ -1335,6 +1489,7 @@ fn main() {
         b.classList.add("wrong");
         b.disabled = true;
         feedback(fb, false, "That line is fine. Look again.");
+        oops(body);
       }
     });
   }
@@ -1369,6 +1524,7 @@ fn main() {
         b.classList.add("wrong");
         setTimeout(() => b.classList.remove("wrong"), 600);
         feedback(fb, false, "Not a match. Try a different one.");
+        oops(body);
       }
     });
   }
@@ -1389,33 +1545,53 @@ fn main() {
       wrap.appendChild(t);
     });
 
-    const last = i === steps.length - 1;
+    lessonBody.querySelectorAll(".quiz").forEach((q) => { if (store.get(starKey(q)) === "1") q.dataset.done = "1"; });
     const hasExercise = md.includes("```expected");
     // Phones: offer a jump to the editor on steps that ask you to run or change code.
     $("goCode").classList.toggle("show", hasExercise || md.includes("▶ Run"));
-    passBadge.classList.toggle("show", (hasExercise || last) && isDone(current.id));
+    passBadge.classList.toggle("show", hasExercise && isDone(current.id));
 
-    $("stepCount").textContent = "Step " + (i + 1) + " of " + steps.length;
-    $("progressBar").style.width = ((i + 1) / steps.length) * 100 + "%";
-    $("backBtn").disabled = i === 0;
-    const next = lessons[lessons.findIndex((l) => l.id === current.id) + 1];
-    $("nextBtn").disabled = last && !next;
-    $("nextBtn").innerHTML = last && next ? "Next lesson &rarr;" : "Next &rarr;";
+    const L = lvl, size = L.e - L.s + 1;
+    $("stepCount").textContent = "Step " + (i - L.s + 1) + " of " + size;
+    $("progressBar").style.width = ((i - L.s + 1) / size) * 100 + "%";
+    $("backBtn").disabled = i <= L.s;
+    lessonMeta.innerHTML = `<span>${escHtml(current.title)}</span><span class="lvl-tag">${
+      L.challenge ? "🏁 Challenge" : "Level " + (L.n + 1) + " of " + L.total}${L.review ? " · Review" : ""}</span>`;
+    renderHud();
+    updateNav();
     $("lessonScroll").scrollTop = 0;
   }
 
-  $("backBtn").addEventListener("click", () => { if (stepIndex > 0) showStep(stepIndex - 1); });
+  // You can't skip ahead: every activity on a screen needs an answer, and the challenge needs to pass.
+  function pendingOnStep() {
+    if (!current || !lvl) return "";
+    if ([...lessonBody.querySelectorAll(".act, .quiz")].some((el) => el.dataset.done !== "1")) return "activity";
+    if (steps[stepIndex].includes("```expected") && !isDone(current.id)) return "challenge";
+    return "";
+  }
+  function updateNav() {
+    if (!current || !lvl) return;
+    const block = pendingOnStep(), atEnd = stepIndex >= lvl.e, nb = $("nextBtn");
+    nb.disabled = !!block;
+    nb.classList.toggle("finish", atEnd && !block);
+    nb.innerHTML = block === "activity" ? "Answer to continue"
+      : block === "challenge" ? "Pass the challenge"
+      : atEnd ? (lvl.challenge ? "Finish lesson 🏁" : "Finish level ✓") : "Continue &rarr;";
+  }
+
+  $("backBtn").addEventListener("click", () => { if (lvl && stepIndex > lvl.s) showStep(stepIndex - 1); });
   $("nextBtn").addEventListener("click", () => {
-    if (stepIndex < steps.length - 1) return showStep(stepIndex + 1);
-    const next = lessons[lessons.findIndex((l) => l.id === current.id) + 1];
-    if (next) { lessonSelect.value = next.id; openLesson(next.id); }
+    if (!lvl || pendingOnStep()) return;
+    if (stepIndex < lvl.e) return showStep(stepIndex + 1);
+    finishLevel();
   });
 
-  lessonBody.addEventListener("click", (e) => {
+  function onQuizClick(e) {
     const btn = e.target.closest("button.choice");
     if (!btn) return;
     const quiz = btn.closest(".quiz");
     const fb = quiz.querySelector(".feedback");
+    const inDaily = !!quiz.closest("#dailyBody");
     if (btn.dataset.right) {
       btn.classList.add("right");
       quiz.querySelectorAll("button.choice").forEach((b) => (b.disabled = true));
@@ -1423,14 +1599,19 @@ fn main() {
       // The cheer replaces the explanation's own opener ("Correct!", "Right!"...).
       const why = fb.dataset.why.replace(/^(Correct|Right|Exactly|Nice work|Nice|You got it)[!.]?\s+/, "");
       fb.textContent = pick(CHEERS) + " " + why;
-      award(quiz);
+      quiz.dataset.done = "1";
+      if (inDaily) dailyWin();
+      else { award(quiz); updateNav(); }
     } else {
       btn.classList.add("wrong");
       btn.disabled = true;
       fb.className = "feedback show wrong";
       fb.textContent = pick(TRY_AGAIN);
+      oops(btn);
     }
-  });
+  }
+  lessonBody.addEventListener("click", onQuizClick);
+  $("dailyBody").addEventListener("click", onQuizClick);
 
   // ---------- Running code ----------
   async function run() {
@@ -1472,7 +1653,10 @@ fn main() {
           if (normalize(r.stdout || "") === normalize(expected)) {
             parts.push(["\n\n🎉 " + pick(WINS) + " Exercise complete. Your output matches.", "pass"]);
             celebrate();
+            const firstPass = !isDone(current.id);
             store.set("ch-done-" + current.id, "1");
+            if (firstPass) { if (lvl) lvl.passed = true; gainXP(XP.lesson, "Challenge passed 🏁"); }
+            updateNav();
             if (steps[stepIndex].includes("```expected")) passBadge.classList.add("show");
             fillLessonMenu();
             lessonSelect.value = current.id;
@@ -1493,7 +1677,339 @@ fn main() {
     }
   }
 
-  // ---------- Home screen ----------
+  // ---------- Game: levels, XP, ranks, batteries, badges, daily challenge ----------
+  // Every lesson is split into short levels (saved in lessons/index.json by tools/build_levels.py).
+  // All game numbers are worked out from small saved items (ch-lvl-*, ch-star-*, ch-perfect-*, ch-daily-*),
+  // so two synced devices never overwrite each other's progress.
+  const XP = { star: 10, level: 20, perfect: 10, lesson: 50, daily: 30 };
+  const DAILY_GOAL = 50;
+  const MAX_BATT = 5, RECHARGE_MIN = 10;
+  const RANKS = [
+    [0, "Ground Crew", "🧰"], [150, "Student Pilot", "🎓"], [400, "Remote Pilot", "🎮"],
+    [900, "Flight Lead", "🛩️"], [1600, "Mission Pilot", "🧭"], [2600, "Instructor", "📋"],
+    [4000, "Chief Pilot", "🎖️"], [6000, "Test Pilot", "🚀"], [8000, "Ace", "🏆"],
+  ];
+  const BADGES = [
+    { id: "first-level", icon: "🛫", name: "First Flight", desc: "Finish your first level", test: (s) => s.levels >= 1 },
+    { id: "first-challenge", icon: "🏁", name: "Challenge Accepted", desc: "Pass your first challenge", test: (s) => s.lessons >= 1 },
+    { id: "perfect", icon: "🎯", name: "Perfect Landing", desc: "Finish a level without losing battery", test: (s) => s.perfects >= 1 },
+    { id: "perfect10", icon: "💎", name: "Smooth Operator", desc: "10 perfect levels", test: (s) => s.perfects >= 10 },
+    { id: "streak3", icon: "🔥", name: "On Fire", desc: "3-day streak", test: (s) => s.streak >= 3 },
+    { id: "streak7", icon: "📅", name: "Week Warrior", desc: "7-day streak", test: (s) => s.streak >= 7 },
+    { id: "streak30", icon: "🌋", name: "Unstoppable", desc: "30-day streak", test: (s) => s.streak >= 30 },
+    { id: "daily1", icon: "☀️", name: "Daily Dose", desc: "Solve a daily challenge", test: (s) => s.dailies >= 1 },
+    { id: "daily10", icon: "🗓️", name: "Regular", desc: "10 daily challenges", test: (s) => s.dailies >= 10 },
+    { id: "stars50", icon: "⭐", name: "Star Collector", desc: "Earn 50 stars", test: (s) => s.stars >= 50 },
+    { id: "stars200", icon: "🌟", name: "Constellation", desc: "Earn 200 stars", test: (s) => s.stars >= 200 },
+    { id: "module", icon: "🧩", name: "Module Master", desc: "Finish a whole module", test: (s) => s.modules >= 1 },
+    { id: "drone-c", icon: "🚁", name: "Flight Code", desc: "Finish the C drone lessons (21–26)", test: (s) => s.droneC },
+    { id: "c-track", icon: "🛠️", name: "C Pilot", desc: "Finish the C track", test: (s) => s.cTrack },
+    { id: "py-track", icon: "🐍", name: "Python Pilot", desc: "Finish the Python track", test: (s) => s.pyTrack },
+    { id: "cpp-track", icon: "🧱", name: "C++ Builder", desc: "Finish the C++ track", test: (s) => s.tracks["C++"] },
+    { id: "lua-track", icon: "🌙", name: "Lua Scripter", desc: "Finish the Lua track", test: (s) => s.tracks.Lua },
+    { id: "js-track", icon: "🌐", name: "Ground Station Dev", desc: "Finish the JavaScript track", test: (s) => s.tracks.JavaScript },
+    { id: "rust-track", icon: "🦀", name: "Rustacean", desc: "Finish the Rust track", test: (s) => s.tracks.Rust },
+    { id: "xp1000", icon: "⚡", name: "Charged Up", desc: "Earn 1,000 XP", test: (s) => s.xp >= 1000 },
+    { id: "xp5000", icon: "🏆", name: "Ace in the Making", desc: "Earn 5,000 XP", test: (s) => s.xp >= 5000 },
+  ];
+  let lvl = null;      // the level being played
+  let dailyLang = "c";
+
+  function countKeys(prefix) {
+    let n = 0;
+    try { for (let i = 0; i < localStorage.length; i++) if (localStorage.key(i).startsWith(prefix)) n++; } catch { /* storage unavailable */ }
+    return n;
+  }
+  function levelsOf(l, count) {
+    if (l.levels && l.levels.length) return l.levels;
+    return [{ s: 0, e: (count || 999) - 1, title: l.title, challenge: true }];
+  }
+  function levelDone(l, n) {
+    return store.get(`ch-lvl-${l.id}-${n}`) === "1" || isDone(l.id);
+  }
+  // Progress saved before levels existed: a level you'd already moved past counts as done.
+  function migrateLevels() {
+    for (const l of lessons) {
+      const step = parseInt(store.get("ch-step-" + l.id) || "-1", 10);
+      levelsOf(l).forEach((v, n) => { if (step > v.e && !levelDone(l, n)) store.set(`ch-lvl-${l.id}-${n}`, "1"); });
+    }
+  }
+  // Every level in a track, in order. Everything up to one past your furthest finished level is open.
+  function trackPath(track) {
+    const out = [];
+    for (const l of lessons.filter((x) => x.track === track))
+      levelsOf(l).forEach((v, n) => out.push({ l, n, v, done: levelDone(l, n) }));
+    let last = -1;
+    out.forEach((x, i) => { if (x.done) last = i; });
+    const frontier = Math.min(last + 1, out.length - 1);
+    out.forEach((x, i) => { x.open = i <= frontier; x.current = i === frontier && !x.done; });
+    return out;
+  }
+
+  // XP, ranks, daily goal
+  function totalXP() {
+    let xp = starCount() * XP.star + countKeys("ch-perfect-") * XP.perfect + countKeys("ch-daily-") * XP.daily;
+    for (const l of lessons) {
+      levelsOf(l).forEach((v, n) => { if (levelDone(l, n)) xp += XP.level; });
+      if (isDone(l.id)) xp += XP.lesson;
+    }
+    return xp;
+  }
+  function rankOf(xp) {
+    let i = 0;
+    while (i + 1 < RANKS.length && xp >= RANKS[i + 1][0]) i++;
+    const next = RANKS[i + 1];
+    return { i, min: RANKS[i][0], name: RANKS[i][1], icon: RANKS[i][2], next: next ? next[0] : null, nextName: next ? next[1] : null };
+  }
+  function xpToday() { return +(store.get("ch-xpday-" + today()) || 0); }
+  function gainXP(n, label, quiet) {
+    if (!n) return;
+    markActive();
+    store.set("ch-xpday-" + today(), String(xpToday() + n));
+    if (!quiet) toast(`+${n} XP${label ? "  " + label : ""}`, "xp");
+    renderHud();
+    checkRank();
+    checkBadges();
+  }
+  function checkRank(silent) {
+    const r = rankOf(totalXP());
+    if (r.i > +(store.get("ch-rank") || 0)) {
+      store.set("ch-rank", String(r.i));
+      if (!silent) setTimeout(() => { celebrate(); toast(`${r.icon} Rank up! New rank: ${r.name}`, "big"); }, 600);
+    }
+  }
+  function badgeStats() {
+    const allDone = (list) => list.length > 0 && list.every((l) => isDone(l.id));
+    const groups = {};
+    lessons.forEach((l) => (groups[l.track + "|" + l.module] ||= []).push(l));
+    let levels = 0;
+    lessons.forEach((l) => levelsOf(l).forEach((v, n) => { if (levelDone(l, n)) levels++; }));
+    return {
+      levels, lessons: lessons.filter((l) => isDone(l.id)).length, perfects: countKeys("ch-perfect-"),
+      streak: streak().count, dailies: countKeys("ch-daily-"), stars: starCount(), xp: totalXP(),
+      modules: Object.values(groups).filter(allDone).length,
+      droneC: allDone(lessons.filter((l) => /^c-2[1-6]-/.test(l.id))),
+      cTrack: allDone(lessons.filter((l) => l.track === "C")),
+      pyTrack: allDone(lessons.filter((l) => l.track === "Python")),
+      tracks: Object.fromEntries([...new Set(lessons.map((l) => l.track))].map((t) => [t, allDone(lessons.filter((l) => l.track === t))])),
+    };
+  }
+  function checkBadges(silent) {
+    const st = badgeStats(), fresh = [];
+    for (const b of BADGES) {
+      if (b.test(st) && store.get("ch-badge-" + b.id) !== "1") { store.set("ch-badge-" + b.id, "1"); fresh.push(b); }
+    }
+    if (!silent) fresh.forEach((b, i) => setTimeout(() => toast(`${b.icon} Badge earned: ${b.name}`, "big"), 1200 + 1400 * i));
+  }
+
+  // Battery: 5 cells. A wrong answer in a new level uses one. One cell recharges every RECHARGE_MIN minutes.
+  function battery() {
+    let b = null;
+    try { b = JSON.parse(store.get("ch-batt") || "null"); } catch { /* bad saved value */ }
+    if (!b || typeof b.n !== "number") b = { n: MAX_BATT, t: Date.now() };
+    const step = RECHARGE_MIN * 60000;
+    if (b.n < MAX_BATT) {
+      const gained = Math.floor((Date.now() - b.t) / step);
+      if (gained > 0) { b.n = Math.min(MAX_BATT, b.n + gained); b.t += gained * step; }
+    }
+    if (b.n >= MAX_BATT) b.t = Date.now();
+    b.nextIn = b.n < MAX_BATT ? Math.max(0, step - (Date.now() - b.t)) : 0;
+    return b;
+  }
+  function setBattery(n) {
+    const b = battery();
+    if (b.n >= MAX_BATT && n < MAX_BATT) b.t = Date.now();
+    store.set("ch-batt", JSON.stringify({ n: Math.max(0, Math.min(MAX_BATT, n)), t: b.t }));
+    renderHud();
+  }
+  const cells = (n) => `<span class="cells">${Array.from({ length: MAX_BATT }, (_, i) => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</span>`;
+  function oops(node) {
+    if (!lvl || lvl.review || (node && node.closest && node.closest("#dailyBody"))) return;
+    lvl.mistakes++;
+    const b = battery();
+    if (b.n <= 0) return;
+    setBattery(b.n - 1);
+    toast(b.n - 1 > 0 ? `-1 🔋  ${b.n - 1} left` : "-1 🔋  Battery empty!", "batt");
+    if (b.n - 1 <= 0) setTimeout(showBattEmpty, 800);
+  }
+  function revealed(node) {
+    const el = node.closest(".act");
+    if (el) el.dataset.done = "1";
+    updateNav();
+  }
+  function renderHud() {
+    const hud = $("hud");
+    if (!hud || !lessons.length) return;
+    const b = battery();
+    hud.innerHTML = `<span title="Battery: ${b.n} of ${MAX_BATT}">${cells(b.n)}</span><span class="hud-xp" title="Total XP">⚡ ${totalXP()}</span>`;
+  }
+
+  let battTimer = null;
+  function reviewTarget() {
+    const done = trackPath(current ? current.track : homeTrack()).filter((x) => x.done);
+    return done.length ? done[done.length - 1] : null;
+  }
+  function showBattEmpty() {
+    const d = $("battDialog");
+    const review = reviewTarget();
+    $("battInner").innerHTML = `${buddy("sleepy", "Whew… I'm out of juice. Time to recharge!")}
+      <h2 id="battTitle">Battery empty</h2>
+      <p>Wrong answers in a new level use a battery cell. A cell recharges every ${RECHARGE_MIN} minutes.</p>
+      <div class="batt-big">${cells(0)}</div>
+      <p class="batt-next">Next cell in <b id="battTime">--:--</b></p>
+      <div class="dlg-actions">
+        ${review ? `<button type="button" class="primary" id="battReview">Review a finished level (+1 🔋)</button>` : ""}
+        <button type="button" id="battMap">Back to the map</button>
+      </div>`;
+    const stop = () => { clearInterval(battTimer); if (d.open) d.close(); };
+    if (review) $("battReview").onclick = () => { stop(); openLevel(review.l.id, review.n); };
+    $("battMap").onclick = () => { stop(); showHome(); };
+    const draw = () => {
+      const b = battery();
+      if (b.n > 0) { stop(); toast("🔋 Recharged! Back to flying.", "batt"); renderHud(); return; }
+      const m = Math.floor(b.nextIn / 60000), sec = Math.floor((b.nextIn % 60000) / 1000);
+      $("battTime").textContent = m + ":" + String(sec).padStart(2, "0");
+    };
+    clearInterval(battTimer);
+    battTimer = setInterval(draw, 1000);
+    if (!d.open) d.showModal();
+    draw();
+  }
+  $("battDialog").addEventListener("cancel", (e) => e.preventDefault());
+
+  // Rotor, the drone buddy
+  function rotor(mood = "happy") {
+    const eyes = mood === "sleepy"
+      ? `<path d="M26 34 q5 4 10 0 M44 34 q5 4 10 0" class="lid"/>`
+      : mood === "cheer"
+        ? `<path d="M26 36 q5 -7 10 0 M44 36 q5 -7 10 0" class="lid"/>`
+        : `<circle cx="31" cy="34" r="5" class="eye"/><circle cx="49" cy="34" r="5" class="eye"/><circle cx="32.6" cy="32.4" r="1.6" class="glint"/><circle cx="50.6" cy="32.4" r="1.6" class="glint"/>`;
+    return `<svg class="rotor ${mood}" viewBox="0 0 80 66" aria-hidden="true">
+      <line x1="22" y1="26" x2="10" y2="13" class="arm"/><line x1="58" y1="26" x2="70" y2="13" class="arm"/>
+      <rect x="8" y="10" width="4" height="5" rx="1" class="hub"/><rect x="68" y="10" width="4" height="5" rx="1" class="hub"/>
+      <ellipse cx="10" cy="9" rx="10" ry="2.4" class="prop"/><ellipse cx="70" cy="9" rx="10" ry="2.4" class="prop"/>
+      <rect x="16" y="20" width="48" height="32" rx="15" class="body"/>
+      <rect x="22" y="25" width="36" height="20" rx="9" class="face"/>
+      ${eyes}
+      ${mood === "sleepy" ? `<path d="M37 41 h6" class="mouth"/>` : `<path d="M36 41 q4 3 8 0" class="mouth"/>`}
+      <line x1="28" y1="52" x2="25" y2="60" class="leg"/><line x1="52" y1="52" x2="55" y2="60" class="leg"/>
+      <line x1="21" y1="60" x2="29" y2="60" class="leg"/><line x1="51" y1="60" x2="59" y2="60" class="leg"/>
+    </svg>`;
+  }
+  const buddy = (mood, text) => `<div class="buddy">${rotor(mood)}<div class="bubble">${escHtml(text)}</div></div>`;
+
+  // Playing a level
+  function startLevel(n, at) {
+    const lv = levelsOf(current, steps.length);
+    if (n == null) {
+      n = lv.findIndex((v) => (at || 0) >= v.s && (at || 0) <= v.e);
+      if (n < 0) n = 0;
+    }
+    n = Math.max(0, Math.min(n, lv.length - 1));
+    const v = lv[n];
+    lvl = { n, s: v.s, e: Math.min(v.e, steps.length - 1), title: v.title, challenge: !!v.challenge,
+            review: levelDone(current, n), mistakes: 0, xpStart: totalXP(), total: lv.length, passed: false };
+    showStep(at != null && at >= lvl.s && at <= lvl.e ? at : lvl.s);
+    if (!lvl.review && battery().n <= 0) showBattEmpty();
+  }
+  async function openLevel(id, n) {
+    hideHome();
+    lessonSelect.value = id;
+    if (current && current.id === id && steps.length) { showTab("lesson"); startLevel(n); }
+    else await openLesson(id, n);
+  }
+  function nextLevelTarget() {
+    if (lvl.n + 1 < lvl.total) return { id: current.id, n: lvl.n + 1 };
+    const idx = lessons.findIndex((l) => l.id === current.id);
+    const next = lessons.slice(idx + 1).find((l) => l.track === current.track);
+    return next ? { id: next.id, n: 0 } : null;
+  }
+  function finishLevel() {
+    const L = lvl, gains = [];
+    store.set(`ch-lvl-${current.id}-${L.n}`, "1");
+    let bonus = 0;
+    if (!L.review) {
+      bonus += XP.level;
+      if (L.mistakes === 0) { store.set(`ch-perfect-${current.id}-${L.n}`, "1"); bonus += XP.perfect; }
+      gainXP(bonus, "", true);
+    } else {
+      const b = battery();
+      if (b.n < MAX_BATT) setBattery(b.n + 1);
+    }
+    const earned = totalXP() - L.xpStart;
+    const acts = earned - bonus - (L.passed ? XP.lesson : 0);
+    if (acts > 0) gains.push(["Activities", acts]);
+    if (L.passed) gains.push(["Challenge passed", XP.lesson]);
+    if (!L.review) gains.push(["Level complete", XP.level]);
+    if (!L.review && L.mistakes === 0) gains.push(["Perfect landing (no battery used)", XP.perfect]);
+    if (L.review) gains.push(["Review bonus", battery().n >= MAX_BATT ? "Battery full 🔋" : "+1 🔋"]);
+    markActive();
+    celebrate();
+    showLevelDone(earned, gains, L);
+  }
+  function showLevelDone(earned, gains, L) {
+    const target = nextLevelTarget();
+    const xp = totalXP(), r = rankOf(xp);
+    const pct = r.next ? Math.round(((xp - r.min) / (r.next - r.min)) * 100) : 100;
+    const say = L.review ? "Nice review! Practice keeps your skills sharp."
+      : L.mistakes === 0 ? "Perfect landing! Not one battery cell used!"
+      : pick(["You're getting good at this!", "Onward to the next one!", "That's how pilots do it!", "Smooth flying!"]);
+    $("levelInner").innerHTML = `${buddy("cheer", say)}
+      <h2 id="levelTitle">${L.challenge ? "🏁 Lesson complete!" : "✓ Level complete!"}</h2>
+      <p class="lvl-name">${escHtml(current.title)} · ${escHtml(L.title)}</p>
+      <div class="xp-big"><span>+${earned}</span> XP</div>
+      ${gains.length ? `<ul class="gains">${gains.map(([t, v]) => `<li><span>${escHtml(t)}</span><b>${typeof v === "number" ? "+" + v + " XP" : v}</b></li>`).join("")}</ul>` : ""}
+      <div class="rank-line"><span>${r.icon} ${r.name}</span><span>${r.next ? (r.next - xp) + " XP to " + r.nextName : "Top rank!"}</span></div>
+      <div class="bar"><div style="width:${pct}%"></div></div>
+      <div class="dlg-actions">
+        <button type="button" id="lvlMap">Map</button>
+        <button type="button" class="primary" id="lvlNext">${target ? "Continue &rarr;" : "Track complete! 🏆"}</button>
+      </div>`;
+    const d = $("levelDialog");
+    $("lvlMap").onclick = () => { d.close(); showHome(); };
+    $("lvlNext").onclick = () => { d.close(); if (target) openLevel(target.id, target.n); else showHome(); };
+    d.showModal();
+  }
+
+  // Daily challenge: one puzzle a day, picked from lessons you've reached
+  const dailyDone = () => store.get("ch-daily-" + today()) === "1";
+  async function dailyPick() {
+    const reached = lessons.filter((l) => levelsOf(l).some((v, n) => levelDone(l, n)));
+    const pool = reached.length ? reached : [lessons.find((l) => l.id === "c-01-what-is-a-program") || lessons[0]];
+    const seed = parseInt(hash("daily" + today()), 36);
+    const l = pool[seed % pool.length];
+    const md = await (await fetch(l.file, { cache: "no-cache" })).text();
+    const blocks = [...md.matchAll(/```(quiz|predict|bug|blanks|match)\n([\s\S]*?)```/g)];
+    if (!blocks.length) return null;
+    const m = blocks[Math.floor(seed / 7) % blocks.length];
+    return { l, kind: m[1], src: m[2] };
+  }
+  async function openDaily() {
+    const d = $("dailyDialog"), body = $("dailyBody");
+    body.innerHTML = `<p class="hint">Loading today's challenge…</p>`;
+    $("dailySub").textContent = dailyDone() ? "Done for today! You can play it again just for fun."
+      : `Solve it for +${XP.daily} XP. Wrong answers here don't use battery.`;
+    d.showModal();
+    try {
+      const p = await dailyPick();
+      if (!p) { body.innerHTML = `<p class="hint">No challenge today. Check back tomorrow!</p>`; return; }
+      dailyLang = p.l.language;
+      body.innerHTML = `<p class="daily-from">From ${escHtml(p.l.title)}</p>` + marked.parse("```" + p.kind + "\n" + p.src + "```");
+      mountActivities(body, { keep: true, onWin: dailyWin });
+    } catch {
+      body.innerHTML = `<p class="hint">Today's challenge couldn't load. Check your connection and try again.</p>`;
+    }
+  }
+  function dailyWin() {
+    if (dailyDone()) return;
+    store.set("ch-daily-" + today(), "1");
+    gainXP(XP.daily, "☀️ Daily challenge");
+    celebrate();
+    $("dailySub").textContent = "Done for today! Come back tomorrow for a new one.";
+  }
+  $("dailyClose").addEventListener("click", () => { $("dailyDialog").close(); if (isHome()) renderHome(); });
+
+  // ---------- Home screen: stats, daily challenge, and the level map ----------
   const TRACKS = [
     { track: "C", blurb: "The foundation: how programs and memory really work, and the language that flies the drone." },
     { track: "Python", blurb: "Mission planning, flight logs, and drone messages: the work that happens on the ground." },
@@ -1503,8 +2019,6 @@ fn main() {
     { track: "Rust", blurb: "Fast, memory-safe code for the next generation of drone software." },
     
   ];
-  const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-
   function isHome() { return document.body.classList.contains("home"); }
   function showHome() {
     document.body.classList.add("home");
@@ -1521,91 +2035,91 @@ fn main() {
     lessonSelect.value = id;
     await openLesson(id);
   }
-
-  function stepInfo(id) {
-    const step = parseInt(store.get("ch-step-" + id) || "-1", 10);
-    const total = parseInt(store.get("ch-steps-" + id) || "0", 10);
-    // Counts as started once you've moved past the first screen.
-    return { started: step >= 1, step: step + 1, total };
-  }
-
-  // Where "Continue" should go: the last lesson opened, unless it's finished,
-  // in which case the next lesson that isn't.
-  function continueTarget() {
-    const last = store.get("ch-lesson");
-    if (last === FREE) return { free: true };
-    let idx = lessons.findIndex((l) => l.id === last);
-    if (idx < 0) return { lesson: lessons[0], fresh: true };
-    if (isDone(lessons[idx].id)) {
-      const next = lessons.slice(idx + 1).find((l) => !isDone(l.id)) || lessons.find((l) => !isDone(l.id));
-      if (next) return { lesson: next, fresh: !stepInfo(next.id).started };
-    }
-    return { lesson: lessons[idx] };
+  function homeTrack() {
+    const t = store.get("ch-track");
+    if (TRACKS.some((x) => x.track === t && !x.soon)) return t;
+    return current ? current.track : "C";
   }
 
   function renderHome() {
     if (!lessons.length) return;
-    const doneCount = lessons.filter((l) => isDone(l.id)).length;
-    const pct = Math.round((doneCount / lessons.length) * 100);
-    let html = "";
+    const track = homeTrack(), path = trackPath(track), cur = path.find((x) => x.current) || null;
+    const xp = totalXP(), r = rankOf(xp), b = battery(), st = streak(), xpt = xpToday();
+    const rankPct = r.next ? Math.round(((xp - r.min) / (r.next - r.min)) * 100) : 100;
+    const goalPct = Math.min(100, Math.round((xpt / DAILY_GOAL) * 100));
+    let html = `<div class="hud-row">
+      <div class="stat-card"><div class="sc-icon">${r.icon}</div><div class="sc-main"><div class="sc-label">Rank</div><div class="sc-val">${r.name}</div>
+        <div class="bar small"><div style="width:${rankPct}%"></div></div><div class="sc-sub">${xp} XP${r.next ? " · " + (r.next - xp) + " to next" : ""}</div></div></div>
+      <div class="stat-card ${st.count ? "hot" : ""}"><div class="sc-icon">${st.count ? "🔥" : "✨"}</div><div class="sc-main"><div class="sc-label">Streak</div>
+        <div class="sc-val">${st.count} day${st.count === 1 ? "" : "s"}</div><div class="sc-sub">${st.today ? "Done today ✓" : st.count ? "Practice to keep it!" : "Start one today"}</div></div></div>
+      <div class="stat-card"><div class="sc-icon">🔋</div><div class="sc-main"><div class="sc-label">Battery</div>
+        <div class="sc-val">${cells(b.n)}</div><div class="sc-sub">${b.n >= MAX_BATT ? "Fully charged" : "+1 in " + Math.ceil(b.nextIn / 60000) + " min"}</div></div></div>
+      <div class="stat-card"><div class="ring" style="--p:${goalPct}"><span>${goalPct}%</span></div><div class="sc-main"><div class="sc-label">Daily goal</div>
+        <div class="sc-val">${xpt} / ${DAILY_GOAL} XP</div><div class="sc-sub">${xpt >= DAILY_GOAL ? "Goal reached! 🎉" : DAILY_GOAL - xpt + " XP to go"}</div></div></div>
+    </div>`;
 
-    html += doneCount === 0
-      ? `<h2>Welcome to Code Hangar</h2><p class="home-sub">Start with Lesson 1. No experience needed.</p>`
-      : `<h2>Welcome back</h2><p class="home-sub">${doneCount === lessons.length ? "Every lesson complete. Nice work." : "Pick up where you left off."}</p>`;
-
-    // Continue card
-    const t = continueTarget();
-    if (t.free) {
-      html += `<div class="card continue"><div class="what"><div class="eyebrow">Continue</div><div class="title">Free practice</div><div class="where">Write and run anything</div></div><button type="button" data-open="${FREE}">Continue &rarr;</button></div>`;
-    } else if (t.lesson) {
-      const s = stepInfo(t.lesson.id);
-      const where = t.fresh || !s.started ? t.lesson.track + " · " + t.lesson.module
-        : "Step " + s.step + (s.total ? " of " + s.total : "") + " · " + t.lesson.module;
-      const label = t.fresh || !s.started ? (doneCount === 0 ? "Start" : "Up next") : "Continue";
-      html += `<div class="card continue"><div class="what"><div class="eyebrow">${label}</div><div class="title">${esc(t.lesson.title)}</div><div class="where">${esc(where)}</div></div><button type="button" data-open="${esc(t.lesson.id)}">${label === "Start" ? "Start" : "Continue"} &rarr;</button></div>`;
+    if (cur) {
+      const fresh = !path.some((x) => x.done);
+      html += `<div class="card continue">${rotor("happy")}<div class="what"><div class="eyebrow">${fresh ? "Start here" : "Up next"}</div>
+        <div class="title">${escHtml(cur.l.title)}</div><div class="where">${cur.v.challenge ? "🏁 Challenge" : "Level " + (cur.n + 1)}: ${escHtml(cur.v.title)}</div></div>
+        <button type="button" data-level="${escHtml(cur.l.id)}" data-n="${cur.n}">${fresh ? "Start" : "Continue"} &rarr;</button></div>`;
+    } else {
+      html += `<div class="card continue">${rotor("cheer")}<div class="what"><div class="eyebrow">Track complete</div>
+        <div class="title">Every ${escHtml(track)} level done! 🏆</div><div class="where">Replay any level to practice and recharge your battery.</div></div></div>`;
     }
 
-    // Overall progress
-    const st = streak();
-    const stars = starCount();
-    html += `<div class="card streak ${st.count ? "on" : ""}"><span class="flame">${st.count ? "🔥" : "✨"}</span><div><div class="streak-num">${st.count ? st.count + "-day streak" : "Start a streak"}</div><div class="streak-sub">${
-      st.count === 0 ? "Run some code or answer a quick check today."
-      : st.today ? "You practiced today. Come back tomorrow to keep it going!"
-      : "Practice today to keep your streak alive!"}</div></div><div class="star-total"><span>⭐</span><b>${stars}</b><small>stars</small></div></div>`;
-    html += `<div class="card"><div class="stat"><span>Overall progress</span><span><b>${doneCount}</b> of ${lessons.length} lessons · ${pct}%</span></div><div class="bar"><div style="width:${pct}%"></div></div></div>`;
+    html += `<button type="button" class="card daily ${dailyDone() ? "done" : ""}" id="dailyCard"><span class="daily-icon">☀️</span>
+      <span class="what"><span class="eyebrow">Daily challenge</span><span class="title">${dailyDone() ? "Done for today ✓" : "One quick puzzle · +" + XP.daily + " XP"}</span></span>
+      <span class="go">${dailyDone() ? "Play again" : "Play"} &rarr;</span></button>`;
 
-    // Tracks
-    const currentId = store.get("ch-lesson");
-    for (const tr of TRACKS) {
-      const list = lessons.filter((l) => l.track === tr.track);
-      if (tr.soon || !list.length) {
-        html += `<div class="card soon"><div class="track-head"><h3>${esc(tr.track)} track</h3><span class="count">Coming soon</span></div><p class="home-sub" style="margin:6px 0 0">${esc(tr.blurb)}</p></div>`;
-        continue;
+    html += `<div class="track-tabs">${TRACKS.map((t) => `<button type="button" class="track-tab ${t.track === track ? "on" : ""}" ${
+      t.soon ? "disabled" : `data-track="${escHtml(t.track)}"`}>${escHtml(t.track)}${t.soon ? " <small>soon</small>" : ""}</button>`).join("")}</div>`;
+    const tr = TRACKS.find((t) => t.track === track);
+    html += `<p class="home-sub track-blurb">${escHtml(tr.blurb)} <b>${path.filter((x) => x.done).length} of ${path.length} levels</b></p>`;
+
+    html += `<div class="map">`;
+    let mod = null, lessonId = null, k = 0;
+    for (const x of path) {
+      if (x.l.module !== mod) {
+        mod = x.l.module;
+        html += `<div class="module-banner">${escHtml(mod.replace(/^Module (\d+):\s*/, "Module $1 · "))}</div>`;
       }
-      const d = list.filter((l) => isDone(l.id)).length;
-      html += `<div class="card"><div class="track-head"><h3>${esc(tr.track)} track</h3><span class="count">${d} of ${list.length} done</span></div>`;
-      html += `<div class="bar small"><div style="width:${Math.round((d / list.length) * 100)}%"></div></div>`;
-      const modules = [...new Set(list.map((l) => l.module))];
-      for (const m of modules) {
-        const ml = list.filter((l) => l.module === m);
-        const md = ml.filter((l) => isDone(l.id)).length;
-        html += `<div class="module"><div class="module-head"><span>${esc(m)}</span><span class="${md === ml.length ? "done-all" : ""}">${md === ml.length ? "&#10003; " : ""}${md}/${ml.length}</span></div>`;
-        for (const l of ml) {
-          const done = isDone(l.id), s = stepInfo(l.id);
-          const cls = ["lesson-row", done ? "done" : s.started ? "started" : "", l.id === currentId ? "current" : ""].join(" ");
-          const tag = done ? "Done" : s.started ? "Step " + s.step + (s.total ? "/" + s.total : "") : "";
-          html += `<button type="button" class="${cls}" data-open="${esc(l.id)}"><span class="mark">${done ? "&#10003;" : ""}</span><span class="name">${esc(l.title)}</span><span class="tag">${tag}</span></button>`;
-        }
-        html += `</div>`;
+      if (x.l.id !== lessonId) {
+        lessonId = x.l.id;
+        const lv = levelsOf(x.l), dn = lv.filter((v, n) => levelDone(x.l, n)).length;
+        html += `<div class="unit ${dn === lv.length ? "done" : ""}"><span>${escHtml(x.l.title)}</span><small>${dn === lv.length ? "✓ " : ""}${dn}/${lv.length}</small></div>`;
       }
-      html += `</div>`;
+      const state = x.done ? "done" : x.current ? "current" : x.open ? "avail" : "locked";
+      const icon = x.done ? (x.v.challenge ? "🏆" : "✓") : x.v.challenge ? "🏁" : x.open ? "★" : "🔒";
+      const off = Math.round(Math.sin(k++ * 0.85) * 70);
+      html += `<div class="node-wrap" style="--x:${off}px">
+        <button type="button" class="node ${state} ${x.v.challenge ? "challenge" : ""}" data-level="${escHtml(x.l.id)}" data-n="${x.n}" ${x.open ? "" : 'data-locked="1"'}
+          aria-label="${escHtml(x.l.title + ": " + x.v.title + (x.done ? " (done)" : x.open ? "" : " (locked)"))}">${icon}</button>
+        <span class="node-label">${escHtml(x.v.title)}</span>
+        ${x.current ? `<div class="map-buddy ${off > 0 ? "left" : "right"}">${buddy("happy", pick(["Let's go!", "You've got this!", "Ready to fly?", "Next stop!"]))}</div>` : ""}
+      </div>`;
     }
+    html += `</div>`;
+
+    const got = BADGES.filter((x) => store.get("ch-badge-" + x.id) === "1").length;
+    html += `<div class="card"><div class="track-head"><h3>Badges</h3><span class="count">${got} of ${BADGES.length}</span></div><div class="badge-grid">${
+      BADGES.map((x) => { const has = store.get("ch-badge-" + x.id) === "1";
+        return `<div class="bdg ${has ? "got" : ""}"><span class="bdg-icon">${has ? x.icon : "🔒"}</span><span class="bdg-name">${escHtml(x.name)}</span><span class="bdg-desc">${escHtml(x.desc)}</span></div>`; }).join("")
+    }</div></div>`;
 
     html += `<div class="home-actions"><button type="button" data-open="c-00-keyboard">⌨ Keyboard guide</button><button type="button" data-open="${FREE}">Free practice</button><button type="button" id="homeSync">&#9729; Sync settings</button></div>`;
     $("homeInner").innerHTML = html;
   }
 
   $("homeInner").addEventListener("click", (e) => {
+    const t = e.target.closest("[data-track]");
+    if (t) { store.set("ch-track", t.dataset.track); renderHome(); return; }
+    const lv = e.target.closest("[data-level]");
+    if (lv) {
+      if (lv.dataset.locked) { toast("🔒 Finish the levels before this one first"); return; }
+      return openLevel(lv.dataset.level, +lv.dataset.n);
+    }
+    if (e.target.closest("#dailyCard")) return openDaily();
     const b = e.target.closest("[data-open]");
     if (b) return goLesson(b.dataset.open);
     if (e.target.closest("#homeSync")) { renderSyncDialog(); $("syncDialog").showModal(); }
@@ -1623,12 +2137,17 @@ fn main() {
         pulled,
       ]);
       lessons = list;
+      migrateLevels();
+      checkRank(true);
+      checkBadges(true);
       fillLessonMenu();
       const saved = store.get("ch-lesson");
       const first = saved === FREE || lessons.some((l) => l.id === saved) ? saved : lessons[0].id;
       lessonSelect.value = first;
       await openLesson(first);
       showHome();               // the app opens on the Home screen
+      renderHud();
+      setInterval(renderHud, 30000);
     } catch (e) {
       showOutput([["Code Hangar could not finish loading. Check your internet connection and refresh the page.\n\n" + e, "err"]]);
     }
@@ -1723,7 +2242,7 @@ fn main() {
   }
 
   // Expose for automated testing.
-  window.codeHangar = { view, setCode, getCode, sync };
+  window.codeHangar = { view, setCode, getCode, sync, game: { openLevel, finishLevel, battery, setBattery, totalXP, trackPath } };
 </script>
 </body>
 </html>

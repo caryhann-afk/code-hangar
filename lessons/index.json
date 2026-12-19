@@ -8,7 +8,30 @@
     "language": "c",
     "starterFile": "lessons/c/starters/drone-00.c",
     "solutionFile": "lessons/c/solutions/drone-00.c",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "The Code Inside a Drone"
+      },
+      {
+        "s": 3,
+        "e": 6,
+        "title": "Which languages do which job?"
+      },
+      {
+        "s": 7,
+        "e": 9,
+        "title": "The plan for this course"
+      },
+      {
+        "s": 10,
+        "e": 11,
+        "title": "Wake up the drone",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "c-01-what-is-a-program",
@@ -19,7 +42,35 @@
     "language": "c",
     "starter": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, World!\\n\");\n    return 0;\n}\n",
     "solutionFile": "lessons/c/solutions/01.c",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "What Is a Program?"
+      },
+      {
+        "s": 3,
+        "e": 5,
+        "title": "Computers only speak numbers"
+      },
+      {
+        "s": 6,
+        "e": 7,
+        "title": "What happens when you press Run"
+      },
+      {
+        "s": 8,
+        "e": 10,
+        "title": "Meet your first program"
+      },
+      {
+        "s": 11,
+        "e": 14,
+        "title": "Make it yours",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "c-00-keyboard",
@@ -30,7 +81,30 @@
     "language": "c",
     "stdin": "",
     "starterFile": "lessons/c/starters/00.c",
-    "solutionFile": "lessons/c/solutions/00.c"
+    "solutionFile": "lessons/c/solutions/00.c",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Keyboard Guide: Typing Code Symbols"
+      },
+      {
+        "s": 3,
+        "e": 7,
+        "title": "More two-key symbols"
+      },
+      {
+        "s": 8,
+        "e": 10,
+        "title": "Practice: Every symbol"
+      },
+      {
+        "s": 11,
+        "e": 13,
+        "title": "Type it yourself",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "c-02-reading-the-program",
@@ -41,7 +115,35 @@
     "language": "c",
     "starter": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, World!\\n\");\n    return 0;\n}\n",
     "solutionFile": "lessons/c/solutions/02.c",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Reading Your First Program"
+      },
+      {
+        "s": 3,
+        "e": 5,
+        "title": "Line 3: where the program starts"
+      },
+      {
+        "s": 6,
+        "e": 10,
+        "title": "Line 4: displaying text"
+      },
+      {
+        "s": 11,
+        "e": 12,
+        "title": "Practice: Line 5: reporting back"
+      },
+      {
+        "s": 13,
+        "e": 15,
+        "title": "Challenge",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "c-03-comments-and-errors",
@@ -54,7 +156,30 @@
     "starterBroken": true,
     "solutionFile": "lessons/c/solutions/03.c",
     "stdin": "",
-    "v": 2
+    "v": 2,
+    "levels": [
+      {
+        "s": 0,
+        "e": 4,
+        "title": "Notes and Errors"
+      },
+      {
+        "s": 5,
+        "e": 7,
+        "title": "Reading an error message"
+      },
+      {
+        "s": 8,
+        "e": 10,
+        "title": "Errors vs warnings"
+      },
+      {
+        "s": 11,
+        "e": 12,
+        "title": "Squash the bugs",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "c-04-variables",
@@ -66,7 +191,35 @@
     "starterFile": "lessons/c/starters/04.c",
     "solutionFile": "lessons/c/solutions/04.c",
     "stdin": "",
-    "v": 3
+    "v": 3,
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Variables"
+      },
+      {
+        "s": 3,
+        "e": 7,
+        "title": "Naming rules"
+      },
+      {
+        "s": 8,
+        "e": 10,
+        "title": "Changing a value"
+      },
+      {
+        "s": 11,
+        "e": 13,
+        "title": "Practice: Math with variables"
+      },
+      {
+        "s": 14,
+        "e": 15,
+        "title": "Challenge",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "c-05-types",
@@ -78,7 +231,35 @@
     "starterFile": "lessons/c/starters/05.c",
     "solutionFile": "lessons/c/solutions/05.c",
     "stdin": "",
-    "v": 3
+    "v": 3,
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Decimals and Letters"
+      },
+      {
+        "s": 3,
+        "e": 5,
+        "title": "Displaying a double"
+      },
+      {
+        "s": 6,
+        "e": 9,
+        "title": "A sneaky trap: dividing whole numbers"
+      },
+      {
+        "s": 10,
+        "e": 11,
+        "title": "Practice: A sneaky trap: dividing whole numbers"
+      },
+      {
+        "s": 12,
+        "e": 13,
+        "title": "Challenge",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "c-06-input",
@@ -90,7 +271,50 @@
     "starterFile": "lessons/c/starters/06.c",
     "solutionFile": "lessons/c/solutions/06.c",
     "stdin": "4 8",
-    "v": 3
+    "v": 3,
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Reading Input"
+      },
+      {
+        "s": 3,
+        "e": 5,
+        "title": "Piece 1: an empty box first"
+      },
+      {
+        "s": 6,
+        "e": 8,
+        "title": "Why printf doesn't need the &"
+      },
+      {
+        "s": 9,
+        "e": 11,
+        "title": "Where does the typing come from?"
+      },
+      {
+        "s": 12,
+        "e": 14,
+        "title": "Reading two values"
+      },
+      {
+        "s": 15,
+        "e": 17,
+        "title": "Asking a question first"
+      },
+      {
+        "s": 18,
+        "e": 20,
+        "title": "Practice: Asking a question first"
+      },
+      {
+        "s": 21,
+        "e": 22,
+        "title": "Flight time calculator",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "c-07-math",
@@ -102,7 +326,35 @@
     "starterFile": "lessons/c/starters/07.c",
     "solutionFile": "lessons/c/solutions/07.c",
     "stdin": "",
-    "v": 2
+    "v": 2,
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Doing Math"
+      },
+      {
+        "s": 3,
+        "e": 5,
+        "title": "The remainder operator %"
+      },
+      {
+        "s": 6,
+        "e": 8,
+        "title": "Shortcuts for updating a variable"
+      },
+      {
+        "s": 9,
+        "e": 10,
+        "title": "Practice: Even or odd?"
+      },
+      {
+        "s": 11,
+        "e": 12,
+        "title": "Flight timer",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "c-08-if-else",
@@ -114,7 +366,30 @@
     "starterFile": "lessons/c/starters/08.c",
     "solutionFile": "lessons/c/solutions/08.c",
     "stdin": "15",
-    "v": 3
+    "v": 3,
+    "levels": [
+      {
+        "s": 0,
+        "e": 4,
+        "title": "Making Decisions"
+      },
+      {
+        "s": 5,
+        "e": 8,
+        "title": "If on its own"
+      },
+      {
+        "s": 9,
+        "e": 11,
+        "title": "Practice: Change the condition"
+      },
+      {
+        "s": 12,
+        "e": 13,
+        "title": "Battery check",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "c-09-else-if-and-logic",
@@ -126,7 +401,30 @@
     "starterFile": "lessons/c/starters/09.c",
     "solutionFile": "lessons/c/solutions/09.c",
     "stdin": "84",
-    "v": 3
+    "v": 3,
+    "levels": [
+      {
+        "s": 0,
+        "e": 4,
+        "title": "More Choices"
+      },
+      {
+        "s": 5,
+        "e": 8,
+        "title": "Combining conditions: and, or, not"
+      },
+      {
+        "s": 9,
+        "e": 11,
+        "title": "Practice: And & or"
+      },
+      {
+        "s": 12,
+        "e": 13,
+        "title": "Signal checker",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "c-10-while-loops",
@@ -138,7 +436,30 @@
     "starterFile": "lessons/c/starters/10.c",
     "solutionFile": "lessons/c/solutions/10.c",
     "stdin": "",
-    "v": 3
+    "v": 3,
+    "levels": [
+      {
+        "s": 0,
+        "e": 4,
+        "title": "Repeating with while"
+      },
+      {
+        "s": 5,
+        "e": 8,
+        "title": "The loop that never ends"
+      },
+      {
+        "s": 9,
+        "e": 11,
+        "title": "Practice: Counting up"
+      },
+      {
+        "s": 12,
+        "e": 13,
+        "title": "Takeoff countdown",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "c-11-for-loops",
@@ -150,7 +471,35 @@
     "starterFile": "lessons/c/starters/11.c",
     "solutionFile": "lessons/c/solutions/11.c",
     "stdin": "",
-    "v": 3
+    "v": 3,
+    "levels": [
+      {
+        "s": 0,
+        "e": 4,
+        "title": "Counting with for"
+      },
+      {
+        "s": 5,
+        "e": 6,
+        "title": "Adding things up"
+      },
+      {
+        "s": 7,
+        "e": 8,
+        "title": "Counting by other steps"
+      },
+      {
+        "s": 9,
+        "e": 11,
+        "title": "Practice: Counting by other steps"
+      },
+      {
+        "s": 12,
+        "e": 13,
+        "title": "Climb table",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "c-12-loop-control",
@@ -162,7 +511,30 @@
     "starterFile": "lessons/c/starters/12.c",
     "solutionFile": "lessons/c/solutions/12.c",
     "stdin": "15 22 8 0",
-    "v": 3
+    "v": 3,
+    "levels": [
+      {
+        "s": 0,
+        "e": 4,
+        "title": "Steering Loops"
+      },
+      {
+        "s": 5,
+        "e": 7,
+        "title": "Loops that run \"until\""
+      },
+      {
+        "s": 8,
+        "e": 10,
+        "title": "Practice: Stop value"
+      },
+      {
+        "s": 11,
+        "e": 12,
+        "title": "Total flight distance",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "c-13-functions",
@@ -174,7 +546,35 @@
     "starterFile": "lessons/c/starters/13.c",
     "solutionFile": "lessons/c/solutions/13.c",
     "stdin": "",
-    "v": 3
+    "v": 3,
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Your Own Functions"
+      },
+      {
+        "s": 3,
+        "e": 5,
+        "title": "Calling a function"
+      },
+      {
+        "s": 6,
+        "e": 8,
+        "title": "Why bother?"
+      },
+      {
+        "s": 9,
+        "e": 11,
+        "title": "Practice: Why bother?"
+      },
+      {
+        "s": 12,
+        "e": 13,
+        "title": "Preflight checklist",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "c-14-parameters-and-return",
@@ -186,7 +586,35 @@
     "starterFile": "lessons/c/starters/14.c",
     "solutionFile": "lessons/c/solutions/14.c",
     "stdin": "",
-    "v": 3
+    "v": 3,
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Inputs and Answers"
+      },
+      {
+        "s": 3,
+        "e": 5,
+        "title": "Return: an answer coming back"
+      },
+      {
+        "s": 6,
+        "e": 9,
+        "title": "Returning a double"
+      },
+      {
+        "s": 10,
+        "e": 12,
+        "title": "Practice: Variables stay inside their function"
+      },
+      {
+        "s": 13,
+        "e": 14,
+        "title": "Meters to feet",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "c-15-arrays",
@@ -198,7 +626,35 @@
     "starterFile": "lessons/c/starters/15.c",
     "solutionFile": "lessons/c/solutions/15.c",
     "stdin": "",
-    "v": 3
+    "v": 3,
+    "levels": [
+      {
+        "s": 0,
+        "e": 3,
+        "title": "Arrays"
+      },
+      {
+        "s": 4,
+        "e": 5,
+        "title": "Arrays and for loops are best friends"
+      },
+      {
+        "s": 6,
+        "e": 8,
+        "title": "Going past the end"
+      },
+      {
+        "s": 9,
+        "e": 11,
+        "title": "Practice: Finding the highest"
+      },
+      {
+        "s": 12,
+        "e": 13,
+        "title": "Highest altitude",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "c-16-strings",
@@ -210,7 +666,35 @@
     "starterFile": "lessons/c/starters/16.c",
     "solutionFile": "lessons/c/solutions/16.c",
     "stdin": "Falcon1",
-    "v": 3
+    "v": 3,
+    "levels": [
+      {
+        "s": 0,
+        "e": 3,
+        "title": "Strings"
+      },
+      {
+        "s": 4,
+        "e": 6,
+        "title": "Reading a word with scanf"
+      },
+      {
+        "s": 7,
+        "e": 8,
+        "title": "You can't use = or == on strings"
+      },
+      {
+        "s": 9,
+        "e": 11,
+        "title": "Practice: You can't use = or == on strings"
+      },
+      {
+        "s": 12,
+        "e": 13,
+        "title": "Name that drone",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "c-17-pointers",
@@ -222,7 +706,35 @@
     "starterFile": "lessons/c/starters/17.c",
     "solutionFile": "lessons/c/solutions/17.c",
     "stdin": "",
-    "v": 3
+    "v": 3,
+    "levels": [
+      {
+        "s": 0,
+        "e": 4,
+        "title": "Pointers"
+      },
+      {
+        "s": 5,
+        "e": 6,
+        "title": "* follows the pointer"
+      },
+      {
+        "s": 7,
+        "e": 10,
+        "title": "The * symbol has two jobs"
+      },
+      {
+        "s": 11,
+        "e": 12,
+        "title": "Practice: So THAT'S why scanf needs &"
+      },
+      {
+        "s": 13,
+        "e": 14,
+        "title": "Challenge",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "c-18-pointers-and-functions",
@@ -234,7 +746,35 @@
     "starterFile": "lessons/c/starters/18.c",
     "solutionFile": "lessons/c/solutions/18.c",
     "stdin": "",
-    "v": 3
+    "v": 3,
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Pointers and Functions"
+      },
+      {
+        "s": 3,
+        "e": 4,
+        "title": "Pass the address instead"
+      },
+      {
+        "s": 5,
+        "e": 7,
+        "title": "The swap problem"
+      },
+      {
+        "s": 8,
+        "e": 10,
+        "title": "Practice: Climb"
+      },
+      {
+        "s": 11,
+        "e": 12,
+        "title": "Write swap",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "c-19-memory",
@@ -246,7 +786,35 @@
     "starterFile": "lessons/c/starters/19.c",
     "solutionFile": "lessons/c/solutions/19.c",
     "stdin": "4 10 20 30 40",
-    "v": 3
+    "v": 3,
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Asking for Memory"
+      },
+      {
+        "s": 3,
+        "e": 5,
+        "title": "Always check for NULL"
+      },
+      {
+        "s": 6,
+        "e": 9,
+        "title": "A complete example"
+      },
+      {
+        "s": 10,
+        "e": 11,
+        "title": "Practice: Malloc in action"
+      },
+      {
+        "s": 12,
+        "e": 13,
+        "title": "Fly it back home",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "c-20-structs",
@@ -258,7 +826,35 @@
     "starterFile": "lessons/c/starters/20.c",
     "solutionFile": "lessons/c/solutions/20.c",
     "stdin": "",
-    "v": 3
+    "v": 3,
+    "levels": [
+      {
+        "s": 0,
+        "e": 3,
+        "title": "Structs"
+      },
+      {
+        "s": 4,
+        "e": 5,
+        "title": "Typedef: a shorter name"
+      },
+      {
+        "s": 6,
+        "e": 8,
+        "title": "Arrays of structs"
+      },
+      {
+        "s": 9,
+        "e": 11,
+        "title": "Practice: Structs and functions"
+      },
+      {
+        "s": 12,
+        "e": 13,
+        "title": "Fleet roster",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "c-21-control-loop",
@@ -269,7 +865,30 @@
     "language": "c",
     "starterFile": "lessons/c/starters/21.c",
     "solutionFile": "lessons/c/solutions/21.c",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "The Control Loop"
+      },
+      {
+        "s": 3,
+        "e": 6,
+        "title": "Naming numbers with #define"
+      },
+      {
+        "s": 7,
+        "e": 9,
+        "title": "Practice: A short flight"
+      },
+      {
+        "s": 10,
+        "e": 11,
+        "title": "Battery failsafe",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "c-22-bits-and-bytes",
@@ -280,7 +899,35 @@
     "language": "c",
     "starterFile": "lessons/c/starters/22.c",
     "solutionFile": "lessons/c/solutions/22.c",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Bits and Bytes"
+      },
+      {
+        "s": 3,
+        "e": 5,
+        "title": "A type that's exactly one byte"
+      },
+      {
+        "s": 6,
+        "e": 9,
+        "title": "Bit flags: 8 answers in one byte"
+      },
+      {
+        "s": 10,
+        "e": 11,
+        "title": "Practice: Flip some flags"
+      },
+      {
+        "s": 12,
+        "e": 13,
+        "title": "Read the status byte",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "c-23-decoding-data",
@@ -291,7 +938,30 @@
     "language": "c",
     "starterFile": "lessons/c/starters/23.c",
     "solutionFile": "lessons/c/solutions/23.c",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 4,
+        "title": "Decoding Sensor Data"
+      },
+      {
+        "s": 5,
+        "e": 7,
+        "title": "A message is an array of bytes"
+      },
+      {
+        "s": 8,
+        "e": 10,
+        "title": "Practice: Your own packet"
+      },
+      {
+        "s": 11,
+        "e": 12,
+        "title": "Decode the telemetry",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "c-24-checksums",
@@ -302,7 +972,30 @@
     "language": "c",
     "starterFile": "lessons/c/starters/24.c",
     "solutionFile": "lessons/c/solutions/24.c",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Catching Radio Errors"
+      },
+      {
+        "s": 3,
+        "e": 6,
+        "title": "XOR: the \"different?\" operator"
+      },
+      {
+        "s": 7,
+        "e": 9,
+        "title": "Practice: Break a packet"
+      },
+      {
+        "s": 10,
+        "e": 11,
+        "title": "Good packet, bad packet",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "c-25-stabilizer",
@@ -313,7 +1006,30 @@
     "language": "c",
     "starterFile": "lessons/c/starters/25.c",
     "solutionFile": "lessons/c/solutions/25.c",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "A Mini Stabilizer"
+      },
+      {
+        "s": 3,
+        "e": 6,
+        "title": "The P controller: correct a fraction of the error"
+      },
+      {
+        "s": 7,
+        "e": 9,
+        "title": "What about the I and D?"
+      },
+      {
+        "s": 10,
+        "e": 11,
+        "title": "Altitude hold",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "c-26-flight-log",
@@ -324,7 +1040,35 @@
     "language": "c",
     "starterFile": "lessons/c/starters/26.c",
     "solutionFile": "lessons/c/solutions/26.c",
-    "stdin": "5\n0 0 100\n10 45 92\n20 118 85\n30 124 78\n40 60 71"
+    "stdin": "5\n0 0 100\n10 45 92\n20 118 85\n30 124 78\n40 60 71",
+    "levels": [
+      {
+        "s": 0,
+        "e": 3,
+        "title": "Flight Log Analyzer"
+      },
+      {
+        "s": 4,
+        "e": 5,
+        "title": "Reading into a struct"
+      },
+      {
+        "s": 6,
+        "e": 9,
+        "title": "Scanning for problems"
+      },
+      {
+        "s": 10,
+        "e": 11,
+        "title": "Practice: Your own flight"
+      },
+      {
+        "s": 12,
+        "e": 13,
+        "title": "Analyze the flight",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "py-01-hello",
@@ -335,7 +1079,35 @@
     "language": "python",
     "starterFile": "lessons/python/starters/01.py",
     "solutionFile": "lessons/python/solutions/01.py",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 3,
+        "title": "Hello, Python"
+      },
+      {
+        "s": 4,
+        "e": 5,
+        "title": "Practice: Print a few things"
+      },
+      {
+        "s": 6,
+        "e": 9,
+        "title": "Printing several things at once"
+      },
+      {
+        "s": 10,
+        "e": 11,
+        "title": "Practice: Indentation matters"
+      },
+      {
+        "s": 12,
+        "e": 13,
+        "title": "Preflight screen",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "py-02-variables",
@@ -346,7 +1118,30 @@
     "language": "python",
     "starterFile": "lessons/python/starters/02.py",
     "solutionFile": "lessons/python/solutions/02.py",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Variables and Types"
+      },
+      {
+        "s": 3,
+        "e": 7,
+        "title": "Changing a variable"
+      },
+      {
+        "s": 8,
+        "e": 10,
+        "title": "Checking a type"
+      },
+      {
+        "s": 11,
+        "e": 12,
+        "title": "Status report",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "py-03-input-math",
@@ -357,7 +1152,35 @@
     "language": "python",
     "starterFile": "lessons/python/starters/03.py",
     "solutionFile": "lessons/python/solutions/03.py",
-    "stdin": "4 8"
+    "stdin": "4 8",
+    "levels": [
+      {
+        "s": 0,
+        "e": 3,
+        "title": "Input and Math"
+      },
+      {
+        "s": 4,
+        "e": 6,
+        "title": "Two values on one line"
+      },
+      {
+        "s": 7,
+        "e": 8,
+        "title": "Math operators"
+      },
+      {
+        "s": 9,
+        "e": 10,
+        "title": "Rounding"
+      },
+      {
+        "s": 11,
+        "e": 12,
+        "title": "Flight time calculator",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "py-04-decisions",
@@ -368,7 +1191,30 @@
     "language": "python",
     "starterFile": "lessons/python/starters/04.py",
     "solutionFile": "lessons/python/solutions/04.py",
-    "stdin": "84"
+    "stdin": "84",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Decisions"
+      },
+      {
+        "s": 3,
+        "e": 6,
+        "title": "Elif: Python's else if"
+      },
+      {
+        "s": 7,
+        "e": 9,
+        "title": "Practice: Preflight go/no-go"
+      },
+      {
+        "s": 10,
+        "e": 11,
+        "title": "Signal checker",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "py-05-loops",
@@ -379,7 +1225,30 @@
     "language": "python",
     "starterFile": "lessons/python/starters/05.py",
     "solutionFile": "lessons/python/solutions/05.py",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 4,
+        "title": "Loops"
+      },
+      {
+        "s": 5,
+        "e": 7,
+        "title": "Counting down"
+      },
+      {
+        "s": 8,
+        "e": 10,
+        "title": "Adding things up"
+      },
+      {
+        "s": 11,
+        "e": 12,
+        "title": "Climb table",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "py-06-functions",
@@ -390,7 +1259,30 @@
     "language": "python",
     "starterFile": "lessons/python/starters/06.py",
     "solutionFile": "lessons/python/solutions/06.py",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Functions"
+      },
+      {
+        "s": 3,
+        "e": 7,
+        "title": "Define it first"
+      },
+      {
+        "s": 8,
+        "e": 9,
+        "title": "Practice: A battery estimator"
+      },
+      {
+        "s": 10,
+        "e": 11,
+        "title": "Meters to feet",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "py-07-lists",
@@ -401,7 +1293,30 @@
     "language": "python",
     "starterFile": "lessons/python/starters/07.py",
     "solutionFile": "lessons/python/solutions/07.py",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 3,
+        "title": "Lists"
+      },
+      {
+        "s": 4,
+        "e": 8,
+        "title": "Growing a list"
+      },
+      {
+        "s": 9,
+        "e": 11,
+        "title": "Slices"
+      },
+      {
+        "s": 12,
+        "e": 13,
+        "title": "Flight summary",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "py-08-strings",
@@ -412,7 +1327,35 @@
     "language": "python",
     "starterFile": "lessons/python/starters/08.py",
     "solutionFile": "lessons/python/solutions/08.py",
-    "stdin": "ALT:45,BAT:92,SAT:12"
+    "stdin": "ALT:45,BAT:92,SAT:12",
+    "levels": [
+      {
+        "s": 0,
+        "e": 3,
+        "title": "Strings"
+      },
+      {
+        "s": 4,
+        "e": 5,
+        "title": "Splitting text apart"
+      },
+      {
+        "s": 6,
+        "e": 7,
+        "title": "A labeled telemetry line"
+      },
+      {
+        "s": 8,
+        "e": 10,
+        "title": "Checking for text with in"
+      },
+      {
+        "s": 11,
+        "e": 12,
+        "title": "Decode a telemetry line",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "py-09-dictionaries",
@@ -423,7 +1366,30 @@
     "language": "python",
     "starterFile": "lessons/python/starters/09.py",
     "solutionFile": "lessons/python/solutions/09.py",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Dictionaries"
+      },
+      {
+        "s": 3,
+        "e": 7,
+        "title": "Adding and changing"
+      },
+      {
+        "s": 8,
+        "e": 9,
+        "title": "Practice: Build telemetry from a line"
+      },
+      {
+        "s": 10,
+        "e": 11,
+        "title": "Fleet check",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "py-10-classes",
@@ -434,7 +1400,30 @@
     "language": "python",
     "starterFile": "lessons/python/starters/10.py",
     "solutionFile": "lessons/python/solutions/10.py",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 3,
+        "title": "Classes"
+      },
+      {
+        "s": 4,
+        "e": 6,
+        "title": "Methods: things a drone can do"
+      },
+      {
+        "s": 7,
+        "e": 9,
+        "title": "Practice: Your own drone"
+      },
+      {
+        "s": 10,
+        "e": 11,
+        "title": "Build a drone",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "py-11-mission-math",
@@ -445,7 +1434,35 @@
     "language": "python",
     "starterFile": "lessons/python/starters/11.py",
     "solutionFile": "lessons/python/solutions/11.py",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 3,
+        "title": "Mission Math"
+      },
+      {
+        "s": 4,
+        "e": 6,
+        "title": "A distance function"
+      },
+      {
+        "s": 7,
+        "e": 8,
+        "title": "Which way to point? Heading"
+      },
+      {
+        "s": 9,
+        "e": 10,
+        "title": "Real GPS: latitude and longitude"
+      },
+      {
+        "s": 11,
+        "e": 12,
+        "title": "Route length",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "py-12-flight-logs",
@@ -456,7 +1473,35 @@
     "language": "python",
     "starterFile": "lessons/python/starters/12.py",
     "solutionFile": "lessons/python/solutions/12.py",
-    "stdin": "time,alt,battery\n0,0,100\n10,45,92\n20,118,85\n30,124,78\n40,60,71"
+    "stdin": "time,alt,battery\n0,0,100\n10,45,92\n20,118,85\n30,124,78\n40,60,71",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Reading Flight Logs"
+      },
+      {
+        "s": 3,
+        "e": 5,
+        "title": "Reading every line"
+      },
+      {
+        "s": 6,
+        "e": 7,
+        "title": "Collecting the rows"
+      },
+      {
+        "s": 8,
+        "e": 10,
+        "title": "Practice: Collecting the rows"
+      },
+      {
+        "s": 11,
+        "e": 12,
+        "title": "Analyze the flight",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "py-13-bytes",
@@ -467,7 +1512,35 @@
     "language": "python",
     "starterFile": "lessons/python/starters/13.py",
     "solutionFile": "lessons/python/solutions/13.py",
-    "stdin": "07D04074E3"
+    "stdin": "07D04074E3",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Bytes and Messages"
+      },
+      {
+        "s": 3,
+        "e": 6,
+        "title": "Joining two bytes, the C way"
+      },
+      {
+        "s": 7,
+        "e": 10,
+        "title": "The struct module"
+      },
+      {
+        "s": 11,
+        "e": 12,
+        "title": "What pymavlink looks like"
+      },
+      {
+        "s": 13,
+        "e": 14,
+        "title": "Check and decode",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "py-14-json",
@@ -478,7 +1551,35 @@
     "language": "python",
     "starterFile": "lessons/python/starters/14.py",
     "solutionFile": "lessons/python/solutions/14.py",
-    "stdin": "{\"flights\": [{\"id\": 101, \"drone\": \"Hawk\", \"minutes\": 22, \"max_alt\": 95}, {\"id\": 102, \"drone\": \"Bolt\", \"minutes\": 31, \"max_alt\": 118}, {\"id\": 103, \"drone\": \"Hawk\", \"minutes\": 18, \"max_alt\": 60}]}"
+    "stdin": "{\"flights\": [{\"id\": 101, \"drone\": \"Hawk\", \"minutes\": 22, \"max_alt\": 95}, {\"id\": 102, \"drone\": \"Bolt\", \"minutes\": 31, \"max_alt\": 118}, {\"id\": 103, \"drone\": \"Hawk\", \"minutes\": 18, \"max_alt\": 60}]}",
+    "levels": [
+      {
+        "s": 0,
+        "e": 3,
+        "title": "JSON and Cloud APIs"
+      },
+      {
+        "s": 4,
+        "e": 5,
+        "title": "Nested data"
+      },
+      {
+        "s": 6,
+        "e": 8,
+        "title": "Reading JSON from input"
+      },
+      {
+        "s": 9,
+        "e": 11,
+        "title": "What an API request looks like"
+      },
+      {
+        "s": 12,
+        "e": 13,
+        "title": "Flight history",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "py-15-mission-runner",
@@ -489,7 +1590,30 @@
     "language": "python",
     "starterFile": "lessons/python/starters/15.py",
     "solutionFile": "lessons/python/solutions/15.py",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 3,
+        "title": "Mission Runner"
+      },
+      {
+        "s": 4,
+        "e": 7,
+        "title": "The simulated drone"
+      },
+      {
+        "s": 8,
+        "e": 9,
+        "title": "Practice: Fly a short mission"
+      },
+      {
+        "s": 10,
+        "e": 11,
+        "title": "Fly the mission",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "cpp-01-hello",
@@ -500,7 +1624,35 @@
     "language": "cpp",
     "starterFile": "lessons/cpp/starters/01.cpp",
     "solutionFile": "lessons/cpp/solutions/01.cpp",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 3,
+        "title": "Hello, C++"
+      },
+      {
+        "s": 4,
+        "e": 6,
+        "title": "Cout and the << arrows"
+      },
+      {
+        "s": 7,
+        "e": 8,
+        "title": "Ending a line"
+      },
+      {
+        "s": 9,
+        "e": 10,
+        "title": "Practice: Ending a line"
+      },
+      {
+        "s": 11,
+        "e": 12,
+        "title": "Preflight check",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "cpp-02-strings-input",
@@ -511,7 +1663,30 @@
     "language": "cpp",
     "starterFile": "lessons/cpp/starters/02.cpp",
     "solutionFile": "lessons/cpp/solutions/02.cpp",
-    "stdin": "Hawk 87"
+    "stdin": "Hawk 87",
+    "levels": [
+      {
+        "s": 0,
+        "e": 3,
+        "title": "Text and Input"
+      },
+      {
+        "s": 4,
+        "e": 7,
+        "title": "Reading input with cin"
+      },
+      {
+        "s": 8,
+        "e": 9,
+        "title": "Practice: Reading a whole line"
+      },
+      {
+        "s": 10,
+        "e": 11,
+        "title": "Radio check",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "cpp-03-references",
@@ -522,7 +1697,30 @@
     "language": "cpp",
     "starterFile": "lessons/cpp/starters/03.cpp",
     "solutionFile": "lessons/cpp/solutions/03.cpp",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "References"
+      },
+      {
+        "s": 3,
+        "e": 6,
+        "title": "References as parameters"
+      },
+      {
+        "s": 7,
+        "e": 8,
+        "title": "Practice: Const references: look, don't touch"
+      },
+      {
+        "s": 9,
+        "e": 10,
+        "title": "Flight adjustments",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "cpp-04-classes",
@@ -533,7 +1731,30 @@
     "language": "cpp",
     "starterFile": "lessons/cpp/starters/04.cpp",
     "solutionFile": "lessons/cpp/solutions/04.cpp",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 3,
+        "title": "Classes"
+      },
+      {
+        "s": 4,
+        "e": 7,
+        "title": "Public and private"
+      },
+      {
+        "s": 8,
+        "e": 9,
+        "title": "Practice: Class vs struct"
+      },
+      {
+        "s": 10,
+        "e": 11,
+        "title": "Battery manager",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "cpp-05-constructors",
@@ -544,7 +1765,30 @@
     "language": "cpp",
     "starterFile": "lessons/cpp/starters/05.cpp",
     "solutionFile": "lessons/cpp/solutions/05.cpp",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 3,
+        "title": "Constructors and Destructors"
+      },
+      {
+        "s": 4,
+        "e": 7,
+        "title": "Destructors"
+      },
+      {
+        "s": 8,
+        "e": 9,
+        "title": "Practice: RAII: cleanup you can't forget"
+      },
+      {
+        "s": 10,
+        "e": 11,
+        "title": "Flight session",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "cpp-06-const",
@@ -555,7 +1799,30 @@
     "language": "cpp",
     "starterFile": "lessons/cpp/starters/06.cpp",
     "solutionFile": "lessons/cpp/solutions/06.cpp",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Const and Safe Classes"
+      },
+      {
+        "s": 3,
+        "e": 7,
+        "title": "Const member functions"
+      },
+      {
+        "s": 8,
+        "e": 9,
+        "title": "Practice: Setters that guard the rules"
+      },
+      {
+        "s": 10,
+        "e": 11,
+        "title": "Altitude limiter",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "cpp-07-inheritance",
@@ -566,7 +1833,30 @@
     "language": "cpp",
     "starterFile": "lessons/cpp/starters/07.cpp",
     "solutionFile": "lessons/cpp/solutions/07.cpp",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 3,
+        "title": "Inheritance"
+      },
+      {
+        "s": 4,
+        "e": 6,
+        "title": "Calling the base constructor"
+      },
+      {
+        "s": 7,
+        "e": 9,
+        "title": "Practice: Protected"
+      },
+      {
+        "s": 10,
+        "e": 11,
+        "title": "Survey wing",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "cpp-08-virtual",
@@ -577,7 +1867,30 @@
     "language": "cpp",
     "starterFile": "lessons/cpp/starters/08.cpp",
     "solutionFile": "lessons/cpp/solutions/08.cpp",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 3,
+        "title": "Virtual Functions"
+      },
+      {
+        "s": 4,
+        "e": 6,
+        "title": "Polymorphism"
+      },
+      {
+        "s": 7,
+        "e": 9,
+        "title": "Practice: Pure virtual: \"every mode must have one\""
+      },
+      {
+        "s": 10,
+        "e": 11,
+        "title": "Flight plan",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "cpp-09-vector",
@@ -588,7 +1901,30 @@
     "language": "cpp",
     "starterFile": "lessons/cpp/starters/09.cpp",
     "solutionFile": "lessons/cpp/solutions/09.cpp",
-    "stdin": "0\n45\n118\n124\n96\n67"
+    "stdin": "0\n45\n118\n124\n96\n67",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Std::vector"
+      },
+      {
+        "s": 3,
+        "e": 7,
+        "title": "The range-based for loop"
+      },
+      {
+        "s": 8,
+        "e": 9,
+        "title": "Practice: Vectors of objects"
+      },
+      {
+        "s": 10,
+        "e": 11,
+        "title": "Altitude log",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "cpp-10-map",
@@ -599,7 +1935,30 @@
     "language": "cpp",
     "starterFile": "lessons/cpp/starters/10.cpp",
     "solutionFile": "lessons/cpp/solutions/10.cpp",
-    "stdin": "Hawk 22\nBolt 31\nKite 12\nHawk 18"
+    "stdin": "Hawk 22\nBolt 31\nKite 12\nHawk 18",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Std::map"
+      },
+      {
+        "s": 3,
+        "e": 7,
+        "title": "Careful: [ ] adds missing keys"
+      },
+      {
+        "s": 8,
+        "e": 9,
+        "title": "Practice: Counting with a map"
+      },
+      {
+        "s": 10,
+        "e": 11,
+        "title": "Fleet hours",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "cpp-11-algorithms",
@@ -610,7 +1969,30 @@
     "language": "cpp",
     "starterFile": "lessons/cpp/starters/11.cpp",
     "solutionFile": "lessons/cpp/solutions/11.cpp",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 3,
+        "title": "Algorithms and Lambdas"
+      },
+      {
+        "s": 4,
+        "e": 7,
+        "title": "Algorithms + lambdas"
+      },
+      {
+        "s": 8,
+        "e": 9,
+        "title": "Practice: Finding things"
+      },
+      {
+        "s": 10,
+        "e": 11,
+        "title": "Fleet triage",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "cpp-12-smart-pointers",
@@ -621,7 +2003,35 @@
     "language": "cpp",
     "starterFile": "lessons/cpp/starters/12.cpp",
     "solutionFile": "lessons/cpp/solutions/12.cpp",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 3,
+        "title": "Smart Pointers and Moving"
+      },
+      {
+        "s": 4,
+        "e": 5,
+        "title": "Unique means one owner"
+      },
+      {
+        "s": 6,
+        "e": 7,
+        "title": "A list of different things"
+      },
+      {
+        "s": 8,
+        "e": 10,
+        "title": "Shared_ptr, briefly"
+      },
+      {
+        "s": 11,
+        "e": 12,
+        "title": "Sensor suite",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "cpp-13-templates",
@@ -632,7 +2042,30 @@
     "language": "cpp",
     "starterFile": "lessons/cpp/starters/13.cpp",
     "solutionFile": "lessons/cpp/solutions/13.cpp",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 3,
+        "title": "Templates"
+      },
+      {
+        "s": 4,
+        "e": 7,
+        "title": "A class template"
+      },
+      {
+        "s": 8,
+        "e": 9,
+        "title": "Practice: Templates in PX4"
+      },
+      {
+        "s": 10,
+        "e": 11,
+        "title": "Limits and ranges",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "cpp-14-exceptions",
@@ -643,7 +2076,35 @@
     "language": "cpp",
     "starterFile": "lessons/cpp/starters/14.cpp",
     "solutionFile": "lessons/cpp/solutions/14.cpp",
-    "stdin": "ALT 50\nALT abc\nALT 300\nALT 80"
+    "stdin": "ALT 50\nALT abc\nALT 300\nALT 80",
+    "levels": [
+      {
+        "s": 0,
+        "e": 3,
+        "title": "Exceptions"
+      },
+      {
+        "s": 4,
+        "e": 5,
+        "title": "The standard exception types"
+      },
+      {
+        "s": 6,
+        "e": 8,
+        "title": "Catching different problems differently"
+      },
+      {
+        "s": 9,
+        "e": 10,
+        "title": "Practice: Do drones use exceptions?"
+      },
+      {
+        "s": 11,
+        "e": 12,
+        "title": "Command checker",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "cpp-15-publish-subscribe",
@@ -654,7 +2115,30 @@
     "language": "cpp",
     "starterFile": "lessons/cpp/starters/15.cpp",
     "solutionFile": "lessons/cpp/solutions/15.cpp",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "How PX4's Parts Talk"
+      },
+      {
+        "s": 3,
+        "e": 6,
+        "title": "What real PX4 code looks like"
+      },
+      {
+        "s": 7,
+        "e": 9,
+        "title": "Practice: Building our own: the subscription"
+      },
+      {
+        "s": 10,
+        "e": 11,
+        "title": "Battery failsafe link",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "cpp-16-flight-controller",
@@ -665,7 +2149,30 @@
     "language": "cpp",
     "starterFile": "lessons/cpp/starters/16.cpp",
     "solutionFile": "lessons/cpp/solutions/16.cpp",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "A Mini Flight Controller"
+      },
+      {
+        "s": 3,
+        "e": 6,
+        "title": "One tick of the loop"
+      },
+      {
+        "s": 7,
+        "e": 9,
+        "title": "Practice: Failsafes"
+      },
+      {
+        "s": 10,
+        "e": 11,
+        "title": "Fly the plan",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "lua-01-hello",
@@ -676,7 +2183,35 @@
     "language": "lua",
     "starterFile": "lessons/lua/starters/01.lua",
     "solutionFile": "lessons/lua/solutions/01.lua",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 3,
+        "title": "Hello, Lua"
+      },
+      {
+        "s": 4,
+        "e": 5,
+        "title": "Joining text with .."
+      },
+      {
+        "s": 6,
+        "e": 9,
+        "title": "Whole numbers and decimals"
+      },
+      {
+        "s": 10,
+        "e": 11,
+        "title": "Practice: Nil: no value"
+      },
+      {
+        "s": 12,
+        "e": 12,
+        "title": "Preflight report",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "lua-02-decisions-loops",
@@ -687,7 +2222,30 @@
     "language": "lua",
     "starterFile": "lessons/lua/starters/02.lua",
     "solutionFile": "lessons/lua/solutions/02.lua",
-    "stdin": "92 71 48 33 19"
+    "stdin": "92 71 48 33 19",
+    "levels": [
+      {
+        "s": 0,
+        "e": 4,
+        "title": "Decisions and Loops"
+      },
+      {
+        "s": 5,
+        "e": 7,
+        "title": "For loops"
+      },
+      {
+        "s": 8,
+        "e": 10,
+        "title": "Reading input"
+      },
+      {
+        "s": 11,
+        "e": 11,
+        "title": "Battery log",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "lua-03-functions",
@@ -698,7 +2256,30 @@
     "language": "lua",
     "starterFile": "lessons/lua/starters/03.lua",
     "solutionFile": "lessons/lua/solutions/03.lua",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Functions"
+      },
+      {
+        "s": 3,
+        "e": 6,
+        "title": "Returning several values"
+      },
+      {
+        "s": 7,
+        "e": 9,
+        "title": "Practice: String.format"
+      },
+      {
+        "s": 10,
+        "e": 10,
+        "title": "Preflight check",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "lua-04-tables",
@@ -709,7 +2290,35 @@
     "language": "lua",
     "starterFile": "lessons/lua/starters/04.lua",
     "solutionFile": "lessons/lua/solutions/04.lua",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Tables"
+      },
+      {
+        "s": 3,
+        "e": 6,
+        "title": "Looping over a list"
+      },
+      {
+        "s": 7,
+        "e": 8,
+        "title": "Lists of tables"
+      },
+      {
+        "s": 9,
+        "e": 10,
+        "title": "Practice: Lists of tables"
+      },
+      {
+        "s": 11,
+        "e": 11,
+        "title": "Fleet status",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "lua-05-methods",
@@ -720,7 +2329,30 @@
     "language": "lua",
     "starterFile": "lessons/lua/starters/05.lua",
     "solutionFile": "lessons/lua/solutions/05.lua",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 3,
+        "title": "Methods and the Colon"
+      },
+      {
+        "s": 4,
+        "e": 7,
+        "title": "Making many objects"
+      },
+      {
+        "s": 8,
+        "e": 9,
+        "title": "Practice: Making many objects"
+      },
+      {
+        "s": 10,
+        "e": 10,
+        "title": "A battery object",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "lua-06-update-loop",
@@ -731,7 +2363,35 @@
     "language": "lua",
     "starterFile": "lessons/lua/starters/06.lua",
     "solutionFile": "lessons/lua/solutions/06.lua",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "How ArduPilot Runs a Script"
+      },
+      {
+        "s": 3,
+        "e": 5,
+        "title": "Code Hangar's flight simulator"
+      },
+      {
+        "s": 6,
+        "e": 8,
+        "title": "Reading the clock"
+      },
+      {
+        "s": 9,
+        "e": 11,
+        "title": "Practice: Running right away"
+      },
+      {
+        "s": 12,
+        "e": 12,
+        "title": "Flight timer",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "lua-07-reading-vehicle",
@@ -742,7 +2402,30 @@
     "language": "lua",
     "starterFile": "lessons/lua/starters/07.lua",
     "solutionFile": "lessons/lua/solutions/07.lua",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 3,
+        "title": "Reading the Vehicle"
+      },
+      {
+        "s": 4,
+        "e": 6,
+        "title": "Position and altitude"
+      },
+      {
+        "s": 7,
+        "e": 9,
+        "title": "Practice: Position and altitude"
+      },
+      {
+        "s": 10,
+        "e": 10,
+        "title": "Telemetry report",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "lua-08-taking-action",
@@ -753,7 +2436,35 @@
     "language": "lua",
     "starterFile": "lessons/lua/starters/08.lua",
     "solutionFile": "lessons/lua/solutions/08.lua",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Taking Action"
+      },
+      {
+        "s": 3,
+        "e": 5,
+        "title": "Settings the pilot can change"
+      },
+      {
+        "s": 6,
+        "e": 7,
+        "title": "Stopping the script"
+      },
+      {
+        "s": 8,
+        "e": 10,
+        "title": "Practice: Stopping the script"
+      },
+      {
+        "s": 11,
+        "e": 11,
+        "title": "A simple geofence",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "lua-09-battery-watchdog",
@@ -764,7 +2475,30 @@
     "language": "lua",
     "starterFile": "lessons/lua/starters/09.lua",
     "solutionFile": "lessons/lua/solutions/09.lua",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 3,
+        "title": "A Battery Watchdog"
+      },
+      {
+        "s": 4,
+        "e": 6,
+        "title": "Noticing a change"
+      },
+      {
+        "s": 7,
+        "e": 9,
+        "title": "Practice: Noticing a change"
+      },
+      {
+        "s": 10,
+        "e": 11,
+        "title": "The full watchdog",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "js-01-hello",
@@ -775,7 +2509,35 @@
     "language": "javascript",
     "starterFile": "lessons/javascript/starters/01.js",
     "solutionFile": "lessons/javascript/solutions/01.js",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 3,
+        "title": "Hello, JavaScript"
+      },
+      {
+        "s": 4,
+        "e": 6,
+        "title": "Template literals"
+      },
+      {
+        "s": 7,
+        "e": 9,
+        "title": "A sneaky one: + with text"
+      },
+      {
+        "s": 10,
+        "e": 11,
+        "title": "Practice: A sneaky one: + with text"
+      },
+      {
+        "s": 12,
+        "e": 12,
+        "title": "Preflight report",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "js-02-decisions-loops",
@@ -786,7 +2548,35 @@
     "language": "javascript",
     "starterFile": "lessons/javascript/starters/02.js",
     "solutionFile": "lessons/javascript/solutions/02.js",
-    "stdin": "92\n71\n48\n33\n19"
+    "stdin": "92\n71\n48\n33\n19",
+    "levels": [
+      {
+        "s": 0,
+        "e": 3,
+        "title": "Decisions and Loops"
+      },
+      {
+        "s": 4,
+        "e": 5,
+        "title": "Loops"
+      },
+      {
+        "s": 6,
+        "e": 8,
+        "title": "For...of"
+      },
+      {
+        "s": 9,
+        "e": 10,
+        "title": "Practice: Reading input"
+      },
+      {
+        "s": 11,
+        "e": 11,
+        "title": "Battery log",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "js-03-functions",
@@ -797,7 +2587,35 @@
     "language": "javascript",
     "starterFile": "lessons/javascript/starters/03.js",
     "solutionFile": "lessons/javascript/solutions/03.js",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 3,
+        "title": "Functions"
+      },
+      {
+        "s": 4,
+        "e": 5,
+        "title": "Default values"
+      },
+      {
+        "s": 6,
+        "e": 7,
+        "title": "Returning more than one thing"
+      },
+      {
+        "s": 8,
+        "e": 10,
+        "title": "Practice: Returning more than one thing"
+      },
+      {
+        "s": 11,
+        "e": 11,
+        "title": "Preflight check",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "js-04-arrays",
@@ -808,7 +2626,35 @@
     "language": "javascript",
     "starterFile": "lessons/javascript/starters/04.js",
     "solutionFile": "lessons/javascript/solutions/04.js",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Arrays"
+      },
+      {
+        "s": 3,
+        "e": 5,
+        "title": "Map: change every item"
+      },
+      {
+        "s": 6,
+        "e": 7,
+        "title": "Reduce: boil it down to one value"
+      },
+      {
+        "s": 8,
+        "e": 10,
+        "title": "Practice: Reduce: boil it down to one value"
+      },
+      {
+        "s": 11,
+        "e": 11,
+        "title": "Flight log summary",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "js-05-objects-json",
@@ -819,7 +2665,30 @@
     "language": "javascript",
     "starterFile": "lessons/javascript/starters/05.js",
     "solutionFile": "lessons/javascript/solutions/05.js",
-    "stdin": "{\"name\":\"Hawk\",\"battery\":82}\n{\"name\":\"Bolt\",\"battery\":25}\n{\"name\":\"Kite\",\"battery\":18}\n{\"name\":\"Wasp\",\"battery\":91}"
+    "stdin": "{\"name\":\"Hawk\",\"battery\":82}\n{\"name\":\"Bolt\",\"battery\":25}\n{\"name\":\"Kite\",\"battery\":18}\n{\"name\":\"Wasp\",\"battery\":91}",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Objects and JSON"
+      },
+      {
+        "s": 3,
+        "e": 6,
+        "title": "Arrays of objects"
+      },
+      {
+        "s": 7,
+        "e": 9,
+        "title": "Practice: JSON"
+      },
+      {
+        "s": 10,
+        "e": 10,
+        "title": "Fleet report from JSON",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "js-06-classes",
@@ -830,7 +2699,30 @@
     "language": "javascript",
     "starterFile": "lessons/javascript/starters/06.js",
     "solutionFile": "lessons/javascript/solutions/06.js",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Classes"
+      },
+      {
+        "s": 3,
+        "e": 6,
+        "title": "Getters"
+      },
+      {
+        "s": 7,
+        "e": 9,
+        "title": "Practice: Building on a class"
+      },
+      {
+        "s": 10,
+        "e": 10,
+        "title": "A drone class",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "js-07-timers-async",
@@ -841,7 +2733,30 @@
     "language": "javascript",
     "starterFile": "lessons/javascript/starters/07.js",
     "solutionFile": "lessons/javascript/solutions/07.js",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Timers and async"
+      },
+      {
+        "s": 3,
+        "e": 6,
+        "title": "Again and again"
+      },
+      {
+        "s": 7,
+        "e": 9,
+        "title": "Practice: Promises and await"
+      },
+      {
+        "s": 10,
+        "e": 10,
+        "title": "Preflight sequence",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "js-08-parsing-telemetry",
@@ -852,7 +2767,30 @@
     "language": "javascript",
     "starterFile": "lessons/javascript/starters/08.js",
     "solutionFile": "lessons/javascript/solutions/08.js",
-    "stdin": "{\"type\":\"HEARTBEAT\",\"mode\":\"GUIDED\"}\n{\"type\":\"GPS\",\"lat\":-35.3632,\"lng\":149.1652,\"alt\":0}\n{\"type\":\"BATTERY\",\"pct\":34}\n{\"type\":\"HEARTBEAT\",\"mode\":\"AUTO\"}\n{\"type\":\"STATUSTEXT\",\"text\":\"Mission started\"}\n{\"type\":\"GPS\",\"lat\":-35.3611,\"lng\":149.1657,\"alt\":42}\n{\"type\":\"BATT\n{\"type\":\"BATTERY\",\"pct\":28}\n{\"type\":\"HEARTBEAT\",\"mode\":\"AUTO\"}"
+    "stdin": "{\"type\":\"HEARTBEAT\",\"mode\":\"GUIDED\"}\n{\"type\":\"GPS\",\"lat\":-35.3632,\"lng\":149.1652,\"alt\":0}\n{\"type\":\"BATTERY\",\"pct\":34}\n{\"type\":\"HEARTBEAT\",\"mode\":\"AUTO\"}\n{\"type\":\"STATUSTEXT\",\"text\":\"Mission started\"}\n{\"type\":\"GPS\",\"lat\":-35.3611,\"lng\":149.1657,\"alt\":42}\n{\"type\":\"BATT\n{\"type\":\"BATTERY\",\"pct\":28}\n{\"type\":\"HEARTBEAT\",\"mode\":\"AUTO\"}",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Parsing telemetry"
+      },
+      {
+        "s": 3,
+        "e": 6,
+        "title": "Map"
+      },
+      {
+        "s": 7,
+        "e": 9,
+        "title": "Practice: When a message is broken"
+      },
+      {
+        "s": 10,
+        "e": 10,
+        "title": "Telemetry reader",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "js-09-dashboard",
@@ -863,7 +2801,30 @@
     "language": "javascript",
     "starterFile": "lessons/javascript/starters/09.js",
     "solutionFile": "lessons/javascript/solutions/09.js",
-    "stdin": "{\"drone\":\"Hawk\",\"type\":\"HEARTBEAT\",\"mode\":\"AUTO\",\"armed\":true}\n{\"drone\":\"Kite\",\"type\":\"HEARTBEAT\",\"mode\":\"AUTO\",\"armed\":true}\n{\"drone\":\"Bolt\",\"type\":\"HEARTBEAT\",\"mode\":\"LOITER\",\"armed\":true}\n{\"drone\":\"Hawk\",\"type\":\"GPS\",\"alt\":30,\"speed\":5}\n{\"drone\":\"Kite\",\"type\":\"BATTERY\",\"pct\":24}\n{\"drone\":\"Bolt\",\"type\":\"GPS\",\"alt\":8,\"speed\":0}\n{\"drone\":\"Hawk\",\"type\":\"BATT\n{\"drone\":\"Kite\",\"type\":\"HEARTBEAT\",\"mode\":\"RTL\",\"armed\":true}\n{\"drone\":\"Bolt\",\"type\":\"HEARTBEAT\",\"mode\":\"LOITER\",\"armed\":false}\n{\"drone\":\"Kite\",\"type\":\"GPS\",\"alt\":12,\"speed\":3}\n{\"drone\":\"Hawk\",\"type\":\"BATTERY\",\"pct\":64}\n{\"drone\":\"Bolt\",\"type\":\"BATTERY\",\"pct\":71}\n{\"drone\":\"Kite\",\"type\":\"BATTERY\",\"pct\":18}"
+    "stdin": "{\"drone\":\"Hawk\",\"type\":\"HEARTBEAT\",\"mode\":\"AUTO\",\"armed\":true}\n{\"drone\":\"Kite\",\"type\":\"HEARTBEAT\",\"mode\":\"AUTO\",\"armed\":true}\n{\"drone\":\"Bolt\",\"type\":\"HEARTBEAT\",\"mode\":\"LOITER\",\"armed\":true}\n{\"drone\":\"Hawk\",\"type\":\"GPS\",\"alt\":30,\"speed\":5}\n{\"drone\":\"Kite\",\"type\":\"BATTERY\",\"pct\":24}\n{\"drone\":\"Bolt\",\"type\":\"GPS\",\"alt\":8,\"speed\":0}\n{\"drone\":\"Hawk\",\"type\":\"BATT\n{\"drone\":\"Kite\",\"type\":\"HEARTBEAT\",\"mode\":\"RTL\",\"armed\":true}\n{\"drone\":\"Bolt\",\"type\":\"HEARTBEAT\",\"mode\":\"LOITER\",\"armed\":false}\n{\"drone\":\"Kite\",\"type\":\"GPS\",\"alt\":12,\"speed\":3}\n{\"drone\":\"Hawk\",\"type\":\"BATTERY\",\"pct\":64}\n{\"drone\":\"Bolt\",\"type\":\"BATTERY\",\"pct\":71}\n{\"drone\":\"Kite\",\"type\":\"BATTERY\",\"pct\":18}",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Final project, a ground station dashboard"
+      },
+      {
+        "s": 3,
+        "e": 5,
+        "title": "The state class"
+      },
+      {
+        "s": 6,
+        "e": 8,
+        "title": "Practice: The state class"
+      },
+      {
+        "s": 9,
+        "e": 9,
+        "title": "Final exercise: the dashboard",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "rust-01-hello",
@@ -874,7 +2835,30 @@
     "language": "rust",
     "starterFile": "lessons/rust/starters/01.rs",
     "solutionFile": "lessons/rust/solutions/01.rs",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 3,
+        "title": "Hello, Rust"
+      },
+      {
+        "s": 4,
+        "e": 7,
+        "title": "Variables can't change unless you say so"
+      },
+      {
+        "s": 8,
+        "e": 10,
+        "title": "Practice: Types"
+      },
+      {
+        "s": 11,
+        "e": 11,
+        "title": "Preflight card",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "rust-02-decisions-loops",
@@ -885,7 +2869,30 @@
     "language": "rust",
     "starterFile": "lessons/rust/starters/02.rs",
     "solutionFile": "lessons/rust/solutions/02.rs",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Decisions and loops"
+      },
+      {
+        "s": 3,
+        "e": 6,
+        "title": "Loops"
+      },
+      {
+        "s": 7,
+        "e": 9,
+        "title": "Practice: Loops"
+      },
+      {
+        "s": 10,
+        "e": 10,
+        "title": "Battery watch",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "rust-03-functions-ownership",
@@ -896,7 +2903,30 @@
     "language": "rust",
     "starterFile": "lessons/rust/starters/03.rs",
     "solutionFile": "lessons/rust/solutions/03.rs",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Functions and ownership"
+      },
+      {
+        "s": 3,
+        "e": 7,
+        "title": "String and &str"
+      },
+      {
+        "s": 8,
+        "e": 10,
+        "title": "Practice: Borrowing with &"
+      },
+      {
+        "s": 11,
+        "e": 11,
+        "title": "Preflight checks",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "rust-04-structs-methods",
@@ -907,7 +2937,30 @@
     "language": "rust",
     "starterFile": "lessons/rust/starters/04.rs",
     "solutionFile": "lessons/rust/solutions/04.rs",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 3,
+        "title": "Structs and methods"
+      },
+      {
+        "s": 4,
+        "e": 6,
+        "title": "Printing a struct quickly"
+      },
+      {
+        "s": 7,
+        "e": 9,
+        "title": "Practice: Printing a struct quickly"
+      },
+      {
+        "s": 10,
+        "e": 10,
+        "title": "A drone type",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "rust-05-enums-option",
@@ -918,7 +2971,30 @@
     "language": "rust",
     "starterFile": "lessons/rust/starters/05.rs",
     "solutionFile": "lessons/rust/solutions/05.rs",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Enums and Option"
+      },
+      {
+        "s": 3,
+        "e": 6,
+        "title": "Variants that carry data"
+      },
+      {
+        "s": 7,
+        "e": 9,
+        "title": "Practice: Option: maybe a value"
+      },
+      {
+        "s": 10,
+        "e": 10,
+        "title": "Mode changes",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "rust-06-vectors-iterators",
@@ -929,7 +3005,30 @@
     "language": "rust",
     "starterFile": "lessons/rust/starters/06.rs",
     "solutionFile": "lessons/rust/solutions/06.rs",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Vectors and iterators"
+      },
+      {
+        "s": 3,
+        "e": 6,
+        "title": "Iterators"
+      },
+      {
+        "s": 7,
+        "e": 9,
+        "title": "Practice: Changing items in place"
+      },
+      {
+        "s": 10,
+        "e": 10,
+        "title": "Flight log summary",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "rust-07-errors-input",
@@ -940,7 +3039,35 @@
     "language": "rust",
     "starterFile": "lessons/rust/starters/07.rs",
     "solutionFile": "lessons/rust/solutions/07.rs",
-    "stdin": "1,12.6,98\n2,12.3,87\n3,12.1\n4,11.9,71\n5,l1.7,64\n6,11.5,52\n7,11.3,140"
+    "stdin": "1,12.6,98\n2,12.3,87\n3,12.1\n4,11.9,71\n5,l1.7,64\n6,11.5,52\n7,11.3,140",
+    "levels": [
+      {
+        "s": 0,
+        "e": 3,
+        "title": "Errors and input"
+      },
+      {
+        "s": 4,
+        "e": 5,
+        "title": "Your own errors, and ?"
+      },
+      {
+        "s": 6,
+        "e": 7,
+        "title": "Splitting a line"
+      },
+      {
+        "s": 8,
+        "e": 10,
+        "title": "Practice: Splitting a line"
+      },
+      {
+        "s": 11,
+        "e": 11,
+        "title": "Battery log reader",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "rust-08-traits",
@@ -951,7 +3078,35 @@
     "language": "rust",
     "starterFile": "lessons/rust/starters/08.rs",
     "solutionFile": "lessons/rust/solutions/08.rs",
-    "stdin": ""
+    "stdin": "",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Traits"
+      },
+      {
+        "s": 3,
+        "e": 5,
+        "title": "Default methods"
+      },
+      {
+        "s": 6,
+        "e": 7,
+        "title": "Making a type printable"
+      },
+      {
+        "s": 8,
+        "e": 10,
+        "title": "Practice: Making a type printable"
+      },
+      {
+        "s": 11,
+        "e": 11,
+        "title": "Sensor health check",
+        "challenge": true
+      }
+    ]
   },
   {
     "id": "rust-09-safety-monitor",
@@ -962,6 +3117,29 @@
     "language": "rust",
     "starterFile": "lessons/rust/starters/09.rs",
     "solutionFile": "lessons/rust/solutions/09.rs",
-    "stdin": "0.0,MODE,AUTO\n1.5,BATT,82\n2.0,GPS,12\n4.5,BATT,61\n5.0,GPS,11\n6.0,BATT,x9\n7.5,BATT,29\n8.0,GPS,4\n9.5,BATT,14\n10.0,WIND,7"
+    "stdin": "0.0,MODE,AUTO\n1.5,BATT,82\n2.0,GPS,12\n4.5,BATT,61\n5.0,GPS,11\n6.0,BATT,x9\n7.5,BATT,29\n8.0,GPS,4\n9.5,BATT,14\n10.0,WIND,7",
+    "levels": [
+      {
+        "s": 0,
+        "e": 2,
+        "title": "Final project, a flight safety monitor"
+      },
+      {
+        "s": 3,
+        "e": 5,
+        "title": "The types"
+      },
+      {
+        "s": 6,
+        "e": 8,
+        "title": "Practice: The types"
+      },
+      {
+        "s": 9,
+        "e": 9,
+        "title": "Final exercise: the failsafe monitor",
+        "challenge": true
+      }
+    ]
   }
 ]

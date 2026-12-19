@@ -23,7 +23,7 @@ A personal site for learning C, C++, and Python by writing and running code in t
 
 ## Writing lessons
 
-- A line with only `---` splits the lesson into steps. Each step is one screen with Back / Next.
+- A line with only `---` splits the lesson into steps. Each step is one screen. Steps are grouped into levels for the map (see The game).
 - A ` ```expected ` block holds the exercise's exact expected output. Running code that prints it marks the lesson complete.
 - A ` ```quiz ` block is a quick-check question:
 
@@ -68,15 +68,24 @@ Opening the Worker address in a browser runs a built-in test program. Add `?lang
 
 The live Worker is edited in the Cloudflare dashboard, not deployed from this repo. After changing `worker/worker.js` here, paste it into **Workers & Pages → code-hangar-run → Edit code** and click **Deploy**.
 
-## Home screen
+## Home screen: the level map
 
-The app opens on Home: a Continue button (last lesson and step, or the next unfinished lesson), overall progress, and every track, module, and lesson with checkmarks and step progress. The **⌂** button at the top left returns to it from anywhere.
+The app opens on Home: rank, streak, battery, and daily goal cards; an **Up next** button; the daily challenge; and a winding map of levels for each track (C, Python). Rotor, the drone buddy, sits next to the level you're on. The **⌂** button at the top left returns to it from anywhere. The lesson menu at the top still opens any lesson directly.
 
-## Fun stuff
+## The game
 
-- Passing an exercise sets off confetti and a random cheer. Reduced-motion settings turn the confetti off.
-- Quick-check answers get varied cheers.
-- Home shows a daily streak: a day counts when you run code or answer a quick check (`ch-days`, synced).
+Code Hangar plays like Coddy or Duolingo:
+
+- **Levels.** Every lesson is split into short levels of about 3 screens. The exercise and the screens after it are the lesson's 🏁 Challenge level. `tools/build_levels.py` works out the levels and saves them in `lessons/index.json` (`levels`). **Run `python3 tools/build_levels.py` after adding or editing a lesson.** The checker fails if the saved levels are out of date.
+- **No skipping.** Continue stays locked until every activity on the screen is answered ("Show answer" counts), and on the exercise screen until the code passes.
+- **Unlocking.** Everything up to one level past your furthest finished level is open; the rest shows a lock.
+- **XP.** Activity right the first time +10 (a star), level finished +20, perfect level (no battery used) +10, challenge passed +50, daily challenge +30. XP is worked out from small saved items (`ch-star-*`, `ch-lvl-<lesson>-<n>`, `ch-perfect-*`, `ch-done-*`, `ch-daily-<date>`), so synced devices never overwrite each other.
+- **Ranks.** Ground Crew → Student Pilot → Remote Pilot → Flight Lead → Mission Pilot → Instructor → Chief Pilot → Test Pilot → Ace.
+- **Battery.** 5 cells. A wrong answer in a new level uses one; one recharges every 10 minutes; replaying a finished level gives one back. Reviews and the daily challenge never use battery. At zero, new levels wait for a recharge.
+- **Daily goal.** 50 XP a day (`ch-xpday-<date>`).
+- **Daily challenge.** One quick puzzle a day, picked from lessons you've reached.
+- **Badges.** 21 badges for things like perfect levels, streaks, stars, modules, and finishing each track (`ch-badge-*`).
+- Progress saved before levels existed carries over: a level you'd already moved past counts as done.
 
 ## Sync across devices
 

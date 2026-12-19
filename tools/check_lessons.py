@@ -193,6 +193,12 @@ def main():
         else:
             print(f"ok   {lid}")
     print(f"\n{len(results) - bad} of {len(results)} lessons passed.")
+    # The map's levels are saved in index.json; make sure they match the lesson files.
+    import subprocess
+    stale = subprocess.run([sys.executable, "tools/build_levels.py", "--check"], capture_output=True, text=True)
+    if stale.returncode:
+        print(stale.stdout.strip())
+        bad += 1
     sys.exit(1 if bad else 0)
 
 
