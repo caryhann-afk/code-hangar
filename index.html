@@ -549,9 +549,9 @@
   .review-note { color: var(--muted); font-size: 14px; margin: 0; }
   .review-done .review-note { margin-top: 8px; }
   .review-done { text-align: center; }
-  .write-task code.peek { filter: blur(5px); cursor: pointer; user-select: none; transition: filter 0.2s; }
-  .write-task code.peek.shown { filter: none; cursor: auto; user-select: text; }
-  .write-task code.peek:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  code.peek { filter: blur(5px); cursor: pointer; user-select: none; transition: filter 0.2s; }
+  code.peek.shown { filter: none; cursor: auto; user-select: text; }
+  code.peek:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .peek-note { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
   .daily-icon { font-size: 30px; }
   .card.daily .what { flex: 1; display: flex; flex-direction: column; }
@@ -1486,25 +1486,42 @@ fn main() {
     draw();
   }
 
-  // Try first, then peek: a lesson's first write task shows every line of code.
-  // In the later ones, code in the numbered steps is blurred until tapped, so you try from the plan first.
-  function hideCode(task, src) {
-    if (!task || !current || !body_isLesson(task)) return;
-    const all = [...steps.join("\n---\n").matchAll(/```write[^\n]*\n([\s\S]*?)```/g)].map((m) => m[1].replace(/\n$/, ""));
-    const at = all.findIndex((x) => x.trim() === src.trim());
-    if (at < 1) return;
+  // Try first, then peek: code in numbered steps is blurred until tapped, so you try from the plan first.
+  // Write tasks: every one after the lesson's first. Challenges: only real statements (see PEEK_STMT).
+  const body_isLesson = (node) => !!node.closest("#lessonBody");
+  function blurCodes(box, test) {
     let n = 0;
-    task.querySelectorAll("ol li code").forEach((c) => {
-      if (!/[\s(;=+\-*/<>]/.test(c.textContent)) return;   // keep single words like `i` or `for`
+    box.querySelectorAll("ol li code").forEach((c) => {
+      if (!test(c.textContent, c.closest("li"))) return;
       c.classList.add("peek"); n++;
       c.tabIndex = 0; c.setAttribute("role", "button"); c.setAttribute("aria-label", "Hidden code. Tap to peek.");
       const show = () => { c.classList.add("shown"); c.removeAttribute("role"); c.removeAttribute("aria-label"); c.tabIndex = -1; };
       c.addEventListener("click", show);
       c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(); } });
     });
-    if (n) task.insertAdjacentHTML("beforeend", `<p class="peek-note">🧠 Try it from the plan first. Stuck on a step? Tap its blurred code to peek.</p>`);
+    return n;
   }
-  const body_isLesson = (node) => !!node.closest("#lessonBody");
+  const PEEK_NOTE = `<p class="peek-note">🧠 Try it from the plan first. Stuck on a step? Tap its blurred code to peek.</p>`;
+  function hideCode(task, src) {
+    if (!task || !current || !body_isLesson(task)) return;
+    const all = [...steps.join("\n---\n").matchAll(/```write[^\n]*\n([\s\S]*?)```/g)].map((m) => m[1].replace(/\n$/, ""));
+    const at = all.findIndex((x) => x.trim() === src.trim());
+    if (at < 1) return;
+    // Keep single words like `i` or `for`; blur anything with a space or a symbol.
+    if (blurCodes(task, (t) => /[\s(;=+\-*/<>]/.test(t))) task.insertAdjacentHTML("beforeend", PEEK_NOTE);
+  }
+  // A statement you'd type: has ; = ( << ++ -- or an operator with spaces around it. Names like `altitudes[i]` stay.
+  const PEEK_STMT = /[;=(]|<<|\+\+|--| [*\-&|+\/] /;
+  const PEEK_SKIP = /^c-(drone-00|00|01|02|03)-/;   // the typing-basics lessons keep every line visible
+  function hideChallengeCode() {
+    if (!current || PEEK_SKIP.test(current.id) || !steps.some((x) => x.includes("```write"))) return;
+    const hidden = blurCodes(lessonBody, (t, li) =>
+      t.length >= 5 && !t.startsWith('"') && PEEK_STMT.test(t) && !/starter (already )?(has|reads)|^\s*keep|leave those/i.test(li.textContent));
+    if (hidden) {
+      const list = lessonBody.querySelector("ol code.peek").closest("ol");
+      list.insertAdjacentHTML("afterend", PEEK_NOTE);
+    }
+  }
 
   // ```write [input=...] — a small coding task: write it yourself, then Run & check.
   //   The task in words, then "=== starter", "=== expected" and "=== solution" sections.
@@ -1816,7 +1833,7 @@ fn main() {
 
     lessonBody.querySelectorAll(".quiz").forEach((q) => { if (store.get(starKey(q)) === "1") q.dataset.done = "1"; });
     const hasExercise = md.includes("```expected");
-    if (hasExercise) addStuckPanel();
+    if (hasExercise) { hideChallengeCode(); addStuckPanel(); }
     // Phones: offer a jump to the editor on steps that ask you to run or change code.
     $("goCode").classList.toggle("show", hasExercise || md.includes("▶ Run"));
     passBadge.classList.toggle("show", hasExercise && isDone(current.id));

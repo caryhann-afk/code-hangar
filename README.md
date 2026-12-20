@@ -56,7 +56,7 @@ What does the compiler do?
 ### Review and "try first, then peek"
 
 - **Review:** a wrong answer on a quiz, predict, blanks, order, bug or match in a lesson saves that question as `ch-rev-<hash>` (one item per question, so sync merges). It comes back on Home the next day, then after 3, 7 and 14 days; right on the first try moves it along, a miss sends it back to day 1. After the last gap it's learned. Each review right on the first try is worth 10 XP once a day (`ch-revok-<date>-<hash>`). Review items are mixed across lessons.
-- **Peek:** a lesson's first `write` task shows its code. In later ones, code inside **numbered** steps (`1.`, `2.`…) that contains a space or a symbol is blurred until tapped. Bulleted lists aren't blurred, so use them for target output and numbered steps for what to type.
+- **Peek:** a lesson's first `write` task shows its code. In later ones, code inside **numbered** steps (`1.`, `2.`…) that contains a space or a symbol is blurred until tapped. Bulleted lists aren't blurred, so use them for target output and numbered steps for what to type. Challenges get the same treatment for real statements only (code with `;`, `=`, `(`, `<<`, `++`, `--` or a spaced operator, at least 5 characters, not a quoted pattern, not in a "the starter already has" step), except the opener, Keyboard Guide and Lessons 1–3, and only in lessons that have `write` tasks.
 
 ### Lesson template (every C lesson follows it)
 
