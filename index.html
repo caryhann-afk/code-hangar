@@ -495,7 +495,7 @@
   .batt-big { margin: 14px 0; }
 
   #nextBtn.finish { background: var(--ok); border-color: var(--ok); color: #0b1a12; font-weight: 700; }
-  #nextBtn:disabled { opacity: 0.6; }
+  #nextBtn:disabled { opacity: 1; background: var(--panel); color: #b7c0ca; border: 1px dashed var(--line); box-shadow: none; cursor: default; }
 
   .toast.xp { background: #2b2410; border-color: #ffe066; color: #ffe066; }
   .toast.batt { background: #10241a; border-color: var(--ok); color: var(--ok); }
@@ -539,6 +539,20 @@
   .card.daily { width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; color: var(--text); font: inherit; cursor: pointer; border-color: #ffe066; }
   .card.daily:hover { background: var(--panel-2); }
   .card.daily.done { border-color: var(--line); }
+  .card.daily.review { border-color: #7cc4ff; margin-bottom: 12px; }
+  .card.daily.review .eyebrow, .card.daily.review .go { color: #7cc4ff; }
+  .card.daily.review.done { border-color: var(--line); cursor: default; }
+  .review-foot { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+  .review-foot:empty { display: none; }
+  .review-foot button { align-self: flex-end; padding: 11px 18px; font-size: 15px; }
+  .review-foot button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+  .review-note { color: var(--muted); font-size: 14px; margin: 0; }
+  .review-done .review-note { margin-top: 8px; }
+  .review-done { text-align: center; }
+  .write-task code.peek { filter: blur(5px); cursor: pointer; user-select: none; transition: filter 0.2s; }
+  .write-task code.peek.shown { filter: none; cursor: auto; user-select: text; }
+  .write-task code.peek:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .peek-note { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
   .daily-icon { font-size: 30px; }
   .card.daily .what { flex: 1; display: flex; flex-direction: column; }
   .card.daily .eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: #ffe066; }
@@ -635,7 +649,7 @@
     body.phone-lesson #nextBtn { flex: 1; min-height: 50px; font-size: 17px; border-radius: 14px; box-shadow: 0 4px 0 #a3661a; }
     body.phone-lesson #nextBtn.finish { box-shadow: 0 4px 0 #2f8a5f; }
     body.phone-lesson #nextBtn.run { background: #5aa9ff; border-color: #5aa9ff; color: #06121f; box-shadow: 0 4px 0 #2c6fb8; }
-    body.phone-lesson #nextBtn:disabled { visibility: visible; opacity: 0.45; box-shadow: none; }
+    body.phone-lesson #nextBtn:disabled { visibility: visible; opacity: 1; box-shadow: none; background: var(--panel); color: #b7c0ca; border: 1px dashed var(--line); font-size: 17px; }
     body.phone-lesson #backBtn { min-width: 0; width: 50px; min-height: 50px; padding: 0; font-size: 0; border-radius: 14px; }
     body.phone-lesson #backBtn::before { content: "←"; font-size: 20px; }
     body.phone-lesson #backBtn:disabled { display: none; }
@@ -812,6 +826,13 @@
   <div class="sync-head"><h2 id="dailyTitle">&#9728;&#65039; Daily challenge</h2><button id="dailyClose" type="button" aria-label="Close">&times;</button></div>
   <p class="small" id="dailySub"></p>
   <div id="dailyBody"></div>
+</dialog>
+
+<dialog id="reviewDialog" class="game-dialog wide" aria-labelledby="reviewTitle">
+  <div class="sync-head"><h2 id="reviewTitle">&#128257; Review</h2><button id="reviewClose" type="button" aria-label="Close">&times;</button></div>
+  <p class="small" id="reviewSub"></p>
+  <div id="reviewBody"></div>
+  <div class="review-foot" id="reviewFoot"></div>
 </dialog>
 
 <section id="homePane" hidden aria-label="Home">
@@ -1465,6 +1486,26 @@ fn main() {
     draw();
   }
 
+  // Try first, then peek: a lesson's first write task shows every line of code.
+  // In the later ones, code in the numbered steps is blurred until tapped, so you try from the plan first.
+  function hideCode(task, src) {
+    if (!task || !current || !body_isLesson(task)) return;
+    const all = [...steps.join("\n---\n").matchAll(/```write[^\n]*\n([\s\S]*?)```/g)].map((m) => m[1].replace(/\n$/, ""));
+    const at = all.findIndex((x) => x.trim() === src.trim());
+    if (at < 1) return;
+    let n = 0;
+    task.querySelectorAll("ol li code").forEach((c) => {
+      if (!/[\s(;=+\-*/<>]/.test(c.textContent)) return;   // keep single words like `i` or `for`
+      c.classList.add("peek"); n++;
+      c.tabIndex = 0; c.setAttribute("role", "button"); c.setAttribute("aria-label", "Hidden code. Tap to peek.");
+      const show = () => { c.classList.add("shown"); c.removeAttribute("role"); c.removeAttribute("aria-label"); c.tabIndex = -1; };
+      c.addEventListener("click", show);
+      c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(); } });
+    });
+    if (n) task.insertAdjacentHTML("beforeend", `<p class="peek-note">🧠 Try it from the plan first. Stuck on a step? Tap its blurred code to peek.</p>`);
+  }
+  const body_isLesson = (node) => !!node.closest("#lessonBody");
+
   // ```write [input=...] — a small coding task: write it yourself, then Run & check.
   //   The task in words, then "=== starter", "=== expected" and "=== solution" sections.
   function mountWrite(body, src, extra, win) {
@@ -1486,6 +1527,7 @@ fn main() {
         <button type="button" class="reset-it">Reset</button></div>
       <div class="hint-box" aria-live="polite"></div>
       <pre class="mini-out" hidden></pre>`;
+    hideCode(body.querySelector(".write-task"), src);
     const v = new EditorView({
       parent: body.querySelector(".mini-editor"),
       state: EditorState.create({
@@ -1621,7 +1663,7 @@ fn main() {
       e.target.disabled = true;
       out.hidden = false;
       out.textContent = "Running…";
-      try { out.textContent = describeRun(await runCode(body.closest("#dailyBody") ? dailyLang : current ? current.language : "c", code, stdin)).text; }
+      try { out.textContent = describeRun(await runCode(body.closest("#dailyBody, #reviewBody") ? dailyLang : current ? current.language : "c", code, stdin)).text; }
       catch { out.textContent = "Couldn't reach the run service."; }
       e.target.disabled = false;
     });
@@ -1843,6 +1885,13 @@ fn main() {
     if (steps[stepIndex].includes("```expected") && !isDone(current.id)) return "challenge";
     return "";
   }
+  // Says exactly what's left on this screen, instead of a vague "Answer to continue".
+  function waitingOn() {
+    const el = [...lessonBody.querySelectorAll(".act, .quiz")].find((x) => x.dataset.done !== "1");
+    const kind = !el ? "" : el.classList.contains("quiz") ? "quiz" : el.dataset.kind;
+    return { walk: "Step through to the end ↑", write: "Pass the Write it task ↑", try: "Run the code above ↑", predict: "Predict the output ↑",
+             blanks: "Fill in the blanks ↑", order: "Put the lines in order ↑", bug: "Find the bug ↑", match: "Match them all up ↑" }[kind] || "Answer the question ↑";
+  }
   function updateNav() {
     if (!current || !lvl) return;
     const block = pendingOnStep(), atEnd = stepIndex >= lvl.e, nb = $("nextBtn");
@@ -1850,7 +1899,7 @@ fn main() {
     nb.disabled = !!block && !runIt;
     nb.classList.toggle("finish", atEnd && !block);
     nb.classList.toggle("run", runIt);
-    nb.innerHTML = block === "activity" ? "Answer to continue"
+    nb.innerHTML = block === "activity" ? waitingOn()
       : runIt ? "&#9654; Run code"
       : block === "challenge" ? "Pass the challenge"
       : atEnd ? (lvl.challenge ? "Finish lesson 🏁" : "Finish level ✓") : "Continue &rarr;";
@@ -1869,7 +1918,7 @@ fn main() {
     if (!btn) return;
     const quiz = btn.closest(".quiz");
     const fb = quiz.querySelector(".feedback");
-    const inDaily = !!quiz.closest("#dailyBody");
+    const inDaily = !!quiz.closest("#dailyBody"), inReview = !!quiz.closest("#reviewBody");
     if (btn.dataset.right) {
       btn.classList.add("right");
       quiz.querySelectorAll("button.choice").forEach((b) => (b.disabled = true));
@@ -1879,6 +1928,7 @@ fn main() {
       fb.textContent = pick(CHEERS) + " " + why;
       quiz.dataset.done = "1";
       if (inDaily) dailyWin();
+      else if (inReview) reviewWin();
       else { award(quiz); updateNav(); }
     } else {
       btn.classList.add("wrong");
@@ -1890,6 +1940,7 @@ fn main() {
   }
   lessonBody.addEventListener("click", onQuizClick);
   $("dailyBody").addEventListener("click", onQuizClick);
+  $("reviewBody").addEventListener("click", onQuizClick);
 
   // ---------- Running code ----------
   async function run() {
@@ -2095,7 +2146,7 @@ fn main() {
   // Every lesson is split into short levels (saved in lessons/index.json by tools/build_levels.py).
   // All game numbers are worked out from small saved items (ch-lvl-*, ch-star-*, ch-perfect-*, ch-daily-*),
   // so two synced devices never overwrite each other's progress.
-  const XP = { star: 10, level: 20, perfect: 10, lesson: 50, daily: 30 };
+  const XP = { star: 10, level: 20, perfect: 10, lesson: 50, daily: 30, review: 10 };
   const DAILY_GOAL = 50;
   const MAX_BATT = 5, RECHARGE_MIN = 10;
   const RANKS = [
@@ -2162,7 +2213,7 @@ fn main() {
 
   // XP, ranks, daily goal
   function totalXP() {
-    let xp = starCount() * XP.star + countKeys("ch-perfect-") * XP.perfect + countKeys("ch-daily-") * XP.daily;
+    let xp = starCount() * XP.star + countKeys("ch-perfect-") * XP.perfect + countKeys("ch-daily-") * XP.daily + countKeys("ch-revok-") * XP.review;
     for (const l of lessons) {
       levelsOf(l).forEach((v, n) => { if (levelDone(l, n)) xp += XP.level; });
       if (isDone(l.id)) xp += XP.lesson;
@@ -2238,6 +2289,8 @@ fn main() {
   }
   const cells = (n) => `<span class="cells">${Array.from({ length: MAX_BATT }, (_, i) => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</span>`;
   function oops(node) {
+    if (node && node.closest && node.closest("#reviewBody")) return reviewMiss();
+    if (node && node.closest && !node.closest("#dailyBody")) rememberMiss(node);
     if (!lvl || lvl.review || (node && node.closest && node.closest("#dailyBody"))) return;
     lvl.mistakes++;
     const b = battery();
@@ -2424,6 +2477,90 @@ fn main() {
   }
   $("dailyClose").addEventListener("click", () => { $("dailyDialog").close(); if (isHome()) renderHome(); });
 
+  // ---------- Review: questions you missed come back later ----------
+  // A miss in a lesson saves the question (ch-rev-<hash>). It comes back the next day, then after
+  // 3, 7 and 14 more days. Right on the first try moves it along; a miss sends it back to the start.
+  // After the last step it's "learned" and stops coming back. One saved item per question, so syncing merges.
+  const REVIEW_GAPS = [1, 3, 7, 14];
+  const REVIEW_KINDS = new Set(["quiz", "predict", "blanks", "order", "bug", "match"]);
+  function rememberMiss(node) {
+    const el = node.closest(".act, .quiz");
+    if (!el || !current) return;
+    const kind = el.classList.contains("quiz") ? "quiz" : el.dataset.kind;
+    if (!REVIEW_KINDS.has(kind)) return;
+    const src = decodeURIComponent(el.dataset.src || "").replace(/\n$/, "");
+    if (!src) return;
+    const key = "ch-rev-" + hash(current.id + "|" + src);
+    let item = null;
+    try { item = JSON.parse(store.get(key) || "null"); } catch { /* bad saved value */ }
+    // Already waiting at the first step: nothing to change.
+    if (item && item.box === 0 && item.due === today(-1)) return;
+    store.set(key, JSON.stringify({ l: current.id, k: kind, x: decodeURIComponent(el.dataset.extra || ""), s: src, box: 0, due: today(-1) }));
+  }
+  function reviewItems() {
+    const out = [];
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (!k.startsWith("ch-rev-")) continue;
+        try { const v = JSON.parse(localStorage.getItem(k)); if (v && v.box < REVIEW_GAPS.length) out.push({ key: k, ...v }); } catch { /* bad saved value */ }
+      }
+    } catch { /* storage unavailable */ }
+    return out;
+  }
+  const reviewDue = () => reviewItems().filter((x) => x.due <= today()).sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : a.key < b.key ? -1 : 1));
+  let rev = null;   // the review session: { queue, i, missed, right }
+  function openReview() {
+    const queue = reviewDue();
+    // Mix lessons together instead of going one lesson at a time.
+    for (let i = queue.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [queue[i], queue[j]] = [queue[j], queue[i]]; }
+    rev = { queue, i: 0, missed: false, right: 0 };
+    $("reviewDialog").showModal();
+    showReviewItem();
+  }
+  function showReviewItem() {
+    const body = $("reviewBody"), foot = $("reviewFoot");
+    if (!rev || rev.i >= rev.queue.length) {
+      body.innerHTML = `<div class="review-done">${buddy("cheer", "All caught up!")}<p>You reviewed ${rev ? rev.queue.length : 0} question${rev && rev.queue.length === 1 ? "" : "s"} and got <b>${rev ? rev.right : 0}</b> right on the first try.</p>
+        <p class="review-note">The ones you missed will come back tomorrow. The rest come back later, with longer gaps each time.</p></div>`;
+      $("reviewSub").textContent = "";
+      foot.innerHTML = `<button type="button" class="primary" id="reviewDoneBtn">Done</button>`;
+      $("reviewDoneBtn").onclick = () => $("reviewClose").click();
+      return;
+    }
+    const it = rev.queue[rev.i], l = lessons.find((x) => x.id === it.l);
+    rev.missed = false;
+    dailyLang = l ? l.language : "c";
+    $("reviewSub").textContent = `Question ${rev.i + 1} of ${rev.queue.length}. Get it right on the first try and it comes back less often. Wrong answers here don't use battery.`;
+    body.innerHTML = `<p class="daily-from">From ${escHtml(l ? l.title : it.l)}</p>` + marked.parse("```" + it.k + (it.x ? " " + it.x : "") + "\n" + it.s + "\n```");
+    mountActivities(body, { keep: true, onWin: reviewWin });
+    foot.innerHTML = "";
+  }
+  function saveReview(it, box) {
+    store.set(it.key, JSON.stringify({ l: it.l, k: it.k, x: it.x, s: it.s, box, due: today(-(REVIEW_GAPS[Math.min(box, REVIEW_GAPS.length - 1)])) }));
+  }
+  function reviewMiss() {
+    if (!rev || rev.missed || rev.i >= rev.queue.length) return;
+    rev.missed = true;
+    saveReview(rev.queue[rev.i], 0);
+  }
+  function reviewWin() {
+    if (!rev || rev.i >= rev.queue.length) return;
+    const it = rev.queue[rev.i];
+    if (!rev.missed) {
+      rev.right++;
+      const box = it.box + 1;
+      saveReview(it, box);
+      const okKey = "ch-revok-" + today() + "-" + it.key.slice(7);
+      if (store.get(okKey) !== "1") { store.set(okKey, "1"); gainXP(XP.review, box >= REVIEW_GAPS.length ? "🧠 Learned!" : "🔁 Review"); }
+    }
+    const last = rev.i + 1 >= rev.queue.length;
+    $("reviewFoot").innerHTML = `<p class="review-note">${rev.missed ? "Got it now. This one comes back tomorrow." : it.box + 1 >= REVIEW_GAPS.length ? "Learned! It won't come back anymore." : `Nice! Next time you'll see this in ${REVIEW_GAPS[it.box + 1]} days.`}</p>
+      <button type="button" class="primary" id="reviewNext">${last ? "Finish" : "Next question"} &rarr;</button>`;
+    $("reviewNext").onclick = () => { rev.i++; showReviewItem(); };
+  }
+  $("reviewClose").addEventListener("click", () => { $("reviewDialog").close(); rev = null; if (isHome()) renderHome(); });
+
   // ---------- Home screen: stats, daily challenge, and the level map ----------
   const TRACKS = [
     { track: "C", blurb: "The foundation: how programs and memory really work, and the language that flies the drone." },
@@ -2485,6 +2622,15 @@ fn main() {
         <div class="title">Every ${escHtml(track)} level done! 🏆</div><div class="where">Replay any level to practice and recharge your battery.</div></div></div>`;
     }
 
+    const due = reviewDue().length, waiting = reviewItems().length;
+    if (due) {
+      html += `<button type="button" class="card daily review" id="reviewCard"><span class="daily-icon">🔁</span>
+        <span class="what"><span class="eyebrow">Review</span><span class="title">${due} question${due === 1 ? "" : "s"} to try again · +${XP.review} XP each</span></span>
+        <span class="go">Review &rarr;</span></button>`;
+    } else if (waiting) {
+      html += `<div class="card daily review done"><span class="daily-icon">🔁</span><span class="what"><span class="eyebrow">Review</span>
+        <span class="title">All caught up · ${waiting} coming back later</span></span></div>`;
+    }
     html += `<button type="button" class="card daily ${dailyDone() ? "done" : ""}" id="dailyCard"><span class="daily-icon">☀️</span>
       <span class="what"><span class="eyebrow">Daily challenge</span><span class="title">${dailyDone() ? "Done for today ✓" : "One quick puzzle · +" + XP.daily + " XP"}</span></span>
       <span class="go">${dailyDone() ? "Play again" : "Play"} &rarr;</span></button>`;
@@ -2537,6 +2683,7 @@ fn main() {
       return openLevel(lv.dataset.level, +lv.dataset.n);
     }
     if (e.target.closest("#dailyCard")) return openDaily();
+    if (e.target.closest("#reviewCard")) return openReview();
     const b = e.target.closest("[data-open]");
     if (b) return goLesson(b.dataset.open);
     if (e.target.closest("#homeSync")) { renderSyncDialog(); $("syncDialog").showModal(); }
