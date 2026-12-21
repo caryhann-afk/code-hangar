@@ -1982,22 +1982,27 @@
     "levels": [
       {
         "s": 0,
-        "e": 3,
+        "e": 4,
         "title": "Inheritance"
       },
       {
-        "s": 4,
+        "s": 5,
         "e": 6,
         "title": "Calling the base constructor"
       },
       {
         "s": 7,
         "e": 9,
-        "title": "Practice: Protected"
+        "title": "Inherit and construct"
       },
       {
         "s": 10,
-        "e": 11,
+        "e": 12,
+        "title": "Practice: Protected"
+      },
+      {
+        "s": 13,
+        "e": 14,
         "title": "Survey wing",
         "challenge": true
       }
@@ -2016,22 +2021,27 @@
     "levels": [
       {
         "s": 0,
-        "e": 3,
+        "e": 4,
         "title": "Virtual Functions"
       },
       {
-        "s": 4,
-        "e": 6,
+        "s": 5,
+        "e": 7,
         "title": "Polymorphism"
       },
       {
-        "s": 7,
+        "s": 8,
         "e": 9,
-        "title": "Practice: Pure virtual: \"every mode must have one\""
+        "title": "One loop, many modes"
       },
       {
         "s": 10,
-        "e": 11,
+        "e": 12,
+        "title": "Practice: Override a function"
+      },
+      {
+        "s": 13,
+        "e": 14,
         "title": "Flight plan",
         "challenge": true
       }

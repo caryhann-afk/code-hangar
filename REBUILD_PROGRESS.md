@@ -30,8 +30,8 @@ Rules: keep each lesson's id, h1 title and exercise `expected` output unchanged;
 - [x] cpp-04-classes — C++ Lesson 4: Classes
 - [x] cpp-05-constructors — C++ Lesson 5: Constructors and Destructors
 - [x] cpp-06-const — C++ Lesson 6: const and Safe Classes
-- [ ] cpp-07-inheritance — C++ Lesson 7: Inheritance
-- [ ] cpp-08-virtual — C++ Lesson 8: Virtual Functions
+- [x] cpp-07-inheritance — C++ Lesson 7: Inheritance
+- [x] cpp-08-virtual — C++ Lesson 8: Virtual Functions
 - [ ] cpp-09-vector — C++ Lesson 9: std::vector
 - [ ] cpp-10-map — C++ Lesson 10: std::map
 - [ ] cpp-11-algorithms — C++ Lesson 11: Algorithms and Lambdas

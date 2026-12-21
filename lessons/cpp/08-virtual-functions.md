@@ -2,12 +2,23 @@
 
 A drone switches flight modes all the time: Takeoff, Hold, Mission, Land. Every mode has the same job, "decide what the drone should do next," but each does it differently. The flight controller doesn't want a giant `if` for every mode. It just tells the **current mode** to do its job. **Virtual functions** make that possible.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- write a `virtual` function in a base class
-- `override` it in derived classes
-- call the right version through a base-class pointer
-- know what **polymorphism** means
+By the end of this lesson, you'll run a flight plan of three modes through one loop, with each mode doing its own job:
+
+```text
+TAKEOFF: altitude 30
+HOLD: altitude 30
+LAND: altitude 0
+```
+
+The plan:
+
+1. See the problem: a base-class pointer calls the base version.
+2. Meet `virtual` and `override`, which fix it.
+3. Learn polymorphism: one pointer type, many kinds of objects.
+4. Step through a loop of modes.
+5. Practice, then finish the flight plan.
 
 ---
 
@@ -30,6 +41,15 @@ mode->run();   // prints "generic mode"!
 ```
 
 `mode` is a `FlightMode` pointer, so C++ calls `FlightMode`'s `run`, even though the object is really a `Land`. Not what we want.
+
+---
+
+## 🆕 Meet the words: `virtual` and `override`
+
+- **`virtual`** on a base-class function means "the real object decides which version runs."
+- **`override`** on a derived-class function means "this replaces the base version." If nothing matches (say, a typo), the compiler tells you.
+- **Kind of word:** C++ keywords.
+- **Why they exist:** a flight controller holds "the current mode" as a `FlightMode *`. With `virtual`, calling `mode->run()` runs Land's version when it's really a Land.
 
 ---
 
@@ -142,6 +162,98 @@ mode
 
 ---
 
+## 🎯 Goal: one loop, many modes
+
+We want:
+
+```text
+climbing
+descending
+```
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+class FlightMode { public: virtual void run() = 0; };
+class Takeoff : public FlightMode { public: void run() override { std::cout << "climbing\n"; } };
+class Land : public FlightMode { public: void run() override { std::cout << "descending\n"; } };
+
+Takeoff t;
+Land l;
+FlightMode *plan[2] = {&t, &l};
+for (int i = 0; i < 2; i++) {
+    plan[i]->run();
+}
+===
+1 | The base class: every mode has a `run`, but `= 0` means the base has no version of its own. | |
+5 | Make one Takeoff and one Land. | |
+7 | An array of `FlightMode` pointers. One points at the Takeoff, one at the Land. | |
+8 | `i` is 0. | i = 0 |
+9 | `plan[0]` is a FlightMode pointer, but the object is really a Takeoff. Because `run` is `virtual`, Takeoff's version runs. | i = 0 | climbing
+8 | `i` is 1. | i = 1 | climbing
+9 | `plan[1]` really points at a Land, so Land's version runs. Same line of code, different behavior. | i = 1 | climbing\ndescending
+```
+
+---
+
+## 🎯 Your turn: override a function ✍️
+
+```write
+Finish `Hold` so its `name()` returns `"HOLD"`. `main` already shows `Mode: HOLD` through a `FlightMode *`.
+
+Change `return "";` to `return "HOLD";`
+=== starter
+#include <iostream>
+#include <string>
+
+class FlightMode {
+public:
+    virtual std::string name() const = 0;
+    virtual ~FlightMode() {}
+};
+
+class Hold : public FlightMode {
+public:
+    std::string name() const override { return ""; }
+};
+
+int main() {
+    Hold h;
+    FlightMode *mode = &h;
+    std::cout << "Mode: " << mode->name() << "\n";
+    return 0;
+}
+=== expected
+Mode: HOLD
+=== solution
+#include <iostream>
+#include <string>
+
+class FlightMode {
+public:
+    virtual std::string name() const = 0;
+    virtual ~FlightMode() {}
+};
+
+class Hold : public FlightMode {
+public:
+    std::string name() const override { return "HOLD"; }
+};
+
+int main() {
+    Hold h;
+    FlightMode *mode = &h;
+    std::cout << "Mode: " << mode->name() << "\n";
+    return 0;
+}
+```
+
+The challenge has three modes, each with a `name()` and an `update` that changes the altitude through a reference.
+
+---
+
 ## Find the bug 🐛
 
 The compiler complains there's nothing to override. Which line?
@@ -225,6 +337,8 @@ LAND: altitude 0
 2. Each `name()` returns its name in capitals: `"TAKEOFF"`, `"HOLD"`, `"LAND"`.
 3. Mark each with `override`.
 4. Don't change `main`. It runs every mode through one `FlightMode *` pointer.
+
+Stuck? Press **💡 Hint** for the next line to type.
 
 ---
 
