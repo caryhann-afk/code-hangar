@@ -2060,22 +2060,27 @@
     "levels": [
       {
         "s": 0,
-        "e": 2,
+        "e": 3,
         "title": "Std::vector"
       },
       {
-        "s": 3,
+        "s": 4,
         "e": 7,
         "title": "The range-based for loop"
       },
       {
         "s": 8,
-        "e": 9,
+        "e": 11,
+        "title": "Fill a vector"
+      },
+      {
+        "s": 12,
+        "e": 13,
         "title": "Practice: Vectors of objects"
       },
       {
-        "s": 10,
-        "e": 11,
+        "s": 14,
+        "e": 15,
         "title": "Altitude log",
         "challenge": true
       }
@@ -2094,22 +2099,32 @@
     "levels": [
       {
         "s": 0,
-        "e": 2,
+        "e": 3,
         "title": "Std::map"
       },
       {
-        "s": 3,
-        "e": 7,
+        "s": 4,
+        "e": 6,
         "title": "Careful: [ ] adds missing keys"
       },
       {
-        "s": 8,
-        "e": 9,
-        "title": "Practice: Counting with a map"
+        "s": 7,
+        "e": 8,
+        "title": "Counting with a map"
       },
       {
-        "s": 10,
-        "e": 11,
+        "s": 9,
+        "e": 10,
+        "title": "Look one up"
+      },
+      {
+        "s": 11,
+        "e": 13,
+        "title": "Practice: Loop over a map"
+      },
+      {
+        "s": 14,
+        "e": 15,
         "title": "Fleet hours",
         "challenge": true
       }

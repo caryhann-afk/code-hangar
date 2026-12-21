@@ -32,8 +32,8 @@ Rules: keep each lesson's id, h1 title and exercise `expected` output unchanged;
 - [x] cpp-06-const — C++ Lesson 6: const and Safe Classes
 - [x] cpp-07-inheritance — C++ Lesson 7: Inheritance
 - [x] cpp-08-virtual — C++ Lesson 8: Virtual Functions
-- [ ] cpp-09-vector — C++ Lesson 9: std::vector
-- [ ] cpp-10-map — C++ Lesson 10: std::map
+- [x] cpp-09-vector — C++ Lesson 9: std::vector
+- [x] cpp-10-map — C++ Lesson 10: std::map
 - [ ] cpp-11-algorithms — C++ Lesson 11: Algorithms and Lambdas
 - [ ] cpp-12-smart-pointers — C++ Lesson 12: Smart Pointers and Moving
 - [ ] cpp-13-templates — C++ Lesson 13: Templates

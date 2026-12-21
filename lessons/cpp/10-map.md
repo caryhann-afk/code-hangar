@@ -2,12 +2,33 @@
 
 PX4 has hundreds of settings, called **parameters**, each with a name like `RTL_RETURN_ALT` (how high to fly when returning home). You look them up by name, not by number. For that kind of job, C++ has **`std::map`**: a lookup table from a **key** to a **value**. It's the same idea as a Python dictionary.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- make a `std::map` and look things up by key
-- add and update entries
-- check whether a key exists
-- loop over every entry in order
+By the end of this lesson, you'll add up each drone's flight minutes from a list of flights, then show the totals in alphabetical order:
+
+```text
+Bolt: 31 min
+Hawk: 40 min
+Kite: 12 min
+Drones: 3
+```
+
+The plan:
+
+1. Meet `std::map`, a lookup table from names to values.
+2. Add, update, and look things up by key.
+3. Loop over every entry, in order.
+4. Step through adding up with a map.
+5. Practice, then do the fleet hours.
+
+---
+
+## 🆕 Meet the word: `std::map`
+
+- **What it means:** a **map** from keys to values, like a map key telling you what each symbol means.
+- **Kind of word:** a standard library tool: `#include <map>`.
+- **Why it exists:** to look things up by **name** instead of by position. It's the same idea as a Python dictionary.
+- **Read it out loud:** `std::map<std::string, int> minutes;` → "minutes maps names (strings) to whole numbers."
 
 ---
 
@@ -116,6 +137,120 @@ No need to check whether the key exists first.
 
 ---
 
+## 🎯 Goal: add up by name
+
+The input box has `Hawk 22 Bolt 31 Hawk 18`. We want:
+
+```text
+Bolt: 31
+Hawk: 40
+```
+
+The plan in plain English:
+
+1. Keep reading a name and some minutes, and add the minutes to that name's total.
+2. **For** each entry in the map, show the name and its total.
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+std::map<std::string, int> minutes;
+std::string name;
+int m;
+while (std::cin >> name >> m) {
+    minutes[name] += m;
+}
+for (const auto &p : minutes) {
+    std::cout << p.first << ": " << p.second << "\n";
+}
+===
+1 | An empty map. | minutes = {} |
+4 | Read Hawk and 22. | name = "Hawk", m = 22 |
+5 | Hawk isn't in the map yet, so `minutes["Hawk"]` starts at 0. Add 22. | minutes = {Hawk: 22} |
+5 | Read Bolt, 31: Bolt starts at 0, add 31. | minutes = {Bolt: 31, Hawk: 22} |
+5 | Read Hawk, 18: Hawk is already there, so 22 + 18. | minutes = {Bolt: 31, Hawk: 40} |
+4 | The input runs out, so the loop stops. | minutes = {Bolt: 31, Hawk: 40} |
+7 | Visit each entry. A map keeps its keys sorted, so Bolt comes first. `.first` is the key, `.second` the value. | p = Bolt, 31 | Bolt: 31
+8 | Then Hawk. | p = Hawk, 40 | Bolt: 31\nHawk: 40
+```
+
+---
+
+## 🎯 Your turn, step 1: look one up ✍️
+
+```write
+Show Kite's speed from the map: `Kite: 11`.
+
+Use `std::cout << "Kite: " << speeds["Kite"] << "\n";`
+=== starter
+#include <iostream>
+#include <map>
+#include <string>
+
+int main() {
+    std::map<std::string, int> speeds = {{"Hawk", 14}, {"Kite", 11}};
+
+    return 0;
+}
+=== expected
+Kite: 11
+=== solution
+#include <iostream>
+#include <map>
+#include <string>
+
+int main() {
+    std::map<std::string, int> speeds = {{"Hawk", 14}, {"Kite", 11}};
+    std::cout << "Kite: " << speeds["Kite"] << "\n";
+
+    return 0;
+}
+```
+
+---
+
+## 🎯 Your turn, step 2: loop over a map ✍️
+
+```write
+Show every entry as `name = speed`, in order: `Hawk = 14`, then `Kite = 11`.
+
+1. `for (const auto &p : speeds) {`
+2. Inside: `std::cout << p.first << " = " << p.second << "\n";`
+3. `}`
+=== starter
+#include <iostream>
+#include <map>
+#include <string>
+
+int main() {
+    std::map<std::string, int> speeds = {{"Kite", 11}, {"Hawk", 14}};
+
+    return 0;
+}
+=== expected
+Hawk = 14
+Kite = 11
+=== solution
+#include <iostream>
+#include <map>
+#include <string>
+
+int main() {
+    std::map<std::string, int> speeds = {{"Kite", 11}, {"Hawk", 14}};
+    for (const auto &p : speeds) {
+        std::cout << p.first << " = " << p.second << "\n";
+    }
+
+    return 0;
+}
+```
+
+The challenge reads and adds up (like the step-through), loops over the map (like step 2), then shows how many drones there are.
+
+---
+
 ## Find the bug 🐛
 
 The map should hold parameter names and decimal values like `5.5`, but the decimals get cut off. Which line?
@@ -184,6 +319,8 @@ Drones: 3
 2. Read pairs with `while (std::cin >> name >> m) { ... }`, adding `m` to `minutes[name]`.
 3. Loop over the map and print each entry. The map sorts the names for you.
 4. Print `minutes.size()` on the last line.
+
+Stuck? Press **💡 Hint** for the next line to type.
 
 ---
 
