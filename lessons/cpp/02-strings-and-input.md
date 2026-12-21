@@ -2,11 +2,32 @@
 
 In C, text was a `char` array, and you had to worry about its size and the hidden `\0` at the end. C++ has **`std::string`**, a text type that grows and shrinks by itself. You'll also read input with **`std::cin`**.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- store text in a `std::string`
-- join strings with `+` and compare them with `==`
-- read input with `std::cin` and `std::getline`
+By the end of this lesson, you'll write a radio check: read a drone's name and battery, build its callsign, and decide if it's good to go:
+
+```text
+Hawk-1 reports 87 percent
+Callsign length: 6
+Status: GO
+```
+
+The plan:
+
+1. Meet `std::string`, text that sizes itself.
+2. Join strings with `+`, and get their length.
+3. Meet `std::cin`, which reads input.
+4. Step through reading and joining.
+5. Practice, then do the radio check.
+
+---
+
+## 🆕 Meet the words: `std::string` and `std::cin`
+
+- **`std::string`** means a **string** of characters: text. Unlike a C `char` array, it grows and shrinks by itself, and there's no `\0` to worry about.
+- **`cin`** (say "see-in") means "**c**haracter **in**put." `std::cin >> name;` reads one word from the input into `name`. The arrows point **into** the variable.
+- **Kind of word:** standard library tools: `#include <string>` and `#include <iostream>`.
+- **Read it out loud:** `std::cin >> name >> battery;` → "Read a word into name, then a number into battery."
 
 ---
 
@@ -131,6 +152,113 @@ int main() {
 
 ---
 
+## 🎯 Goal: read a name and build a callsign
+
+The input box has `Kite 64`. We want:
+
+```text
+Kite-2: 64
+Length: 6
+```
+
+The plan in plain English:
+
+1. Read a name and a battery number.
+2. Glue `-2` onto the end of the name.
+3. Show the callsign and battery, then how long the callsign is.
+
+## Step through it 👣
+
+The input is `Kite 64`. Tap **Next**.
+
+```walk
+std::string name;
+int battery = 0;
+std::cin >> name >> battery;
+std::string callsign = name + "-2";
+std::cout << callsign << ": " << battery << "\n";
+std::cout << "Length: " << callsign.size() << "\n";
+===
+1 | An empty string. It will size itself to fit. | name = "" |
+2 | A number, starting at 0. | name = "", battery = 0 |
+3 | `cin` reads the first word, Kite, into `name`, then the next value, 64, into `battery`. No `&` needed. | name = "Kite", battery = 64 |
+4 | `+` glues strings together. | name = "Kite", callsign = "Kite-2" |
+5 | Show the callsign and battery. | callsign = "Kite-2", battery = 64 | Kite-2: 64
+6 | `.size()` counts the characters: K, i, t, e, -, 2 = 6. | callsign = "Kite-2" | Kite-2: 64\nLength: 6
+```
+
+---
+
+## 🎯 Your turn, step 1: read and greet ✍️
+
+The input for this one is `Raven`.
+
+```write input=Raven
+Read a name and greet it: `Hi, Raven!`
+
+1. `std::string name;`
+2. `std::cin >> name;`
+3. `std::cout << "Hi, " << name << "!\n";`
+=== starter
+#include <iostream>
+#include <string>
+
+int main() {
+
+    return 0;
+}
+=== expected
+Hi, Raven!
+=== solution
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string name;
+    std::cin >> name;
+    std::cout << "Hi, " << name << "!\n";
+
+    return 0;
+}
+```
+
+---
+
+## 🎯 Your turn, step 2: join and measure ✍️
+
+```write
+Make `tag` by gluing `"-X"` onto `name`, then show the tag and its length: `Wren-X has 6 letters`.
+
+1. `std::string tag = name + "-X";`
+2. `std::cout << tag << " has " << tag.size() << " letters\n";`
+=== starter
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string name = "Wren";
+
+    return 0;
+}
+=== expected
+Wren-X has 6 letters
+=== solution
+#include <iostream>
+#include <string>
+
+int main() {
+    std::string name = "Wren";
+    std::string tag = name + "-X";
+    std::cout << tag << " has " << tag.size() << " letters\n";
+
+    return 0;
+}
+```
+
+The challenge reads two values, builds a callsign like this, and adds an `if` for GO / NO GO.
+
+---
+
 ## Find the bug 🐛
 
 This reads the wrong way. Which line?
@@ -181,6 +309,8 @@ Status: GO
 3. Print the first line with `callsign` and `battery`.
 4. Print `callsign.size()` on the second line.
 5. Print `Status: GO` if `battery >= 30`, otherwise `Status: NO GO`.
+
+Stuck? Press **💡 Hint** for the next line to type.
 
 ---
 

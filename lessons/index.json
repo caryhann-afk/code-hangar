@@ -1748,22 +1748,22 @@
       },
       {
         "s": 4,
-        "e": 6,
-        "title": "Cout and the << arrows"
+        "e": 7,
+        "title": "Meet the words: `std::cout` and `<<`"
       },
       {
-        "s": 7,
-        "e": 8,
+        "s": 8,
+        "e": 10,
         "title": "Ending a line"
       },
       {
-        "s": 9,
-        "e": 10,
-        "title": "Practice: Ending a line"
+        "s": 11,
+        "e": 13,
+        "title": "Practice: One cout line"
       },
       {
-        "s": 11,
-        "e": 12,
+        "s": 14,
+        "e": 15,
         "title": "Preflight check",
         "challenge": true
       }
@@ -1782,22 +1782,27 @@
     "levels": [
       {
         "s": 0,
-        "e": 3,
+        "e": 4,
         "title": "Text and Input"
       },
       {
-        "s": 4,
-        "e": 7,
+        "s": 5,
+        "e": 8,
         "title": "Reading input with cin"
       },
       {
-        "s": 8,
-        "e": 9,
-        "title": "Practice: Reading a whole line"
+        "s": 9,
+        "e": 10,
+        "title": "Read a name and build a callsign"
       },
       {
-        "s": 10,
-        "e": 11,
+        "s": 11,
+        "e": 13,
+        "title": "Join and measure"
+      },
+      {
+        "s": 14,
+        "e": 15,
         "title": "Radio check",
         "challenge": true
       }

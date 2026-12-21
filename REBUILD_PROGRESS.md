@@ -24,8 +24,8 @@ Rules: keep each lesson's id, h1 title and exercise `expected` output unchanged;
 - [x] py-15-mission-runner — Python Lesson 15: Mission Runner
 
 ## cpp
-- [ ] cpp-01-hello — C++ Lesson 1: Hello, C++
-- [ ] cpp-02-strings-input — C++ Lesson 2: Text and Input
+- [x] cpp-01-hello — C++ Lesson 1: Hello, C++
+- [x] cpp-02-strings-input — C++ Lesson 2: Text and Input
 - [ ] cpp-03-references — C++ Lesson 3: References
 - [ ] cpp-04-classes — C++ Lesson 4: Classes
 - [ ] cpp-05-constructors — C++ Lesson 5: Constructors and Destructors

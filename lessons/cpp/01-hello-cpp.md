@@ -2,11 +2,23 @@
 
 PX4, the flight software inside thousands of drones, is written mostly in **C++**. So is QGroundControl, the ground station app. C++ started as "C with extras," so everything you learned in the C track still works here. This lesson shows the first new pieces.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- know how C++ relates to C
-- print with `std::cout` and `<<`
-- know what `std::` and a **namespace** are
+By the end of this lesson, you'll show a drone's preflight check the C++ way:
+
+```text
+Drone: Hawk
+Battery: 92 percent
+Satellites: 14
+```
+
+The plan:
+
+1. See how C++ relates to C.
+2. Meet `std::cout` and the `<<` arrows.
+3. Learn what `std::` means.
+4. Step through a C++ program.
+5. Write your own lines, then the preflight check.
 
 ---
 
@@ -51,6 +63,16 @@ Which line replaces #include <stdio.h> for printing in C++?
 - #include <cout>
 ? Right! <iostream> gives you std::cout for output and std::cin for input.
 ```
+
+---
+
+## 🆕 Meet the words: `std::cout` and `<<`
+
+- **`cout`** (say "see-out") means "**c**haracter **out**put": the screen.
+- **`<<`** means "push this toward" the screen. You can chain as many as you want.
+- **Kind of word:** `cout` lives in the C++ standard library (`#include <iostream>`). `<<` is a symbol.
+- **Why they exist:** `printf` needs placeholders like `%d` that must match the values. With `cout`, each value goes right where it's shown, and C++ works out its type.
+- **Read it out loud:** `std::cout << "Battery: " << battery;` → "Show *Battery:*, then the battery."
 
 ---
 
@@ -111,6 +133,70 @@ std::cout << "Armed" << std::endl;
 ```
 
 Both move to a new line. `std::endl` also **flushes** the output, which means it pushes the text out right away instead of saving it up. That's a bit slower, so most C++ code uses `"\n"`. You'll see both in real code.
+
+---
+
+## 🎯 Goal: show text and a number
+
+We want:
+
+```text
+Motors armed
+Battery: 87 percent
+```
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+#include <iostream>
+
+int main() {
+    int battery = 87;
+    std::cout << "Motors armed\n";
+    std::cout << "Battery: " << battery << " percent\n";
+    return 0;
+}
+===
+1 | Bring in the input/output toolbox, which holds `std::cout`. | |
+3 | Like C, the program starts at `main`. | |
+4 | A normal C variable. | battery = 87 |
+5 | Push one piece of text to the screen. `\n` ends the line, just like in C. | battery = 87 | Motors armed
+6 | Push three things, left to right: text, then the number in `battery`, then more text. | battery = 87 | Motors armed\nBattery: 87 percent
+7 | Done. | battery = 87 | Motors armed\nBattery: 87 percent
+```
+
+---
+
+## 🎯 Your turn: one cout line ✍️
+
+```write
+The starter has `int motors = 4;`. Show `Motors: 4` with `std::cout`.
+
+Use `std::cout << "Motors: " << motors << "\n";`
+=== starter
+#include <iostream>
+
+int main() {
+    int motors = 4;
+
+    return 0;
+}
+=== expected
+Motors: 4
+=== solution
+#include <iostream>
+
+int main() {
+    int motors = 4;
+    std::cout << "Motors: " << motors << "\n";
+
+    return 0;
+}
+```
+
+The challenge is three lines like this.
 
 ---
 
@@ -175,6 +261,8 @@ Satellites: 14
 
 1. Write one `std::cout` line for each, chaining text and the variable with `<<`.
 2. End each line with `"\n"`.
+
+Stuck? Press **💡 Hint** for the next line to type.
 
 ---
 
