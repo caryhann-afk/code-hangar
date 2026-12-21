@@ -8,11 +8,24 @@ gcs:send_text(6, "Hello")
 
 What is that colon? In this lesson you'll find out, and you'll build your own objects the same way.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- put functions inside tables
-- use `:` to call a method and `self` to reach the object's data
-- read ArduPilot's calls like `battery:voltage(0)` with confidence
+By the end of this lesson, you'll build a battery object with its own methods, so the code reads like `batt:use(24)` and `batt:status()`:
+
+```text
+76 percent GOOD
+41 percent LOW
+11 percent CRITICAL
+0 percent CRITICAL
+```
+
+The plan:
+
+1. Put a function inside a table.
+2. Meet the colon `:` and `self`.
+3. Step through a method changing its own table.
+4. Write a method yourself.
+5. Make many objects with one function, then build the battery.
 
 ---
 
@@ -32,6 +45,15 @@ print(drone.alt)     -- 20
 ```
 
 That works, but passing `drone` into its own function is clumsy. Lua has a shortcut.
+
+---
+
+## 🆕 Meet the words: `:` and `self`
+
+- **`:`** (a colon) in a call, like `drone:climb(20)`, means "call climb **on** drone": Lua passes the drone in for you.
+- **`self`** inside a method means "the table this was called on."
+- **Kind of word:** `:` is Lua syntax; `self` is the name Lua gives that first value automatically.
+- **Read it out loud:** `self.alt = self.alt + metres` → "this drone's altitude goes up by metres."
 
 ---
 
@@ -100,6 +122,78 @@ end
 !print(battery.remaining())
 ? With a dot, nothing is passed in, so self is nil inside the method and self.pct fails. Call it with a colon: battery:remaining().
 ```
+
+---
+
+## 🎯 Goal: a method changes its own table
+
+We want:
+
+```text
+20
+```
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+local drone = { alt = 0 }
+
+function drone:climb(metres)
+    self.alt = self.alt + metres
+end
+
+drone:climb(20)
+print(drone.alt)
+===
+1 | A table with one field. | drone.alt = 0 |
+3 | Lua learns the method and stores it in `drone.climb`. Nothing runs yet. | drone.alt = 0 |
+7 | `drone:climb(20)` is the same as `drone.climb(drone, 20)`. Jump in: `self` is drone, `metres` is 20. | drone.alt = 0, metres = 20 |
+4 | `self.alt` **is** `drone.alt`. 0 + 20. | drone.alt = 20 |
+8 | Show it. | drone.alt = 20 | 20
+```
+
+---
+
+## 🎯 Your turn: write a method ✍️
+
+```write
+Finish the `land` method so it sets `self.alt` to 0. The bottom climbs, lands, and shows `0`.
+
+Inside `land`: `self.alt = 0`
+=== starter
+local drone = { alt = 0 }
+
+function drone:climb(metres)
+    self.alt = self.alt + metres
+end
+
+function drone:land()
+end
+
+drone:climb(30)
+drone:land()
+print(drone.alt)
+=== expected
+0
+=== solution
+local drone = { alt = 0 }
+
+function drone:climb(metres)
+    self.alt = self.alt + metres
+end
+
+function drone:land()
+    self.alt = 0
+end
+
+drone:climb(30)
+drone:land()
+print(drone.alt)
+```
+
+The challenge has two methods to finish: one that changes `self.pct` (with a floor at 0), and one that returns a word.
 
 ---
 
@@ -190,3 +284,5 @@ The starter's main code already uses them. Make it print exactly:
 11 percent CRITICAL
 0 percent CRITICAL
 ```
+
+Stuck? Press **💡 Hint** for the next line to type.

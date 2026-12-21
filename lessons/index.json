@@ -2543,22 +2543,27 @@
     "levels": [
       {
         "s": 0,
-        "e": 3,
+        "e": 4,
         "title": "Methods and the Colon"
       },
       {
-        "s": 4,
-        "e": 7,
-        "title": "Making many objects"
+        "s": 5,
+        "e": 5,
+        "title": "Practice: The colon"
       },
       {
-        "s": 8,
-        "e": 9,
+        "s": 6,
+        "e": 10,
+        "title": "A method changes its own table"
+      },
+      {
+        "s": 11,
+        "e": 12,
         "title": "Practice: Making many objects"
       },
       {
-        "s": 10,
-        "e": 10,
+        "s": 13,
+        "e": 13,
         "title": "A battery object",
         "challenge": true
       }
@@ -2577,27 +2582,32 @@
     "levels": [
       {
         "s": 0,
-        "e": 2,
+        "e": 3,
         "title": "How ArduPilot Runs a Script"
       },
       {
-        "s": 3,
-        "e": 5,
+        "s": 4,
+        "e": 6,
         "title": "Code Hangar's flight simulator"
       },
       {
-        "s": 6,
+        "s": 7,
         "e": 8,
         "title": "Reading the clock"
       },
       {
         "s": 9,
         "e": 11,
-        "title": "Practice: Running right away"
+        "title": "A message every 2 seconds"
       },
       {
         "s": 12,
-        "e": 12,
+        "e": 14,
+        "title": "Practice: Running right away"
+      },
+      {
+        "s": 15,
+        "e": 15,
         "title": "Flight timer",
         "challenge": true
       }

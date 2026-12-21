@@ -2,12 +2,32 @@
 
 Now for the real thing. In this module you'll write scripts the way ArduPilot runs them on a flight controller.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- know where ArduPilot scripts live and how they start
-- write the `update` function and return it with a delay
-- send messages to the ground station with `gcs:send_text`
-- read the clock with `millis()`
+By the end of this lesson, you'll write a real-style ArduPilot script that reports the flight time to the ground station every 2 seconds:
+
+```text
+0.0s [INFO] Flight timer started
+2.0s [INFO] Flight time: 2 s
+...
+8.0s [INFO] Flight time: 8 s
+```
+
+The plan:
+
+1. Learn how ArduPilot runs a script: the **update loop**.
+2. Meet Code Hangar's flight simulator.
+3. Send messages with `gcs:send_text`, and read the clock with `millis()`.
+4. Step through an update loop.
+5. Practice, then write the flight timer.
+
+---
+
+## 🆕 Meet the idea: the update loop
+
+- **What it means:** a script can't loop forever, because the flight controller has to keep flying. Instead, your `update` function does a little work, then **returns itself and a delay**: "call me again in this many milliseconds."
+- **Kind of word:** an ArduPilot pattern, built from a normal Lua function and `return`.
+- **Read it out loud:** `return update, 1000` → "run update again in 1000 milliseconds (1 second)."
 
 ---
 
@@ -98,6 +118,74 @@ return update, 1000
 local seconds = millis():tofloat() / 1000
 gcs:send_text(6, string.format("Up for %.1f s", seconds))
 ```
+
+---
+
+## 🎯 Goal: watch the update loop run
+
+With a 3-second simulation, we want:
+
+```text
+1.0s [INFO] tick
+2.0s [INFO] tick
+3.0s [INFO] tick
+```
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+sim.duration = 3
+
+local function update()
+    gcs:send_text(6, "tick")
+    return update, 1000
+end
+
+return update, 1000
+===
+1 | Code Hangar only: run the simulated flight for 3 seconds. | time = 0.0 s |
+3 | Lua learns `update`. Nothing runs yet. | time = 0.0 s |
+8 | The last line runs once, when the script loads: "call update in 1000 ms." | time = 0.0 s |
+4 | 1 second later, ArduPilot calls `update`. Send an INFO message (severity 6). | time = 1.0 s | 1.0s [INFO] tick
+5 | Return itself and a delay: "call me again in 1 second." | time = 1.0 s | 1.0s [INFO] tick
+4 | At 2 seconds, it runs again. | time = 2.0 s | 1.0s [INFO] tick\n2.0s [INFO] tick
+4 | And at 3 seconds. Then the 3-second simulation ends. | time = 3.0 s | 1.0s [INFO] tick\n2.0s [INFO] tick\n3.0s [INFO] tick
+```
+
+---
+
+## 🎯 Your turn: a message every 2 seconds ✍️
+
+```write
+In a 4-second simulation, send `Still flying` as INFO every 2 seconds. It should show `2.0s [INFO] Still flying`, then the same at `4.0s`.
+
+1. Inside `update`: `gcs:send_text(6, "Still flying")`
+2. Change both `1000`s to `2000`.
+=== starter
+sim.duration = 4
+
+local function update()
+    return update, 1000
+end
+
+return update, 1000
+=== expected
+2.0s [INFO] Still flying
+4.0s [INFO] Still flying
+=== solution
+sim.duration = 4
+
+local function update()
+    gcs:send_text(6, "Still flying")
+    return update, 2000
+end
+
+return update, 2000
+```
+
+The challenge also sends one message right away (before the last line), and puts the time in each message with `string.format`.
 
 ---
 
@@ -196,3 +284,5 @@ It should print exactly:
 ```
 
 **Hint:** send the first message on its own line near the top, then end the file with `return update, 2000`. Use `%d` with `millis():toint() // 1000`.
+
+Stuck? Press **💡 Hint** for the next line to type.
