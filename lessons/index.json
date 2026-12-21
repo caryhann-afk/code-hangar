@@ -2836,27 +2836,32 @@
     "levels": [
       {
         "s": 0,
-        "e": 3,
+        "e": 4,
         "title": "Functions"
       },
       {
-        "s": 4,
-        "e": 5,
+        "s": 5,
+        "e": 6,
         "title": "Default values"
       },
       {
-        "s": 6,
-        "e": 7,
+        "s": 7,
+        "e": 8,
         "title": "Returning more than one thing"
       },
       {
-        "s": 8,
+        "s": 9,
         "e": 10,
-        "title": "Practice: Returning more than one thing"
+        "title": "Return an object"
       },
       {
         "s": 11,
-        "e": 11,
+        "e": 13,
+        "title": "Practice: Return an object"
+      },
+      {
+        "s": 14,
+        "e": 14,
         "title": "Preflight check",
         "challenge": true
       }
@@ -2880,22 +2885,27 @@
       },
       {
         "s": 3,
-        "e": 5,
-        "title": "Map: change every item"
+        "e": 6,
+        "title": "Meet the words: `map`, `filter`, `reduce`"
       },
       {
-        "s": 6,
-        "e": 7,
+        "s": 7,
+        "e": 8,
         "title": "Reduce: boil it down to one value"
       },
       {
-        "s": 8,
-        "e": 10,
-        "title": "Practice: Reduce: boil it down to one value"
+        "s": 9,
+        "e": 11,
+        "title": "Filter"
       },
       {
-        "s": 11,
-        "e": 11,
+        "s": 12,
+        "e": 14,
+        "title": "Practice: Map and reduce"
+      },
+      {
+        "s": 15,
+        "e": 15,
         "title": "Flight log summary",
         "challenge": true
       }

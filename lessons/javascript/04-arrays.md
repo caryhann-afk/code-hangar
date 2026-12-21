@@ -2,11 +2,25 @@
 
 A dashboard is mostly lists: the drones in a fleet, a minute of altitude readings, the waypoints of a mission. JavaScript keeps lists in **arrays**, and gives them powerful built-in tools.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- make arrays, add to them, and read their length
-- loop over them with `for...of`
-- transform them with `map`, `filter`, and `reduce`
+By the end of this lesson, you'll summarize a list of flight times without writing a single `for` loop:
+
+```text
+Flights: 6
+Total: 112 minutes
+Long flights: 24, 31, 27
+Short flights: 3
+In hours: 0.2, 0.4, 0.5, 0.1, 0.5, 0.2
+```
+
+The plan:
+
+1. Make an array, add to it, and read its length.
+2. Meet `map`, `filter`, and `reduce`.
+3. Step through `filter` and `reduce`.
+4. Practice each one.
+5. Do the flight log summary.
 
 ---
 
@@ -35,6 +49,16 @@ const legs = [120, 85, 200];  What is legs[3]?
 - An error
 ? Right! The last item is legs[2]. Reading past the end gives undefined rather than an error, which can hide bugs, so watch your counting.
 ```
+
+---
+
+## 🆕 Meet the words: `map`, `filter`, `reduce`
+
+- **`map`** means "make a new list by changing **every** item."
+- **`filter`** means "make a new list keeping only **some** items."
+- **`reduce`** means "boil the whole list down to **one** value," like a total.
+- **Kind of word:** array methods built into JavaScript. Each one takes a small arrow function telling it what to do.
+- **Why they exist:** "change each item," "keep some," and "add them up" are the loops you write most. These do it in one line each.
 
 ---
 
@@ -92,6 +116,77 @@ console.log(total);   // 55
 ```
 
 The `0` at the end is where the total starts. For the highest value there's a shortcut: `Math.max(...flights)`. The `...` spreads the array out into separate values.
+
+---
+
+## 🎯 Goal: keep some, then add them up
+
+We want the total of only the long flights (20 minutes or more):
+
+```text
+Long total: 55
+```
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+const flights = [12, 24, 31];
+const long = flights.filter((m) => m >= 20);
+const total = long.reduce((sum, m) => sum + m, 0);
+console.log(`Long total: ${total}`);
+===
+1 | Three flight times. | flights = [12, 24, 31] |
+2 | `filter` asks the arrow function about each item: 12 >= 20? no. 24? yes. 31? yes. It keeps the yeses in a **new** array. | flights = [12, 24, 31], long = [24, 31] |
+3 | `reduce` starts its running total at 0, then adds each item: 0 + 24 = 24, then 24 + 31 = 55. | long = [24, 31], total = 55 |
+4 | Show it. | total = 55 | Long total: 55
+```
+
+---
+
+## 🎯 Your turn, step 1: filter ✍️
+
+```write
+Keep only the speeds over 12, and show them joined with commas: `Fast: 14, 18`.
+
+1. `const fast = speeds.filter((s) => s > 12);`
+2. `` console.log(`Fast: ${fast.join(", ")}`); ``
+=== starter
+const speeds = [14, 9, 11, 18];
+=== expected
+Fast: 14, 18
+=== solution
+const speeds = [14, 9, 11, 18];
+const fast = speeds.filter((s) => s > 12);
+console.log(`Fast: ${fast.join(", ")}`);
+```
+
+---
+
+## 🎯 Your turn, step 2: map and reduce ✍️
+
+```write
+Show the total of all the speeds, then each speed doubled: `Total: 52`, then `Doubled: 28, 18, 22, 36`.
+
+1. `const total = speeds.reduce((sum, s) => sum + s, 0);`
+2. `` console.log(`Total: ${total}`); ``
+3. `const doubled = speeds.map((s) => s * 2);`
+4. `` console.log(`Doubled: ${doubled.join(", ")}`); ``
+=== starter
+const speeds = [14, 9, 11, 18];
+=== expected
+Total: 52
+Doubled: 28, 18, 22, 36
+=== solution
+const speeds = [14, 9, 11, 18];
+const total = speeds.reduce((sum, s) => sum + s, 0);
+console.log(`Total: ${total}`);
+const doubled = speeds.map((s) => s * 2);
+console.log(`Doubled: ${doubled.join(", ")}`);
+```
+
+The challenge uses all three: `reduce` for the total, `filter` for long and short flights, and `map` for the hours.
 
 ---
 
@@ -170,3 +265,5 @@ In hours: 0.2, 0.4, 0.5, 0.1, 0.5, 0.2
 - A long flight is 20 minutes or more. `join(", ")` puts commas between them.
 - A short one is under 20.
 - For hours, divide by 60 and use `toFixed(1)`.
+
+Stuck? Press **💡 Hint** for the next line to type.

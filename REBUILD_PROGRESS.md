@@ -55,8 +55,8 @@ Rules: keep each lesson's id, h1 title and exercise `expected` output unchanged;
 ## javascript
 - [x] js-01-hello — JavaScript Lesson 1: Hello, JavaScript
 - [x] js-02-decisions-loops — JavaScript Lesson 2: Decisions and Loops
-- [ ] js-03-functions — JavaScript Lesson 3: Functions
-- [ ] js-04-arrays — JavaScript Lesson 4: Arrays
+- [x] js-03-functions — JavaScript Lesson 3: Functions
+- [x] js-04-arrays — JavaScript Lesson 4: Arrays
 - [ ] js-05-objects-json — JavaScript Lesson 5: Objects and JSON
 - [ ] js-06-classes — JavaScript Lesson 6: Classes
 - [ ] js-07-timers-async — JavaScript Lesson 7: Timers and async

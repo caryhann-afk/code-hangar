@@ -2,12 +2,23 @@
 
 Every button on a dashboard runs a function, and every number on the screen was worked out by one. JavaScript has two ways to write them, and you'll see both everywhere.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- write functions with `function`
-- write short **arrow functions** with `=>`
-- give parameters default values
-- return several values with an object
+By the end of this lesson, you'll write a preflight check that hands back two things at once, GO or NO GO and the reason:
+
+```text
+Hawk: GO (all checks passed)
+Bolt: NO GO (battery 25%)
+Kite: NO GO (only 5 satellites)
+```
+
+The plan:
+
+1. Write functions with `function`, and short ones with `=>`.
+2. Give parameters default values.
+3. Return several things at once in an object.
+4. Step through a function returning an object.
+5. Practice, then do the preflight check.
 
 ---
 
@@ -24,6 +35,15 @@ console.log(minutesLeft(80, 4));   // 20
 JavaScript names are usually **camelCase**: each new word starts with a capital, like `minutesLeft`.
 
 Functions written with `function` can be called even from lines **above** them in the file.
+
+---
+
+## 🆕 Meet the word: arrow function
+
+- **What it means:** a short way to write a function, using `=>` (an arrow) between the inputs and the answer.
+- **Kind of word:** a JavaScript feature.
+- **Why it exists:** web code hands little functions to other functions all the time (you'll see it with arrays next lesson). `(m) => m * 3.281` is much shorter than a full `function`.
+- **Read it out loud:** `(pct) => pct < 20` → "given pct, answer whether it's under 20."
 
 ---
 
@@ -111,6 +131,66 @@ console.log(ok, reason);   // false too windy
 
 ---
 
+## 🎯 Goal: two answers in one object
+
+We want:
+
+```text
+false too windy
+```
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+function checkWind(speed) {
+  if (speed > 10) return { ok: false, reason: "too windy" };
+  return { ok: true, reason: "OK to fly" };
+}
+
+const { ok, reason } = checkWind(14);
+console.log(ok, reason);
+===
+1 | JavaScript learns the function. Nothing runs yet. | |
+6 | Call `checkWind(14)`. Jump in with `speed` = 14. | speed = 14 |
+2 | Is 14 > 10? Yes: return an object holding **two** values, and leave. | speed = 14 |
+6 | `const { ok, reason } =` pulls both values out of the object, into two variables. | ok = false, reason = "too windy" |
+7 | `console.log` with commas puts a space between them. | ok = false, reason = "too windy" | false too windy
+```
+
+---
+
+## 🎯 Your turn: return an object ✍️
+
+```write
+Finish `check` so it returns `{ ok: false, reason: "too high" }` when `alt` is over 121, and `{ ok: true, reason: "OK" }` otherwise. The bottom shows `false too high`.
+
+1. `if (alt > 121) return { ok: false, reason: "too high" };`
+2. `return { ok: true, reason: "OK" };`
+=== starter
+function check(alt) {
+  return { ok: true, reason: "OK" };
+}
+
+const { ok, reason } = check(130);
+console.log(ok, reason);
+=== expected
+false too high
+=== solution
+function check(alt) {
+  if (alt > 121) return { ok: false, reason: "too high" };
+  return { ok: true, reason: "OK" };
+}
+
+const { ok, reason } = check(130);
+console.log(ok, reason);
+```
+
+The challenge is this with three possible answers, and one reason built with a template literal.
+
+---
+
 ## Fill in the blanks ✏️
 
 Finish the arrow function so it prints `1.5 km`.
@@ -183,3 +263,5 @@ Hawk: GO (all checks passed)
 Bolt: NO GO (battery 25%)
 Kite: NO GO (only 5 satellites)
 ```
+
+Stuck? Press **💡 Hint** for the next line to type.
