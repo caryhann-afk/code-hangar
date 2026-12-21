@@ -59,9 +59,9 @@ Rules: keep each lesson's id, h1 title and exercise `expected` output unchanged;
 - [x] js-04-arrays — JavaScript Lesson 4: Arrays
 - [x] js-05-objects-json — JavaScript Lesson 5: Objects and JSON
 - [x] js-06-classes — JavaScript Lesson 6: Classes
-- [ ] js-07-timers-async — JavaScript Lesson 7: Timers and async
-- [ ] js-08-parsing-telemetry — JavaScript Lesson 8: Parsing telemetry
-- [ ] js-09-dashboard — JavaScript Lesson 9: Ground station dashboard
+- [x] js-07-timers-async — JavaScript Lesson 7: Timers and async
+- [x] js-08-parsing-telemetry — JavaScript Lesson 8: Parsing telemetry
+- [x] js-09-dashboard — JavaScript Lesson 9: Ground station dashboard
 
 ## rust
 - [ ] rust-01-hello — Rust Lesson 1: Hello, Rust

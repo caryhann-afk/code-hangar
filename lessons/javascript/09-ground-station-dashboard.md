@@ -11,6 +11,28 @@ You'll use everything from the track:
 
 ---
 
+## 🎯 What you'll learn
+
+By the end of this lesson, your program will replay a whole fleet's telemetry, raise alerts the moment something goes wrong, and draw a dashboard:
+
+```text
+ALERT Kite: battery 24%
+...
+NAME  MODE    ARMED  ALT  SPEED  BATTERY
+Hawk  AUTO    yes     30      5  [######....] 64%
+...
+```
+
+The plan:
+
+1. See the program's plan.
+2. Meet the `DroneState` class, kept in a `Map` by name.
+3. Step through handling one message.
+4. Practice "find or add" and lining up columns.
+5. Build the dashboard.
+
+---
+
 ## The plan
 
 The input is a recorded log, one JSON message per line, each with a `drone` field saying which drone sent it:
@@ -82,6 +104,100 @@ console.log(String(pct).padStart(4) + "%");
 ```
 
 `padStart(4)` adds spaces in front until the text is 4 characters long. It lines up columns in a text dashboard.
+
+---
+
+## 🎯 Goal: handle one message
+
+When a message arrives, the program finds that drone's state (or adds it, the first time), then updates it.
+
+## Step through it 👣
+
+The message is `{"drone":"Kite","type":"BATTERY","pct":24}`, and Kite hasn't been seen yet. Tap **Next**.
+
+```walk
+function handle(msg) {
+  if (!fleet.has(msg.drone)) fleet.set(msg.drone, new DroneState(msg.drone));
+  const state = fleet.get(msg.drone);
+  switch (msg.type) {
+    case "BATTERY":
+      state.battery = msg.pct;
+      if (msg.pct < 25) alert(state, `battery ${msg.pct}%`);
+      break;
+  }
+}
+===
+1 | A BATTERY message from Kite arrives. | msg.drone = "Kite", msg.pct = 24 |
+2 | Is Kite in the Map? No, so make a new `DroneState` for it and store it under "Kite". | fleet = {Kite} |
+3 | Get Kite's state from the Map. Next time Kite sends something, this finds the same object. | state = Kite (battery 100) |
+4 | `switch` on the message type. | state = Kite (battery 100) |
+6 | It's BATTERY: update the state. | state = Kite (battery 24) |
+7 | 24 < 25, so raise an alert. | state = Kite (battery 24) | ALERT Kite: battery 24%
+8 | `break` leaves the `switch`. | state = Kite (battery 24) | ALERT Kite: battery 24%
+```
+
+---
+
+## 🎯 Your turn, step 1: find or add ✍️
+
+```write
+Finish `get` so it adds a new `{ name, seen: 0 }` object the first time a name shows up, then returns that name's object. Each call adds 1 to `seen`. It should show `Hawk 2`, then `Kite 1`.
+
+1. `if (!fleet.has(name)) fleet.set(name, { name, seen: 0 });`
+2. `return fleet.get(name);`
+=== starter
+const fleet = new Map();
+
+function get(name) {
+}
+
+get("Hawk").seen++;
+get("Kite").seen++;
+get("Hawk").seen++;
+for (const d of fleet.values()) console.log(d.name, d.seen);
+=== expected
+Hawk 2
+Kite 1
+=== solution
+const fleet = new Map();
+
+function get(name) {
+  if (!fleet.has(name)) fleet.set(name, { name, seen: 0 });
+  return fleet.get(name);
+}
+
+get("Hawk").seen++;
+get("Kite").seen++;
+get("Hawk").seen++;
+for (const d of fleet.values()) console.log(d.name, d.seen);
+```
+
+(`{ name, seen: 0 }` is short for `{ name: name, seen: 0 }`.)
+
+---
+
+## 🎯 Your turn, step 2: line up columns ✍️
+
+`padEnd(n)` adds spaces after text until it's `n` characters wide. `padStart(n)` adds them in front, which lines numbers up on the right.
+
+```write
+Show the row `Hawk  AUTO    30` (name 6 wide, mode 6 wide, altitude 4 wide on the right).
+
+Use `` console.log(`${name.padEnd(6)}${mode.padEnd(6)}${String(alt).padStart(4)}`); ``
+=== starter
+const name = "Hawk";
+const mode = "AUTO";
+const alt = 30;
+=== expected
+Hawk  AUTO    30
+=== solution
+const name = "Hawk";
+const mode = "AUTO";
+const alt = 30;
+console.log(`${name.padEnd(6)}${mode.padEnd(6)}${String(alt).padStart(4)}`);
+```
+
+The challenge reads and replays every message, handles three types like the step-through, and draws one padded row per drone.
 
 ---
 
@@ -193,3 +309,5 @@ JavaScript track complete!
 3. Each alert prints straight away and adds 1 to that drone's `alerts`.
 4. Draw the dashboard in the order the drones first appeared. Use `padEnd` to make the name, mode and armed columns 6, 8 and 7 characters wide, and `padStart` to make altitude 3 and speed 7 wide.
 5. Print the alert summary (only drones with alerts, most first), the lowest battery, and the closing line.
+
+Stuck? Press **💡 Hint** for the next line to type.

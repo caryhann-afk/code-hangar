@@ -2,11 +2,27 @@
 
 A ground station never just runs top to bottom and stops. It waits for telemetry, refreshes the screen every second, and times out when a drone goes quiet. JavaScript does all of this with **timers** and **async** code.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- run code later with `setTimeout`, and again and again with `setInterval`
-- stop a repeating timer with `clearInterval`
-- wait for something with a Promise and `await`
+By the end of this lesson, you'll write a preflight sequence that checks each system in turn, waiting for each, then counts down to takeoff:
+
+```text
+Checking GPS... OK
+...
+All checks passed in 4 steps
+3
+2
+1
+Takeoff!
+```
+
+The plan:
+
+1. Run code later with `setTimeout`, and again and again with `setInterval`.
+2. Meet the **Promise** and `await`.
+3. Step through an `async` function waiting.
+4. Practice a countdown and an await.
+5. Do the preflight sequence.
 
 ---
 
@@ -76,6 +92,15 @@ slow
 
 ---
 
+## 🆕 Meet the words: Promise, `async`, `await`
+
+- A **Promise** stands for an answer that isn't ready yet, like a reply on its way from a drone.
+- **`await`** means "pause **this** function until the Promise is ready." Everything else keeps running.
+- **`async`** marks a function that uses `await` inside it.
+- **Why they exist:** a ground station waits for things all the time. `await` lets you write "check GPS, *then* check the compass" in plain order, without freezing the screen.
+
+---
+
 ## Promises and await
 
 A **Promise** stands for a result that isn't ready yet, like a reply from a drone. `await` pauses *this* code until the Promise is ready, without freezing everything else.
@@ -110,6 +135,114 @@ console.log(result);   // reached
 ```
 
 On Code Hangar you can use `await` at the top of your program, like the examples here.
+
+---
+
+## 🎯 Goal: wait, then carry on
+
+We want:
+
+```text
+Taking off
+At 10 m
+At 20 m
+done
+```
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function climbTo(alt) {
+  for (let a = 10; a <= alt; a += 10) {
+    await sleep(100);
+    console.log(`At ${a} m`);
+  }
+  return "done";
+}
+
+console.log("Taking off");
+console.log(await climbTo(20));
+===
+1 | `sleep` hands back a Promise that becomes ready after `ms` milliseconds. | |
+13 | Show the first line straight away. | | Taking off
+14 | Call `climbTo(20)`, and `await` its answer. | |
+6 | First trip: `a` is 10. | a = 10 |
+7 | `await sleep(100)`: this function pauses for a tenth of a second. | a = 10 |
+8 | It wakes up and carries on. | a = 10 | Taking off\nAt 10 m
+7 | `a` is 20: pause again, then carry on. | a = 20 | Taking off\nAt 10 m\nAt 20 m
+10 | The loop is over. An `async` function's `return` becomes its Promise's answer. | | Taking off\nAt 10 m\nAt 20 m
+14 | The `await` gets "done", and it's shown. | | Taking off\nAt 10 m\nAt 20 m\ndone
+```
+
+---
+
+## 🎯 Your turn, step 1: a countdown ✍️
+
+```write
+Count down from 2 with `setInterval`, every 100 ms, then show `Go!`. The screen should show `2`, `1`, `Go!`.
+
+1. Inside the arrow function, first: `console.log(n);` then `n--;`
+2. Then: `if (n === 0) { clearInterval(id); console.log("Go!"); }`
+=== starter
+let n = 2;
+const id = setInterval(() => {
+}, 100);
+=== expected
+2
+1
+Go!
+=== solution
+let n = 2;
+const id = setInterval(() => {
+  console.log(n);
+  n--;
+  if (n === 0) { clearInterval(id); console.log("Go!"); }
+}, 100);
+```
+
+---
+
+## 🎯 Your turn, step 2: await a check ✍️
+
+```write
+Finish `check` so it waits 100 ms, then shows `Checking <name>... OK`. The bottom checks GPS, then the compass.
+
+1. `await sleep(100);`
+2. `` console.log(`Checking ${name}... OK`); ``
+=== starter
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function check(name) {
+}
+
+await check("GPS");
+await check("compass");
+=== expected
+Checking GPS... OK
+Checking compass... OK
+=== solution
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function check(name) {
+  await sleep(100);
+  console.log(`Checking ${name}... OK`);
+}
+
+await check("GPS");
+await check("compass");
+```
+
+The challenge writes `sleep` too, checks four systems in a loop, then runs a countdown like step 1.
 
 ---
 
@@ -206,3 +339,5 @@ Takeoff!
 2. Write `async function check(name)` that waits 100 ms, then prints `Checking <name>... OK`.
 3. `await` a check for each system, in order, and count them.
 4. Count down from 3 with `setInterval` every 100 ms, then `clearInterval` and print `Takeoff!`.
+
+Stuck? Press **💡 Hint** for the next line to type.

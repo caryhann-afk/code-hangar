@@ -3012,17 +3012,27 @@
       },
       {
         "s": 3,
-        "e": 6,
+        "e": 4,
         "title": "Again and again"
       },
       {
-        "s": 7,
-        "e": 9,
-        "title": "Practice: Promises and await"
+        "s": 5,
+        "e": 7,
+        "title": "Meet the words: Promise, `async`, `await`"
       },
       {
-        "s": 10,
+        "s": 8,
         "e": 10,
+        "title": "A countdown"
+      },
+      {
+        "s": 11,
+        "e": 13,
+        "title": "Practice: Await a check"
+      },
+      {
+        "s": 14,
+        "e": 14,
         "title": "Preflight sequence",
         "challenge": true
       }
@@ -3041,22 +3051,32 @@
     "levels": [
       {
         "s": 0,
-        "e": 2,
+        "e": 3,
         "title": "Parsing telemetry"
       },
       {
-        "s": 3,
-        "e": 6,
+        "s": 4,
+        "e": 5,
         "title": "Map"
       },
       {
-        "s": 7,
-        "e": 9,
-        "title": "Practice: When a message is broken"
+        "s": 6,
+        "e": 7,
+        "title": "When a message is broken"
       },
       {
-        "s": 10,
+        "s": 8,
         "e": 10,
+        "title": "Switch"
+      },
+      {
+        "s": 11,
+        "e": 13,
+        "title": "Practice: Try and catch"
+      },
+      {
+        "s": 14,
+        "e": 14,
         "title": "Telemetry reader",
         "challenge": true
       }
@@ -3075,22 +3095,27 @@
     "levels": [
       {
         "s": 0,
-        "e": 2,
+        "e": 3,
         "title": "Final project, a ground station dashboard"
       },
       {
-        "s": 3,
+        "s": 4,
         "e": 5,
         "title": "The state class"
       },
       {
         "s": 6,
-        "e": 8,
-        "title": "Practice: The state class"
+        "e": 9,
+        "title": "Handle one message"
       },
       {
-        "s": 9,
-        "e": 9,
+        "s": 10,
+        "e": 12,
+        "title": "Practice: Line up columns"
+      },
+      {
+        "s": 13,
+        "e": 13,
         "title": "Final exercise: the dashboard",
         "challenge": true
       }
