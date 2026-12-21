@@ -2,12 +2,31 @@
 
 Reading the drone is half the job. Scripts can also **act**: change flight mode, read settings the pilot chose, and stop themselves when the job is done.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- change flight mode with `vehicle:set_mode`
-- read the pilot's settings with `param:get`
-- use a flag so an action happens only once
-- stop a script by returning nothing
+By the end of this lesson, you'll write a geofence: if the drone strays too far from home, the script sends it back, then stops itself once it's home:
+
+```text
+0.0s [INFO] Fence script loaded, limit 25 m
+17.0s [WARNING] Fence: 30 m from home, returning
+23.0s [INFO] Back over home, landing
+```
+
+The plan:
+
+1. Change flight mode with `vehicle:set_mode`.
+2. Read the pilot's settings with `param:get`.
+3. Use a **flag** so something happens only once, and step through it.
+4. Stop a script by returning nothing.
+5. Practice, then write the geofence.
+
+---
+
+## 🆕 Meet the words: `vehicle:set_mode`, `param:get`, flag
+
+- **`vehicle:set_mode(6)`** asks ArduPilot to switch flight mode. Modes are numbers: 6 is RTL (return to launch).
+- **`param:get("SCR_USER1")`** reads a setting the pilot can change in Mission Planner, so limits aren't stuck in the code.
+- A **flag** is a `true`/`false` variable that remembers something already happened.
 
 ---
 
@@ -77,6 +96,97 @@ end
 ```
 
 Without the flag, the warning would repeat every second for the rest of the flight.
+
+---
+
+## 🎯 Goal: do something only once
+
+In a 3-second run, we want the message exactly once, even though `update` runs every second:
+
+```text
+1.0s [INFO] Armed!
+```
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+local said = false
+
+local function update()
+    if arming:is_armed() and not said then
+        gcs:send_text(6, "Armed!")
+        said = true
+    end
+    return update, 1000
+end
+
+return update()
+===
+1 | The flag starts false. It's outside `update`, so it keeps its value between runs. | said = false |
+11 | Run `update` right away. | time = 0.0 s, said = false |
+4 | Not armed yet, so skip. | time = 0.0 s, said = false |
+4 | At 1 second: armed, **and** `not said` is true. | time = 1.0 s, said = false |
+5 | Send the message. | time = 1.0 s, said = false | 1.0s [INFO] Armed!
+6 | Raise the flag. | time = 1.0 s, said = true | 1.0s [INFO] Armed!
+4 | At 2 and 3 seconds: still armed, but `not said` is now false. Skip. | time = 3.0 s, said = true | 1.0s [INFO] Armed!
+```
+
+---
+
+## 🎯 Your turn, step 1: read a setting ✍️
+
+```write
+When the script loads, read `SCR_USER1` and send `Limit 40 m` (INFO).
+
+Use `gcs:send_text(6, string.format("Limit %d m", param:get("SCR_USER1")))`
+=== starter
+param:set("SCR_USER1", 40)   -- stands in for the pilot setting it
+=== expected
+0.0s [INFO] Limit 40 m
+=== solution
+param:set("SCR_USER1", 40)   -- stands in for the pilot setting it
+gcs:send_text(6, string.format("Limit %d m", param:get("SCR_USER1")))
+```
+
+---
+
+## 🎯 Your turn, step 2: once only ✍️
+
+```write
+Write the once-only message from the step-through. It should show `1.0s [INFO] Armed!` exactly once.
+
+1. `if arming:is_armed() and not said then`
+2. `gcs:send_text(6, "Armed!")` and `said = true`
+3. `end`
+=== starter
+sim.duration = 3
+local said = false
+
+local function update()
+    return update, 1000
+end
+
+return update()
+=== expected
+1.0s [INFO] Armed!
+=== solution
+sim.duration = 3
+local said = false
+
+local function update()
+    if arming:is_armed() and not said then
+        gcs:send_text(6, "Armed!")
+        said = true
+    end
+    return update, 1000
+end
+
+return update()
+```
+
+The challenge reads the limit (step 1), uses a flag for the fence (step 2), and stops itself with a bare `return` once it's home.
 
 ---
 
@@ -217,3 +327,5 @@ It should print exactly:
 17.0s [WARNING] Fence: 30 m from home, returning
 23.0s [INFO] Back over home, landing
 ```
+
+Stuck? Press **💡 Hint** for the next line to type.

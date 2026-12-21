@@ -2,12 +2,32 @@
 
 A script is only useful if it knows what the drone is doing. ArduPilot gives scripts objects for each part of the vehicle, and you call their methods with the colon from Lesson 5.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- read the battery with `battery`
-- check whether the drone is armed with `arming`
-- get the position, altitude, and distance from home with `ahrs`
-- guard against `nil` before using a value
+By the end of this lesson, your script will report the drone's altitude, distance from home, and battery every 2 seconds, and wait politely until it's armed:
+
+```text
+0.0s [INFO] Waiting to arm
+2.0s [INFO] Alt 3 m, 0 m from home, battery 98%
+...
+14.0s [INFO] Alt 30 m, 15 m from home, battery 74%
+```
+
+The plan:
+
+1. Read the battery with `battery`.
+2. Check whether the drone is armed with `arming`.
+3. Get position and altitude with `ahrs`.
+4. Step through one run of `update`, guarding against `nil`.
+5. Practice, then write the telemetry report.
+
+---
+
+## 🆕 Meet the words: `battery`, `arming`, `ahrs`
+
+- These are **objects** ArduPilot hands every script, one for each part of the drone. You call their methods with the colon from Lesson 5.
+- **`battery`** knows the battery's charge. **`arming`** knows whether the motors are live. **`ahrs`** (Attitude and Heading Reference System) knows where the drone is.
+- **`nil`** means "no value." Some methods give `nil` when ArduPilot doesn't know yet (like before GPS has a fix), so careful scripts check first.
 
 ---
 
@@ -104,6 +124,112 @@ print(dist)
 
 ---
 
+## 🎯 Goal: one run of update
+
+At 2 seconds into the flight, we want:
+
+```text
+2.0s [INFO] Battery 98%
+```
+
+The plan in plain English: **if** the drone isn't armed, check back later. Otherwise, read the battery, and **if** it isn't `nil`, report it.
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+local function update()
+    if not arming:is_armed() then
+        return update, 2000
+    end
+    local pct = battery:capacity_remaining_pct(0)
+    if pct ~= nil then
+        gcs:send_text(6, string.format("Battery %d%%", pct))
+    end
+    return update, 2000
+end
+===
+1 | 2 seconds into the flight, ArduPilot calls `update`. | time = 2.0 s |
+2 | Ask the `arming` object. The drone armed at 1 second, so `not` armed is false. Skip this block. | time = 2.0 s |
+5 | Ask battery number 0 how full it is. | time = 2.0 s, pct = 98 |
+6 | `~=` means "not equal." It isn't `nil`, so it's safe to use. | time = 2.0 s, pct = 98 |
+7 | Send it. `%d` is the number; `%%` is a real percent sign. | time = 2.0 s, pct = 98 | 2.0s [INFO] Battery 98%
+9 | Check back in 2 seconds. | time = 2.0 s | 2.0s [INFO] Battery 98%
+```
+
+---
+
+## 🎯 Your turn, step 1: armed or not ✍️
+
+```write
+Every second, starting right away, send `Not armed` or `Armed` (INFO). In this 2-second run it should show `0.0s [INFO] Not armed`, then `Armed` at 1.0s and 2.0s.
+
+1. `if not arming:is_armed() then`
+2. `gcs:send_text(6, "Not armed")`
+3. `else` then `gcs:send_text(6, "Armed")` then `end`
+=== starter
+sim.duration = 2
+
+local function update()
+    return update, 1000
+end
+
+return update()
+=== expected
+0.0s [INFO] Not armed
+1.0s [INFO] Armed
+2.0s [INFO] Armed
+=== solution
+sim.duration = 2
+
+local function update()
+    if not arming:is_armed() then
+        gcs:send_text(6, "Not armed")
+    else
+        gcs:send_text(6, "Armed")
+    end
+    return update, 1000
+end
+
+return update()
+```
+
+---
+
+## 🎯 Your turn, step 2: report the battery ✍️
+
+```write
+Read the battery and send it: `2.0s [INFO] Battery 98%`.
+
+1. `local pct = battery:capacity_remaining_pct(0)`
+2. `gcs:send_text(6, string.format("Battery %d%%", pct))`
+=== starter
+sim.duration = 2
+
+local function update()
+    return update, 2000
+end
+
+return update, 2000
+=== expected
+2.0s [INFO] Battery 98%
+=== solution
+sim.duration = 2
+
+local function update()
+    local pct = battery:capacity_remaining_pct(0)
+    gcs:send_text(6, string.format("Battery %d%%", pct))
+    return update, 2000
+end
+
+return update, 2000
+```
+
+The challenge combines these, and adds the altitude and distance from home, read from `ahrs`.
+
+---
+
 ## Find the bug 🐛
 
 The ground station shows altitudes like `3000 m` when the drone is at 30 m. Which line?
@@ -178,3 +304,5 @@ Check that `loc` and `home` aren't `nil` before using them. It should print exac
 ```
 
 **Hint:** format it with `string.format("Alt %.0f m, %.0f m from home, battery %d%%", alt, dist, pct)`.
+
+Stuck? Press **💡 Hint** for the next line to type.

@@ -10,6 +10,28 @@ By the end of this lesson, you'll:
 
 ---
 
+## 🎯 What you'll learn
+
+By the end of this lesson, you'll write a battery watchdog that steps in one stage at a time as the battery runs down:
+
+```text
+1.0s [INFO] Watchdog: armed, watching the battery
+11.0s [WARNING] Battery 60%: plan to head back
+19.0s [WARNING] Battery 44%: returning home
+26.0s [CRITICAL] Battery 30%: landing now
+36.0s [INFO] Watchdog: landed, script finished
+```
+
+The plan:
+
+1. See the watchdog's plan.
+2. Use one **stage** number instead of several flags.
+3. Step through the stage checks.
+4. Practice stages on plain numbers.
+5. Write the full watchdog.
+
+---
+
 ## The plan
 
 The watchdog has three limits, each a parameter the pilot can change:
@@ -112,6 +134,87 @@ return update, 1000
 
 ---
 
+## 🎯 Goal: stages, most serious first
+
+The same idea, on a list of readings instead of a live drone. We want each stage to trigger once:
+
+```text
+58%: plan to head back
+44%: return home
+```
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+local stage = 0
+for _, pct in ipairs({ 70, 58, 50, 44, 40 }) do
+    if stage < 2 and pct <= 45 then
+        print(pct .. "%: return home")
+        stage = 2
+    elseif stage < 1 and pct <= 60 then
+        print(pct .. "%: plan to head back")
+        stage = 1
+    end
+end
+===
+1 | Stage 0: nothing has happened yet. | stage = 0 |
+2 | First reading: 70. | stage = 0, pct = 70 |
+3 | Most serious check first: is 70 <= 45? No. | stage = 0, pct = 70 |
+6 | Is 70 <= 60? No. Nothing to do. | stage = 0, pct = 70 |
+6 | Next reading: 58. Not <= 45, but stage 0 < 1 and 58 <= 60: yes. | stage = 0, pct = 58 |
+7 | Warn, and move to stage 1. | stage = 1, pct = 58 | 58%: plan to head back
+6 | 50: stage is already 1, so `stage < 1` is false. No repeat warning. | stage = 1, pct = 50 | 58%: plan to head back
+3 | 44: stage 1 < 2 and 44 <= 45. | stage = 1, pct = 44 | 58%: plan to head back
+4 | Act, and move to stage 2. | stage = 2, pct = 44 | 58%: plan to head back\n44%: return home
+3 | 40: stage is 2, so neither check fires. Each stage happened exactly once. | stage = 2, pct = 40 | 58%: plan to head back\n44%: return home
+```
+
+---
+
+## 🎯 Your turn: add a stage ✍️
+
+```write
+Add a third, most serious stage: at 30 or below, print `30%: land now` and set `stage = 3`. Put it **first**, before the `stage < 2` check.
+
+1. Change the first `if` to `if stage < 3 and pct <= 30 then`, with `print(pct .. "%: land now")` and `stage = 3`
+2. Make the old first check an `elseif stage < 2 and pct <= 45 then`
+=== starter
+local stage = 0
+for _, pct in ipairs({ 70, 58, 44, 30 }) do
+    if stage < 2 and pct <= 45 then
+        print(pct .. "%: return home")
+        stage = 2
+    elseif stage < 1 and pct <= 60 then
+        print(pct .. "%: plan to head back")
+        stage = 1
+    end
+end
+=== expected
+58%: plan to head back
+44%: return home
+30%: land now
+=== solution
+local stage = 0
+for _, pct in ipairs({ 70, 58, 44, 30 }) do
+    if stage < 3 and pct <= 30 then
+        print(pct .. "%: land now")
+        stage = 3
+    elseif stage < 2 and pct <= 45 then
+        print(pct .. "%: return home")
+        stage = 2
+    elseif stage < 1 and pct <= 60 then
+        print(pct .. "%: plan to head back")
+        stage = 1
+    end
+end
+```
+
+In the challenge, each stage also switches mode or sends a message, and the limits come from `SCR_USER1` to `SCR_USER3`.
+
+---
+
 ## Find the bug 🐛
 
 On a real drone, this script sometimes stops with "attempt to compare nil with number". Which line needs a guard in front of it?
@@ -191,6 +294,8 @@ The starter has the arming and landing part done, and the three limits set. Add 
 3. `elseif stage < 1` and at or below `SCR_USER1`: WARNING only, `stage = 1`.
 
 The RTL message says 44%, not 45%: the script checks once a second, and the battery went from 46% straight to 44%. That's why the tests use `<=` and not `==`.
+
+Stuck? Press **💡 Hint** for the next line to type.
 
 ---
 

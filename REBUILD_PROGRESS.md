@@ -48,9 +48,9 @@ Rules: keep each lesson's id, h1 title and exercise `expected` output unchanged;
 - [x] lua-04-tables — Lua Lesson 4: Tables
 - [x] lua-05-methods — Lua Lesson 5: Methods and the Colon
 - [x] lua-06-update-loop — Lua Lesson 6: How ArduPilot Runs a Script
-- [ ] lua-07-reading-vehicle — Lua Lesson 7: Reading the Vehicle
-- [ ] lua-08-taking-action — Lua Lesson 8: Taking Action
-- [ ] lua-09-battery-watchdog — Lua Lesson 9: A Battery Watchdog
+- [x] lua-07-reading-vehicle — Lua Lesson 7: Reading the Vehicle
+- [x] lua-08-taking-action — Lua Lesson 8: Taking Action
+- [x] lua-09-battery-watchdog — Lua Lesson 9: A Battery Watchdog
 
 ## javascript
 - [ ] js-01-hello — JavaScript Lesson 1: Hello, JavaScript

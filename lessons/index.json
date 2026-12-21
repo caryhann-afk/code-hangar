@@ -2626,22 +2626,27 @@
     "levels": [
       {
         "s": 0,
-        "e": 3,
+        "e": 4,
         "title": "Reading the Vehicle"
       },
       {
-        "s": 4,
-        "e": 6,
+        "s": 5,
+        "e": 7,
         "title": "Position and altitude"
       },
       {
-        "s": 7,
-        "e": 9,
-        "title": "Practice: Position and altitude"
+        "s": 8,
+        "e": 10,
+        "title": "One run of update"
       },
       {
-        "s": 10,
-        "e": 10,
+        "s": 11,
+        "e": 13,
+        "title": "Practice: Report the battery"
+      },
+      {
+        "s": 14,
+        "e": 14,
         "title": "Telemetry report",
         "challenge": true
       }
@@ -2660,27 +2665,32 @@
     "levels": [
       {
         "s": 0,
-        "e": 2,
+        "e": 3,
         "title": "Taking Action"
       },
       {
-        "s": 3,
-        "e": 5,
+        "s": 4,
+        "e": 6,
         "title": "Settings the pilot can change"
       },
       {
-        "s": 6,
-        "e": 7,
+        "s": 7,
+        "e": 8,
+        "title": "Read a setting"
+      },
+      {
+        "s": 9,
+        "e": 11,
         "title": "Stopping the script"
       },
       {
-        "s": 8,
-        "e": 10,
+        "s": 12,
+        "e": 14,
         "title": "Practice: Stopping the script"
       },
       {
-        "s": 11,
-        "e": 11,
+        "s": 15,
+        "e": 15,
         "title": "A simple geofence",
         "challenge": true
       }
@@ -2699,22 +2709,27 @@
     "levels": [
       {
         "s": 0,
-        "e": 3,
+        "e": 4,
         "title": "A Battery Watchdog"
       },
       {
-        "s": 4,
+        "s": 5,
         "e": 6,
         "title": "Noticing a change"
       },
       {
         "s": 7,
         "e": 9,
-        "title": "Practice: Noticing a change"
+        "title": "Stages, most serious first"
       },
       {
         "s": 10,
-        "e": 11,
+        "e": 12,
+        "title": "Practice: Add a stage"
+      },
+      {
+        "s": 13,
+        "e": 14,
         "title": "The full watchdog",
         "challenge": true
       }
