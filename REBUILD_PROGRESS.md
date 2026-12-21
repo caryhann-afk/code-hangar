@@ -17,7 +17,7 @@ Rules: keep each lesson's id, h1 title and exercise `expected` output unchanged;
 - [x] py-08-strings — Python Lesson 8: Strings
 - [x] py-09-dictionaries — Python Lesson 9: Dictionaries
 - [x] py-10-classes — Python Lesson 10: Classes
-- [ ] py-11-mission-math — Python Lesson 11: Mission Math
+- [x] py-11-mission-math — Python Lesson 11: Mission Math
 - [ ] py-12-flight-logs — Python Lesson 12: Reading Flight Logs
 - [ ] py-13-bytes — Python Lesson 13: Bytes and Messages
 - [ ] py-14-json — Python Lesson 14: JSON and Cloud APIs

@@ -2,18 +2,36 @@
 
 Planning a drone mission is mostly math: how far is each leg? How long is the whole route? Which direction should the drone point? Ground station apps do this math every time you drop a waypoint on the map. Now you'll write it yourself.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- use Python's `math` module
-- store waypoints as **tuples**
-- work out leg distances and total route length
-- work out a compass heading
+By the end of this lesson, you'll take a route of waypoints and work out each leg's length and the whole route's length, the way a ground station app does when you drop pins on a map:
+
+```text
+Leg 1: 50.0 m
+Leg 2: 60.0 m
+Leg 3: 30.0 m
+Total route: 140.0 m
+```
+
+The plan:
+
+1. Store waypoints as **tuples** on a grid.
+2. Work out the distance between two points with `import math`.
+3. Loop over **pairs** of neighboring points.
+4. Step through adding up a route.
+5. Practice, then do the route length.
 
 ---
 
 ## Waypoints on a grid
 
 To keep the math simple, we'll put the takeoff spot at `(0, 0)` and measure everything in meters: **x** is how far east, **y** is how far north. PX4 uses a local grid like this inside the flight controller too.
+
+## 🆕 Meet the words: tuple and `import`
+
+- **Tuple** (say "TUP-ul") means a small, fixed group of values, written in parentheses: `(30, 40)`. It's a list that can't be changed, perfect for a position.
+- **`import`** means "bring in a toolbox." `import math` brings in Python's math tools, like `math.sqrt` and `math.hypot`. It's a lot like `#include` in C.
+- **Read it out loud:** `wp1 = (30, 40)` → "waypoint 1 is 30 meters east, 40 meters north."
 
 Python stores a pair of numbers like that as a **tuple**, in parentheses:
 
@@ -103,6 +121,110 @@ for i in range(len(route) - 1):
 ```
 
 Why `len(route) - 1`? A route with 3 points has only 2 legs.
+
+---
+
+## 🎯 Goal: add up a short route
+
+A route of 3 points has 2 legs. We want:
+
+```text
+Leg 1: 50.0 m
+Leg 2: 60.0 m
+Total: 110.0 m
+```
+
+The plan in plain English:
+
+1. Start a running total at 0.
+2. **For** each point except the last: measure from it to the **next** point, add that to the total, and show the leg.
+3. Show the total.
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+route = [(0, 0), (30, 40), (30, 100)]
+total = 0
+for i in range(len(route) - 1):
+    d = distance(route[i], route[i + 1])
+    total += d
+    print(f"Leg {i + 1}: {d:.1f} m")
+print(f"Total: {total:.1f} m")
+===
+1 | 3 points, so 2 legs. | |
+2 | Start the running total. | total = 0 |
+3 | `len(route) - 1` is 2, so `range(2)` gives `i` = 0, then 1. First, `i` is 0. | total = 0, i = 0 |
+4 | Measure from point 0, (0, 0), to point 1, (30, 40): 50.0 m. | total = 0, i = 0, d = 50.0 |
+5 | Add it to the total. | total = 50.0, i = 0, d = 50.0 |
+6 | Show leg `i + 1` (people count legs from 1). | total = 50.0, i = 0 | Leg 1: 50.0 m
+3 | Next, `i` is 1. | total = 50.0, i = 1 | Leg 1: 50.0 m
+4 | Measure from point 1, (30, 40), to point 2, (30, 100): straight north, 60.0 m. | total = 50.0, i = 1, d = 60.0 | Leg 1: 50.0 m
+5 | Add it. | total = 110.0, i = 1, d = 60.0 | Leg 1: 50.0 m
+6 | Show leg 2. | total = 110.0, i = 1 | Leg 1: 50.0 m\nLeg 2: 60.0 m
+7 | The loop is over. Show the total. | total = 110.0 | Leg 1: 50.0 m\nLeg 2: 60.0 m\nTotal: 110.0 m
+```
+
+---
+
+## 🎯 Your turn, step 1: one distance ✍️
+
+```write
+Show the distance from `(0, 0)` to `(6, 8)` with one decimal place, so the screen shows `Distance: 10.0 m`.
+
+Use `print(f"Distance: {distance((0, 0), (6, 8)):.1f} m")`
+=== starter
+import math
+
+def distance(p, q):
+    return math.hypot(q[0] - p[0], q[1] - p[1])
+
+=== expected
+Distance: 10.0 m
+=== solution
+import math
+
+def distance(p, q):
+    return math.hypot(q[0] - p[0], q[1] - p[1])
+
+print(f"Distance: {distance((0, 0), (6, 8)):.1f} m")
+```
+
+---
+
+## 🎯 Your turn, step 2: loop over neighbors ✍️
+
+```write
+The route has 3 points. Show the total length only: `Total: 20.0 m`.
+
+1. `total = 0`
+2. `for i in range(len(route) - 1):`
+3. Indented: `total += distance(route[i], route[i + 1])`
+4. After the loop: `print(f"Total: {total:.1f} m")`
+=== starter
+import math
+
+def distance(p, q):
+    return math.hypot(q[0] - p[0], q[1] - p[1])
+
+route = [(0, 0), (6, 8), (6, 18)]
+=== expected
+Total: 20.0 m
+=== solution
+import math
+
+def distance(p, q):
+    return math.hypot(q[0] - p[0], q[1] - p[1])
+
+route = [(0, 0), (6, 8), (6, 18)]
+total = 0
+for i in range(len(route) - 1):
+    total += distance(route[i], route[i + 1])
+print(f"Total: {total:.1f} m")
+```
+
+The challenge adds a line for each leg inside the loop, like the step-through.
 
 ---
 
@@ -201,6 +323,8 @@ Total route: 140.0 m
 2. Loop with `for i in range(len(route) - 1):`.
 3. Inside: work out `d = distance(route[i], route[i + 1])`, add it to `total`, and print `f"Leg {i + 1}: {d:.1f} m"`.
 4. After the loop, print the total with one decimal place.
+
+Stuck? Press **💡 Hint** for the next line to type.
 
 ---
 

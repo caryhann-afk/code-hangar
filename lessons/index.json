@@ -1533,22 +1533,22 @@
       },
       {
         "s": 4,
-        "e": 6,
+        "e": 7,
         "title": "A distance function"
       },
       {
-        "s": 7,
-        "e": 8,
-        "title": "Which way to point? Heading"
+        "s": 8,
+        "e": 11,
+        "title": "Loop over neighbors"
       },
       {
-        "s": 9,
-        "e": 10,
+        "s": 12,
+        "e": 13,
         "title": "Real GPS: latitude and longitude"
       },
       {
-        "s": 11,
-        "e": 12,
+        "s": 14,
+        "e": 15,
         "title": "Route length",
         "challenge": true
       }
