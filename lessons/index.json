@@ -3227,12 +3227,17 @@
       },
       {
         "s": 8,
-        "e": 10,
-        "title": "Practice: Borrowing with &"
+        "e": 11,
+        "title": "A function that returns"
       },
       {
-        "s": 11,
-        "e": 11,
+        "s": 12,
+        "e": 14,
+        "title": "Practice: Build a String"
+      },
+      {
+        "s": 15,
+        "e": 15,
         "title": "Preflight checks",
         "challenge": true
       }
@@ -3251,22 +3256,22 @@
     "levels": [
       {
         "s": 0,
-        "e": 3,
+        "e": 4,
         "title": "Structs and methods"
       },
       {
-        "s": 4,
-        "e": 6,
-        "title": "Printing a struct quickly"
-      },
-      {
-        "s": 7,
+        "s": 5,
         "e": 9,
-        "title": "Practice: Printing a struct quickly"
+        "title": "Write a method"
       },
       {
         "s": 10,
-        "e": 10,
+        "e": 12,
+        "title": "Practice: Printing a struct quickly"
+      },
+      {
+        "s": 13,
+        "e": 13,
         "title": "A drone type",
         "challenge": true
       }

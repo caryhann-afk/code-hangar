@@ -2,11 +2,25 @@
 
 Functions in Rust look a lot like other languages. What's new is **ownership**: the rules that let Rust free memory safely without a garbage collector, and catch "use after free" bugs before the program runs.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- write functions with typed inputs and a return value
-- know the difference between `String` and `&str`
-- lend a value with `&` instead of giving it away
+By the end of this lesson, you'll write check functions that build a GO / NO GO line for each drone, and count the ready ones:
+
+```text
+Hawk: GO
+Bolt: NO GO (battery 25%)
+Kite: NO GO (only 5 satellites)
+Wasp: NO GO (battery 18%)
+Fleet ready: 1 of 4
+```
+
+The plan:
+
+1. Write functions with typed inputs and a return value.
+2. Learn Rust's two kinds of text: `String` and `&str`.
+3. Meet **ownership**, and lending with `&`.
+4. Step through lending a value.
+5. Practice, then write the preflight checks.
 
 ---
 
@@ -57,6 +71,15 @@ println!("{callsign}");   // HAWK-01
 
 ---
 
+## 🆕 Meet the words: ownership and borrowing
+
+- **Ownership** means every value has exactly one **owner**. When the owner goes away, the value's memory is freed.
+- **Borrowing** means lending a value with `&` instead of giving it away. The owner keeps it.
+- **Kind of word:** Rust rules, checked by the compiler.
+- **Why they exist:** with one owner, memory is never freed twice, and never used after it's freed. Those are two of the most common bugs in C, and Rust catches them before the program ever runs.
+
+---
+
 ## Ownership
 
 Each value has exactly one **owner**. When you pass a `String` to a function, ownership **moves** into it, and the old variable can't be used any more:
@@ -103,6 +126,103 @@ fn add_suffix(name: &mut String) {
 ```
 
 and call it with `add_suffix(&mut callsign);`.
+
+---
+
+## 🎯 Goal: lend a value twice
+
+We want:
+
+```text
+LOG: Armed
+LOG: Armed
+```
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+fn log(msg: &str) {
+    println!("LOG: {msg}");
+}
+
+fn main() {
+    let m = String::from("Armed");
+    log(&m);
+    log(&m);
+}
+===
+5 | The program starts at `main`. | |
+6 | `main` owns a String. | m = "Armed" (owned by main) |
+7 | `&m` **lends** it to `log`. `main` still owns it. | m = "Armed" (lent to log) |
+2 | `log` reads it. | msg = "Armed" | LOG: Armed
+3 | `log` ends. The loan is over; nothing is freed, because `log` never owned it. | m = "Armed" (owned by main) | LOG: Armed
+8 | Lend it again. Without the `&`, the first call would have **moved** it away, and this line wouldn't compile. | m = "Armed" (lent to log) | LOG: Armed\nLOG: Armed
+9 | `main` ends. Its owner goes away, so the String's memory is freed, exactly once. | | LOG: Armed\nLOG: Armed
+```
+
+---
+
+## 🎯 Your turn, step 1: a function that returns ✍️
+
+```write
+Finish `minutes_left` so it returns `pct / drain`. `main` shows `Minutes: 16`.
+
+Inside the braces, with no semicolon: `pct / drain`
+=== starter
+fn minutes_left(pct: u32, drain: u32) -> u32 {
+    0
+}
+
+fn main() {
+    println!("Minutes: {}", minutes_left(80, 5));
+}
+=== expected
+Minutes: 16
+=== solution
+fn minutes_left(pct: u32, drain: u32) -> u32 {
+    pct / drain
+}
+
+fn main() {
+    println!("Minutes: {}", minutes_left(80, 5));
+}
+```
+
+(A last line with no `;` is the value the function hands back.)
+
+---
+
+## 🎯 Your turn, step 2: build a String ✍️
+
+`format!` works just like `println!`, but hands back a `String` instead of showing it.
+
+```write
+Finish `status` so it returns `"<name>: <pct>%"` using `format!`. `main` shows `Hawk: 82%`.
+
+Inside the braces: `format!("{name}: {pct}%")`
+=== starter
+fn status(name: &str, pct: u32) -> String {
+    String::new()
+}
+
+fn main() {
+    println!("{}", status("Hawk", 82));
+}
+=== expected
+Hawk: 82%
+=== solution
+fn status(name: &str, pct: u32) -> String {
+    format!("{name}: {pct}%")
+}
+
+fn main() {
+    println!("{}", status("Hawk", 82));
+}
+```
+
+The challenge's `check` builds its line with `format!` like this, with an `if` to pick which line.
 
 ---
 
@@ -224,3 +344,5 @@ Fleet ready: 1 of 4
 1. `fn check(name: &str, pct: u32, sats: u32) -> String` gives the line for one drone. Battery is checked first (30% or more), then satellites (6 or more).
 2. `fn is_go(line: &str) -> bool` is true when the line ends with `GO`. Use `line.ends_with(": GO")`.
 3. In `main`, check each drone, print the line, and count the ones that are go.
+
+Stuck? Press **💡 Hint** for the next line to type.

@@ -66,8 +66,8 @@ Rules: keep each lesson's id, h1 title and exercise `expected` output unchanged;
 ## rust
 - [x] rust-01-hello — Rust Lesson 1: Hello, Rust
 - [x] rust-02-decisions-loops — Rust Lesson 2: Decisions and loops
-- [ ] rust-03-functions-ownership — Rust Lesson 3: Functions and ownership
-- [ ] rust-04-structs-methods — Rust Lesson 4: Structs and methods
+- [x] rust-03-functions-ownership — Rust Lesson 3: Functions and ownership
+- [x] rust-04-structs-methods — Rust Lesson 4: Structs and methods
 - [ ] rust-05-enums-option — Rust Lesson 5: Enums and Option
 - [ ] rust-06-vectors-iterators — Rust Lesson 6: Vectors and iterators
 - [ ] rust-07-errors-input — Rust Lesson 7: Errors and input

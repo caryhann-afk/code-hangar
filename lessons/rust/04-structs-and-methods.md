@@ -2,11 +2,25 @@
 
 A drone has a name, a battery level, an altitude, a mode. A **struct** groups those together into one type, and `impl` gives it methods.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- define a struct and make values of it
-- add methods with `impl`, using `&self` and `&mut self`
-- write a constructor function called `new`
+By the end of this lesson, you'll build a `Drone` type with methods that climb, descend, and report:
+
+```text
+Hawk: 0 m, 100%, LANDED
+Hawk: 50 m, 95%, FLYING
+Hawk: 20 m, 92%, FLYING
+Hawk: 0 m, 90%, LANDED
+Flights: 1
+```
+
+The plan:
+
+1. Define a struct and make values of it.
+2. Meet `impl`, `&self`, and `&mut self`.
+3. Write a constructor called `new`.
+4. Step through a method changing a drone.
+5. Practice, then build the drone type.
 
 ---
 
@@ -34,6 +48,15 @@ To change any field, the whole variable has to be `mut`.
 
 ---
 
+## 🆕 Meet the words: `impl` and `self`
+
+- **`impl`** means "**impl**ementation": the block where you write a struct's methods.
+- **`&self`** means the method only **reads** the drone. **`&mut self`** means it can **change** it.
+- **Kind of word:** Rust keywords.
+- **Why they exist:** Rust makes you say up front whether a method changes things, so the compiler can check you never change something you only borrowed to read.
+
+---
+
 ## Methods
 
 ```rust
@@ -56,6 +79,98 @@ impl Drone {
 ```
 
 Call them with a dot: `hawk.climb(10.0)`, `hawk.is_flying()`. Functions without `self`, like `new`, are called with `::`: `Drone::new("Hawk")`.
+
+---
+
+## 🎯 Goal: a method changes the drone
+
+We want:
+
+```text
+Hawk at 25 m
+```
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+struct Drone { name: String, altitude: u32 }
+
+impl Drone {
+    fn new(name: &str) -> Drone {
+        Drone { name: name.to_string(), altitude: 0 }
+    }
+    fn climb(&mut self, m: u32) {
+        self.altitude += m;
+    }
+}
+
+fn main() {
+    let mut hawk = Drone::new("Hawk");
+    hawk.climb(25);
+    println!("{} at {} m", hawk.name, hawk.altitude);
+}
+===
+1 | Rust learns the struct: a name and an altitude. | |
+13 | `Drone::new` is called with `::` because it has no `self`: it makes a new drone. `mut` lets hawk change later. | |
+5 | Build the drone and hand it back. | hawk.altitude = 0 |
+14 | Call `climb` with a dot. It takes `&mut self`, so it may change hawk. | hawk.altitude = 0 |
+8 | `self` is hawk. 0 + 25. | hawk.altitude = 25 |
+15 | Show it. | hawk.altitude = 25 | Hawk at 25 m
+```
+
+---
+
+## 🎯 Your turn: write a method ✍️
+
+```write
+Add a method `land(&mut self)` that sets `self.altitude` to 0, then remove the `//` in `main`. It should show `Hawk at 0 m`.
+
+1. Inside `impl Drone`, add: `fn land(&mut self) { self.altitude = 0; }`
+2. In `main`, delete the `// ` before `hawk.land();`
+=== starter
+struct Drone { name: String, altitude: u32 }
+
+impl Drone {
+    fn new(name: &str) -> Drone {
+        Drone { name: name.to_string(), altitude: 0 }
+    }
+    fn climb(&mut self, m: u32) {
+        self.altitude += m;
+    }
+}
+
+fn main() {
+    let mut hawk = Drone::new("Hawk");
+    hawk.climb(25);
+    // hawk.land();
+    println!("{} at {} m", hawk.name, hawk.altitude);
+}
+=== expected
+Hawk at 0 m
+=== solution
+struct Drone { name: String, altitude: u32 }
+
+impl Drone {
+    fn new(name: &str) -> Drone {
+        Drone { name: name.to_string(), altitude: 0 }
+    }
+    fn climb(&mut self, m: u32) {
+        self.altitude += m;
+    }
+    fn land(&mut self) { self.altitude = 0; }
+}
+
+fn main() {
+    let mut hawk = Drone::new("Hawk");
+    hawk.climb(25);
+    hawk.land();
+    println!("{} at {} m", hawk.name, hawk.altitude);
+}
+```
+
+The challenge writes four methods like this: two that change the drone (`&mut self`) and two that only read it (`&self`).
 
 ---
 
@@ -244,3 +359,5 @@ Flights: 1
 5. `report()` gives the line in the format above.
 
 Keep the battery and altitude as whole numbers (`u32`).
+
+Stuck? Press **💡 Hint** for the next line to type.
