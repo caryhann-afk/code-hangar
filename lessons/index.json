@@ -1709,17 +1709,22 @@
       },
       {
         "s": 4,
-        "e": 7,
+        "e": 5,
         "title": "The simulated drone"
       },
       {
-        "s": 8,
+        "s": 6,
         "e": 9,
-        "title": "Practice: Fly a short mission"
+        "title": "Thinking like a flight planner"
       },
       {
         "s": 10,
-        "e": 11,
+        "e": 12,
+        "title": "Practice: Fly a short mission"
+      },
+      {
+        "s": 13,
+        "e": 14,
         "title": "Fly the mission",
         "challenge": true
       }

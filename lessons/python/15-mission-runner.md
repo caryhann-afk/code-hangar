@@ -4,11 +4,28 @@ This is it: you're going to write a program that flies a whole mission. The dron
 
 Code Hangar can't connect to a real drone, so you'll fly a **simulated** one. Real drone developers start the same way: they test their scripts on a simulator (PX4 and ArduPilot both have one, called SITL) long before trying them on real hardware.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- see what real MAVSDK-Python code looks like
-- know what `async` and `await` mean
-- write a mission runner with a battery reserve check
+By the end of this lesson, your program will fly a simulated drone through a mission, notice on its own when the battery is too low to safely go on, and come home:
+
+```text
+Falcon1 armed
+Taking off to 30 m
+Flying to (0, 300): 300 m, battery 85
+Flying to (400, 300): 400 m, battery 65
+Not enough battery for (400, 600). Returning home.
+Flying to (0, 0): 500 m, battery 40
+Landed with 40 percent battery
+Waypoints reached: 2 of 4
+```
+
+The plan:
+
+1. See what real drone code (MAVSDK-Python) looks like, and what `async` and `await` mean.
+2. Meet the simulated drone you'll fly.
+3. Learn the flight planner's safety question.
+4. Step through a loop that turns back before the battery gets too low.
+5. Practice the loop and the safety check, then fly the mission.
 
 ---
 
@@ -117,6 +134,110 @@ if drone.battery - needed < RESERVE:
 
 ---
 
+## 🎯 Goal: turn back before it's too late
+
+A simpler version, with the battery cost of each leg written in a list. With 50 percent battery and a 20 percent reserve, we want:
+
+```text
+Battery 40
+Battery 25
+Turning back
+```
+
+The plan in plain English:
+
+1. **For** each leg's cost:
+    - **if** flying it would leave less than the reserve, say "Turning back" and **stop the loop**
+    - **otherwise**, fly it (use up that much battery) and show the battery
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+RESERVE = 20
+battery = 50
+for cost in [10, 15, 30]:
+    if battery - cost < RESERVE:
+        print("Turning back")
+        break
+    battery -= cost
+    print(f"Battery {battery}")
+===
+1 | Always land with at least 20 percent. | |
+2 | Start with 50 percent. | battery = 50 |
+3 | First leg costs 10. | battery = 50, cost = 10 |
+4 | The safety question: 50 − 10 = 40. Is 40 < 20? No, it's safe. | battery = 50, cost = 10 |
+7 | Fly it. | battery = 40, cost = 10 |
+8 | Show it. | battery = 40, cost = 10 | Battery 40
+3 | Next leg costs 15. 40 − 15 = 25. Is 25 < 20? No. | battery = 40, cost = 15 | Battery 40
+8 | Fly it and show it. | battery = 25, cost = 15 | Battery 40\nBattery 25
+4 | Next leg costs 30. 25 − 30 = −5. Is −5 < 20? **Yes!** Not safe. | battery = 25, cost = 30 | Battery 40\nBattery 25
+5 | Say so. | battery = 25, cost = 30 | Battery 40\nBattery 25\nTurning back
+6 | `break`: stop the loop. The 30-cost leg is never flown. | battery = 25 | Battery 40\nBattery 25\nTurning back
+```
+
+---
+
+## 🎯 Your turn, step 1: loop over waypoints ✍️
+
+```write
+Loop over the waypoints, showing each one and counting them. The screen should show `Waypoint (0, 300)`, then `Waypoint (400, 300)`, then `Reached: 2`.
+
+1. `reached = 0`
+2. `for x, y in mission:`
+3. Indented: `print(f"Waypoint ({x}, {y})")` and `reached += 1`
+4. After the loop: `print(f"Reached: {reached}")`
+=== starter
+mission = [(0, 300), (400, 300)]
+=== expected
+Waypoint (0, 300)
+Waypoint (400, 300)
+Reached: 2
+=== solution
+mission = [(0, 300), (400, 300)]
+reached = 0
+for x, y in mission:
+    print(f"Waypoint ({x}, {y})")
+    reached += 1
+print(f"Reached: {reached}")
+```
+
+`for x, y in mission:` unpacks each waypoint tuple into `x` and `y`, like the split in Lesson 3.
+
+---
+
+## 🎯 Your turn, step 2: the safety check ✍️
+
+```write
+Write the turn-back loop from the step-through, with a 30 percent reserve. The screen should show `Battery 50`, then `Turning back`.
+
+1. `for cost in costs:`
+2. Indented: `if battery - cost < RESERVE:` then, indented again, `print("Turning back")` and `break`
+3. Back at the first indent: `battery -= cost` then `print(f"Battery {battery}")`
+=== starter
+RESERVE = 30
+battery = 70
+costs = [20, 25, 10]
+=== expected
+Battery 50
+Turning back
+=== solution
+RESERVE = 30
+battery = 70
+costs = [20, 25, 10]
+for cost in costs:
+    if battery - cost < RESERVE:
+        print("Turning back")
+        break
+    battery -= cost
+    print(f"Battery {battery}")
+```
+
+In the challenge, the cost comes from the drone (`drone.cost_to(x, y)`) plus the cost of getting home from there, and "fly it" is `drone.goto(x, y)`.
+
+---
+
 ## Find the bug 🐛
 
 This only checks the cost of the next leg, not the trip home afterward. Which line?
@@ -197,6 +318,8 @@ Waypoints reached: 2 of 4
 7. After the loop: `drone.goto(0, 0)`, `drone.land()`, then print `f"Waypoints reached: {reached} of {len(mission)}"`.
 
 Then try `RESERVE = 10`. Does the drone make it farther?
+
+Stuck? Press **💡 Hint** for the next line to type.
 
 ---
 

@@ -21,7 +21,7 @@ Rules: keep each lesson's id, h1 title and exercise `expected` output unchanged;
 - [x] py-12-flight-logs — Python Lesson 12: Reading Flight Logs
 - [x] py-13-bytes — Python Lesson 13: Bytes and Messages
 - [x] py-14-json — Python Lesson 14: JSON and Cloud APIs
-- [ ] py-15-mission-runner — Python Lesson 15: Mission Runner
+- [x] py-15-mission-runner — Python Lesson 15: Mission Runner
 
 ## cpp
 - [ ] cpp-01-hello — C++ Lesson 1: Hello, C++
