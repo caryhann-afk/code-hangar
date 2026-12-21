@@ -2,11 +2,24 @@
 
 Rust is a fast language like C and C++, with one big difference: the compiler checks your code for whole families of memory bugs before it ever runs. That's why new drone and aerospace projects are starting to use it.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- write and run a Rust program
-- print text and values with `println!`
-- make variables with `let`, and know when they need `mut`
+By the end of this lesson, you'll print a preflight card in Rust:
+
+```text
+=== Preflight: Hawk ===
+Battery: 12.6 V
+...
+Status: READY
+```
+
+The plan:
+
+1. Run your first Rust program.
+2. Meet `println!` and the `{}` placeholder.
+3. Step through a program.
+4. Practice, then learn `let`, `mut`, and types.
+5. Print the preflight card.
 
 ---
 
@@ -24,6 +37,15 @@ fn main() {
 
 ---
 
+## 🆕 Meet the words: `let` and `println!`
+
+- **`let`** makes a variable: "let the name be Hawk."
+- **`println!`** means "**print** a **l**i**n**e." The `!` marks it as a **macro**, a Rust tool that writes some code for you. For now, just remember to type the `!`.
+- **`{}`** inside the text is a placeholder: the next value fills it.
+- **Read it out loud:** `println!("{} has {}%", name, battery)` → "show the name, *has*, the battery, then a percent sign."
+
+---
+
 ## Printing values
 
 Put `{}` where a value should go:
@@ -38,6 +60,61 @@ fn main() {
 ```
 
 `{:.1}` prints a number with one decimal place, like `{:.1}` for `12.34` printing `12.3`.
+
+---
+
+## 🎯 Goal: show text and values
+
+We want:
+
+```text
+Hawk has 87% battery
+Voltage: 12.4 V
+```
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+fn main() {
+    let name = "Hawk";
+    let battery = 87;
+    let volts = 12.37;
+    println!("{} has {}% battery", name, battery);
+    println!("Voltage: {:.1} V", volts);
+}
+===
+1 | Every Rust program starts at `fn main()`. | |
+2 | Make a variable holding text. | name = "Hawk" |
+3 | One holding a whole number. Rust works out the type for you. | name = "Hawk", battery = 87 |
+4 | And a decimal. | name = "Hawk", battery = 87, volts = 12.37 |
+5 | Each `{}` is filled by the next value, in order. | volts = 12.37 | Hawk has 87% battery
+6 | `{:.1}` means "one decimal place," so 12.37 shows as 12.4. | volts = 12.37 | Hawk has 87% battery\nVoltage: 12.4 V
+```
+
+---
+
+## 🎯 Your turn: a println! ✍️
+
+```write
+The starter has `let motors = 4;`. Show `Motors: 4`.
+
+Use `println!("Motors: {}", motors);`
+=== starter
+fn main() {
+    let motors = 4;
+}
+=== expected
+Motors: 4
+=== solution
+fn main() {
+    let motors = 4;
+    println!("Motors: {}", motors);
+}
+```
+
+The challenge is six lines like this, one with `{:.1}` and one with a little math.
 
 ---
 
@@ -183,3 +260,5 @@ Status: READY
 1. The values are already in variables. Print each line with `println!`.
 2. Print the voltage with one decimal place.
 3. The flight time is `battery_mah / draw_mah_per_min`. Both are whole numbers, so the answer is too.
+
+Stuck? Press **💡 Hint** for the next line to type.

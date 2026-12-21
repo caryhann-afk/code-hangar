@@ -64,8 +64,8 @@ Rules: keep each lesson's id, h1 title and exercise `expected` output unchanged;
 - [x] js-09-dashboard — JavaScript Lesson 9: Ground station dashboard
 
 ## rust
-- [ ] rust-01-hello — Rust Lesson 1: Hello, Rust
-- [ ] rust-02-decisions-loops — Rust Lesson 2: Decisions and loops
+- [x] rust-01-hello — Rust Lesson 1: Hello, Rust
+- [x] rust-02-decisions-loops — Rust Lesson 2: Decisions and loops
 - [ ] rust-03-functions-ownership — Rust Lesson 3: Functions and ownership
 - [ ] rust-04-structs-methods — Rust Lesson 4: Structs and methods
 - [ ] rust-05-enums-option — Rust Lesson 5: Enums and Option

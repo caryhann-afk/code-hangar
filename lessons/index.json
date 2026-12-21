@@ -3134,22 +3134,27 @@
     "levels": [
       {
         "s": 0,
-        "e": 3,
+        "e": 4,
         "title": "Hello, Rust"
       },
       {
-        "s": 4,
-        "e": 7,
+        "s": 5,
+        "e": 6,
+        "title": "A println!"
+      },
+      {
+        "s": 7,
+        "e": 10,
         "title": "Variables can't change unless you say so"
       },
       {
-        "s": 8,
-        "e": 10,
+        "s": 11,
+        "e": 13,
         "title": "Practice: Types"
       },
       {
-        "s": 11,
-        "e": 11,
+        "s": 14,
+        "e": 14,
         "title": "Preflight card",
         "challenge": true
       }
@@ -3173,17 +3178,27 @@
       },
       {
         "s": 3,
-        "e": 6,
+        "e": 4,
         "title": "Loops"
       },
       {
-        "s": 7,
-        "e": 9,
-        "title": "Practice: Loops"
+        "s": 5,
+        "e": 7,
+        "title": "Meet the word: `match`"
       },
       {
-        "s": 10,
+        "s": 8,
         "e": 10,
+        "title": "A match"
+      },
+      {
+        "s": 11,
+        "e": 13,
+        "title": "Practice: Keep the lowest"
+      },
+      {
+        "s": 14,
+        "e": 14,
         "title": "Battery watch",
         "challenge": true
       }
