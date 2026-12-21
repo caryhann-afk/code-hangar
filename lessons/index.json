@@ -3378,27 +3378,32 @@
     "levels": [
       {
         "s": 0,
-        "e": 3,
+        "e": 4,
         "title": "Errors and input"
       },
       {
-        "s": 4,
-        "e": 5,
+        "s": 5,
+        "e": 6,
         "title": "Your own errors, and ?"
       },
       {
-        "s": 6,
-        "e": 7,
-        "title": "Splitting a line"
+        "s": 7,
+        "e": 8,
+        "title": "Stop at the first problem"
       },
       {
-        "s": 8,
-        "e": 10,
+        "s": 9,
+        "e": 11,
+        "title": "Return a Result"
+      },
+      {
+        "s": 12,
+        "e": 14,
         "title": "Practice: Splitting a line"
       },
       {
-        "s": 11,
-        "e": 11,
+        "s": 15,
+        "e": 15,
         "title": "Battery log reader",
         "challenge": true
       }
@@ -3417,27 +3422,27 @@
     "levels": [
       {
         "s": 0,
-        "e": 2,
+        "e": 3,
         "title": "Traits"
       },
       {
-        "s": 3,
-        "e": 5,
-        "title": "Default methods"
-      },
-      {
-        "s": 6,
+        "s": 4,
         "e": 7,
-        "title": "Making a type printable"
+        "title": "Default methods"
       },
       {
         "s": 8,
         "e": 10,
-        "title": "Practice: Making a type printable"
+        "title": "Making a type printable"
       },
       {
         "s": 11,
-        "e": 11,
+        "e": 13,
+        "title": "Practice: Making a type printable"
+      },
+      {
+        "s": 14,
+        "e": 14,
         "title": "Sensor health check",
         "challenge": true
       }
@@ -3456,22 +3461,27 @@
     "levels": [
       {
         "s": 0,
-        "e": 2,
+        "e": 3,
         "title": "Final project, a flight safety monitor"
       },
       {
-        "s": 3,
+        "s": 4,
         "e": 5,
         "title": "The types"
       },
       {
         "s": 6,
-        "e": 8,
-        "title": "Practice: The types"
+        "e": 9,
+        "title": "Apply one rule"
       },
       {
-        "s": 9,
-        "e": 9,
+        "s": 10,
+        "e": 12,
+        "title": "Practice: A failsafe rule"
+      },
+      {
+        "s": 13,
+        "e": 13,
         "title": "Final exercise: the failsafe monitor",
         "challenge": true
       }

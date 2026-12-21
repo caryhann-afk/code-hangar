@@ -2,12 +2,35 @@
 
 A drone has many sensors: a barometer, a GPS, a battery monitor. They work differently, but the flight software wants to ask each one the same questions: what's your name, what do you read, are you healthy? A **trait** describes that shared set of methods.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- define a trait and implement it for several types
-- give a trait a default method
-- keep different types in one list with `Box<dyn Trait>`
-- make your own type printable with `Display`
+By the end of this lesson, you'll ask four very different sensors the same questions, and report which ones are healthy:
+
+```text
+barometer    30.2  OK
+gps           4.0  FAULT
+battery      11.6  OK
+compass      91.5  OK
+Healthy: 3 of 4
+Faults: gps
+```
+
+The plan:
+
+1. Meet the **trait**: a shared set of methods.
+2. Give a trait a default method.
+3. Keep different types in one list with `Box<dyn Trait>`, and step through it.
+4. Practice.
+5. Do the sensor health check.
+
+---
+
+## 🆕 Meet the words: `trait` and `impl ... for`
+
+- **`trait`** means a set of methods that several types promise to have, like a job description.
+- **`impl Sensor for Gps`** means "here's how a Gps does the Sensor job."
+- **Kind of word:** Rust keywords.
+- **Why they exist:** a barometer and a GPS work differently, but the flight software wants to ask both "what's your name?" and "what do you read?" A trait lets it ask without caring which kind it is.
 
 ---
 
@@ -97,6 +120,94 @@ fn main() {
 ```
 
 The right `read` is called for each one.
+
+---
+
+## 🎯 Goal: one loop, different sensors
+
+We want:
+
+```text
+barometer 30.2
+battery 11.8
+```
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+fn main() {
+    let sensors: Vec<Box<dyn Sensor>> = vec![
+        Box::new(Barometer { altitude: 30.2 }),
+        Box::new(BatteryMonitor { volts: 11.8 }),
+    ];
+    for s in &sensors {
+        println!("{} {}", s.name(), s.read());
+    }
+}
+===
+2 | A Vec of boxes. Each box holds "something that implements Sensor." | |
+3 | A Barometer goes in one box. | sensors = [Barometer] |
+4 | A BatteryMonitor goes in another. Different types, same list. | sensors = [Barometer, BatteryMonitor] |
+6 | First, `s` is the Barometer. | s = Barometer |
+7 | Its own `name` and `read` run. | s = Barometer | barometer 30.2
+6 | Next, `s` is the BatteryMonitor. | s = BatteryMonitor | barometer 30.2
+7 | Same line of code, but the BatteryMonitor's methods run. | s = BatteryMonitor | barometer 30.2\nbattery 11.8
+```
+
+---
+
+## 🎯 Your turn: implement a trait ✍️
+
+```write
+Write `impl Sensor for Compass`, so `main` shows `compass 91.5`.
+
+1. `impl Sensor for Compass {`
+2. `fn name(&self) -> String { String::from("compass") }`
+3. `fn read(&self) -> f64 { self.heading }`
+4. `}`
+5. In `main`, remove the `// ` before `println!`.
+=== starter
+trait Sensor {
+    fn name(&self) -> String;
+    fn read(&self) -> f64;
+}
+
+struct Compass {
+    heading: f64,
+}
+
+fn main() {
+    let c = Compass { heading: 91.5 };
+    // println!("{} {}", c.name(), c.read());
+    let _ = c.heading;
+}
+=== expected
+compass 91.5
+=== solution
+trait Sensor {
+    fn name(&self) -> String;
+    fn read(&self) -> f64;
+}
+
+struct Compass {
+    heading: f64,
+}
+
+impl Sensor for Compass {
+    fn name(&self) -> String { String::from("compass") }
+    fn read(&self) -> f64 { self.heading }
+}
+
+fn main() {
+    let c = Compass { heading: 91.5 };
+    println!("{} {}", c.name(), c.read());
+    let _ = c.heading;
+}
+```
+
+The challenge implements three sensors like this, and two of them also replace the default `healthy`.
 
 ---
 
@@ -294,3 +405,5 @@ Faults: gps
 2. `Gps` replaces `healthy`: healthy with 6 or more satellites. `BatteryMonitor` replaces it too: healthy above 10.5 V.
 3. Print each sensor with `{:<10}` for the name and `{:>6.1}` for the reading, then `OK` or `FAULT`.
 4. Count the healthy ones, and list the names of the faulty ones joined with `, `.
+
+Stuck? Press **💡 Hint** for the next line to type.

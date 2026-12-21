@@ -12,6 +12,28 @@ You'll use everything from the track:
 
 ---
 
+## 🎯 What you'll learn
+
+By the end of this lesson, your monitor will read a flight's telemetry, skip broken lines with a reason, and switch the drone to RTL or LAND on its own when the rules say so:
+
+```text
+0.0s MODE STABILIZE -> AUTO (pilot)
+6.0s skipped line 6: bad value 'x9'
+7.5s FAILSAFE battery 29% -> RTL
+8.0s FAILSAFE only 4 satellites -> LAND
+...
+```
+
+The plan:
+
+1. Learn the monitor's rules.
+2. Meet its types: `Mode`, `Message`, `Reading`, and `Monitor`.
+3. Step through one failsafe rule.
+4. Practice a rule and a name lookup.
+5. Build the failsafe monitor.
+
+---
+
 ## The rules
 
 The monitor reads one message per line: `time,KIND,value`.
@@ -104,6 +126,136 @@ RTL
 RTL
 LAND
 ```
+
+---
+
+## 🎯 Goal: apply one rule
+
+A battery reading arrives. In plain English: **if** the battery is under 30% **and** the mode is AUTO, switch to RTL and count a failsafe.
+
+## Step through it 👣
+
+The reading is `7.5,BATT,29`, and the mode is AUTO. Tap **Next**.
+
+```walk
+match r.message {
+    Message::Battery(pct) => {
+        if pct < 30 && self.mode == Mode::Auto {
+            println!("{:.1}s FAILSAFE battery {}% -> RTL", r.time, pct);
+            self.mode = Mode::Rtl;
+            self.failsafes += 1;
+        }
+    }
+    _ => {}
+}
+===
+1 | Look at what kind of message it is. | mode = AUTO, failsafes = 0 |
+2 | A Battery message: take its number out as `pct`. | pct = 29, mode = AUTO |
+3 | Is 29 < 30? Yes. Is the mode AUTO? Yes. Both true. | pct = 29, mode = AUTO |
+4 | Announce it, with the time to one decimal place. | pct = 29, mode = AUTO | 7.5s FAILSAFE battery 29% -> RTL
+5 | Switch modes. | pct = 29, mode = RTL | 7.5s FAILSAFE battery 29% -> RTL
+6 | Count it. | mode = RTL, failsafes = 1 | 7.5s FAILSAFE battery 29% -> RTL
+9 | `_ => {}` means "any other kind of message: do nothing here." | mode = RTL, failsafes = 1 | 7.5s FAILSAFE battery 29% -> RTL
+```
+
+---
+
+## 🎯 Your turn, step 1: a name lookup ✍️
+
+```write
+Finish `from_name` so `"AUTO"` gives `Some(Mode::Auto)`, `"LAND"` gives `Some(Mode::Land)`, and anything else gives `None`. `main` shows `true`, `true`, `false`.
+
+1. `match name {`
+2. `"AUTO" => Some(Mode::Auto),` and `"LAND" => Some(Mode::Land),`
+3. `_ => None,` then `}`
+=== starter
+#[derive(PartialEq, Debug)]
+enum Mode {
+    Auto,
+    Land,
+}
+
+fn from_name(name: &str) -> Option<Mode> {
+    None
+}
+
+fn main() {
+    println!("{}", from_name("AUTO") == Some(Mode::Auto));
+    println!("{}", from_name("LAND") == Some(Mode::Land));
+    println!("{}", from_name("WIND").is_some());
+}
+=== expected
+true
+true
+false
+=== solution
+#[derive(PartialEq, Debug)]
+enum Mode {
+    Auto,
+    Land,
+}
+
+fn from_name(name: &str) -> Option<Mode> {
+    match name {
+        "AUTO" => Some(Mode::Auto),
+        "LAND" => Some(Mode::Land),
+        _ => None,
+    }
+}
+
+fn main() {
+    println!("{}", from_name("AUTO") == Some(Mode::Auto));
+    println!("{}", from_name("LAND") == Some(Mode::Land));
+    println!("{}", from_name("WIND").is_some());
+}
+```
+
+---
+
+## 🎯 Your turn, step 2: a failsafe rule ✍️
+
+```write
+Write the satellite rule: under 6 satellites while in AUTO, print `FAILSAFE only N satellites -> LAND` and switch to Land. It should show the warning, then `Mode: Land`.
+
+1. `if sats < 6 && mode == Mode::Auto {`
+2. `println!("FAILSAFE only {sats} satellites -> LAND");`
+3. `mode = Mode::Land;` then `}`
+=== starter
+#[derive(PartialEq, Debug)]
+enum Mode {
+    Auto,
+    Land,
+}
+
+fn main() {
+    let sats = 4;
+    let mut mode = Mode::Auto;
+
+    println!("Mode: {:?}", mode);
+}
+=== expected
+FAILSAFE only 4 satellites -> LAND
+Mode: Land
+=== solution
+#[derive(PartialEq, Debug)]
+enum Mode {
+    Auto,
+    Land,
+}
+
+fn main() {
+    let sats = 4;
+    let mut mode = Mode::Auto;
+    if sats < 6 && mode == Mode::Auto {
+        println!("FAILSAFE only {sats} satellites -> LAND");
+        mode = Mode::Land;
+    }
+
+    println!("Mode: {:?}", mode);
+}
+```
+
+The challenge puts rules like this inside `Monitor::handle`, with `from_name` used to read MODE messages.
 
 ---
 
@@ -235,3 +387,5 @@ Rust track complete!
 3. `Monitor::handle` applies the rules above, prints each change, and counts failsafes.
 4. `lowest_battery` and `fewest_sats` are `Option<u32>`, starting at `None`.
 5. Print the summary and the closing line.
+
+Stuck? Press **💡 Hint** for the next line to type.
