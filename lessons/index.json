@@ -1313,22 +1313,32 @@
     "levels": [
       {
         "s": 0,
-        "e": 2,
+        "e": 3,
         "title": "Functions"
       },
       {
-        "s": 3,
-        "e": 7,
+        "s": 4,
+        "e": 5,
         "title": "Define it first"
       },
       {
+        "s": 6,
+        "e": 7,
+        "title": "Call a function and use its answer"
+      },
+      {
         "s": 8,
-        "e": 9,
+        "e": 11,
+        "title": "A converter"
+      },
+      {
+        "s": 12,
+        "e": 13,
         "title": "Practice: A battery estimator"
       },
       {
-        "s": 10,
-        "e": 11,
+        "s": 14,
+        "e": 15,
         "title": "Meters to feet",
         "challenge": true
       }
@@ -1352,17 +1362,27 @@
       },
       {
         "s": 4,
-        "e": 8,
+        "e": 5,
         "title": "Growing a list"
       },
       {
-        "s": 9,
-        "e": 11,
+        "s": 6,
+        "e": 9,
+        "title": "Meet the words: `len`, `max`, `min`, `sum`"
+      },
+      {
+        "s": 10,
+        "e": 12,
+        "title": "The helpers"
+      },
+      {
+        "s": 13,
+        "e": 15,
         "title": "Slices"
       },
       {
-        "s": 12,
-        "e": 13,
+        "s": 16,
+        "e": 17,
         "title": "Flight summary",
         "challenge": true
       }

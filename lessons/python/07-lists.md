@@ -2,12 +2,25 @@
 
 In C, an array had a fixed size, and you had to track its length yourself. Python's **list** grows and shrinks as you need, knows its own length, and comes with built-in tools for the jobs you used to write loops for.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- make lists and grab items by index
-- add items with `.append()`
-- loop over a list directly
-- use `len`, `max`, `min`, and `sum`
+By the end of this lesson, you'll take a list of five altitude readings and summarize the flight:
+
+```text
+Readings: 5
+Max altitude: 117 m
+Average: 56.6 m
+```
+
+In C, each of those took a loop. In Python, each is one short line.
+
+The plan:
+
+1. Make a list and grab items by position.
+2. Add items with `.append()` and loop over a list.
+3. Meet the helpers `len`, `max`, `min`, and `sum`.
+4. Step through a summary.
+5. Practice, then do the flight summary.
 
 ---
 
@@ -91,6 +104,15 @@ Read it as "for each alt in altitudes." Compare that to C's `for (int i = 0; i <
 
 ---
 
+## 🆕 Meet the words: `len`, `max`, `min`, `sum`
+
+- **`len`** means "**len**gth": how many items. **`max`** and **`min`**: the biggest and smallest. **`sum`**: all of them added up.
+- **Kind of word:** built-in Python functions.
+- **Why they exist:** in C you wrote a loop for each of these (remember "biggest so far"?). Python has them built in.
+- **Read it out loud:** `max(altitudes)` → "the biggest of the altitudes."
+
+---
+
 ## Built-in helpers
 
 Remember writing a loop to find the highest altitude in C Lesson 15? Python has it built in:
@@ -117,6 +139,83 @@ print(legs[-1])
 1500
 500
 ```
+
+---
+
+## 🎯 Goal: summarize a short list
+
+We want:
+
+```text
+Count: 3
+Total: 60
+Average: 20.0
+```
+
+The plan in plain English:
+
+1. Make a list of three readings.
+2. Show how many there are, and their total.
+3. The average is the total divided by how many.
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+readings = [10, 20, 30]
+print(f"Count: {len(readings)}")
+print(f"Total: {sum(readings)}")
+average = sum(readings) / len(readings)
+print(f"Average: {average}")
+===
+1 | Make a list of 3 numbers. | readings = [10, 20, 30] |
+2 | `len` counts the items: 3. | readings = [10, 20, 30] | Count: 3
+3 | `sum` adds them: 10 + 20 + 30 = 60. | readings = [10, 20, 30] | Count: 3\nTotal: 60
+4 | 60 ÷ 3 = 20.0. (Python's `/` always gives a decimal.) | readings = [10, 20, 30], average = 20.0 | Count: 3\nTotal: 60
+5 | Show it. | readings = [10, 20, 30], average = 20.0 | Count: 3\nTotal: 60\nAverage: 20.0
+```
+
+---
+
+## 🎯 Your turn, step 1: the helpers ✍️
+
+```write
+The starter has a list of speeds. Show how many there are and the fastest, so the screen shows `Count: 4`, then `Fastest: 14`.
+
+1. `print(f"Count: {len(speeds)}")`
+2. `print(f"Fastest: {max(speeds)}")`
+=== starter
+speeds = [8, 14, 11, 9]
+=== expected
+Count: 4
+Fastest: 14
+=== solution
+speeds = [8, 14, 11, 9]
+print(f"Count: {len(speeds)}")
+print(f"Fastest: {max(speeds)}")
+```
+
+---
+
+## 🎯 Your turn, step 2: an average ✍️
+
+```write
+Work out the average speed and show it with one decimal place: `Average: 10.5`.
+
+1. `average = sum(speeds) / len(speeds)`
+2. `print(f"Average: {average:.1f}")`
+=== starter
+speeds = [8, 14, 11, 9]
+=== expected
+Average: 10.5
+=== solution
+speeds = [8, 14, 11, 9]
+average = sum(speeds) / len(speeds)
+print(f"Average: {average:.1f}")
+```
+
+The challenge puts all three together.
 
 ---
 
@@ -191,6 +290,8 @@ Average: 56.6 m
 1. Print the number of readings with `len(altitudes)`.
 2. Print the highest with `max(altitudes)`.
 3. The average is `sum(altitudes) / len(altitudes)`. Print it with one decimal place: `{average:.1f}`.
+
+Stuck? Press **💡 Hint** for the next line to type.
 
 ---
 

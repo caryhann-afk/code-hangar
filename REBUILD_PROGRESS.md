@@ -12,8 +12,8 @@ Rules: keep each lesson's id, h1 title and exercise `expected` output unchanged;
 - [x] py-03-input-math — Python Lesson 3: Input and Math
 - [x] py-04-decisions — Python Lesson 4: Decisions
 - [x] py-05-loops — Python Lesson 5: Loops
-- [ ] py-06-functions — Python Lesson 6: Functions
-- [ ] py-07-lists — Python Lesson 7: Lists
+- [x] py-06-functions — Python Lesson 6: Functions
+- [x] py-07-lists — Python Lesson 7: Lists
 - [ ] py-08-strings — Python Lesson 8: Strings
 - [ ] py-09-dictionaries — Python Lesson 9: Dictionaries
 - [ ] py-10-classes — Python Lesson 10: Classes
