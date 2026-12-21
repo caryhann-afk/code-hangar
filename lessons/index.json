@@ -1401,27 +1401,32 @@
     "levels": [
       {
         "s": 0,
-        "e": 3,
+        "e": 4,
         "title": "Strings"
       },
       {
-        "s": 4,
-        "e": 5,
+        "s": 5,
+        "e": 6,
         "title": "Splitting text apart"
       },
       {
-        "s": 6,
-        "e": 7,
+        "s": 7,
+        "e": 8,
         "title": "A labeled telemetry line"
       },
       {
-        "s": 8,
-        "e": 10,
+        "s": 9,
+        "e": 11,
+        "title": "Split at commas"
+      },
+      {
+        "s": 12,
+        "e": 14,
         "title": "Checking for text with in"
       },
       {
-        "s": 11,
-        "e": 12,
+        "s": 15,
+        "e": 16,
         "title": "Decode a telemetry line",
         "challenge": true
       }
@@ -1440,22 +1445,32 @@
     "levels": [
       {
         "s": 0,
-        "e": 2,
+        "e": 3,
         "title": "Dictionaries"
       },
       {
-        "s": 3,
-        "e": 7,
+        "s": 4,
+        "e": 5,
         "title": "Adding and changing"
       },
       {
-        "s": 8,
-        "e": 9,
+        "s": 6,
+        "e": 8,
+        "title": "Looping over a dictionary"
+      },
+      {
+        "s": 9,
+        "e": 10,
+        "title": "Look one up"
+      },
+      {
+        "s": 11,
+        "e": 13,
         "title": "Practice: Build telemetry from a line"
       },
       {
-        "s": 10,
-        "e": 11,
+        "s": 14,
+        "e": 15,
         "title": "Fleet check",
         "challenge": true
       }

@@ -2,11 +2,23 @@
 
 Lots of drone data arrives as **text**. A GPS module sends lines of text. A ground station might save a log line like `ALT:45,BAT:92,SAT:12`. Python is great at taking text like that apart.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- use string **methods** like `.upper()` and `.strip()`
-- split a line of text into pieces
-- turn a telemetry line into real numbers
+By the end of this lesson, you'll take the telemetry line `ALT:45,BAT:92,SAT:12` apart and show:
+
+```text
+Altitude: 45 m
+Battery: 92 percent
+Satellites: 12
+```
+
+The plan:
+
+1. See how easy strings are in Python.
+2. Meet string **methods**, like `.upper()` and `.split()`.
+3. Split a line into pieces.
+4. Step through splitting a labeled line twice.
+5. Practice, then decode the telemetry.
 
 ---
 
@@ -26,6 +38,15 @@ if mode == "RTL":
 ```
 
 Compare with `==`, join with `+`, and Python handles the memory.
+
+---
+
+## 🆕 Meet the word: method
+
+- **What it means:** a function that belongs to a value. You call it with a **dot** after the value: `name.upper()`.
+- **Kind of word:** a Python idea, not one keyword. Strings come with lots of methods built in.
+- **Why it exists:** it keeps tools next to the thing they work on. `"hawk".upper()` reads as "hawk, in uppercase."
+- **The one you'll use most:** `.split(",")` means "cut this text into a list of pieces at every comma."
 
 ---
 
@@ -102,6 +123,80 @@ That shows `ALT 45`, then `BAT 92`. The second split gives two pieces, and Pytho
 
 ---
 
+## 🎯 Goal: pull one number out of a labeled line
+
+We want the battery number out of `ALT:45,BAT:92`:
+
+```text
+Battery: 92
+```
+
+The plan in plain English:
+
+1. Cut the line at the commas. That gives `"ALT:45"` and `"BAT:92"`.
+2. Take the second piece (`[1]`), and cut **it** at the colon. That gives `"BAT"` and `"92"`.
+3. Keep the second piece of that (`[1]`): `"92"`.
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+line = "ALT:45,BAT:92"
+parts = line.split(",")
+bat = parts[1].split(":")[1]
+print(f"Battery: {bat}")
+===
+1 | The whole line, as text. | line = "ALT:45,BAT:92" |
+2 | Cut at the comma: a list of two pieces. | parts = ["ALT:45", "BAT:92"] |
+3 | `parts[1]` is `"BAT:92"`. Cut that at the colon: `["BAT", "92"]`. Then `[1]` keeps `"92"`. | parts = ["ALT:45", "BAT:92"], bat = "92" |
+4 | Show it. (It's still text, but that's fine for showing. Use `int()` if you need to do math.) | bat = "92" | Battery: 92
+```
+
+---
+
+## 🎯 Your turn, step 1: split at commas ✍️
+
+```write
+The starter has `line = "Hawk,82,53"`. Split it at the commas and show the name, so the screen shows `Name: Hawk`.
+
+1. `parts = line.split(",")`
+2. `print(f"Name: {parts[0]}")`
+=== starter
+line = "Hawk,82,53"
+=== expected
+Name: Hawk
+=== solution
+line = "Hawk,82,53"
+parts = line.split(",")
+print(f"Name: {parts[0]}")
+```
+
+---
+
+## 🎯 Your turn, step 2: split twice ✍️
+
+```write
+The starter has `line = "SPD:14,HDG:270"`. Pull out the heading and show `Heading: 270`.
+
+1. `parts = line.split(",")`
+2. `hdg = parts[1].split(":")[1]`
+3. `print(f"Heading: {hdg}")`
+=== starter
+line = "SPD:14,HDG:270"
+=== expected
+Heading: 270
+=== solution
+line = "SPD:14,HDG:270"
+parts = line.split(",")
+hdg = parts[1].split(":")[1]
+print(f"Heading: {hdg}")
+```
+
+The challenge does this three times, once for each value, and reads the line from the input.
+
+---
+
 ## Find the bug 🐛
 
 This crashes with an error about adding text and a number. Which line?
@@ -171,6 +266,8 @@ Satellites: 12
 4. Print the three lines with f-strings.
 
 Then change the input to `ALT:110,BAT:41,SAT:9`.
+
+Stuck? Press **💡 Hint** for the next line to type.
 
 ---
 
