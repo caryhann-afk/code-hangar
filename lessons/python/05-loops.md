@@ -2,11 +2,23 @@
 
 Python has `while` and `for`, like C, but its `for` loop is simpler and more powerful.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- write `while` loops
-- count with `for` and `range()`
-- steer loops with `break` and `continue`
+By the end of this lesson, you'll write the climb table in Python: the drone climbs 3 meters every second, and you show its altitude for the first 5 seconds:
+
+```text
+Second 1: 3 m
+...
+Second 5: 15 m
+```
+
+The plan:
+
+1. Write a `while` loop.
+2. Meet `range()`, which makes counting with `for` easy.
+3. Step through a `for` loop.
+4. Write counting loops yourself.
+5. Steer loops with `break` and `continue`, then do the climb table.
 
 ---
 
@@ -23,6 +35,17 @@ print("Liftoff!")
 ```
 
 Remember, there's no `count--` in Python. Use `count -= 1`.
+
+---
+
+## 🆕 Meet the word: `range`
+
+- **What it means:** "a **range** of numbers," from one number up to (but not including) another.
+- **Kind of word:** a built-in Python function.
+- **Why it exists:** a C counting loop needs three parts (start; question; step). In Python, `range` does all three: `range(1, 6)` gives 1, 2, 3, 4, 5.
+- **Read it out loud:** `for second in range(1, 6):` → "For each second from 1 up to, but not including, 6."
+
+The "stops **before** the end" part trips everyone up at first. `range(1, 6)` stops at 5.
 
 ---
 
@@ -77,6 +100,86 @@ Passing 30 m
 Passing 40 m
 Level
 ```
+
+---
+
+## 🎯 Goal: count from 1 to 3
+
+We want:
+
+```text
+1
+2
+3
+Done
+```
+
+The plan in plain English: **for** each number from 1 up to 4 (not including 4), show it. Then show Done.
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+for n in range(1, 4):
+    print(n)
+print("Done")
+===
+1 | `range(1, 4)` lines up the numbers 1, 2, 3. The first one goes into `n`. | n = 1 |
+2 | The indented line is the loop's block. Show 1. | n = 1 | 1
+1 | Next number: 2. | n = 2 | 1
+2 | Show 2. | n = 2 | 1\n2
+1 | Next number: 3. | n = 3 | 1\n2
+2 | Show 3. | n = 3 | 1\n2\n3
+1 | No numbers left (4 isn't included), so the loop is over. | n = 3 | 1\n2\n3
+3 | This line isn't indented, so it's after the loop. | n = 3 | 1\n2\n3\nDone
+```
+
+No `i++` to forget, and no question to get wrong: `range` handles it.
+
+---
+
+## 🎯 Your turn, step 1: count with range ✍️
+
+```write
+Show the numbers 1 to 5, one per line.
+
+1. `for n in range(1, 6):`
+2. Indented under it: `print(n)`
+=== starter
+# Write your for loop here.
+=== expected
+1
+2
+3
+4
+5
+=== solution
+for n in range(1, 6):
+    print(n)
+```
+
+---
+
+## 🎯 Your turn, step 2: two numbers per line ✍️
+
+```write
+Show seconds 1 to 3 at 2 meters per second: `Second 1: 2 m`, then 4, then 6.
+
+1. Loop `second` from 1 up to 4.
+2. Indented under it, use an f-string with `second` and `2 * second`: `print(f"Second {second}: {2 * second} m")`
+=== starter
+# Write your for loop here.
+=== expected
+Second 1: 2 m
+Second 2: 4 m
+Second 3: 6 m
+=== solution
+for second in range(1, 4):
+    print(f"Second {second}: {2 * second} m")
+```
+
+The challenge is this with 5 seconds and 3 meters per second.
 
 ---
 
@@ -181,6 +284,8 @@ Second 5: 15 m
 
 1. Write `for second in range(1, 6):` (remember, range stops before 6).
 2. Inside, print an f-string using `second` and `3 * second`.
+
+Stuck? Press **💡 Hint** for the next line to type.
 
 ---
 

@@ -2,11 +2,21 @@
 
 Python's `if` works just like C's, but it looks cleaner: no parentheses needed, no braces, and plain English words for "and," "or," and "not."
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- write `if`, `elif`, and `else`
-- use a colon and indentation to mark a block
-- combine conditions with `and`, `or`, and `not`
+By the end of this lesson, you'll write the signal checker in Python. It reads the signal strength and picks one of four messages. With a signal of 84, it shows:
+
+```text
+Good signal
+```
+
+The plan:
+
+1. Write `if` and `else` the Python way: a colon and indentation instead of braces.
+2. Meet `elif`, Python's `else if`.
+3. Step through a chain to see which branch wins.
+4. Write a chain yourself.
+5. Combine questions with `and`, `or`, and `not`, then do the signal checker.
 
 ---
 
@@ -54,6 +64,15 @@ What's missing?   if altitude > 121
 
 ---
 
+## 🆕 Meet the word: `elif`
+
+- **What it means:** "**el**se **if**": otherwise, if this is true...
+- **Kind of word:** a Python keyword.
+- **Why it exists:** it chains more than two choices together, just like `else if` in C, with less typing.
+- **Read it out loud:** `elif battery >= 30:` → "Otherwise, if the battery is 30 or more..."
+
+---
+
 ## elif: Python's else if
 
 C writes `else if`. Python squeezes it into one word: **`elif`**.
@@ -89,6 +108,76 @@ Check complete
 ```
 
 Both indented lines are inside the `if`. The last line isn't indented, so it always runs.
+
+---
+
+## 🎯 Goal: a chain of choices
+
+With `battery` at 35, we want:
+
+```text
+Half
+```
+
+The plan in plain English:
+
+1. **If** the battery is 70 or more, say "Full."
+2. **Otherwise, if** it's 30 or more, say "Half."
+3. **Otherwise,** say "Low."
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+battery = 35
+if battery >= 70:
+    print("Full")
+elif battery >= 30:
+    print("Half")
+else:
+    print("Low")
+===
+1 | The battery is at 35. | battery = 35 |
+2 | First question: is 35 >= 70? **No.** Skip the indented line under it. | battery = 35 |
+4 | Next question: is 35 >= 30? **Yes!** | battery = 35 |
+5 | Run the indented line under it. | battery = 35 | Half
+6 | A branch already ran, so `else` and everything under it are skipped. | battery = 35 | Half
+```
+
+Python checks from the top, runs the **first** branch whose answer is yes, and skips the rest. The indented lines under each question are its block.
+
+---
+
+## 🎯 Your turn: a three-way chain ✍️
+
+The input for this one is `15`.
+
+```write input=15
+Read the wind speed and show the right message. With `15`, it should show `Breezy`.
+
+- more than 25: `Too windy`
+- more than 10: `Breezy`
+- otherwise: `Calm`
+
+1. `if wind > 25:` then, indented, `print("Too windy")`
+2. `elif wind > 10:` then, indented, `print("Breezy")`
+3. `else:` then, indented, `print("Calm")`
+=== starter
+wind = int(input())
+=== expected
+Breezy
+=== solution
+wind = int(input())
+if wind > 25:
+    print("Too windy")
+elif wind > 10:
+    print("Breezy")
+else:
+    print("Calm")
+```
+
+The challenge is a four-way chain: one more `elif` in the middle.
 
 ---
 
@@ -198,6 +287,8 @@ Good signal
 2. Below it, write an `if` / `elif` / `elif` / `else` chain.
 
 It's the same exercise as C Lesson 9. Notice how much shorter it is. Then try the inputs `95`, `72`, and `50`.
+
+Stuck? Press **💡 Hint** for the next line to type.
 
 ---
 
