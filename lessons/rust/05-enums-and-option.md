@@ -2,11 +2,35 @@
 
 A flight mode is one of a fixed set: STABILIZE, AUTO, LOITER, RTL, LAND. Rust's **enums** describe exactly that, and `match` makes sure every mode is handled. The same idea gives Rust `Option`, its safe replacement for null.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- define an enum, including variants that carry data
-- handle every variant with `match`
-- use `Option` for a value that might be missing
+By the end of this lesson, you'll process a stream of events from a drone, switching flight modes and stepping in when the battery gets low:
+
+```text
+STABILIZE -> AUTO
+Battery 64%
+AUTO -> RTL (battery 28%)
+Battery 22%
+RTL -> LAND
+Final mode: LAND
+Lowest battery: 22%
+```
+
+The plan:
+
+1. Meet the **enum**: a type that's one of a fixed set.
+2. Handle every variant with `match`.
+3. Give variants data to carry.
+4. Meet `Option`, Rust's safe "maybe a value," and step through it.
+5. Practice, then handle the mode changes.
+
+---
+
+## 🆕 Meet the word: `enum`
+
+- **What it means:** short for **enum**eration, a list of every possible choice. A `Mode` is exactly one of Stabilize, Auto, Rtl, or Land.
+- **Kind of word:** a Rust keyword.
+- **Why it exists:** a flight mode stored as a number could accidentally be 42. An enum can only ever be one of its listed choices, and `match` must handle every one.
 
 ---
 
@@ -133,6 +157,135 @@ You can't use the number inside until you've handled `None`. `if let Some(i) = .
 
 ---
 
+## 🎯 Goal: track the lowest with an Option
+
+At the start, there is no "lowest battery" yet. `Option` says that honestly: `None`. We want:
+
+```text
+Lowest: 22%
+```
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+fn main() {
+    let readings = [64, 22, 40];
+    let mut lowest: Option<u32> = None;
+    for pct in readings {
+        lowest = match lowest {
+            None => Some(pct),
+            Some(l) => Some(l.min(pct)),
+        };
+    }
+    if let Some(l) = lowest {
+        println!("Lowest: {l}%");
+    }
+}
+===
+3 | No readings yet, so there's no lowest. Not 0, not 100: `None`. | lowest = None |
+4 | First reading: 64. | pct = 64, lowest = None |
+6 | `lowest` is `None`, so the first reading becomes the lowest. | lowest = Some(64) |
+7 | Next, 22: `lowest` is `Some(64)`. Take the number out as `l` and keep the smaller. | lowest = Some(22) |
+7 | Next, 40: the smaller of 22 and 40 is still 22. | lowest = Some(22) |
+10 | `if let Some(l)`: only runs if there's a value inside, and takes it out as `l`. | lowest = Some(22) | Lowest: 22%
+```
+
+---
+
+## 🎯 Your turn, step 1: match an enum ✍️
+
+```write
+Finish `name` so each mode gives its name in capitals. `main` shows `AUTO`, then `LAND`.
+
+Replace `"?"` with a `match self { ... }`:
+1. `Mode::Auto => "AUTO",`
+2. `Mode::Land => "LAND",`
+=== starter
+enum Mode {
+    Auto,
+    Land,
+}
+
+impl Mode {
+    fn name(&self) -> &str {
+        "?"
+    }
+}
+
+fn main() {
+    println!("{}", Mode::Auto.name());
+    println!("{}", Mode::Land.name());
+}
+=== expected
+AUTO
+LAND
+=== solution
+enum Mode {
+    Auto,
+    Land,
+}
+
+impl Mode {
+    fn name(&self) -> &str {
+        match self {
+            Mode::Auto => "AUTO",
+            Mode::Land => "LAND",
+        }
+    }
+}
+
+fn main() {
+    println!("{}", Mode::Auto.name());
+    println!("{}", Mode::Land.name());
+}
+```
+
+---
+
+## 🎯 Your turn, step 2: an Option ✍️
+
+```write
+Finish the loop so `highest` ends up holding the biggest speed, starting from `None`. It should show `Highest: 18`.
+
+Inside the loop:
+1. `highest = match highest {`
+2. `None => Some(s),`
+3. `Some(h) => Some(h.max(s)),`
+4. `};`
+=== starter
+fn main() {
+    let speeds = [14, 9, 18, 11];
+    let mut highest: Option<u32> = None;
+    for s in speeds {
+    }
+    if let Some(h) = highest {
+        println!("Highest: {h}");
+    }
+}
+=== expected
+Highest: 18
+=== solution
+fn main() {
+    let speeds = [14, 9, 18, 11];
+    let mut highest: Option<u32> = None;
+    for s in speeds {
+        highest = match highest {
+            None => Some(s),
+            Some(h) => Some(h.max(s)),
+        };
+    }
+    if let Some(h) = highest {
+        println!("Highest: {h}");
+    }
+}
+```
+
+The challenge matches on an `Event` enum (with data inside its variants), names the modes like step 1, and tracks the lowest battery like step 2.
+
+---
+
 ## Fill in the blanks ✏️
 
 Finish the program so it prints `Home is 120 m away`.
@@ -234,3 +387,5 @@ Lowest battery: 22%
 2. `Event::SetMode(m)` prints `OLD -> NEW` and changes the mode.
 3. `Event::Battery(pct)` prints `Battery N%`, but when the mode is `Auto` and the battery is under 30, it switches to `Rtl` and prints `AUTO -> RTL (battery N%)` instead.
 4. Track the lowest battery in an `Option<u32>`: it starts as `None`.
+
+Stuck? Press **💡 Hint** for the next line to type.

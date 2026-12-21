@@ -2,11 +2,26 @@
 
 Welcome to Module 2. Flight software is full of lists: sensor samples, waypoints, log entries. Rust's `Vec` holds a list that can grow, and **iterators** let you filter, transform and add up a list in one readable line.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- build and change a `Vec`
-- loop over one safely, by reference
-- use `iter`, `filter`, `map`, `sum`, `max` and `collect`
+By the end of this lesson, you'll summarize a week of flights with one short line per answer:
+
+```text
+Flights: 6
+Total: 112 minutes
+Longest: 31 minutes
+Long flights: [24, 31, 27]
+Short flights: 1
+Average: 18.7 minutes
+```
+
+The plan:
+
+1. Build and change a `Vec`.
+2. Meet **iterators**: `iter`, `filter`, `map`, `sum`, `max`, `collect`.
+3. Step through filtering and collecting.
+4. Practice each one.
+5. Do the flight log summary.
 
 ---
 
@@ -39,6 +54,15 @@ let v = vec![1, 2, 3]; What does v.get(5) give?
 - A random number
 ? Right! get returns an Option: Some(&value) when the index exists and None when it doesn't.
 ```
+
+---
+
+## 🆕 Meet the words: iterator and closure
+
+- An **iterator** walks through a list one item at a time. `flights.iter()` makes one.
+- A **closure** is a small unnamed function, written `|x| ...`. You hand it to tools like `filter` and `map`.
+- **Why they exist:** "keep some items," "change every item," and "add them up" are the loops you write most. Iterators do each in one readable line, with no index to get wrong.
+- **Read it out loud:** `flights.iter().filter(|m| **m >= 20)` → "go through the flights, keeping each m that's 20 or more."
 
 ---
 
@@ -98,6 +122,87 @@ for a in alts.iter_mut() {
 ```
 
 The `*` reaches through the reference to the item itself.
+
+---
+
+## 🎯 Goal: filter and collect
+
+We want just the long flights, in a new list:
+
+```text
+[24, 31]
+```
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+fn main() {
+    let flights = vec![12, 24, 31];
+    let long: Vec<u32> = flights.iter().filter(|m| **m >= 20).cloned().collect();
+    println!("{:?}", long);
+}
+===
+2 | A Vec of three flight times. | flights = [12, 24, 31] |
+3 | `iter()` lends each item in turn. | flights = [12, 24, 31] |
+3 | `filter` asks the closure about each one: 12 >= 20? no. 24? yes. 31? yes. (`**m` reaches the number through two layers of lending.) | flights = [12, 24, 31] |
+3 | `cloned()` copies the kept numbers, and `collect()` gathers them into a new Vec. | long = [24, 31] |
+4 | `{:?}` prints a whole Vec in square brackets. | long = [24, 31] | [24, 31]
+```
+
+---
+
+## 🎯 Your turn, step 1: sum and max ✍️
+
+```write
+Show the total and the fastest speed: `Total: 52`, then `Fastest: 18`.
+
+1. `let total: u32 = speeds.iter().sum();`
+2. `println!("Total: {total}");`
+3. `println!("Fastest: {}", speeds.iter().max().unwrap());`
+=== starter
+fn main() {
+    let speeds = vec![14, 9, 11, 18];
+}
+=== expected
+Total: 52
+Fastest: 18
+=== solution
+fn main() {
+    let speeds = vec![14, 9, 11, 18];
+    let total: u32 = speeds.iter().sum();
+    println!("Total: {total}");
+    println!("Fastest: {}", speeds.iter().max().unwrap());
+}
+```
+
+(`max()` gives an `Option`, because an empty list has no biggest item. `unwrap()` takes the value out; it's safe here because the list isn't empty.)
+
+---
+
+## 🎯 Your turn, step 2: filter and count ✍️
+
+```write
+Count the speeds over 12 and show `Fast: 2`.
+
+1. `let fast = speeds.iter().filter(|s| **s > 12).count();`
+2. `println!("Fast: {fast}");`
+=== starter
+fn main() {
+    let speeds = vec![14, 9, 11, 18];
+}
+=== expected
+Fast: 2
+=== solution
+fn main() {
+    let speeds = vec![14, 9, 11, 18];
+    let fast = speeds.iter().filter(|s| **s > 12).count();
+    println!("Fast: {fast}");
+}
+```
+
+The challenge uses `sum` and `max` (step 1), `filter` with `collect` (the step-through) and with `count` (step 2), and finishes with an average.
 
 ---
 
@@ -183,3 +288,5 @@ Average: 18.7 minutes
 2. Long flights are 20 minutes or more. Collect them into a `Vec`.
 3. Short flights are under 10 minutes. Count them.
 4. The average is the total divided by the number of flights, printed with one decimal place.
+
+Stuck? Press **💡 Hint** for the next line to type.

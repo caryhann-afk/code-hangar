@@ -3290,22 +3290,32 @@
     "levels": [
       {
         "s": 0,
-        "e": 2,
+        "e": 3,
         "title": "Enums and Option"
       },
       {
-        "s": 3,
-        "e": 6,
+        "s": 4,
+        "e": 5,
         "title": "Variants that carry data"
       },
       {
-        "s": 7,
-        "e": 9,
-        "title": "Practice: Option: maybe a value"
+        "s": 6,
+        "e": 7,
+        "title": "Option: maybe a value"
       },
       {
-        "s": 10,
+        "s": 8,
         "e": 10,
+        "title": "Match an enum"
+      },
+      {
+        "s": 11,
+        "e": 13,
+        "title": "Practice: An Option"
+      },
+      {
+        "s": 14,
+        "e": 14,
         "title": "Mode changes",
         "challenge": true
       }
@@ -3329,17 +3339,27 @@
       },
       {
         "s": 3,
-        "e": 6,
-        "title": "Iterators"
+        "e": 5,
+        "title": "Meet the words: iterator and closure"
       },
       {
-        "s": 7,
-        "e": 9,
-        "title": "Practice: Changing items in place"
+        "s": 6,
+        "e": 7,
+        "title": "Changing items in place"
       },
       {
-        "s": 10,
+        "s": 8,
         "e": 10,
+        "title": "Sum and max"
+      },
+      {
+        "s": 11,
+        "e": 13,
+        "title": "Practice: Filter and count"
+      },
+      {
+        "s": 14,
+        "e": 14,
         "title": "Flight log summary",
         "challenge": true
       }

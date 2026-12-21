@@ -68,8 +68,8 @@ Rules: keep each lesson's id, h1 title and exercise `expected` output unchanged;
 - [x] rust-02-decisions-loops — Rust Lesson 2: Decisions and loops
 - [x] rust-03-functions-ownership — Rust Lesson 3: Functions and ownership
 - [x] rust-04-structs-methods — Rust Lesson 4: Structs and methods
-- [ ] rust-05-enums-option — Rust Lesson 5: Enums and Option
-- [ ] rust-06-vectors-iterators — Rust Lesson 6: Vectors and iterators
+- [x] rust-05-enums-option — Rust Lesson 5: Enums and Option
+- [x] rust-06-vectors-iterators — Rust Lesson 6: Vectors and iterators
 - [ ] rust-07-errors-input — Rust Lesson 7: Errors and input
 - [ ] rust-08-traits — Rust Lesson 8: Traits
 - [ ] rust-09-safety-monitor — Rust Lesson 9: Flight safety monitor
