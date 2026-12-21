@@ -1899,22 +1899,27 @@
     "levels": [
       {
         "s": 0,
-        "e": 3,
+        "e": 4,
         "title": "Constructors and Destructors"
       },
       {
-        "s": 4,
-        "e": 7,
+        "s": 5,
+        "e": 6,
         "title": "Destructors"
       },
       {
-        "s": 8,
-        "e": 9,
+        "s": 7,
+        "e": 10,
+        "title": "Watch an object's whole life"
+      },
+      {
+        "s": 11,
+        "e": 12,
         "title": "Practice: RAII: cleanup you can't forget"
       },
       {
-        "s": 10,
-        "e": 11,
+        "s": 13,
+        "e": 14,
         "title": "Flight session",
         "challenge": true
       }
@@ -1933,22 +1938,32 @@
     "levels": [
       {
         "s": 0,
-        "e": 2,
+        "e": 3,
         "title": "Const and Safe Classes"
       },
       {
-        "s": 3,
-        "e": 7,
+        "s": 4,
+        "e": 6,
         "title": "Const member functions"
       },
       {
-        "s": 8,
-        "e": 9,
-        "title": "Practice: Setters that guard the rules"
+        "s": 7,
+        "e": 8,
+        "title": "Setters that guard the rules"
       },
       {
-        "s": 10,
-        "e": 11,
+        "s": 9,
+        "e": 10,
+        "title": "Guard a value"
+      },
+      {
+        "s": 11,
+        "e": 13,
+        "title": "Practice: A const getter"
+      },
+      {
+        "s": 14,
+        "e": 15,
         "title": "Altitude limiter",
         "challenge": true
       }

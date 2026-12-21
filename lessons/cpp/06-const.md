@@ -2,11 +2,32 @@
 
 Flight code has rules that must never break: the altitude limit is 121 meters, a motor speed stays between 0 and 100 percent. C++ lets you write those rules into the code, so the compiler stops mistakes before the drone ever flies. The tool is **`const`**.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- make named constants with `const` and `constexpr`
-- mark member functions `const` when they only look
-- use getters and setters that guard a class's rules
+By the end of this lesson, you'll write an altitude limiter: no matter what number anyone passes in, the drone's altitude stays between 0 and 121 meters:
+
+```text
+Altitude: 80
+Altitude: 121
+Altitude: 0
+```
+
+The plan:
+
+1. Make named constants with `const` and `constexpr`.
+2. Mark functions `const` when they only look.
+3. Write a setter that guards the rules.
+4. Step through the setter fixing bad numbers.
+5. Practice, then build the limiter.
+
+---
+
+## 🆕 Meet the words: `const` and `constexpr`
+
+- **`const`** means "**const**ant": this never changes after it's set.
+- **`constexpr`** means "a **const**ant whose value is known before the program runs" (an **expr**ession worked out at build time).
+- **Kind of word:** C++ keywords.
+- **Why they exist:** if code tries to change something that must never change, the **compiler** stops it, before the drone ever flies.
 
 ---
 
@@ -115,6 +136,149 @@ No matter what number anyone passes in, the throttle stays between 0 and 100. Th
 
 ---
 
+## 🎯 Goal: a setter that fixes bad numbers
+
+We want the throttle kept between 0 and 100:
+
+```text
+100
+```
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+void setThrottle(int t) {
+    if (t < 0) t = 0;
+    if (t > 100) t = 100;
+    throttle = t;
+}
+
+m.setThrottle(250);
+std::cout << m.getThrottle() << "\n";
+===
+7 | Someone asks for 250 percent throttle. Jump into the setter. | t = 250 |
+2 | Is 250 < 0? No. | t = 250 |
+3 | Is 250 > 100? **Yes**, so fix it to 100. | t = 100 |
+4 | Only now store it in the private value. | t = 100, throttle = 100 |
+8 | The getter reads it back. | throttle = 100 | 100
+```
+
+Because `throttle` is private, this setter is the **only** way in, so the rule can't be skipped.
+
+---
+
+## 🎯 Your turn, step 1: guard a value ✍️
+
+```write
+Finish `setSpeed` so the speed never goes above `MAX_SPEED` (20). `main` sets 35, then shows `Speed: 20`.
+
+1. `if (s > MAX_SPEED) s = MAX_SPEED;`
+2. `speed = s;`
+=== starter
+#include <iostream>
+
+constexpr int MAX_SPEED = 20;
+
+class Drone {
+private:
+    int speed = 0;
+public:
+    void setSpeed(int s) {
+    }
+    int getSpeed() const { return speed; }
+};
+
+int main() {
+    Drone d;
+    d.setSpeed(35);
+    std::cout << "Speed: " << d.getSpeed() << "\n";
+    return 0;
+}
+=== expected
+Speed: 20
+=== solution
+#include <iostream>
+
+constexpr int MAX_SPEED = 20;
+
+class Drone {
+private:
+    int speed = 0;
+public:
+    void setSpeed(int s) {
+        if (s > MAX_SPEED) s = MAX_SPEED;
+        speed = s;
+    }
+    int getSpeed() const { return speed; }
+};
+
+int main() {
+    Drone d;
+    d.setSpeed(35);
+    std::cout << "Speed: " << d.getSpeed() << "\n";
+    return 0;
+}
+```
+
+---
+
+## 🎯 Your turn, step 2: a const getter ✍️
+
+`show` takes a `const Drone &`, so it may only call functions marked `const`. This won't build until you fix the getter.
+
+```write
+Add `const` after `getSpeed()`'s parentheses, then remove the `//` in `show`. It should show `Speed: 12`.
+
+1. `int getSpeed() const { return speed; }`
+2. In `show`, delete the `// ` before `std::cout`.
+=== starter
+#include <iostream>
+
+class Drone {
+private:
+    int speed = 12;
+public:
+    int getSpeed() { return speed; }
+};
+
+void show(const Drone &d) {
+    // std::cout << "Speed: " << d.getSpeed() << "\n";
+}
+
+int main() {
+    Drone d;
+    show(d);
+    return 0;
+}
+=== expected
+Speed: 12
+=== solution
+#include <iostream>
+
+class Drone {
+private:
+    int speed = 12;
+public:
+    int getSpeed() const { return speed; }
+};
+
+void show(const Drone &d) {
+    std::cout << "Speed: " << d.getSpeed() << "\n";
+}
+
+int main() {
+    Drone d;
+    show(d);
+    return 0;
+}
+```
+
+The challenge needs both: a setter that guards **two** limits (0 and 121), and a const getter.
+
+---
+
 ## Predict it 🔮
 
 ```predict
@@ -207,6 +371,8 @@ Altitude: 0
 2. `getAltitude()`: return the altitude, and mark the function `const`. (`show` reads the drone through a `const &`, so it can only call const functions.)
 3. In `show`, remove the `//` from the start of the print line.
 4. Don't change `main`.
+
+Stuck? Press **💡 Hint** for the next line to type.
 
 ---
 
