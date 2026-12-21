@@ -1489,22 +1489,27 @@
     "levels": [
       {
         "s": 0,
-        "e": 3,
+        "e": 4,
         "title": "Classes"
       },
       {
-        "s": 4,
+        "s": 5,
         "e": 6,
         "title": "Methods: things a drone can do"
       },
       {
         "s": 7,
         "e": 9,
-        "title": "Practice: Your own drone"
+        "title": "A method that changes the drone"
       },
       {
         "s": 10,
-        "e": 11,
+        "e": 12,
+        "title": "Practice: Your own drone"
+      },
+      {
+        "s": 13,
+        "e": 14,
         "title": "Build a drone",
         "challenge": true
       }

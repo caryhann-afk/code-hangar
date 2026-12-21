@@ -2,11 +2,32 @@
 
 In C, you made a `Drone` struct to hold the data, and separate functions to work on it. Python can bundle **both** into one thing, called a **class**. This matters for drone work because the big Python drone libraries are built this way: you get a drone object, then call methods on it like `drone.takeoff()`.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- write a class with `__init__`
-- know what `self` means
-- add methods that change the object's data
+By the end of this lesson, you'll finish a `Drone` class whose methods take off and fly, changing the drone's own data:
+
+```text
+Falcon1 taking off to 30 m
+Falcon1: 30 m, battery 80
+```
+
+The plan:
+
+1. Meet `class`: a blueprint that bundles data and actions.
+2. Learn `__init__` and `self`.
+3. Write methods: things a drone can do.
+4. Step through a method changing an object.
+5. Practice, then build the drone.
+
+---
+
+## 🆕 Meet the words: `class` and `self`
+
+- **`class`** means a **kind** of thing, like "drone." It's a blueprint: it says what every drone has and can do.
+- **`self`** means "**this one**": the particular drone a method is working on.
+- **Kind of word:** `class` is a Python keyword. `self` is just a name, but every Python programmer uses it.
+- **Why they exist:** C kept a struct's data and its functions separate. A class keeps them together, so `hawk.takeoff(30)` reads like plain English.
+- **Read it out loud:** `self.battery = 100` → "this drone's battery is 100."
 
 ---
 
@@ -108,6 +129,86 @@ Flying Kite didn't touch Wren's battery. Each object has its own data.
 
 ---
 
+## 🎯 Goal: a method that changes the drone
+
+We want:
+
+```text
+Hawk: 90
+```
+
+The plan in plain English:
+
+1. A `Drone` blueprint: each drone has a name and a battery starting at 100.
+2. A method `fly` that uses up 10 percent battery.
+3. Make Hawk, fly it, and show its battery.
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+class Drone:
+    def __init__(self, name):
+        self.name = name
+        self.battery = 100
+
+    def fly(self):
+        self.battery -= 10
+
+hawk = Drone("Hawk")
+hawk.fly()
+print(f"{hawk.name}: {hawk.battery}")
+===
+1 | Python learns the blueprint. No drone exists yet. | |
+9 | `Drone("Hawk")` makes a new drone. Python runs `__init__`, with `self` as the new drone and `name` as "Hawk". | |
+3 | Give this drone its name. | hawk.name = "Hawk" |
+4 | ...and a full battery. The new drone is stored in `hawk`. | hawk.name = "Hawk", hawk.battery = 100 |
+10 | Call `fly` on hawk. Python passes hawk in as `self` for you. | hawk.name = "Hawk", hawk.battery = 100 |
+7 | `self` is hawk, so hawk's battery drops by 10. | hawk.name = "Hawk", hawk.battery = 90 |
+11 | Show hawk's name and battery. | hawk.name = "Hawk", hawk.battery = 90 | Hawk: 90
+```
+
+---
+
+## 🎯 Your turn: finish a method ✍️
+
+```write
+Finish the `climb` method so it adds `meters` to `self.altitude`. The bottom already climbs 15 m and shows `Kite at 15 m`.
+
+Replace `pass` with `self.altitude += meters`
+=== starter
+class Drone:
+    def __init__(self, name):
+        self.name = name
+        self.altitude = 0
+
+    def climb(self, meters):
+        pass
+
+kite = Drone("Kite")
+kite.climb(15)
+print(f"{kite.name} at {kite.altitude} m")
+=== expected
+Kite at 15 m
+=== solution
+class Drone:
+    def __init__(self, name):
+        self.name = name
+        self.altitude = 0
+
+    def climb(self, meters):
+        self.altitude += meters
+
+kite = Drone("Kite")
+kite.climb(15)
+print(f"{kite.name} at {kite.altitude} m")
+```
+
+The challenge has two methods to finish, and one of them also prints.
+
+---
+
 ## Find the bug 🐛
 
 This crashes when `land` is called. Which line?
@@ -191,6 +292,8 @@ Falcon1: 30 m, battery 80
 3. Replace each `pass` with your code. (`pass` is Python's "do nothing yet" placeholder.)
 
 The bottom of the starter already makes the drone and calls the methods.
+
+Stuck? Press **💡 Hint** for the next line to type.
 
 ---
 
