@@ -2929,17 +2929,27 @@
       },
       {
         "s": 3,
-        "e": 6,
+        "e": 4,
         "title": "Arrays of objects"
       },
       {
-        "s": 7,
-        "e": 9,
-        "title": "Practice: JSON"
+        "s": 5,
+        "e": 7,
+        "title": "Meet the words: `JSON.parse` and `JSON.stringify`"
       },
       {
-        "s": 10,
+        "s": 8,
         "e": 10,
+        "title": "Parse JSON"
+      },
+      {
+        "s": 11,
+        "e": 13,
+        "title": "Practice: Stringify"
+      },
+      {
+        "s": 14,
+        "e": 14,
         "title": "Fleet report from JSON",
         "challenge": true
       }
@@ -2958,22 +2968,27 @@
     "levels": [
       {
         "s": 0,
-        "e": 2,
+        "e": 3,
         "title": "Classes"
       },
       {
-        "s": 3,
-        "e": 6,
+        "s": 4,
+        "e": 5,
+        "title": "Build an object and use it"
+      },
+      {
+        "s": 6,
+        "e": 9,
         "title": "Getters"
       },
       {
-        "s": 7,
-        "e": 9,
+        "s": 10,
+        "e": 12,
         "title": "Practice: Building on a class"
       },
       {
-        "s": 10,
-        "e": 10,
+        "s": 13,
+        "e": 13,
         "title": "A drone class",
         "challenge": true
       }

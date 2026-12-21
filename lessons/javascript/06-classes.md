@@ -2,11 +2,33 @@
 
 Welcome to Module 2. A ground station keeps track of many drones, and each one has the same kind of data and the same actions. A **class** is the blueprint for that.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- write a class with a constructor and methods
-- use `this` to reach an object's own fields
-- add a getter, and build one class on top of another
+By the end of this lesson, you'll build a `Drone` class, then a `CameraDrone` built on top of it that also counts photos:
+
+```text
+Hawk: 0 m, 100%, LANDED
+Hawk: 50 m, 95%, FLYING
+...
+Photos taken: 3
+```
+
+The plan:
+
+1. Write a class with a `constructor` and methods.
+2. Use `this` to reach an object's own fields.
+3. Step through making an object and calling a method.
+4. Practice, then meet getters and `extends`.
+5. Build the drone class.
+
+---
+
+## 🆕 Meet the words: `class`, `constructor`, `this`
+
+- **`class`** is a blueprint: what every drone has and can do.
+- **`constructor`** is the function that runs once, when `new Drone(...)` builds a new object.
+- **`this`** means "the object this method was called on."
+- **Read it out loud:** `this.altitude += metres` → "this drone's altitude goes up by metres."
 
 ---
 
@@ -51,6 +73,93 @@ What does new Drone("Kite", 50) do?
 - Prints the drone's status
 ? Right! new makes a fresh object, and the constructor fills in its fields.
 ```
+
+---
+
+## 🎯 Goal: build an object and use it
+
+We want:
+
+```text
+Hawk: 30 m
+```
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+class Drone {
+  constructor(name) {
+    this.name = name;
+    this.altitude = 0;
+  }
+  climb(m) {
+    this.altitude += m;
+  }
+}
+
+const hawk = new Drone("Hawk");
+hawk.climb(30);
+console.log(`${hawk.name}: ${hawk.altitude} m`);
+===
+1 | JavaScript learns the blueprint. No drone exists yet. | |
+11 | `new Drone("Hawk")` builds a new object and runs the constructor, with `this` as the new object. | |
+3 | Give it its name... | hawk.name = "Hawk" |
+4 | ...and a starting altitude. | hawk.name = "Hawk", hawk.altitude = 0 |
+12 | Call `climb` on hawk. Inside, `this` is hawk. | hawk.altitude = 0 |
+7 | Hawk's altitude goes up by 30. | hawk.altitude = 30 |
+13 | Show it. | hawk.altitude = 30 | Hawk: 30 m
+```
+
+---
+
+## 🎯 Your turn: finish a method ✍️
+
+```write
+Finish `land` so it sets `this.altitude` to 0. The bottom climbs, lands, and shows `Hawk: 0 m`.
+
+Inside `land`: `this.altitude = 0;`
+=== starter
+class Drone {
+  constructor(name) {
+    this.name = name;
+    this.altitude = 0;
+  }
+  climb(m) {
+    this.altitude += m;
+  }
+  land() {
+  }
+}
+
+const hawk = new Drone("Hawk");
+hawk.climb(30);
+hawk.land();
+console.log(`${hawk.name}: ${hawk.altitude} m`);
+=== expected
+Hawk: 0 m
+=== solution
+class Drone {
+  constructor(name) {
+    this.name = name;
+    this.altitude = 0;
+  }
+  climb(m) {
+    this.altitude += m;
+  }
+  land() {
+    this.altitude = 0;
+  }
+}
+
+const hawk = new Drone("Hawk");
+hawk.climb(30);
+hawk.land();
+console.log(`${hawk.name}: ${hawk.altitude} m`);
+```
+
+The challenge writes the whole class: a constructor, three methods, a getter, and a second class built on it with `extends`. Getters and `extends` are next.
 
 ---
 
@@ -232,3 +341,5 @@ Photos taken: 3
 4. A getter `state` gives `"FLYING"` above 0 m and `"LANDED"` at 0 m.
 5. `report()` returns the line in the format above.
 6. `CameraDrone` extends `Drone` and counts photos with `snap()`.
+
+Stuck? Press **💡 Hint** for the next line to type.

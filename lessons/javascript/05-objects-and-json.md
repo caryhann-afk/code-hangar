@@ -2,11 +2,26 @@
 
 Telemetry, mission plans, and flight logs are passed around the web as **JSON**, a text format built from JavaScript's own objects. Learn objects and you can read almost any drone data on the web.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- make objects with named fields
-- work with arrays of objects
-- turn objects into JSON text and back again
+By the end of this lesson, you'll read one JSON message per drone, sort the fleet, flag who needs charging, and send back a JSON summary:
+
+```text
+Wasp: 91%
+Hawk: 82%
+Bolt: 25% (charge)
+Kite: 18% (charge)
+Need charging: Bolt, Kite
+{"drones":4,"average":54}
+```
+
+The plan:
+
+1. Make objects with named fields.
+2. Work with arrays of objects.
+3. Meet `JSON.parse` and `JSON.stringify`.
+4. Step through reading JSON messages.
+5. Practice, then do the fleet report.
 
 ---
 
@@ -81,6 +96,15 @@ Wasp > Hawk > Bolt
 
 ---
 
+## 🆕 Meet the words: `JSON.parse` and `JSON.stringify`
+
+- **`JSON.parse`** means "read JSON text and turn it into an object." (To **parse** is to read something and work out its parts.)
+- **`JSON.stringify`** means "turn an object into JSON text," a **string**.
+- **Kind of word:** built-in JavaScript functions.
+- **Why they exist:** data travels across the internet as text. These convert between that text and objects your code can use.
+
+---
+
 ## JSON
 
 **JSON** (JavaScript Object Notation) is text that looks just like an object, with every name in double quotes:
@@ -100,6 +124,78 @@ console.log(text);                 // {"name":"Hawk","alt":30}
 ```
 
 Web ground stations receive drone data as JSON over the network, parse it, and update the screen.
+
+---
+
+## 🎯 Goal: read JSON messages into a list
+
+The input box has two lines of JSON. We want:
+
+```text
+Hawk: 82%
+Count: 2
+```
+
+## Step through it 👣
+
+The input lines are `{"name":"Hawk","pct":82}` and `{"name":"Bolt","pct":25}`. Tap **Next**.
+
+```walk
+const fleet = [];
+let line = prompt();
+while (line !== null) {
+  fleet.push(JSON.parse(line));
+  line = prompt();
+}
+console.log(`${fleet[0].name}: ${fleet[0].pct}%`);
+console.log(`Count: ${fleet.length}`);
+===
+1 | An empty list for the drones. | fleet = [] |
+2 | Read the first line: JSON **text**. | line = '{"name":"Hawk","pct":82}' |
+4 | `JSON.parse` turns it into an object, and `push` adds it to the list. | fleet = [Hawk 82] |
+5 | Read the next line, parse it, add it. | fleet = [Hawk 82, Bolt 25] |
+5 | No lines left, so `prompt()` gives `null` and the loop ends. | fleet = [Hawk 82, Bolt 25] |
+7 | `fleet[0]` is Hawk's object; read its fields with dots. | fleet = [Hawk 82, Bolt 25] | Hawk: 82%
+8 | Show how many. | fleet = [Hawk 82, Bolt 25] | Hawk: 82%\nCount: 2
+```
+
+---
+
+## 🎯 Your turn, step 1: parse JSON ✍️
+
+```write
+Parse the JSON text and show the drone's battery: `Kite: 47%`.
+
+1. `const d = JSON.parse(text);`
+2. `` console.log(`${d.name}: ${d.pct}%`); ``
+=== starter
+const text = '{"name":"Kite","pct":47}';
+=== expected
+Kite: 47%
+=== solution
+const text = '{"name":"Kite","pct":47}';
+const d = JSON.parse(text);
+console.log(`${d.name}: ${d.pct}%`);
+```
+
+---
+
+## 🎯 Your turn, step 2: stringify ✍️
+
+```write
+Turn a summary object into JSON text and show it: `{"drones":2,"low":1}`.
+
+Use `console.log(JSON.stringify({ drones: 2, low: 1 }));`
+=== starter
+// Show the summary as JSON.
+=== expected
+{"drones":2,"low":1}
+=== solution
+// Show the summary as JSON.
+console.log(JSON.stringify({ drones: 2, low: 1 }));
+```
+
+The challenge reads every line (like the step-through), sorts and filters the list, and ends with a `JSON.stringify` summary.
 
 ---
 
@@ -177,3 +273,5 @@ Need charging: Bolt, Kite
 2. Sort the array from highest battery to lowest, and print each drone. Add ` (charge)` under 30%.
 3. Print the names of the ones that need charging, joined with `, `.
 4. Print a summary object with `JSON.stringify`: the number of drones, and the average battery rounded down with `Math.floor`.
+
+Stuck? Press **💡 Hint** for the next line to type.
