@@ -2,11 +2,33 @@
 
 PX4 isn't one big program. It's dozens of separate **modules**: one reads the GPS, one watches the battery, one runs the flight modes, one spins the motors. They never call each other directly. Instead, they pass messages through a system called **uORB**, using a pattern called **publish/subscribe**. In this lesson you'll build a small version of it, using templates, references, and classes from this track.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- know what publish/subscribe means
-- know what uORB topics, publications, and subscriptions are
-- build a tiny message bus in C++
+By the end of this lesson, you'll link a battery module to a Commander module through a tiny message bus, so the Commander only reacts when there's news:
+
+```text
+Cycle 1: battery 64 percent
+Cycle 2: no new data
+Cycle 3: battery 18 percent, return to launch
+Cycle 4: no new data
+```
+
+The plan:
+
+1. Learn the publish/subscribe idea.
+2. See what real PX4 uORB code looks like.
+3. Build a topic and a subscription.
+4. Step through a subscription checking for news.
+5. Practice, then finish the battery failsafe link.
+
+---
+
+## 🆕 Meet the words: publish, subscribe, topic
+
+- **Publish** means "announce new data on a channel." **Subscribe** means "listen to that channel."
+- A **topic** is the channel, like `battery_status`.
+- **Kind of word:** a design pattern (an idea for organizing code), not C++ keywords.
+- **Why it exists:** dozens of PX4 modules need each other's data. If each called the others directly, changing one would break many. With publish/subscribe, a module only knows about topics, not about who's on the other end.
 
 ---
 
@@ -131,6 +153,83 @@ int main() {
 
 ---
 
+## 🎯 Goal: is there news?
+
+The subscription's job: compare the topic's **generation** (how many times it's been published) with the last one it saw.
+
+## Step through it 👣
+
+Imagine a topic published once (generation 1) and a fresh subscription (`lastSeen` 0). `update` is called twice. Tap **Next**.
+
+```walk
+bool update(T &out) {
+    if (topic.gen() == lastSeen) return false;
+    lastSeen = topic.gen();
+    out = topic.get();
+    return true;
+}
+===
+1 | First call. The topic's generation is 1; this subscription last saw 0. | gen = 1, lastSeen = 0 |
+2 | Is 1 equal to 0? No, so there **is** news. Keep going. | gen = 1, lastSeen = 0 |
+3 | Remember that we've now seen generation 1. | gen = 1, lastSeen = 1 |
+4 | Copy the message into `out`, which is the caller's variable (a reference). | gen = 1, lastSeen = 1 |
+5 | Report: yes, new data. | gen = 1, lastSeen = 1 |
+1 | Second call, with nothing published in between. | gen = 1, lastSeen = 1 |
+2 | Is 1 equal to 1? **Yes**: nothing new. Return false right away. | gen = 1, lastSeen = 1 |
+```
+
+---
+
+## 🎯 Your turn: the "no news" check ✍️
+
+```write
+Finish `isNew` so it returns `false` when `gen` equals `lastSeen`, and otherwise remembers `gen` and returns `true`. `main` should show `new`, `old`, `new`.
+
+1. `if (gen == lastSeen) return false;`
+2. `lastSeen = gen;`
+3. `return true;`
+=== starter
+#include <iostream>
+
+int lastSeen = 0;
+
+bool isNew(int gen) {
+    return false;
+}
+
+int main() {
+    std::cout << (isNew(1) ? "new" : "old") << "\n";
+    std::cout << (isNew(1) ? "new" : "old") << "\n";
+    std::cout << (isNew(2) ? "new" : "old") << "\n";
+    return 0;
+}
+=== expected
+new
+old
+new
+=== solution
+#include <iostream>
+
+int lastSeen = 0;
+
+bool isNew(int gen) {
+    if (gen == lastSeen) return false;
+    lastSeen = gen;
+    return true;
+}
+
+int main() {
+    std::cout << (isNew(1) ? "new" : "old") << "\n";
+    std::cout << (isNew(1) ? "new" : "old") << "\n";
+    std::cout << (isNew(2) ? "new" : "old") << "\n";
+    return 0;
+}
+```
+
+The challenge is this inside `Subscription::update`, using `topic.gen()`, plus copying the message into `out`.
+
+---
+
 ## Find the bug 🐛
 
 This subscription says "new data" every single time, even when nothing was published. Which line is missing something?
@@ -206,6 +305,8 @@ Cycle 4: no new data
 1. If `topic.gen()` equals `lastSeen`, return `false`.
 2. Otherwise, set `lastSeen` to `topic.gen()`, copy `topic.get()` into `out`, and return `true`.
 3. Don't change `main`.
+
+Stuck? Press **💡 Hint** for the next line to type.
 
 ---
 

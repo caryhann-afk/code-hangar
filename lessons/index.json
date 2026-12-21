@@ -2299,22 +2299,27 @@
     "levels": [
       {
         "s": 0,
-        "e": 2,
+        "e": 3,
         "title": "How PX4's Parts Talk"
       },
       {
-        "s": 3,
-        "e": 6,
+        "s": 4,
+        "e": 7,
         "title": "What real PX4 code looks like"
       },
       {
-        "s": 7,
+        "s": 8,
         "e": 9,
-        "title": "Practice: Building our own: the subscription"
+        "title": "Is there news?"
       },
       {
         "s": 10,
-        "e": 11,
+        "e": 12,
+        "title": "Practice: The \"no news\" check"
+      },
+      {
+        "s": 13,
+        "e": 14,
         "title": "Battery failsafe link",
         "challenge": true
       }
@@ -2344,11 +2349,16 @@
       {
         "s": 7,
         "e": 9,
-        "title": "Practice: Failsafes"
+        "title": "A landing mode"
       },
       {
         "s": 10,
-        "e": 11,
+        "e": 12,
+        "title": "Practice: The failsafe"
+      },
+      {
+        "s": 13,
+        "e": 14,
         "title": "Fly the plan",
         "challenge": true
       }

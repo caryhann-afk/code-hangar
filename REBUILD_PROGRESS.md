@@ -38,8 +38,8 @@ Rules: keep each lesson's id, h1 title and exercise `expected` output unchanged;
 - [x] cpp-12-smart-pointers — C++ Lesson 12: Smart Pointers and Moving
 - [x] cpp-13-templates — C++ Lesson 13: Templates
 - [x] cpp-14-exceptions — C++ Lesson 14: Exceptions
-- [ ] cpp-15-publish-subscribe — C++ Lesson 15: How PX4's Parts Talk
-- [ ] cpp-16-flight-controller — C++ Lesson 16: A Mini Flight Controller
+- [x] cpp-15-publish-subscribe — C++ Lesson 15: How PX4's Parts Talk
+- [x] cpp-16-flight-controller — C++ Lesson 16: A Mini Flight Controller
 
 ## lua
 - [ ] lua-01-hello — Lua Lesson 1: Hello, Lua

@@ -2,11 +2,27 @@
 
 Final project! You'll finish a small flight controller that flies a whole plan, Takeoff, Mission, Land, and triggers a **failsafe** when the battery runs low. It uses almost everything from this track: classes, inheritance, virtual functions, `std::vector`, and `std::unique_ptr`. PX4's Commander and flight task modules are built on the same ideas, just much bigger.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- read a full C++ program made of several classes
-- write a flight mode class yourself
-- add a battery failsafe that switches modes mid-flight
+By the end of this lesson, your flight controller will fly Takeoff and Mission, notice the battery getting low, and switch to Land on its own:
+
+```text
+T1 TAKEOFF: alt 10 m, battery 49
+...
+T6 MISSION: alt 30 m, battery 19
+FAILSAFE: low battery, switching to LAND
+T7 LAND: alt 15 m, battery 13
+T8 LAND: alt 0 m, battery 7
+Landed after 8 ticks
+```
+
+The plan:
+
+1. Meet the pieces: a vehicle, flight modes, and a plan.
+2. Walk through one tick of the main loop.
+3. Learn what a failsafe does.
+4. Step through the failsafe tripping.
+5. Write a mode and a failsafe check, then fly the plan.
 
 ---
 
@@ -76,6 +92,136 @@ In our controller, the failsafe goes at the end of each tick:
 - Otherwise, move on normally when the mode is done.
 
 The check for "isn't already landing" matters. Without it, the drone would trip the failsafe again on every tick while it lands.
+
+---
+
+## 🎯 Goal: the failsafe check
+
+At the end of each tick, the controller decides what's next. In plain English:
+
+1. **If** the battery is below 25 **and** the drone isn't already landing: announce the failsafe and jump to the last mode (Land).
+2. **Otherwise, if** this mode is done: move on to the next one.
+
+## Step through it 👣
+
+The drone is in MISSION mode, and the battery just dropped to 19. Tap **Next**.
+
+```walk
+if (v.battery < 25 && mode.name() != "LAND") {
+    std::cout << "FAILSAFE: low battery, switching to LAND\n";
+    current = plan.size() - 1;
+} else if (mode.done(v)) {
+    current++;
+}
+===
+1 | Is 19 < 25? Yes. Is the mode not LAND? It's MISSION, so yes. Both are true. | battery = 19, mode = MISSION, current = 1 |
+2 | Announce it. | battery = 19, current = 1 | FAILSAFE: low battery, switching to LAND
+3 | The plan has 3 modes (0, 1, 2), so the last is `plan.size() - 1` = 2: Land. The mission is abandoned. | battery = 19, current = 2 | FAILSAFE: low battery, switching to LAND
+4 | The first branch ran, so the `else if` is skipped. Next tick runs Land. | battery = 19, current = 2 | FAILSAFE: low battery, switching to LAND
+```
+
+On the next tick, the battery is still low, but the mode **is** LAND, so the failsafe doesn't trip again.
+
+---
+
+## 🎯 Your turn, step 1: a landing mode ✍️
+
+```write
+Finish `update` so it lowers the altitude by 15, but never below 0. `main` updates twice from 20 m and shows `5`, then `0`.
+
+1. `v.altitude = v.altitude - 15;`
+2. `if (v.altitude < 0) v.altitude = 0;`
+=== starter
+#include <iostream>
+
+struct Vehicle {
+    double altitude = 20;
+};
+
+void update(Vehicle &v) {
+}
+
+int main() {
+    Vehicle v;
+    update(v);
+    std::cout << v.altitude << "\n";
+    update(v);
+    std::cout << v.altitude << "\n";
+    return 0;
+}
+=== expected
+5
+0
+=== solution
+#include <iostream>
+
+struct Vehicle {
+    double altitude = 20;
+};
+
+void update(Vehicle &v) {
+    v.altitude = v.altitude - 15;
+    if (v.altitude < 0) v.altitude = 0;
+}
+
+int main() {
+    Vehicle v;
+    update(v);
+    std::cout << v.altitude << "\n";
+    update(v);
+    std::cout << v.altitude << "\n";
+    return 0;
+}
+```
+
+---
+
+## 🎯 Your turn, step 2: the failsafe ✍️
+
+```write
+Write the failsafe check from the step-through. With battery 19 in MISSION mode, it should show the warning and `Next mode: 2`.
+
+1. `if (battery < 25 && mode != "LAND") {`
+2. Inside: `std::cout << "FAILSAFE: low battery, switching to LAND\n";` and `current = 2;`
+3. `} else if (done) {` then `current++;` then `}`
+=== starter
+#include <iostream>
+#include <string>
+
+int main() {
+    int battery = 19;
+    std::string mode = "MISSION";
+    bool done = false;
+    int current = 1;
+
+    std::cout << "Next mode: " << current << "\n";
+    return 0;
+}
+=== expected
+FAILSAFE: low battery, switching to LAND
+Next mode: 2
+=== solution
+#include <iostream>
+#include <string>
+
+int main() {
+    int battery = 19;
+    std::string mode = "MISSION";
+    bool done = false;
+    int current = 1;
+    if (battery < 25 && mode != "LAND") {
+        std::cout << "FAILSAFE: low battery, switching to LAND\n";
+        current = 2;
+    } else if (done) {
+        current++;
+    }
+
+    std::cout << "Next mode: " << current << "\n";
+    return 0;
+}
+```
+
+In the challenge, `update` goes inside the `Land` class (with `done` returning whether the altitude is 0), and the failsafe goes at the end of the main loop, using `mode.name()` and `plan.size() - 1`.
 
 ---
 
@@ -218,6 +364,8 @@ Landed after 8 ticks
 3. The failsafe, in `main`: if `v.battery < 25 && mode.name() != "LAND"`, print the `FAILSAFE` line and set `current = plan.size() - 1;` (the last mode is Land). Otherwise, keep the existing `if (mode.done(v)) current++;`. Use `else if` to join them.
 
 Then try a bigger battery in `Vehicle`, like `int battery = 80;`, and watch the drone finish the whole mission.
+
+Stuck? Press **💡 Hint** for the next line to type.
 
 ---
 
