@@ -1660,27 +1660,32 @@
     "levels": [
       {
         "s": 0,
-        "e": 3,
+        "e": 4,
         "title": "JSON and Cloud APIs"
       },
       {
-        "s": 4,
-        "e": 5,
+        "s": 5,
+        "e": 6,
         "title": "Nested data"
       },
       {
-        "s": 6,
-        "e": 8,
+        "s": 7,
+        "e": 9,
         "title": "Reading JSON from input"
       },
       {
-        "s": 9,
-        "e": 11,
+        "s": 10,
+        "e": 12,
+        "title": "Read and count"
+      },
+      {
+        "s": 13,
+        "e": 15,
         "title": "What an API request looks like"
       },
       {
-        "s": 12,
-        "e": 13,
+        "s": 16,
+        "e": 17,
         "title": "Flight history",
         "challenge": true
       }
