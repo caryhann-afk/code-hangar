@@ -2,12 +2,23 @@
 
 In C Lessons 22 to 24, you decoded radio packets by hand: joining bytes, scaling numbers, checking checksums. Python can do all of that too, in fewer lines. And this is exactly what **pymavlink**, the Python MAVLink library, does behind the scenes every time a message arrives from a drone.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- work with Python's `bytes` type
-- turn hex text into bytes
-- decode numbers with `int.from_bytes` and the `struct` module
-- check a packet with an XOR checksum
+By the end of this lesson, you'll take a radio packet written as hex (`07D0407474`), check its checksum, and decode it:
+
+```text
+Checksum OK
+Altitude: 20.0 m
+Battery: 16.50 V
+```
+
+The plan:
+
+1. Meet Python's `bytes` type, and turn hex text into bytes.
+2. Join bytes into numbers, then meet `struct.unpack`, which decodes several at once.
+3. Check a packet with an XOR checksum.
+4. Step through checking and decoding a packet.
+5. Practice each half, then do the challenge.
 
 ---
 
@@ -101,6 +112,15 @@ print(data.hex())
 
 ---
 
+## 🆕 Meet the word: `struct.unpack`
+
+- **What it means:** "**unpack**" raw bytes into numbers, following a **struct**ure you describe.
+- **Kind of word:** a tool from Python's `struct` toolbox, so you need `import struct`.
+- **Why it exists:** in C you joined each number by hand with `<<` and `|`. `struct.unpack` does all of them in one line, from a short code like `">HH"` (big-endian, two 2-byte numbers).
+- **Read it out loud:** `alt_cm, mv = struct.unpack(">HH", data)` → "Unpack two 2-byte numbers from data, into alt_cm and mv."
+
+---
+
 ## The struct module
 
 When a message holds several numbers, **`struct.unpack`** decodes them all at once from a **format string**:
@@ -153,6 +173,107 @@ def checksum(data):
 ```
 
 Real MAVLink uses a stronger CRC checksum, and pymavlink checks it for you. If a message fails the check, pymavlink throws it away.
+
+---
+
+## 🎯 Goal: check, then decode
+
+Here's the challenge's logic with a 2-byte packet: one data byte (`0x05`), then its checksum. We want:
+
+```text
+Checksum OK
+Status: 5
+```
+
+The plan in plain English:
+
+1. Turn the hex text into bytes.
+2. Split it: everything but the last byte is data; the last byte is the checksum that was sent.
+3. **If** the XOR of the data matches what was sent, show OK and decode. **Otherwise**, say it failed.
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+packet = bytes.fromhex("0505")
+data = packet[0:1]
+sent = packet[1]
+if checksum(data) == sent:
+    print("Checksum OK")
+    print(f"Status: {data[0]}")
+else:
+    print("Checksum failed")
+===
+1 | Hex `05 05` becomes 2 bytes: 5 and 5. | packet = b"\x05\x05" |
+2 | A slice: from index 0 up to (not including) 1. Just the data byte. | data = [5] |
+3 | Indexing one byte gives a plain number: the checksum that was sent. | data = [5], sent = 5 |
+4 | XOR of the data: 0 ^ 5 = 5. Does 5 equal 5? **Yes.** | data = [5], sent = 5 |
+5 | Show OK. | data = [5], sent = 5 | Checksum OK
+6 | Decode: here it's just one byte. | data = [5], sent = 5 | Checksum OK\nStatus: 5
+7 | A branch already ran, so `else` is skipped. | data = [5], sent = 5 | Checksum OK\nStatus: 5
+```
+
+---
+
+## 🎯 Your turn, step 1: check it ✍️
+
+```write
+The packet is 3 bytes: 2 data bytes, then the checksum. Check it, and show `Checksum OK` or `Checksum failed`. (It's good, so it should say OK.)
+
+1. `data = packet[0:2]` and `sent = packet[2]`
+2. `if checksum(data) == sent:` then, indented, `print("Checksum OK")`
+3. `else:` then, indented, `print("Checksum failed")`
+=== starter
+def checksum(data):
+    total = 0
+    for b in data:
+        total ^= b
+    return total
+
+packet = bytes.fromhex("123426")
+=== expected
+Checksum OK
+=== solution
+def checksum(data):
+    total = 0
+    for b in data:
+        total ^= b
+    return total
+
+packet = bytes.fromhex("123426")
+data = packet[0:2]
+sent = packet[2]
+if checksum(data) == sent:
+    print("Checksum OK")
+else:
+    print("Checksum failed")
+```
+
+---
+
+## 🎯 Your turn, step 2: unpack it ✍️
+
+```write
+These 2 bytes hold one big-endian 2-byte number: a battery reading in millivolts. Unpack it and show it in volts: `Battery: 12.60 V`.
+
+1. `mv, = struct.unpack(">H", data)` (the comma after `mv` matters: unpack always hands back a group)
+2. `print(f"Battery: {mv / 1000:.2f} V")`
+=== starter
+import struct
+
+data = bytes.fromhex("3138")
+=== expected
+Battery: 12.60 V
+=== solution
+import struct
+
+data = bytes.fromhex("3138")
+mv, = struct.unpack(">H", data)
+print(f"Battery: {mv / 1000:.2f} V")
+```
+
+The challenge checks first (like step 1), then unpacks **two** numbers with `">HH"` (like step 2).
 
 ---
 
@@ -217,6 +338,8 @@ Battery: 16.50 V
 4. If it matches `sent`, print `Checksum OK`, then decode `data` with `struct.unpack(">HH", data)` and print the two lines. Otherwise print `Checksum failed`.
 
 Then change one character in the input (like `07D04075E3`) and watch it fail.
+
+Stuck? Press **💡 Hint** for the next line to type.
 
 ---
 

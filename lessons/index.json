@@ -1621,17 +1621,27 @@
       },
       {
         "s": 7,
-        "e": 10,
-        "title": "The struct module"
+        "e": 9,
+        "title": "Meet the word: `struct.unpack`"
       },
       {
-        "s": 11,
-        "e": 12,
+        "s": 10,
+        "e": 11,
+        "title": "XOR checksum"
+      },
+      {
+        "s": 12,
+        "e": 13,
+        "title": "Check it"
+      },
+      {
+        "s": 14,
+        "e": 16,
         "title": "What pymavlink looks like"
       },
       {
-        "s": 13,
-        "e": 14,
+        "s": 17,
+        "e": 18,
         "title": "Check and decode",
         "challenge": true
       }
