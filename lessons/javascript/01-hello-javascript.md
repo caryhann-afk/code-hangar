@@ -2,12 +2,23 @@
 
 JavaScript is the language of the web. Every web ground station, flight log viewer, and live drone dashboard you open in a browser runs on it. QGroundControl's web tools, Mission Planner's online map tools, and most fleet-tracking sites are built with JavaScript.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- print with `console.log`
-- make variables with `const` and `let`
-- build text with template literals
-- know how JavaScript does math
+By the end of this lesson, you'll write a preflight report in JavaScript, with neat rounding and a bit of math:
+
+```text
+Drone: Bolt
+Battery: 87% (12.33 V)
+Flight time left: 17 minutes
+```
+
+The plan:
+
+1. Run your first program with `console.log`.
+2. Make variables with `const` and `let`.
+3. Meet **template literals**, which drop values into text.
+4. Step through a program.
+5. Practice, learn how JavaScript does math, then do the report.
 
 ---
 
@@ -50,6 +61,17 @@ What happens when this runs?  const alt = 30;  alt = 45;
 
 ---
 
+## 🆕 Meet the word: template literal
+
+- **What it means:** text written in **backticks** (`` ` ``) with values dropped in using `${ }`. A "literal" is a value typed right into the code; "template" because it has blanks to fill.
+- **Kind of word:** a JavaScript feature.
+- **Why it exists:** it's the same idea as Python's f-strings: each value goes exactly where it shows up, with no `+` gluing pieces together.
+- **Read it out loud:** `` `${name} has ${battery}%` `` → "the name, then *has*, then the battery, then a percent sign."
+
+The backtick key is usually at the top left of a keyboard, under Esc. On an iPhone, hold down the `'` key.
+
+---
+
 ## Template literals
 
 Text in **backticks** can hold values inside `${ }`:
@@ -64,6 +86,52 @@ console.log(`${name} has ${battery}% battery`);
 Anything can go inside the braces, even math: `${battery - 20}`.
 
 You can also join strings with `+`, and `console.log` can take several values separated by commas. It puts a space between them.
+
+---
+
+## 🎯 Goal: build a line of text
+
+We want:
+
+```text
+Hawk at 30 m
+Next: 40 m
+```
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+const name = "Hawk";
+const alt = 30;
+console.log(`${name} at ${alt} m`);
+console.log(`Next: ${alt + 10} m`);
+===
+1 | A variable that won't change, holding text. | name = "Hawk" |
+2 | And one holding a number. | name = "Hawk", alt = 30 |
+3 | Backticks make a template literal. Each `${ }` is swapped for its value. | name = "Hawk", alt = 30 | Hawk at 30 m
+4 | Math works inside `${ }`: 30 + 10 is worked out first. | name = "Hawk", alt = 30 | Hawk at 30 m\nNext: 40 m
+```
+
+---
+
+## 🎯 Your turn: a template literal ✍️
+
+```write
+The starter has `const motors = 4;`. Show `Motors: 4` with a template literal.
+
+Use `` console.log(`Motors: ${motors}`); ``
+=== starter
+const motors = 4;
+=== expected
+Motors: 4
+=== solution
+const motors = 4;
+console.log(`Motors: ${motors}`);
+```
+
+The challenge is three lines like this. The second rounds a number, and the third does a little math; both are coming up next.
 
 ---
 
@@ -180,3 +248,5 @@ Flight time left: 17 minutes
 1. Use template literals for each line.
 2. Show the voltage with `toFixed(2)`.
 3. The drone uses 5% per minute, so the minutes left is `Math.floor(battery / 5)`.
+
+Stuck? Press **💡 Hint** for the next line to type.

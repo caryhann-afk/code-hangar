@@ -2754,21 +2754,26 @@
       {
         "s": 4,
         "e": 6,
-        "title": "Template literals"
+        "title": "Meet the word: template literal"
       },
       {
         "s": 7,
         "e": 9,
-        "title": "A sneaky one: + with text"
+        "title": "A template literal"
       },
       {
         "s": 10,
-        "e": 11,
+        "e": 12,
+        "title": "A sneaky one: + with text"
+      },
+      {
+        "s": 13,
+        "e": 14,
         "title": "Practice: A sneaky one: + with text"
       },
       {
-        "s": 12,
-        "e": 12,
+        "s": 15,
+        "e": 15,
         "title": "Preflight report",
         "challenge": true
       }
@@ -2787,27 +2792,32 @@
     "levels": [
       {
         "s": 0,
-        "e": 3,
+        "e": 4,
         "title": "Decisions and Loops"
       },
       {
-        "s": 4,
-        "e": 5,
+        "s": 5,
+        "e": 6,
         "title": "Loops"
       },
       {
-        "s": 6,
-        "e": 8,
+        "s": 7,
+        "e": 9,
         "title": "For...of"
       },
       {
-        "s": 9,
-        "e": 10,
-        "title": "Practice: Reading input"
+        "s": 10,
+        "e": 11,
+        "title": "A three-way choice"
       },
       {
-        "s": 11,
-        "e": 11,
+        "s": 12,
+        "e": 14,
+        "title": "Practice: Count the lines"
+      },
+      {
+        "s": 15,
+        "e": 15,
         "title": "Battery log",
         "challenge": true
       }

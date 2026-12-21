@@ -2,12 +2,24 @@
 
 Dashboards decide things constantly: turn this tile red, show that warning, count the readings. In this lesson you'll learn JavaScript's `if` and loops.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- write `if`, `else if`, and `else`
-- compare with `===` and `!==`
-- repeat code with `for`, `while`, and `for...of`
-- read input with `prompt`
+By the end of this lesson, you'll read a list of battery readings, label each one, and find the lowest:
+
+```text
+Minute 1: 92% OK
+...
+Minute 5: 19% RTL
+Lowest: 19%
+```
+
+The plan:
+
+1. Write `if`, `else if`, and `else`.
+2. Compare safely with `===`.
+3. Repeat with loops.
+4. Read input with `prompt`, and step through it.
+5. Practice, then do the battery log.
 
 ---
 
@@ -26,6 +38,15 @@ if (battery < 20) {
 ```
 
 Just like C: the test goes in parentheses and the block in braces. Combine tests with `&&` (and), `||` (or), and `!` (not).
+
+---
+
+## 🆕 Meet the word: `===`
+
+- **What it means:** "is **exactly** equal": same value **and** same type. `!==` means "is not exactly equal."
+- **Kind of word:** a JavaScript symbol.
+- **Why it exists:** JavaScript's older `==` quietly converts types first, so `5 == "5"` is true. `===` doesn't play those games.
+- **Read it out loud:** `line !== null` → "line is not exactly null."
 
 ---
 
@@ -118,6 +139,103 @@ while (line !== null) {
 
 ---
 
+## 🎯 Goal: read until the input runs out
+
+The input box has two lines, `40` and `130`. We want:
+
+```text
+40 m: OK
+130 m: too high
+```
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+let line = prompt();
+while (line !== null) {
+  const alt = Number(line);
+  if (alt > 121) {
+    console.log(`${alt} m: too high`);
+  } else {
+    console.log(`${alt} m: OK`);
+  }
+  line = prompt();
+}
+===
+1 | Read the first line: the **text** "40". | line = "40" |
+2 | It isn't `null`, so the loop runs. | line = "40" |
+3 | `Number()` turns the text into the number 40. | line = "40", alt = 40 |
+4 | Is 40 > 121? No. | alt = 40 |
+7 | Take the `else` branch. | alt = 40 | 40 m: OK
+9 | Read the next line: "130". | line = "130" | 40 m: OK
+5 | 130 > 121, so it's too high. | alt = 130 | 40 m: OK\n130 m: too high
+9 | Nothing left, so `prompt()` gives `null`. | line = null | 40 m: OK\n130 m: too high
+2 | `null !== null` is false, so the loop stops. | line = null | 40 m: OK\n130 m: too high
+```
+
+---
+
+## 🎯 Your turn, step 1: a three-way choice ✍️
+
+The input for this one is `15`.
+
+```write input=15
+Read the wind speed and show the right message. With `15`, it should show `Breezy`.
+
+1. `const wind = Number(prompt());`
+2. `if (wind > 25) { console.log("Too windy"); }`
+3. `else if (wind > 10) { console.log("Breezy"); }`
+4. `else { console.log("Calm"); }`
+=== starter
+// Read the wind speed, then decide.
+=== expected
+Breezy
+=== solution
+const wind = Number(prompt());
+if (wind > 25) {
+  console.log("Too windy");
+} else if (wind > 10) {
+  console.log("Breezy");
+} else {
+  console.log("Calm");
+}
+```
+
+---
+
+## 🎯 Your turn, step 2: count the lines ✍️
+
+The input for this one has three lines: `5`, `8`, `2`.
+
+```write input=5\n8\n2
+Read every line and count them, then show `Count: 3`.
+
+1. Inside the loop, before reading the next line: `count++;`
+2. After the loop: `` console.log(`Count: ${count}`); ``
+=== starter
+let count = 0;
+let line = prompt();
+while (line !== null) {
+  line = prompt();
+}
+=== expected
+Count: 3
+=== solution
+let count = 0;
+let line = prompt();
+while (line !== null) {
+  count++;
+  line = prompt();
+}
+console.log(`Count: ${count}`);
+```
+
+The challenge reads the same way, labels each reading with `if`/`else if`/`else`, and keeps the lowest.
+
+---
+
 ## Find the bug 🐛
 
 This should stop after printing 3, 2, 1, but it never ends. Which line?
@@ -184,3 +302,5 @@ Lowest: 19%
 ```
 
 Under 20 is `RTL`, under 50 is `LOW`, anything else is `OK`. Keep track of the lowest reading as you go.
+
+Stuck? Press **💡 Hint** for the next line to type.
