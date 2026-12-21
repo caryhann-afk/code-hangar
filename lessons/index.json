@@ -2143,22 +2143,27 @@
     "levels": [
       {
         "s": 0,
-        "e": 3,
+        "e": 4,
         "title": "Algorithms and Lambdas"
       },
       {
-        "s": 4,
+        "s": 5,
         "e": 7,
         "title": "Algorithms + lambdas"
       },
       {
         "s": 8,
-        "e": 9,
+        "e": 11,
+        "title": "Count with a lambda"
+      },
+      {
+        "s": 12,
+        "e": 13,
         "title": "Practice: Finding things"
       },
       {
-        "s": 10,
-        "e": 11,
+        "s": 14,
+        "e": 15,
         "title": "Fleet triage",
         "challenge": true
       }
@@ -2177,27 +2182,27 @@
     "levels": [
       {
         "s": 0,
-        "e": 3,
+        "e": 4,
         "title": "Smart Pointers and Moving"
       },
       {
-        "s": 4,
-        "e": 5,
-        "title": "Unique means one owner"
-      },
-      {
-        "s": 6,
+        "s": 5,
         "e": 7,
-        "title": "A list of different things"
+        "title": "Unique means one owner"
       },
       {
         "s": 8,
         "e": 10,
-        "title": "Shared_ptr, briefly"
+        "title": "Make one"
       },
       {
         "s": 11,
-        "e": 12,
+        "e": 13,
+        "title": "Shared_ptr, briefly"
+      },
+      {
+        "s": 14,
+        "e": 15,
         "title": "Sensor suite",
         "challenge": true
       }

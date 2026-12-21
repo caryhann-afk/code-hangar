@@ -2,12 +2,24 @@
 
 In C Lesson 19, you asked for memory with `malloc` and had to remember to `free` it. Forget, and you leak memory. Free it twice, and the program can crash. In a drone that flies for 40 minutes, either one is a real problem. Modern C++ hands that job to **smart pointers**, which free memory by themselves.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- make objects with `std::make_unique`
-- know what "owning" memory means
-- hand ownership over with `std::move`
-- keep a list of different objects with `std::vector<std::unique_ptr<...>>`
+By the end of this lesson, you'll keep a list of different sensors that clean up their own memory, and hand one sensor over to a backup list:
+
+```text
+GPS: 14 satellites
+Barometer: 1013 hPa
+GPS: 14 satellites
+Slot 0 empty: yes
+```
+
+The plan:
+
+1. See the old way (`new` and `delete`) and why it's risky.
+2. Meet `std::unique_ptr` and `std::make_unique`.
+3. Hand ownership over with `std::move`.
+4. Step through a move.
+5. Practice, then build the sensor suite.
 
 ---
 
@@ -22,6 +34,15 @@ delete d;   // forget this, and the memory leaks
 ```
 
 It has the exact same problem as C: a human has to remember the `delete`, on every path out of the function. Modern C++ code almost never writes `delete` by hand.
+
+---
+
+## 🆕 Meet the words: `unique_ptr` and `std::move`
+
+- **`std::unique_ptr`** means a **unique** **p**oin**t**e**r**: the one and only owner of an object. When it goes away, it deletes the object for you.
+- **`std::move`** means "**move** ownership" from one owner to another.
+- **Kind of word:** standard library tools: `#include <memory>` (and `<utility>` for `move`, usually included already).
+- **Why they exist:** `malloc`/`free` and `new`/`delete` rely on you remembering to clean up. A `unique_ptr` can't forget.
 
 ---
 
@@ -99,6 +120,84 @@ free 1
 ```
 
 (Probe 1 is freed only once, at the end, by `c`, its new owner.)
+
+---
+
+## 🎯 Goal: hand an object over
+
+We want:
+
+```text
+Hawk taking off
+a empty: yes
+```
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+auto a = std::make_unique<Drone>("Hawk");
+auto c = std::move(a);
+c->takeoff();
+std::cout << "a empty: " << (a == nullptr ? "yes" : "no") << "\n";
+===
+1 | Make a new Drone named Hawk. `a` owns it. | a → Hawk |
+2 | `std::move` hands ownership to `c`. Now `c` owns Hawk, and `a` holds `nullptr`: it points at nothing. | a → nothing, c → Hawk |
+3 | Use it through `c`, with the arrow, like any pointer. | a → nothing, c → Hawk | Hawk taking off
+4 | Check: `a` really is empty. | a → nothing, c → Hawk | Hawk taking off\na empty: yes
+```
+
+At the end, `c` goes away and deletes Hawk for you. `a` owns nothing, so it deletes nothing. No leak, no double delete.
+
+---
+
+## 🎯 Your turn: make one ✍️
+
+```write
+Make a `Drone` named Kite with `std::make_unique`, and call its `takeoff`. It should show `Kite taking off`.
+
+1. `auto d = std::make_unique<Drone>("Kite");`
+2. `d->takeoff();`
+=== starter
+#include <iostream>
+#include <memory>
+#include <string>
+
+class Drone {
+    std::string name;
+public:
+    Drone(std::string n) : name(n) {}
+    void takeoff() const { std::cout << name << " taking off\n"; }
+};
+
+int main() {
+
+    return 0;
+}
+=== expected
+Kite taking off
+=== solution
+#include <iostream>
+#include <memory>
+#include <string>
+
+class Drone {
+    std::string name;
+public:
+    Drone(std::string n) : name(n) {}
+    void takeoff() const { std::cout << name << " taking off\n"; }
+};
+
+int main() {
+    auto d = std::make_unique<Drone>("Kite");
+    d->takeoff();
+
+    return 0;
+}
+```
+
+The challenge keeps several of these in a vector, then moves one into a second vector, like the step-through.
 
 ---
 
@@ -200,6 +299,8 @@ Slot 0 empty: yes
 3. Loop over `sensors` and call `read()` on each.
 4. Then make a **second** vector called `backup`, and `push_back(std::move(sensors[0]))` into it, handing it the GPS. Call `backup[0]->read()`.
 5. Finally, check that the move emptied the old slot: print `Slot 0 empty: ` and then `(sensors[0] == nullptr ? "yes" : "no")`.
+
+Stuck? Press **💡 Hint** for the next line to type.
 
 ---
 

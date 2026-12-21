@@ -2,11 +2,23 @@
 
 You've written a lot of loops to find the highest value, count matches, or search for something. Those jobs come up so often that C++ ships ready-made versions in **`<algorithm>`**. To tell them *what* to look for, you'll write tiny throwaway functions called **lambdas**.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- sort a vector with `std::sort`
-- write a **lambda**
-- count, search, and find the biggest with `std::count_if`, `std::find_if`, and `std::max_element`
+By the end of this lesson, you'll triage a fleet: sort it by battery, count who needs charging, and find the first drone that's ready, without writing a single counting loop:
+
+```text
+By battery: Kite 18, Bolt 25, Moth 47, Hawk 82, Wasp 91
+Need charging: 2
+First ready: Hawk
+```
+
+The plan:
+
+1. Sort with `std::sort`.
+2. Meet the **lambda**: a tiny function written right where you need it.
+3. Hand lambdas to algorithms like `std::count_if` and `std::find_if`.
+4. Step through `count_if`.
+5. Practice, then do the fleet triage.
 
 ---
 
@@ -21,6 +33,15 @@ std::sort(alts.begin(), alts.end());
 ```
 
 **`alts.begin()`** and **`alts.end()`** mark the start and the end of the vector. Most algorithms take a pair like this, meaning "work on everything from here to there." These markers are called **iterators**.
+
+---
+
+## 🆕 Meet the word: lambda
+
+- **What it means:** a small, unnamed function written right in the middle of your code. The name comes from math (the Greek letter λ).
+- **Kind of word:** a C++ feature, written `[](parameters) { body }`.
+- **Why it exists:** algorithms like `count_if` need to be told **what** to look for. Writing a whole named function for "battery under 30" would be overkill. A lambda says it in one line, right where it's used.
+- **Read it out loud:** `[](int b) { return b < 30; }` → "given b, answer whether b is under 30."
 
 ---
 
@@ -101,6 +122,117 @@ int main() {
 40 130
 2
 ```
+
+---
+
+## 🎯 Goal: count matches without a loop
+
+We want:
+
+```text
+Low: 2
+```
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+std::vector<int> batt = {82, 25, 18};
+int low = std::count_if(batt.begin(), batt.end(),
+                        [](int b) { return b < 30; });
+std::cout << "Low: " << low << "\n";
+===
+1 | Three battery levels. | batt = [82, 25, 18] |
+2 | `count_if` goes through the vector, from `begin()` to `end()`, and asks the lambda about each item. | batt = [82, 25, 18] |
+3 | The lambda gets 82: is 82 < 30? false. | batt = [82, 25, 18], count = 0 |
+3 | It gets 25: true. Count it. | batt = [82, 25, 18], count = 1 |
+3 | It gets 18: true. Count it. | batt = [82, 25, 18], count = 2 |
+2 | `count_if` hands back how many said true. | low = 2 |
+4 | Show it. | low = 2 | Low: 2
+```
+
+---
+
+## 🎯 Your turn, step 1: count with a lambda ✍️
+
+```write
+Count the speeds over 12 with `std::count_if`, and show `Fast: 2`.
+
+1. `int fast = std::count_if(speeds.begin(), speeds.end(), [](int s) { return s > 12; });`
+2. `std::cout << "Fast: " << fast << "\n";`
+=== starter
+#include <algorithm>
+#include <iostream>
+#include <vector>
+
+int main() {
+    std::vector<int> speeds = {14, 9, 11, 18};
+
+    return 0;
+}
+=== expected
+Fast: 2
+=== solution
+#include <algorithm>
+#include <iostream>
+#include <vector>
+
+int main() {
+    std::vector<int> speeds = {14, 9, 11, 18};
+    int fast = std::count_if(speeds.begin(), speeds.end(), [](int s) { return s > 12; });
+    std::cout << "Fast: " << fast << "\n";
+
+    return 0;
+}
+```
+
+---
+
+## 🎯 Your turn, step 2: sort with a lambda ✍️
+
+```write
+Sort the speeds from **slowest** to fastest. The starter already shows them; it should show `9 11 14 18`.
+
+On the marked line: `std::sort(speeds.begin(), speeds.end(), [](int a, int b) { return a < b; });`
+=== starter
+#include <algorithm>
+#include <iostream>
+#include <vector>
+
+int main() {
+    std::vector<int> speeds = {14, 9, 18, 11};
+    // Sort here:
+
+    for (size_t i = 0; i < speeds.size(); i++) {
+        if (i > 0) std::cout << " ";
+        std::cout << speeds[i];
+    }
+    std::cout << "\n";
+    return 0;
+}
+=== expected
+9 11 14 18
+=== solution
+#include <algorithm>
+#include <iostream>
+#include <vector>
+
+int main() {
+    std::vector<int> speeds = {14, 9, 18, 11};
+    // Sort here:
+    std::sort(speeds.begin(), speeds.end(), [](int a, int b) { return a < b; });
+
+    for (size_t i = 0; i < speeds.size(); i++) {
+        if (i > 0) std::cout << " ";
+        std::cout << speeds[i];
+    }
+    std::cout << "\n";
+    return 0;
+}
+```
+
+In the challenge the items are `Drone` structs, so the lambdas compare `a.battery`, and you'll also use `find_if`, coming up next.
 
 ---
 
@@ -193,6 +325,8 @@ First ready: Hawk
 2. The starter already prints the sorted list.
 3. Use `std::count_if` to count drones with battery under 30, and print `Need charging: ` and the count.
 4. Use `std::find_if` to find the first drone (in the sorted order) with battery over 80, and print `First ready: ` and its name. The iterator points at a whole `Drone`, so use the arrow, `it->name`, just like a pointer to a struct.
+
+Stuck? Press **💡 Hint** for the next line to type.
 
 ---
 
