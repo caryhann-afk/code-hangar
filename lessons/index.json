@@ -2460,22 +2460,27 @@
     "levels": [
       {
         "s": 0,
-        "e": 2,
+        "e": 3,
         "title": "Functions"
       },
       {
-        "s": 3,
-        "e": 6,
+        "s": 4,
+        "e": 5,
         "title": "Returning several values"
       },
       {
-        "s": 7,
+        "s": 6,
         "e": 9,
-        "title": "Practice: String.format"
+        "title": "Two answers from one function"
       },
       {
         "s": 10,
-        "e": 10,
+        "e": 12,
+        "title": "Practice: String.format"
+      },
+      {
+        "s": 13,
+        "e": 13,
         "title": "Preflight check",
         "challenge": true
       }
@@ -2494,27 +2499,32 @@
     "levels": [
       {
         "s": 0,
-        "e": 2,
+        "e": 3,
         "title": "Tables"
       },
       {
-        "s": 3,
-        "e": 6,
+        "s": 4,
+        "e": 5,
         "title": "Looping over a list"
       },
       {
-        "s": 7,
-        "e": 8,
-        "title": "Lists of tables"
+        "s": 6,
+        "e": 9,
+        "title": "Named fields"
       },
       {
-        "s": 9,
-        "e": 10,
-        "title": "Practice: Lists of tables"
-      },
-      {
-        "s": 11,
+        "s": 10,
         "e": 11,
+        "title": "Loop over a list"
+      },
+      {
+        "s": 12,
+        "e": 14,
+        "title": "Practice: Add up fields"
+      },
+      {
+        "s": 15,
+        "e": 15,
         "title": "Fleet status",
         "challenge": true
       }

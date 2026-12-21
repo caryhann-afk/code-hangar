@@ -44,8 +44,8 @@ Rules: keep each lesson's id, h1 title and exercise `expected` output unchanged;
 ## lua
 - [x] lua-01-hello — Lua Lesson 1: Hello, Lua
 - [x] lua-02-decisions-loops — Lua Lesson 2: Decisions and Loops
-- [ ] lua-03-functions — Lua Lesson 3: Functions
-- [ ] lua-04-tables — Lua Lesson 4: Tables
+- [x] lua-03-functions — Lua Lesson 3: Functions
+- [x] lua-04-tables — Lua Lesson 4: Tables
 - [ ] lua-05-methods — Lua Lesson 5: Methods and the Colon
 - [ ] lua-06-update-loop — Lua Lesson 6: How ArduPilot Runs a Script
 - [ ] lua-07-reading-vehicle — Lua Lesson 7: Reading the Vehicle

@@ -2,11 +2,34 @@
 
 Lua has just one way to group data: the **table**. A table can be a list, like C's array or Python's list, or a set of named fields, like a C struct or a Python dictionary. Waypoint lists, mode names, and settings in ArduPilot scripts are all tables.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- make lists and loop over them with `ipairs`
-- add to a list with `table.insert` and count it with `#`
-- make tables with named fields and read them with a dot
+By the end of this lesson, you'll go through a fleet of drones, flag the ones that need charging, and work out the average battery:
+
+```text
+Hawk: 82 percent
+Bolt: 25 percent, charge it
+...
+Need charging: 2
+Average battery: 54
+```
+
+The plan:
+
+1. Meet the **table**, Lua's one way to group data, used as a list.
+2. Loop over a list with `ipairs`.
+3. Use named fields, then lists of tables.
+4. Step through looping over a fleet.
+5. Practice, then do the fleet status.
+
+---
+
+## 🆕 Meet the words: table and `ipairs`
+
+- **Table** is Lua's only way to group data. It can be a list (`{30, 45, 60}`) or a set of named fields (`{name = "Hawk", battery = 82}`).
+- **`ipairs`** means "**i**ndex **pairs**": go through a list giving each position and value, in order.
+- **Kind of word:** `ipairs` is a built-in Lua function. Tables are written with curly braces.
+- **Watch out:** Lua counts from **1**, not 0.
 
 ---
 
@@ -119,6 +142,99 @@ There's also `pairs`, which loops over every named field. It doesn't promise any
 
 ---
 
+## 🎯 Goal: loop over a fleet
+
+We want:
+
+```text
+Hawk: 82
+Bolt: 25 (low)
+```
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+local fleet = {
+    { name = "Hawk", battery = 82 },
+    { name = "Bolt", battery = 25 },
+}
+for i, d in ipairs(fleet) do
+    if d.battery < 30 then
+        print(d.name .. ": " .. d.battery .. " (low)")
+    else
+        print(d.name .. ": " .. d.battery)
+    end
+end
+===
+1 | A list of two tables, each with named fields. | |
+5 | First trip: position 1, and `d` is Hawk's table. | i = 1, d = Hawk |
+6 | `d.battery` is 82. Is 82 < 30? No. | i = 1, d = Hawk |
+9 | Show it. | i = 1, d = Hawk | Hawk: 82
+5 | Second trip: position 2, Bolt. | i = 2, d = Bolt | Hawk: 82
+6 | Is 25 < 30? **Yes.** | i = 2, d = Bolt | Hawk: 82
+7 | Show it, flagged. | i = 2, d = Bolt | Hawk: 82\nBolt: 25 (low)
+5 | No more items, so the loop ends. | | Hawk: 82\nBolt: 25 (low)
+```
+
+---
+
+## 🎯 Your turn, step 1: loop over a list ✍️
+
+```write
+Show each altitude as `Waypoint 1: 30 m`, `Waypoint 2: 45 m`.
+
+1. `for i, alt in ipairs(alts) do`
+2. Inside: `print("Waypoint " .. i .. ": " .. alt .. " m")`
+3. `end`
+=== starter
+local alts = { 30, 45 }
+=== expected
+Waypoint 1: 30 m
+Waypoint 2: 45 m
+=== solution
+local alts = { 30, 45 }
+for i, alt in ipairs(alts) do
+    print("Waypoint " .. i .. ": " .. alt .. " m")
+end
+```
+
+---
+
+## 🎯 Your turn, step 2: add up fields ✍️
+
+```write
+Add up every drone's battery and show `Total: 107`.
+
+1. Inside the loop: `total = total + d.battery`
+2. After the loop: `print("Total: " .. total)`
+=== starter
+local fleet = {
+    { name = "Hawk", battery = 82 },
+    { name = "Bolt", battery = 25 },
+}
+local total = 0
+for i, d in ipairs(fleet) do
+end
+=== expected
+Total: 107
+=== solution
+local fleet = {
+    { name = "Hawk", battery = 82 },
+    { name = "Bolt", battery = 25 },
+}
+local total = 0
+for i, d in ipairs(fleet) do
+    total = total + d.battery
+end
+print("Total: " .. total)
+```
+
+The challenge does both inside one loop (show each drone, add up the batteries), plus a count of the low ones.
+
+---
+
 ## Find the bug 🐛
 
 This should print all three drones, but it prints only two. Which line?
@@ -189,3 +305,5 @@ Average battery: 54
 1. Loop over `fleet` with `ipairs`.
 2. Print each drone. Add `, charge it` when its battery is under 30, and count those.
 3. Add up the batteries and print the average with `//` so it's a whole number.
+
+Stuck? Press **💡 Hint** for the next line to type.
