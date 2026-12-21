@@ -2,11 +2,33 @@
 
 In C Lesson 20, a `struct` bundled a drone's name, battery, and altitude. The functions that worked on that data were separate, floating around elsewhere. A **class** puts the data *and* the functions together in one package. That's the biggest idea C++ adds to C.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- write a class with data and member functions
-- use `public` and `private`
-- make objects and call their functions
+By the end of this lesson, you'll finish a `Battery` class that keeps its charge private and only changes it through its own functions:
+
+```text
+Charge: 100
+Charge: 65
+Charge: 0
+Empty: yes
+```
+
+The plan:
+
+1. Meet `class`: data and actions in one package.
+2. Make objects and call their functions.
+3. Use `public` and `private` to protect data.
+4. Step through an object being changed by its own function.
+5. Practice, then finish the battery manager.
+
+---
+
+## 🆕 Meet the words: `class`, `public`, `private`
+
+- **`class`** means a **kind** of thing: a blueprint saying what every one of them has and can do.
+- **`public`** means "anyone can use this." **`private`** means "only the class's own functions can touch this."
+- **Kind of word:** C++ keywords.
+- **Why they exist:** a C struct's data could be changed by any code, anywhere. A class can protect its data, so a battery's charge can't be set to −50 by mistake: it only changes through functions that follow the rules.
 
 ---
 
@@ -91,6 +113,97 @@ public:
 - **`public`** members can be used by anyone.
 
 Now the only way to change the battery is through `drain`, which never lets it go below zero. The class protects its own rules. This is called **encapsulation**.
+
+---
+
+## 🎯 Goal: an object changes itself
+
+We want:
+
+```text
+Altitude: 30
+```
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+class Drone {
+public:
+    double altitude = 0;
+    void climb(double meters) {
+        altitude = altitude + meters;
+    }
+};
+
+int main() {
+    Drone hawk;
+    hawk.climb(30);
+    std::cout << "Altitude: " << hawk.altitude << "\n";
+}
+===
+1 | C++ learns the blueprint. No drone exists yet. | |
+10 | Build one drone, `hawk`, from the blueprint. Its altitude starts at 0. | hawk.altitude = 0 |
+11 | Call `climb` **on hawk**. | hawk.altitude = 0 |
+5 | Inside a member function, `altitude` means *this* drone's altitude: hawk's. 0 + 30. | hawk.altitude = 30 |
+12 | Show hawk's altitude. | hawk.altitude = 30 | Altitude: 30
+```
+
+---
+
+## 🎯 Your turn: finish a member function ✍️
+
+```write
+Finish `land` so it sets `altitude` to 0. `main` already climbs, lands, and shows `Altitude: 0`.
+
+Inside `land`'s braces: `altitude = 0;`
+=== starter
+#include <iostream>
+
+class Drone {
+public:
+    double altitude = 0;
+    void climb(double meters) {
+        altitude = altitude + meters;
+    }
+    void land() {
+    }
+};
+
+int main() {
+    Drone hawk;
+    hawk.climb(30);
+    hawk.land();
+    std::cout << "Altitude: " << hawk.altitude << "\n";
+    return 0;
+}
+=== expected
+Altitude: 0
+=== solution
+#include <iostream>
+
+class Drone {
+public:
+    double altitude = 0;
+    void climb(double meters) {
+        altitude = altitude + meters;
+    }
+    void land() {
+        altitude = 0;
+    }
+};
+
+int main() {
+    Drone hawk;
+    hawk.climb(30);
+    hawk.land();
+    std::cout << "Altitude: " << hawk.altitude << "\n";
+    return 0;
+}
+```
+
+The challenge has three member functions to finish, with a `private` value.
 
 ---
 
@@ -214,6 +327,8 @@ Empty: yes
 4. Don't change `main`.
 
 **New in `main`:** `b.isEmpty() ? "yes" : "no"` is a one-line if/else. Read it as "if `b.isEmpty()` is true, use `"yes"`, otherwise use `"no"`."
+
+Stuck? Press **💡 Hint** for the next line to type.
 
 ---
 

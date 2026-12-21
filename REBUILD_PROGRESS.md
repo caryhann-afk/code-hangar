@@ -26,8 +26,8 @@ Rules: keep each lesson's id, h1 title and exercise `expected` output unchanged;
 ## cpp
 - [x] cpp-01-hello — C++ Lesson 1: Hello, C++
 - [x] cpp-02-strings-input — C++ Lesson 2: Text and Input
-- [ ] cpp-03-references — C++ Lesson 3: References
-- [ ] cpp-04-classes — C++ Lesson 4: Classes
+- [x] cpp-03-references — C++ Lesson 3: References
+- [x] cpp-04-classes — C++ Lesson 4: Classes
 - [ ] cpp-05-constructors — C++ Lesson 5: Constructors and Destructors
 - [ ] cpp-06-const — C++ Lesson 6: const and Safe Classes
 - [ ] cpp-07-inheritance — C++ Lesson 7: Inheritance

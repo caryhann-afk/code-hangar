@@ -1821,22 +1821,27 @@
     "levels": [
       {
         "s": 0,
-        "e": 2,
+        "e": 3,
         "title": "References"
       },
       {
-        "s": 3,
-        "e": 6,
+        "s": 4,
+        "e": 5,
         "title": "References as parameters"
       },
       {
-        "s": 7,
-        "e": 8,
+        "s": 6,
+        "e": 9,
+        "title": "A function that changes your variable"
+      },
+      {
+        "s": 10,
+        "e": 11,
         "title": "Practice: Const references: look, don't touch"
       },
       {
-        "s": 9,
-        "e": 10,
+        "s": 12,
+        "e": 13,
         "title": "Flight adjustments",
         "challenge": true
       }
@@ -1855,22 +1860,27 @@
     "levels": [
       {
         "s": 0,
-        "e": 3,
+        "e": 4,
         "title": "Classes"
       },
       {
-        "s": 4,
-        "e": 7,
+        "s": 5,
+        "e": 6,
         "title": "Public and private"
       },
       {
-        "s": 8,
-        "e": 9,
+        "s": 7,
+        "e": 10,
+        "title": "Finish a member function"
+      },
+      {
+        "s": 11,
+        "e": 12,
         "title": "Practice: Class vs struct"
       },
       {
-        "s": 10,
-        "e": 11,
+        "s": 13,
+        "e": 14,
         "title": "Battery manager",
         "challenge": true
       }
