@@ -7,11 +7,23 @@ You already know how programs work from the C track. Python uses the same ideas 
 - **Flight-log analysis** after landing
 - **Cloud tools** that pull flight data, like the Python examples for Skydio's Cloud API
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- write and run your first Python program
-- see what Python leaves out compared to C
-- know why indentation matters a lot in Python
+By the end of this lesson, you'll write a preflight screen in Python:
+
+```text
+Drone: Falcon1
+Status: ready
+Let's fly!
+```
+
+The plan:
+
+1. Compare "Hello, World!" in C and in Python.
+2. See what Python leaves out.
+3. Meet `print`, the command that shows things.
+4. Step through a Python program.
+5. Write your own lines, then the preflight screen.
 
 ---
 
@@ -49,6 +61,15 @@ Compare the two. Python doesn't need:
 - **`return 0`**: Python reports "everything went fine" on its own.
 
 Less typing means fewer chances for a typo. That's a big reason people write drone *scripts* in Python. (The flight controller itself still uses C and C++, because it needs every bit of speed.)
+
+---
+
+## 🆕 Meet the word: `print`
+
+- **What it means:** "**show** this on the screen." It comes from the days when computers printed their output on paper.
+- **Kind of word:** a built-in Python function. It's always there; no `#include` needed.
+- **Why it exists:** it's Python's version of C's `printf`, but simpler: no `%d`, and it starts a new line by itself.
+- **Read it out loud:** `print("Ready")` → "Show the word Ready."
 
 ---
 
@@ -93,6 +114,33 @@ print("GPS: locked")
 
 ---
 
+## 🎯 Goal: watch a Python program run
+
+We want:
+
+```text
+Motors armed
+Altitude: 10 m
+```
+
+The plan in plain English: show the first message, then show some text, a number, and a unit, all on one line.
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+print("Motors armed")
+print("Altitude:", 10, "m")
+===
+1 | Python starts at the top of the file. Show Motors armed, then start a new line. | | Motors armed
+2 | Commas let one `print` show several things. Python puts a space between each one. | | Motors armed\nAltitude: 10 m
+```
+
+There's no `main` and nothing to end: when Python runs out of lines, the program is done.
+
+---
+
 ## Printing several things at once
 
 `print` can take several items separated by commas. It puts a space between them:
@@ -127,6 +175,26 @@ print("This line is not")
 ```
 
 The standard is **4 spaces** per level. If a line is indented when it shouldn't be, Python stops with an `IndentationError`. You'll see this a lot more in Lesson 4.
+
+---
+
+## 🎯 Your turn: add a line ✍️
+
+```write
+The program shows `Battery: 100`. Add a second `print` line under it, so it also shows `GPS: locked`.
+
+Copy the pattern of the first line: `print("GPS: locked")`
+=== starter
+print("Battery: 100")
+=== expected
+Battery: 100
+GPS: locked
+=== solution
+print("Battery: 100")
+print("GPS: locked")
+```
+
+The challenge is this, with two lines to add instead of one.
 
 ---
 
@@ -185,6 +253,8 @@ Let's fly!
 3. On the line after that, print `Let's fly!` the same way.
 
 Tip: `Let's` has an apostrophe. That's fine inside double quotes `" "`.
+
+Stuck? Press **💡 Hint** for the next line to type.
 
 ---
 

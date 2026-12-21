@@ -1512,7 +1512,7 @@ fn main() {
   }
   // A statement you'd type: has ; = ( << ++ -- or an operator with spaces around it. Names like `altitudes[i]` stay.
   const PEEK_STMT = /[;=(]|<<|\+\+|--| [*\-&|+\/] /;
-  const PEEK_SKIP = /^c-(drone-00|00|01|02|03)-/;   // the typing-basics lessons keep every line visible
+  const PEEK_SKIP = /^(c-(drone-00|00|01|02|03)|py-01|cpp-01|lua-01|js-01|rust-01)-/;   // the typing-basics lessons and each track's first lesson keep every line visible
   function hideChallengeCode() {
     if (!current || PEEK_SKIP.test(current.id) || !steps.some((x) => x.includes("```write"))) return;
     const hidden = blurCodes(lessonBody, (t, li) =>

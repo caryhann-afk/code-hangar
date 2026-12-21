@@ -2,11 +2,23 @@
 
 In C you had to say what kind of box you wanted: `int altitude = 45;`. Python works it out for you.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- make variables without declaring a type
-- know Python's four basic types: `int`, `float`, `str`, and `bool`
-- build messages with **f-strings**, Python's much easier version of `printf`
+By the end of this lesson, you'll show a drone's status report from three variables:
+
+```text
+Drone: Falcon1
+Altitude: 45 m
+Battery: 16.48 V
+```
+
+The plan:
+
+1. Make variables without saying their type.
+2. Meet Python's four basic types.
+3. Meet **f-strings**, the easy way to put variables into text.
+4. Step through a program that builds a message.
+5. Write f-strings yourself, then the status report.
 
 ---
 
@@ -61,6 +73,15 @@ Python also has `+=` and `-=`. But there's **no** `++` in Python. Use `altitude 
 
 ---
 
+## 🆕 Meet the word: f-string
+
+- **What it means:** a "**f**ormatted **string**": text with variables dropped right into it.
+- **Kind of word:** a Python feature. You turn it on by putting the letter `f` right before the opening quote.
+- **Why it exists:** C's `printf("%d", x)` makes you match placeholders to a list at the end. An f-string puts each variable exactly where it shows up, so there's nothing to match up.
+- **Read it out loud:** `f"{name} is at {altitude} m"` → "the name, then *is at*, then the altitude, then *m*."
+
+---
+
 ## f-strings: the easy printf
 
 Put an **`f`** right before the opening quote, then put any variable inside **curly braces** `{ }`:
@@ -105,6 +126,76 @@ Half: 30.0
 ```
 
 (In Python, `/` always gives a float, even when it divides evenly. More on that next lesson.)
+
+---
+
+## 🎯 Goal: build a message from variables
+
+We want:
+
+```text
+Hawk at 30 m
+Next: 40 m
+```
+
+The plan in plain English:
+
+1. Make a box `name` holding Hawk, and a box `altitude` holding 30.
+2. Show the name and altitude in one sentence.
+3. Show the altitude plus 10, worked out right inside the braces.
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+name = "Hawk"
+altitude = 30
+print(f"{name} at {altitude} m")
+print(f"Next: {altitude + 10} m")
+===
+1 | Make a box `name`. It holds text, so Python makes it a `str`. | name = "Hawk" |
+2 | Make a box `altitude`. A whole number, so it's an `int`. | name = "Hawk", altitude = 30 |
+3 | The `f` turns on f-string mode. Each `{ }` is swapped for what's in that box. | name = "Hawk", altitude = 30 | Hawk at 30 m
+4 | Braces can hold math too: 30 + 10 is worked out first, then shown. `altitude` itself is still 30. | name = "Hawk", altitude = 30 | Hawk at 30 m\nNext: 40 m
+```
+
+---
+
+## 🎯 Your turn, step 1: an f-string ✍️
+
+```write
+The starter has a box `motors` holding 4. Show `Motors: 4` using an f-string.
+
+Use `print(f"Motors: {motors}")`
+=== starter
+motors = 4
+=== expected
+Motors: 4
+=== solution
+motors = 4
+print(f"Motors: {motors}")
+```
+
+---
+
+## 🎯 Your turn, step 2: round a decimal ✍️
+
+```write
+The starter has `speed` holding `12.3456`. Show it rounded to 1 decimal place, so the screen shows `Speed: 12.3 m/s`.
+
+1. Inside the braces, put the name, then a colon, then `.1f`.
+2. The whole line is `print(f"Speed: {speed:.1f} m/s")`
+=== starter
+speed = 12.3456
+=== expected
+Speed: 12.3 m/s
+=== solution
+speed = 12.3456
+print(f"Speed: {speed:.1f} m/s")
+```
+
+The challenge uses both: plain f-strings for the name and altitude, and `:.2f` for the battery.
 
 ---
 
@@ -172,6 +263,8 @@ Battery: 16.48 V
 1. Print the name with `print(f"Drone: {name}")`.
 2. Print the altitude the same way, with ` m` after it.
 3. Print the voltage rounded to 2 decimal places, using `{voltage:.2f}`.
+
+Stuck? Press **💡 Hint** for the next line to type.
 
 ---
 

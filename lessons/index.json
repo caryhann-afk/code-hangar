@@ -1118,27 +1118,27 @@
     "levels": [
       {
         "s": 0,
-        "e": 3,
+        "e": 4,
         "title": "Hello, Python"
       },
       {
-        "s": 4,
-        "e": 5,
-        "title": "Practice: Print a few things"
+        "s": 5,
+        "e": 7,
+        "title": "Watch a Python program run"
       },
       {
-        "s": 6,
-        "e": 9,
+        "s": 8,
+        "e": 11,
         "title": "Printing several things at once"
       },
       {
-        "s": 10,
-        "e": 11,
-        "title": "Practice: Indentation matters"
+        "s": 12,
+        "e": 14,
+        "title": "Practice: Add a line"
       },
       {
-        "s": 12,
-        "e": 13,
+        "s": 15,
+        "e": 16,
         "title": "Preflight screen",
         "challenge": true
       }
@@ -1167,12 +1167,17 @@
       },
       {
         "s": 8,
-        "e": 10,
+        "e": 11,
+        "title": "Build a message from variables"
+      },
+      {
+        "s": 12,
+        "e": 14,
         "title": "Checking a type"
       },
       {
-        "s": 11,
-        "e": 12,
+        "s": 15,
+        "e": 16,
         "title": "Status report",
         "challenge": true
       }
@@ -1191,27 +1196,27 @@
     "levels": [
       {
         "s": 0,
-        "e": 3,
+        "e": 4,
         "title": "Input and Math"
       },
       {
-        "s": 4,
-        "e": 6,
+        "s": 5,
+        "e": 8,
         "title": "Two values on one line"
       },
       {
-        "s": 7,
-        "e": 8,
-        "title": "Math operators"
+        "s": 9,
+        "e": 12,
+        "title": "Two numbers on one line"
       },
       {
-        "s": 9,
-        "e": 10,
+        "s": 13,
+        "e": 14,
         "title": "Rounding"
       },
       {
-        "s": 11,
-        "e": 12,
+        "s": 15,
+        "e": 16,
         "title": "Flight time calculator",
         "challenge": true
       }
