@@ -1572,22 +1572,27 @@
       },
       {
         "s": 3,
-        "e": 5,
+        "e": 6,
         "title": "Reading every line"
       },
       {
-        "s": 6,
-        "e": 7,
+        "s": 7,
+        "e": 8,
         "title": "Collecting the rows"
       },
       {
-        "s": 8,
-        "e": 10,
-        "title": "Practice: Collecting the rows"
+        "s": 9,
+        "e": 11,
+        "title": "Scan a log for problems"
       },
       {
-        "s": 11,
-        "e": 12,
+        "s": 12,
+        "e": 14,
+        "title": "Practice: First and last"
+      },
+      {
+        "s": 15,
+        "e": 16,
         "title": "Analyze the flight",
         "challenge": true
       }

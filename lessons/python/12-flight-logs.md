@@ -2,12 +2,24 @@
 
 After every flight, PX4 and ArduPilot drones leave a log file packed with readings. Engineers analyze those logs with Python: PX4 has a Python tool called **pyulog**, and ArduPilot logs can be read with **pymavlink**. Both can export a log as a **CSV** file, which is just a table written as text. That's what you'll learn to read in this lesson.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- know what a CSV file is
-- read every line of input with a loop
-- use Python's `csv` module to turn rows into dictionaries
-- scan a log for problems and build a summary
+By the end of this lesson, you'll read a whole flight log and report on it, the same flight as C Lesson 26:
+
+```text
+Warning at 30 s: 124 m is above 121 m
+Max altitude: 124 m
+Battery used: 29 percent
+Flight time: 40 s
+```
+
+The plan:
+
+1. Learn what a **CSV** file looks like.
+2. Meet `csv.DictReader`, which turns each row into a dictionary.
+3. Save all the rows in a list, so you can look at them more than once.
+4. Step through scanning a log.
+5. Build each report, then put them together.
 
 ---
 
@@ -52,6 +64,15 @@ for line in sys.stdin:
 ```
 
 Each `line` still has its newline on the end, which is why `.strip()` comes first.
+
+---
+
+## 🆕 Meet the word: `csv.DictReader`
+
+- **What it means:** a **reader** for CSV files that hands you each row as a **dict**ionary.
+- **Kind of word:** a tool from Python's `csv` toolbox, so you need `import csv`.
+- **Why it exists:** instead of splitting every line and remembering that altitude is column 1, you write `row["alt"]` and it reads like English.
+- **Read it out loud:** `for row in csv.DictReader(sys.stdin):` → "for each row of the CSV in the input..." (`sys.stdin` is "everything in the input box"; it needs `import sys`.)
 
 ---
 
@@ -122,6 +143,96 @@ print(rows[-1]["time"])
 
 ---
 
+## 🎯 Goal: scan a log for problems
+
+With a 3-row log, we want only the row above 121 m flagged:
+
+```text
+Warning at 10 s: 130 m
+```
+
+The plan in plain English:
+
+1. Read all the rows into a list.
+2. **For** each row: **if** its altitude (as a number) is above 121, show a warning with its time and altitude.
+
+## Step through it 👣
+
+The input box holds a log with rows at 0 s (0 m), 10 s (130 m), and 20 s (50 m). Tap **Next**.
+
+```walk
+rows = list(csv.DictReader(sys.stdin))
+for row in rows:
+    if int(row["alt"]) > 121:
+        print(f"Warning at {row['time']} s: {row['alt']} m")
+===
+1 | Read the header, then every row, into a list of dictionaries. | rows = 3 rows |
+2 | First row: time 0, alt 0. | row = {time: "0", alt: "0"} |
+3 | `int("0")` is 0. Is 0 > 121? No. | row = {time: "0", alt: "0"} |
+2 | Next row: time 10, alt 130. | row = {time: "10", alt: "130"} |
+3 | Is 130 > 121? **Yes.** | row = {time: "10", alt: "130"} |
+4 | Show the warning. (Showing text needs no `int()`.) | row = {time: "10", alt: "130"} | Warning at 10 s: 130 m
+2 | Last row: time 20, alt 50. Is 50 > 121? No. The loop is over. | row = {time: "20", alt: "50"} | Warning at 10 s: 130 m
+```
+
+---
+
+## 🎯 Your turn, step 1: the warnings ✍️
+
+The input box has a short log.
+
+```write input=time,alt,battery\n0,0,100\n10,130,90\n20,50,82
+Show a warning for every row above 121 m: `Warning at 10 s: 130 m is above 121 m`.
+
+1. `for row in rows:`
+2. Indented: `if int(row["alt"]) > 121:`
+3. Indented again: `print(f"Warning at {row['time']} s: {row['alt']} m is above 121 m")`
+=== starter
+import csv
+import sys
+
+rows = list(csv.DictReader(sys.stdin))
+=== expected
+Warning at 10 s: 130 m is above 121 m
+=== solution
+import csv
+import sys
+
+rows = list(csv.DictReader(sys.stdin))
+for row in rows:
+    if int(row["alt"]) > 121:
+        print(f"Warning at {row['time']} s: {row['alt']} m is above 121 m")
+```
+
+---
+
+## 🎯 Your turn, step 2: first and last ✍️
+
+```write input=time,alt,battery\n0,0,100\n10,130,90\n20,50,82
+Show how much battery the flight used: `Battery used: 18 percent`.
+
+1. `used = int(rows[0]["battery"]) - int(rows[-1]["battery"])` (`rows[-1]` is the last row)
+2. `print(f"Battery used: {used} percent")`
+=== starter
+import csv
+import sys
+
+rows = list(csv.DictReader(sys.stdin))
+=== expected
+Battery used: 18 percent
+=== solution
+import csv
+import sys
+
+rows = list(csv.DictReader(sys.stdin))
+used = int(rows[0]["battery"]) - int(rows[-1]["battery"])
+print(f"Battery used: {used} percent")
+```
+
+The challenge also needs the max altitude, and the flight time, which works just like battery used, with `time`.
+
+---
+
 ## Find the bug 🐛
 
 This crashes with a `TypeError` about comparing text and a number. Which line?
@@ -178,6 +289,8 @@ Flight time: 40 s
 5. Flight time is the last row's time minus the first row's.
 
 Compare your finished code to the C version. Same job, about half the lines.
+
+Stuck? Press **💡 Hint** for the next line to type.
 
 ---
 
