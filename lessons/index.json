@@ -2382,22 +2382,27 @@
       },
       {
         "s": 4,
-        "e": 5,
-        "title": "Joining text with .."
+        "e": 6,
+        "title": "Meet the words: `local` and `..`"
       },
       {
-        "s": 6,
-        "e": 9,
+        "s": 7,
+        "e": 8,
+        "title": "Join some text"
+      },
+      {
+        "s": 9,
+        "e": 12,
         "title": "Whole numbers and decimals"
       },
       {
-        "s": 10,
-        "e": 11,
+        "s": 13,
+        "e": 14,
         "title": "Practice: Nil: no value"
       },
       {
-        "s": 12,
-        "e": 12,
+        "s": 15,
+        "e": 15,
         "title": "Preflight report",
         "challenge": true
       }
@@ -2421,17 +2426,22 @@
       },
       {
         "s": 5,
-        "e": 7,
+        "e": 8,
         "title": "For loops"
       },
       {
-        "s": 8,
-        "e": 10,
+        "s": 9,
+        "e": 11,
         "title": "Reading input"
       },
       {
-        "s": 11,
-        "e": 11,
+        "s": 12,
+        "e": 14,
+        "title": "Count the readings"
+      },
+      {
+        "s": 15,
+        "e": 15,
         "title": "Battery log",
         "challenge": true
       }

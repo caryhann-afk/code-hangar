@@ -2,12 +2,23 @@
 
 Welcome to Lua! Lua (Portuguese for "moon") is a small, fast language made to be tucked inside bigger programs. That's exactly how ArduPilot uses it: the flight controller can run Lua **scripts** that add new behavior to a drone without changing its C++ firmware.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- print text and numbers with `print`
-- make variables with `local`
-- join text together with `..`
-- know the difference between Lua's whole numbers and decimals
+By the end of this lesson, you'll write a preflight report in Lua, including a bit of math:
+
+```text
+Drone: Bolt
+Battery: 87 percent
+Flight time left: 17 minutes
+```
+
+The plan:
+
+1. Run your first Lua program.
+2. Make variables with `local`.
+3. Meet `..`, which joins text together.
+4. Step through a Lua program.
+5. Practice, learn Lua's two kinds of numbers, then do the report.
 
 ---
 
@@ -54,6 +65,15 @@ What does this line do?  battery = 92  (without local)
 
 ---
 
+## 🆕 Meet the words: `local` and `..`
+
+- **`local`** means "this variable belongs **here**," to this part of the program, so other code can't change it by accident.
+- **`..`** (two dots) means "join these into one piece of text." Lua calls it **concatenation**.
+- **Kind of word:** `local` is a Lua keyword; `..` is a symbol.
+- **Read it out loud:** `print("Drone: " .. name)` → "show *Drone:* joined with the name."
+
+---
+
 ## Joining text with ..
 
 Lua joins strings with **two dots**, not `+`:
@@ -72,6 +92,49 @@ Battery: 92 percent
 Numbers turn into text automatically when you join them. `+` is only for math. `"10" + 5` gives `15`, which surprises people coming from Python or JavaScript.
 
 `print` can also take several values separated by commas. It puts a **tab** between them: `print("Battery:", 92)`.
+
+---
+
+## 🎯 Goal: build a line of text
+
+We want:
+
+```text
+Hawk at 30 m
+```
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+local name = "Hawk"
+local alt = 30
+print(name .. " at " .. alt .. " m")
+===
+1 | Make a local variable holding text. | name = "Hawk" |
+2 | And one holding a number. | name = "Hawk", alt = 30 |
+3 | Join four pieces left to right. The number 30 turns into the text "30" automatically when joined. | name = "Hawk", alt = 30 | Hawk at 30 m
+```
+
+---
+
+## 🎯 Your turn: join some text ✍️
+
+```write
+The starter has `local motors = 4`. Show `Motors: 4` by joining text and the variable with `..`.
+
+Use `print("Motors: " .. motors)`
+=== starter
+local motors = 4
+=== expected
+Motors: 4
+=== solution
+local motors = 4
+print("Motors: " .. motors)
+```
+
+The challenge is three lines like this, and the third needs a little math first.
 
 ---
 
@@ -183,3 +246,5 @@ Flight time left: 17 minutes
 1. Print `Drone: ` joined with `name`.
 2. Print `Battery: `, the battery, and ` percent`.
 3. The drone uses 5 percent per minute. Work out the minutes with `battery // 5` and print `Flight time left: 17 minutes`.
+
+Stuck? Press **💡 Hint** for the next line to type.

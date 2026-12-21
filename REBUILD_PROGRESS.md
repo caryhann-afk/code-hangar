@@ -42,8 +42,8 @@ Rules: keep each lesson's id, h1 title and exercise `expected` output unchanged;
 - [x] cpp-16-flight-controller — C++ Lesson 16: A Mini Flight Controller
 
 ## lua
-- [ ] lua-01-hello — Lua Lesson 1: Hello, Lua
-- [ ] lua-02-decisions-loops — Lua Lesson 2: Decisions and Loops
+- [x] lua-01-hello — Lua Lesson 1: Hello, Lua
+- [x] lua-02-decisions-loops — Lua Lesson 2: Decisions and Loops
 - [ ] lua-03-functions — Lua Lesson 3: Functions
 - [ ] lua-04-tables — Lua Lesson 4: Tables
 - [ ] lua-05-methods — Lua Lesson 5: Methods and the Colon

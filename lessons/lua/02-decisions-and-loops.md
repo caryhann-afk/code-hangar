@@ -2,12 +2,33 @@
 
 Flight scripts make decisions all the time: is the battery low? Is the drone too far away? In this lesson you'll learn how Lua decides and repeats.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- write `if`, `elseif`, and `else`
-- compare values, including Lua's "not equal" sign `~=`
-- repeat code with `for` and `while`
-- read numbers from the Program input box with `io.read`
+By the end of this lesson, you'll read a list of battery readings, label each one, and find the lowest:
+
+```text
+Minute 1: 92 percent OK
+...
+Minute 5: 19 percent RTL
+Lowest: 19
+```
+
+The plan:
+
+1. Write `if`, `elseif`, and `else` with Lua's `then` and `end`.
+2. Learn Lua's comparisons, including `~=`.
+3. Repeat with `for` and `while`.
+4. Read numbers until the input runs out, and step through it.
+5. Practice, then do the battery log.
+
+---
+
+## 🆕 Meet the words: `then`, `elseif`, `end`
+
+- **`then`** starts the block after a question, and **`end`** closes it. Lua uses words where C uses braces.
+- **`elseif`** (one word) means "otherwise, if."
+- **Kind of word:** Lua keywords.
+- **Read it out loud:** `if battery < 20 then ... end` → "If the battery is under 20, then do this. End."
 
 ---
 
@@ -147,6 +168,102 @@ end
 
 ---
 
+## 🎯 Goal: read until the input runs out
+
+The input box has `40 130`. We want:
+
+```text
+40 m: OK
+130 m: too high
+```
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+local alt = io.read("n")
+while alt do
+    if alt > 121 then
+        print(alt .. " m: too high")
+    else
+        print(alt .. " m: OK")
+    end
+    alt = io.read("n")
+end
+===
+1 | Read the first number: 40. | alt = 40 |
+2 | `while alt do`: a number counts as true, so the loop runs. | alt = 40 |
+3 | Is 40 > 121? No. | alt = 40 |
+6 | Take the `else` branch. | alt = 40 | 40 m: OK
+8 | Read the next number: 130. | alt = 130 | 40 m: OK
+3 | Is 130 > 121? **Yes.** | alt = 130 | 40 m: OK
+4 | Show it. | alt = 130 | 40 m: OK\n130 m: too high
+8 | Nothing left, so `io.read` gives `nil`. | alt = nil | 40 m: OK\n130 m: too high
+2 | `nil` counts as false, so the loop stops. | alt = nil | 40 m: OK\n130 m: too high
+```
+
+---
+
+## 🎯 Your turn, step 1: a three-way choice ✍️
+
+The input for this one is `15`.
+
+```write input=15
+Read the wind speed and show the right message. With `15`, it should show `Breezy`.
+
+1. `local wind = io.read("n")`
+2. `if wind > 25 then print("Too windy")`
+3. `elseif wind > 10 then print("Breezy")`
+4. `else print("Calm") end`
+=== starter
+-- Read the wind speed, then decide.
+=== expected
+Breezy
+=== solution
+local wind = io.read("n")
+if wind > 25 then
+    print("Too windy")
+elseif wind > 10 then
+    print("Breezy")
+else
+    print("Calm")
+end
+```
+
+---
+
+## 🎯 Your turn, step 2: count the readings ✍️
+
+The input for this one is `5 8 2`.
+
+```write input=5 8 2
+Read every number and count them, then show `Count: 3`.
+
+1. Inside the loop, before reading the next number: `count = count + 1`
+2. After the loop's `end`: `print("Count: " .. count)`
+=== starter
+local count = 0
+local n = io.read("n")
+while n do
+    n = io.read("n")
+end
+=== expected
+Count: 3
+=== solution
+local count = 0
+local n = io.read("n")
+while n do
+    count = count + 1
+    n = io.read("n")
+end
+print("Count: " .. count)
+```
+
+The challenge reads the same way, labels each reading with an `if`/`elseif`/`else`, and keeps the lowest.
+
+---
+
 ## Try it ▶
 
 This reads altitudes until the input runs out. Edit the numbers in the box, or the 121 m limit, and run it again.
@@ -199,3 +316,5 @@ Lowest: 19
 2. Loop with `io.read("n")` like the Try it example.
 3. Label each reading: under 20 is `RTL`, under 50 is `LOW`, anything else is `OK`.
 4. Update `lowest` when a reading is smaller, and print it after the loop.
+
+Stuck? Press **💡 Hint** for the next line to type.
