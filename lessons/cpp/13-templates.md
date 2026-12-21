@@ -2,11 +2,24 @@
 
 You've been using templates since Lesson 9: the `<int>` in `std::vector<int>` is a template at work. One `vector` was written once and works for ints, doubles, strings, and drones. This lesson shows how to write your own code that works for **any type**.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- write a **function template**
-- write a **class template**
-- know why PX4 uses templates for its math and messages
+By the end of this lesson, you'll write one clamp function and one min/max tracker that each work for whole numbers **and** decimals:
+
+```text
+Throttle: 100
+Altitude: 121
+Lowest volts: 15.2
+Highest volts: 16.8
+```
+
+The plan:
+
+1. See the problem: the same function written over and over for each type.
+2. Meet `template`, which writes it once for any type.
+3. Step through the compiler filling in the type.
+4. Write a template yourself.
+5. Make a class template, then do the challenge.
 
 ---
 
@@ -20,6 +33,16 @@ double clampDouble(double v, double lo, double hi) { ... }
 ```
 
 Same code, different type. Copying code like that means fixing every bug twice.
+
+---
+
+## 🆕 Meet the words: `template` and `typename`
+
+- **`template`** means a pattern: code with a blank in it for a **type**, filled in later.
+- **`typename T`** names the blank. `T` stands for "some type."
+- **Kind of word:** C++ keywords.
+- **Why they exist:** a clamp function for `int`, another for `double`, another for `float`... is the same code three times. A template is written once, and the compiler makes each version you use.
+- **Read it out loud:** `template <typename T> T clampTo(T v, T lo, T hi)` → "for any type T, clampTo takes three T's and gives back a T."
 
 ---
 
@@ -84,6 +107,81 @@ Hawk
 ```
 
 (Strings compare alphabetically, and "Hawk" comes after "Bolt".)
+
+---
+
+## 🎯 Goal: one function, two types
+
+We want:
+
+```text
+5
+2.5
+```
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+template <typename T>
+T smaller(T a, T b) {
+    if (a < b) return a;
+    return b;
+}
+
+std::cout << smaller(5, 9) << "\n";
+std::cout << smaller(2.5, 7.0) << "\n";
+===
+1 | C++ learns the pattern. `T` is a blank. No real function exists yet. | |
+7 | `smaller(5, 9)`: both are ints, so the compiler fills in `T` as `int` and writes that version. | T = int, a = 5, b = 9 |
+3 | Is 5 < 9? Yes, return 5. | T = int, a = 5, b = 9 | 5
+8 | `smaller(2.5, 7.0)`: both are doubles, so the compiler writes a `double` version too. | T = double, a = 2.5, b = 7.0 |
+3 | Is 2.5 < 7.0? Yes, return 2.5. | T = double, a = 2.5, b = 7.0 | 5\n2.5
+```
+
+---
+
+## 🎯 Your turn: write a template ✍️
+
+```write
+Finish the template `bigger` so it returns the larger of `a` and `b`. `main` should show `9`, then `7.5`.
+
+1. `if (a > b) return a;`
+2. `return b;`
+=== starter
+#include <iostream>
+
+template <typename T>
+T bigger(T a, T b) {
+    return a;
+}
+
+int main() {
+    std::cout << bigger(5, 9) << "\n";
+    std::cout << bigger(7.5, 2.0) << "\n";
+    return 0;
+}
+=== expected
+9
+7.5
+=== solution
+#include <iostream>
+
+template <typename T>
+T bigger(T a, T b) {
+    if (a > b) return a;
+    return b;
+}
+
+int main() {
+    std::cout << bigger(5, 9) << "\n";
+    std::cout << bigger(7.5, 2.0) << "\n";
+    return 0;
+}
+```
+
+The challenge's `clampTo` is this with two checks, and `MinMax` is the class version, coming up next.
 
 ---
 
@@ -200,6 +298,8 @@ Highest volts: 16.8
 1. Finish `clampTo`: return `lo` when `v` is below it, `hi` when `v` is above it, and `v` otherwise.
 2. Finish `MinMax::add`: on the first value, set both `lowest` and `highest` to it. After that, update whichever one it beats.
 3. Don't change `main`.
+
+Stuck? Press **💡 Hint** for the next line to type.
 
 ---
 

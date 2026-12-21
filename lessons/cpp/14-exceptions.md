@@ -2,12 +2,34 @@
 
 Things go wrong: a radio message arrives garbled, a mission file asks for 300 meters, a sensor stops answering. In C, functions reported trouble with special return values like `-1`, and it was easy to forget to check. C++ adds **exceptions**: a way to stop, jump straight to the code that knows how to handle the problem, and deal with it there.
 
-By the end of this lesson, you'll:
+## 🎯 What you'll learn
 
-- `throw` an exception when something's wrong
-- `try` risky code and `catch` the problem
-- use the standard exception types
-- know when flight code uses exceptions and when it doesn't
+By the end of this lesson, you'll write a command checker that handles bad commands without crashing:
+
+```text
+Altitude set to 50
+Error: not a number: abc
+Error: 300 is above the 121 m limit
+Altitude set to 80
+Commands OK: 2 of 4
+```
+
+The plan:
+
+1. Meet `throw`, `try`, and `catch`.
+2. Learn the standard exception types.
+3. Step through a throw being caught.
+4. Throw and catch yourself.
+5. Catch different problems differently, then do the command checker.
+
+---
+
+## 🆕 Meet the words: `throw`, `try`, `catch`
+
+- **`throw`** means "something's wrong: **throw** the problem up to whoever called me." It stops the function right away.
+- **`try`** means "**try** this risky code." **`catch`** means "if a problem was thrown in there, **catch** it here and deal with it."
+- **Kind of word:** C++ keywords.
+- **Why they exist:** in C, a function signaled trouble with a special value like `-1`, and callers often forgot to check. A thrown exception can't be ignored by accident: it jumps straight to the nearest `catch`.
 
 ---
 
@@ -52,6 +74,132 @@ Still running
 ```
 
 **`e.what()`** gives the message the exception was made with. After the `catch`, the program carries on normally.
+
+---
+
+## 🎯 Goal: catch a problem and keep going
+
+We want:
+
+```text
+Error: above the 121 m limit
+Still running
+```
+
+## Step through it 👣
+
+Tap **Next**.
+
+```walk
+void setAltitude(int alt) {
+    if (alt > 121) throw std::out_of_range("above the 121 m limit");
+    std::cout << "Altitude set to " << alt << "\n";
+}
+
+try {
+    setAltitude(300);
+    std::cout << "This line is skipped\n";
+} catch (const std::exception &e) {
+    std::cout << "Error: " << e.what() << "\n";
+}
+std::cout << "Still running\n";
+===
+6 | Start a `try` block: watch for problems. | |
+7 | Call `setAltitude(300)`. | alt = 300 |
+2 | 300 > 121, so **throw**. The function stops here: its `cout` never runs. | alt = 300 |
+8 | The jump skips the rest of the `try` block too. | |
+9 | Land in the matching `catch`. `e` is the problem that was thrown. | |
+10 | `e.what()` is the message it was made with. | | Error: above the 121 m limit
+12 | After the `catch`, the program carries on normally. | | Error: above the 121 m limit\nStill running
+```
+
+---
+
+## 🎯 Your turn, step 1: throw ✍️
+
+```write
+Make `setSpeed` throw `std::out_of_range("too fast")` when `s` is over 20. `main` already catches it and shows `Error: too fast`.
+
+Add as the first line of `setSpeed`: `if (s > 20) throw std::out_of_range("too fast");`
+=== starter
+#include <iostream>
+#include <stdexcept>
+
+void setSpeed(int s) {
+    std::cout << "Speed set to " << s << "\n";
+}
+
+int main() {
+    try {
+        setSpeed(35);
+    } catch (const std::exception &e) {
+        std::cout << "Error: " << e.what() << "\n";
+    }
+    return 0;
+}
+=== expected
+Error: too fast
+=== solution
+#include <iostream>
+#include <stdexcept>
+
+void setSpeed(int s) {
+    if (s > 20) throw std::out_of_range("too fast");
+    std::cout << "Speed set to " << s << "\n";
+}
+
+int main() {
+    try {
+        setSpeed(35);
+    } catch (const std::exception &e) {
+        std::cout << "Error: " << e.what() << "\n";
+    }
+    return 0;
+}
+```
+
+---
+
+## 🎯 Your turn, step 2: try and catch ✍️
+
+`std::stoi` turns text into a number, and **throws** `std::invalid_argument` if the text isn't a number.
+
+```write
+Wrap the work in `try`/`catch`, so bad text shows `Not a number` instead of crashing.
+
+1. Put `int n = std::stoi(text);` and the `cout` line inside `try { ... }`
+2. After it: `catch (const std::invalid_argument &) { std::cout << "Not a number\n"; }`
+=== starter
+#include <iostream>
+#include <stdexcept>
+#include <string>
+
+int main() {
+    std::string text = "abc";
+    int n = std::stoi(text);
+    std::cout << "Number: " << n << "\n";
+    return 0;
+}
+=== expected
+Not a number
+=== solution
+#include <iostream>
+#include <stdexcept>
+#include <string>
+
+int main() {
+    std::string text = "abc";
+    try {
+        int n = std::stoi(text);
+        std::cout << "Number: " << n << "\n";
+    } catch (const std::invalid_argument &) {
+        std::cout << "Not a number\n";
+    }
+    return 0;
+}
+```
+
+The challenge does both inside a loop, with two `catch` blocks for two kinds of problem.
 
 ---
 
@@ -223,6 +371,8 @@ Commands OK: 2 of 4
 2. In the loop in `main`, wrap the work in `try`: turn `value` into an int with `std::stoi`, call `setAltitude`, and add 1 to `ok`.
 3. `catch (const std::invalid_argument &)` and print `Error: not a number: ` and the value.
 4. `catch (const std::out_of_range &e)` and print `Error: ` and `e.what()`.
+
+Stuck? Press **💡 Hint** for the next line to type.
 
 ---
 

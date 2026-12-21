@@ -2221,22 +2221,27 @@
     "levels": [
       {
         "s": 0,
-        "e": 3,
+        "e": 4,
         "title": "Templates"
       },
       {
-        "s": 4,
-        "e": 7,
-        "title": "A class template"
+        "s": 5,
+        "e": 5,
+        "title": "Practice: A function template"
       },
       {
-        "s": 8,
-        "e": 9,
+        "s": 6,
+        "e": 10,
+        "title": "One function, two types"
+      },
+      {
+        "s": 11,
+        "e": 12,
         "title": "Practice: Templates in PX4"
       },
       {
-        "s": 10,
-        "e": 11,
+        "s": 13,
+        "e": 14,
         "title": "Limits and ranges",
         "challenge": true
       }
@@ -2255,27 +2260,27 @@
     "levels": [
       {
         "s": 0,
-        "e": 3,
+        "e": 4,
         "title": "Exceptions"
       },
       {
-        "s": 4,
-        "e": 5,
-        "title": "The standard exception types"
+        "s": 5,
+        "e": 9,
+        "title": "Throw"
       },
       {
-        "s": 6,
-        "e": 8,
+        "s": 10,
+        "e": 12,
         "title": "Catching different problems differently"
       },
       {
-        "s": 9,
-        "e": 10,
+        "s": 13,
+        "e": 14,
         "title": "Practice: Do drones use exceptions?"
       },
       {
-        "s": 11,
-        "e": 12,
+        "s": 15,
+        "e": 16,
         "title": "Command checker",
         "challenge": true
       }
