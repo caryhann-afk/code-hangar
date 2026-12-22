@@ -53,6 +53,10 @@ What does the compiler do?
 - Bump a lesson's `v` in `lessons/index.json` when you rewrite its starter code, so devices load the new starter instead of old saved code.
 - Lesson ids in `lessons/index.json` are permanent. Progress and saved code are stored under them, so changing an id resets that lesson.
 
+### Home: lesson tiles
+
+Home shows one tile per lesson, grouped by module, with its level count, a progress bar and a state (done, up next, open, locked). Tapping a tile opens a panel (`#levelSheet`) listing that lesson's levels; tap one to play it.
+
 ### Review and "try first, then peek"
 
 - **Review:** a wrong answer on a quiz, predict, blanks, order, bug or match in a lesson saves that question as `ch-rev-<hash>` (one item per question, so sync merges). It comes back on Home the next day, then after 3, 7 and 14 days; right on the first try moves it along, a miss sends it back to day 1. After the last gap it's learned. Each review right on the first try is worth 10 XP once a day (`ch-revok-<date>-<hash>`). Review items are mixed across lessons.

@@ -566,6 +566,34 @@
   .track-tab small { color: var(--muted); font-weight: 400; font-size: 11px; }
   .track-blurb b { color: var(--text); white-space: nowrap; }
   .map { display: flex; flex-direction: column; align-items: center; padding-bottom: 20px; }
+  .lesson-map { padding-bottom: 20px; }
+  .tile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 10px; }
+  .lesson-tile { display: flex; flex-direction: column; gap: 6px; text-align: left; padding: 12px; border-radius: 14px; border: 2px solid var(--line);
+                 background: var(--panel); color: var(--text); cursor: pointer; min-height: 118px; }
+  .lesson-tile .lt-num { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .lesson-tile .lt-name { font-size: 15px; font-weight: 700; line-height: 1.25; flex: 1; }
+  .lesson-tile .lt-bar { height: 6px; border-radius: 3px; background: var(--panel-2); overflow: hidden; }
+  .lesson-tile .lt-bar span { display: block; height: 100%; background: var(--accent); }
+  .lesson-tile .lt-foot { display: flex; justify-content: space-between; gap: 6px; font-size: 12px; color: var(--muted); }
+  .lesson-tile.done { border-color: #5a4320; }
+  .lesson-tile.done .lt-tag { color: var(--ok); }
+  .lesson-tile.current { border-color: #5aa9ff; box-shadow: 0 0 0 3px rgba(90, 169, 255, 0.25); }
+  .lesson-tile.current .lt-tag { color: #5aa9ff; font-weight: 700; }
+  .lesson-tile.avail .lt-tag { color: var(--accent); }
+  .lesson-tile.locked { opacity: 0.55; }
+  .sheet-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .sheet-row { display: flex; align-items: center; gap: 12px; text-align: left; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line);
+               background: var(--panel); color: var(--text); cursor: pointer; font-size: 15px; }
+  .sheet-row .sr-icon { width: 38px; height: 38px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--panel-2); color: var(--muted); font-weight: 800; }
+  .sheet-row.done .sr-icon { background: var(--accent); color: var(--accent-ink); }
+  .sheet-row.current { border-color: #5aa9ff; }
+  .sheet-row.current .sr-icon { background: #5aa9ff; color: #06121f; }
+  .sheet-row.avail .sr-icon { box-shadow: inset 0 0 0 2px var(--accent); color: var(--accent); }
+  .sheet-row.locked { opacity: 0.55; }
+  .sheet-row .sr-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+  .sheet-row .sr-label { font-size: 12px; color: var(--muted); }
+  .sheet-row .sr-title { font-weight: 600; }
+  .sheet-row .sr-go { color: var(--accent); font-weight: 700; }
   .module-banner { align-self: stretch; background: linear-gradient(135deg, #3a2a12, #1d252e 70%); border: 1px solid #5a4320; border-radius: 14px;
                    padding: 14px 16px; margin: 28px 0 6px; font-weight: 700; font-size: 15px; color: var(--accent); }
   .unit { display: flex; gap: 8px; align-items: baseline; justify-content: center; margin: 22px 0 10px; color: var(--text); font-weight: 600; font-size: 14px; text-align: center; }
@@ -826,6 +854,12 @@
   <div class="sync-head"><h2 id="dailyTitle">&#9728;&#65039; Daily challenge</h2><button id="dailyClose" type="button" aria-label="Close">&times;</button></div>
   <p class="small" id="dailySub"></p>
   <div id="dailyBody"></div>
+</dialog>
+
+<dialog id="levelSheet" class="game-dialog wide" aria-labelledby="sheetTitle">
+  <div class="sync-head"><h2 id="sheetTitle"></h2><button id="sheetClose" type="button" aria-label="Close">&times;</button></div>
+  <p class="small" id="sheetSub"></p>
+  <div id="sheetList" class="sheet-list"></div>
 </dialog>
 
 <dialog id="reviewDialog" class="game-dialog wide" aria-labelledby="reviewTitle">
@@ -2657,28 +2691,34 @@ fn main() {
     const tr = TRACKS.find((t) => t.track === track);
     html += `<p class="home-sub track-blurb">${escHtml(tr.blurb)} <b>${path.filter((x) => x.done).length} of ${path.length} levels</b></p>`;
 
-    html += `<div class="map">`;
-    let mod = null, lessonId = null, k = 0;
+    // One tile per lesson, grouped by module. Tapping a tile opens that lesson's levels.
+    const byLesson = [];
     for (const x of path) {
-      if (x.l.module !== mod) {
-        mod = x.l.module;
-        html += `<div class="module-banner">${escHtml(mod.replace(/^Module (\d+):\s*/, "Module $1 · "))}</div>`;
-      }
-      if (x.l.id !== lessonId) {
-        lessonId = x.l.id;
-        const lv = levelsOf(x.l), dn = lv.filter((v, n) => levelDone(x.l, n)).length;
-        html += `<div class="unit ${dn === lv.length ? "done" : ""}"><span>${escHtml(x.l.title)}</span><small>${dn === lv.length ? "✓ " : ""}${dn}/${lv.length}</small></div>`;
-      }
-      const state = x.done ? "done" : x.current ? "current" : x.open ? "avail" : "locked";
-      const icon = x.done ? (x.v.challenge ? "🏆" : "✓") : x.v.challenge ? "🏁" : x.open ? "★" : "🔒";
-      const off = Math.round(Math.sin(k++ * 0.85) * 70);
-      html += `<div class="node-wrap" style="--x:${off}px">
-        <button type="button" class="node ${state} ${x.v.challenge ? "challenge" : ""}" data-level="${escHtml(x.l.id)}" data-n="${x.n}" ${x.open ? "" : 'data-locked="1"'}
-          aria-label="${escHtml(x.l.title + ": " + x.v.title + (x.done ? " (done)" : x.open ? "" : " (locked)"))}">${icon}</button>
-        <span class="node-label">${escHtml(x.v.title)}</span>
-        ${x.current ? `<div class="map-buddy ${off > 0 ? "left" : "right"}">${buddy("happy", pick(["Let's go!", "You've got this!", "Ready to fly?", "Next stop!"]))}</div>` : ""}
-      </div>`;
+      let g = byLesson[byLesson.length - 1];
+      if (!g || g.l.id !== x.l.id) byLesson.push((g = { l: x.l, items: [] }));
+      g.items.push(x);
     }
+    let mod = null;
+    html += `<div class="lesson-map">`;
+    for (const g of byLesson) {
+      if (g.l.module !== mod) {
+        if (mod !== null) html += `</div>`;
+        mod = g.l.module;
+        html += `<div class="module-banner">${escHtml(mod.replace(/^Module (\d+):\s*/, "Module $1 · "))}</div><div class="tile-grid">`;
+      }
+      const dn = g.items.filter((x) => x.done).length, tot = g.items.length;
+      const state = dn === tot ? "done" : g.items.some((x) => x.current) ? "current" : g.items[0].open ? "avail" : "locked";
+      const m = g.l.title.match(/Lesson (\d+):\s*(.*)$/);
+      const num = m ? "Lesson " + m[1] : g.l.title.split(":")[0];
+      const name = m ? m[2] : g.l.title.split(":").slice(1).join(":").trim() || g.l.title;
+      const tag = state === "done" ? "✓ Done" : state === "current" ? "▶ Up next" : state === "locked" ? "🔒 Locked" : "Open";
+      html += `<button type="button" class="lesson-tile ${state}" data-lesson-tile="${escHtml(g.l.id)}"
+          aria-label="${escHtml(g.l.title + ", " + dn + " of " + tot + " levels" + (state === "locked" ? ", locked" : ""))}">
+        <span class="lt-num">${escHtml(num)}</span><span class="lt-name">${escHtml(name)}</span>
+        <span class="lt-bar"><span style="width:${Math.round((dn / tot) * 100)}%"></span></span>
+        <span class="lt-foot"><span>${dn}/${tot} levels</span><span class="lt-tag">${tag}</span></span></button>`;
+    }
+    if (mod !== null) html += `</div>`;
     html += `</div>`;
 
     const got = BADGES.filter((x) => store.get("ch-badge-" + x.id) === "1").length;
@@ -2694,6 +2734,8 @@ fn main() {
   $("homeInner").addEventListener("click", (e) => {
     const t = e.target.closest("[data-track]");
     if (t) { store.set("ch-track", t.dataset.track); renderHome(); return; }
+    const tile = e.target.closest("[data-lesson-tile]");
+    if (tile) return openLevelSheet(tile.dataset.lessonTile);
     const lv = e.target.closest("[data-level]");
     if (lv) {
       if (lv.dataset.locked) { toast("🔒 Finish the levels before this one first"); return; }
@@ -2706,6 +2748,32 @@ fn main() {
     if (e.target.closest("#homeSync")) { renderSyncDialog(); $("syncDialog").showModal(); }
   });
   $("homeBtn").addEventListener("click", () => (isHome() ? null : showHome()));
+
+  // The levels of one lesson, opened from its tile on Home.
+  function openLevelSheet(id) {
+    const items = trackPath(homeTrack()).filter((x) => x.l.id === id);
+    if (!items.length) return;
+    const l = items[0].l, dn = items.filter((x) => x.done).length;
+    $("sheetTitle").textContent = l.title;
+    $("sheetSub").textContent = `${dn} of ${items.length} levels done. ${items[0].open ? "Tap a level to play it." : "Finish the lesson before this one to unlock it."}`;
+    $("sheetList").innerHTML = items.map((x) => {
+      const state = x.done ? "done" : x.current ? "current" : x.open ? "avail" : "locked";
+      const icon = x.done ? (x.v.challenge ? "🏆" : "✓") : x.v.challenge ? "🏁" : x.open ? "★" : "🔒";
+      const label = x.v.challenge ? "Challenge" : "Level " + (x.n + 1);
+      return `<button type="button" class="sheet-row ${state}" data-level="${escHtml(x.l.id)}" data-n="${x.n}" ${x.open ? "" : 'data-locked="1"'}>
+        <span class="sr-icon">${icon}</span><span class="sr-text"><span class="sr-label">${label}${x.current ? " · up next" : ""}</span>
+        <span class="sr-title">${escHtml(x.v.title)}</span></span><span class="sr-go">${x.open ? "&rarr;" : ""}</span></button>`;
+    }).join("");
+    $("levelSheet").showModal();
+  }
+  $("sheetList").addEventListener("click", (e) => {
+    const lv = e.target.closest("[data-level]");
+    if (!lv) return;
+    if (lv.dataset.locked) { toast("🔒 Finish the levels before this one first"); return; }
+    $("levelSheet").close();
+    openLevel(lv.dataset.level, +lv.dataset.n);
+  });
+  $("sheetClose").addEventListener("click", () => $("levelSheet").close());
 
   // ---------- Start up ----------
   (async () => {

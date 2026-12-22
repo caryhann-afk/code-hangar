@@ -1,6 +1,6 @@
 # Lesson rebuild progress
 
-Rebuilding every non-C lesson in the goal-first format (see README, "Lesson template").
+Done (all 58 checked off). Rebuilt every non-C lesson in the goal-first format (see README, "Lesson template").
 Check a lesson off here in the same commit that rebuilds it. Work top to bottom.
 
 Rules: keep each lesson's id, h1 title and exercise `expected` output unchanged; run `python3 tools/build_levels.py`,
